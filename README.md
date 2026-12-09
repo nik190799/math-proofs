@@ -1,12 +1,11 @@
 # Math proofs
 
-Proofs of small cases of open math problems, each with re-runnable code and an explicit list of what is checked and what is assumed.
+Work on hard open problems in mathematics: proofs, partial results and computed data, each with code that reproduces every computation.
 
-| Problem | Result | Status |
-|---|---|---|
-| [Erdős 677](erdos-677/) (equal LCMs of two blocks of k consecutive integers) | No non-overlapping collision for k = 3 and k = 4 | Proved here independently; first published by Danesh and Bianchetti (2026) |
-| [Erdős 677, k = 5](erdos-677/k5/) | Any counterexample has more than 1000 digits; curves, ranks and other data | Partial results; complete proofs of k = 5 announced by others (see folder README) |
+| Problem | What is here |
+|---|---|
+| [Erdős 677](erdos-677/): can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Proofs for small block lengths, bounds for every block length, and the arithmetic of the curves behind the problem |
 
-Each problem lives in its own folder with a README, the proofs, `code/` and `figures/`.
+Each problem has its own folder with a README, the write-ups, `code/` and `figures/`. Every step in a write-up is marked as checked or assumed.
 
-Worked out with the help of an AI assistant. Nothing here is peer reviewed.
+Worked out with the help of an AI assistant. Not peer reviewed.
