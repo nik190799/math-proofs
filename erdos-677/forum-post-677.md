@@ -1,0 +1,13 @@
+**The cases k = 3 and k = 4**
+
+Write $L_k(a)=[a,a+1,\dots,a+k-1]$ (so $M(n,k)=L_k(n+1)$). For $k=3$ and $k=4$ the answer is yes: $M(n,k)\neq M(m,k)$ for all $m\ge n+k$. The only equalities at all are the overlapping ones $[3,4,5]=[4,5,6]=60$ and $[2,\dots,5]=[3,\dots,6]=60$.
+
+**k = 3.** $L_3(a)=a(a+1)(a+2)$ for odd $a$ and half of that for even $a$. Since $t(t+1)(t+2)$ is increasing, $L_3(a)=L_3(b)$ with $a<b$ forces $a$ odd, $b$ even and $b(b+1)(b+2)=2a(a+1)(a+2)$, i.e. $x^3-x=2(y^3-y)$ with $x=b+1$, $y=a+1$. Put $d=\gcd(x,y)$, $x=dp$, $y=dq$. Then $d^2(p^3-2q^3)=p-2q$, so $N=p^3-2q^3$ (nonzero, as $2$ is not a cube) divides $p-2q$. Mod $N$ this gives $p\equiv 2q$, hence $2q^3\equiv p^3\equiv 8q^3$, so $N\mid 6q^3$, and $\gcd(N,q)=1$ gives $N\mid 6$. The eight Thue equations $p^3-2q^3=\pm1,\pm2,\pm3,\pm6$ (solved with PARI/GP `thue` after `thueinit(t^3-2,1)`, which does not assume GRH; the $\pm1$ case is classical) give back only the integer points $(0,0),(\pm1,0),(0,\pm1),(\pm1,\pm1),\pm(5,4)$. The only one with $y\ge2$ is $(5,4)$, i.e. $a=3$, $b=4$, which overlaps.
+
+**k = 4.** Let $P(t)=t(t+1)(t+2)(t+3)$. Then $L_4(a)=P(a)/6$ if $3\mid a$ and $P(a)/2$ otherwise, so, $P$ being increasing, a collision $a<b$ needs $3\mid b$, $3\nmid a$ and $P(b)=3P(a)$. Note $P(t)=(t^2+3t+1)^2-1$. With $Y=2a+3$ and $U=b^2+3b+1$ this gives $16U^2=3Y^4-30Y^2+43$. The map $(x,y)=(3Y^2,\,12UY)$ sends each solution to an integral point on $E_A:\ y^2=x^3-30x^2+129x$. In the same way, $X=2b+3$ gives an integral point on $E_B:\ y^2=x^3-30x^2+513x$ with $x=3X^2$. Both curves have rank 2 (PARI `ellrank`). Sage's `integral_points()` returns 10 integral points on $E_A$ and 17 on $E_B$ (up to sign of $y$); Magma's `IntegralQuarticPoints` on the two quartics $W^2=3Y^4-30Y^2+43$ and $W^2=3X^4-30X^2+171$ gives the same answer. The points with $x=3\cdot(\text{odd})^2$ give $a\in\{2,5\}$ and $b\in\{1,3,7\}$. The only pairs with $P(b)=3P(a)$ are $(2,3)$, which overlaps, and $(5,7)$, where $L_4(5)=840\neq 2520=L_4(7)$.
+
+**Checks.** The two curves $E_A$ and $E_B$ give the same answer independently. A naive search for integral points with $0\le x\le 2\cdot10^7$ on each curve returns exactly Sage's lists. A direct search over all blocks starting below $3\cdot10^6$ finds no other collisions for $k=3$ or $k=4$. Code: https://github.com/nik190799/math-proofs/tree/main/erdos-677
+
+The equation $P(b)=2P(a)$ for four-term products was solved by Cohn (Pacific J. Math. 37, 1971), but I could not find the ratio-3 equation needed here in the literature. Corrections and references welcome.
+
+*Disclosure: worked out with the help of an AI assistant; the computations use PARI/GP and Sage and are re-runnable.*

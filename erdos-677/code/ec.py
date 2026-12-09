@@ -1,0 +1,8 @@
+import cypari2; pari=cypari2.Pari()
+pari.allocatemem(2*10**9)
+print(pari('W=ellfromeqn(x^3-x-2*y^3+2*y)'))
+print(pari('E=ellinit(W); ellglobalred(E)[1]'), 'conductor')
+print(pari('E=ellminimalmodel(E); E[1..5]'), 'minimal model')
+print(pari('ellrank(E)'), 'ellrank [r_lo,r_hi,...]')
+print(pari('elltors(E)'), 'torsion')
+print(pari('ellanalyticrank(E)'), 'analytic rank')
