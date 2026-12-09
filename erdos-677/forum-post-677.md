@@ -1,3 +1,5 @@
+*Note (9 December 2026): the cases k = 3 and k = 4 were published earlier by Danesh and Bianchetti (IJMTT 72(9), 2026), and complete proofs of k = 5 have been announced by k4its1t and by T. Julsgaard; see the README. This draft predates finding that work and must cite it before being posted anywhere.*
+
 **The cases k = 3 and k = 4**
 
 Write $L_k(a)=[a,a+1,\dots,a+k-1]$ (so $M(n,k)=L_k(n+1)$). For $k=3$ and $k=4$ the answer is yes: $M(n,k)\neq M(m,k)$ for all $m\ge n+k$. The only equalities at all are the overlapping ones $[3,4,5]=[4,5,6]=60$ and $[2,\dots,5]=[3,\dots,6]=60$.
