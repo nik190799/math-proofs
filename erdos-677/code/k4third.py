@@ -1,0 +1,13 @@
+import cypari2; pari=cypari2.Pari(); pari.allocatemem(2*10**9)
+# conic p^2-3q^2=-32 (p=u-5,q=v-5) through (76,44); line q=44+m(p-76)
+pari('F=P^2-3*(44+m*(P-76))^2+32; c2=polcoef(F,2,P); c1=polcoef(F,1,P); p2=-c1/c2-76; q2=44+m*(p2-76)')
+pari('u=p2+5; v=q2+5; den=denominator(u); den2=denominator(v)')
+print(pari('den'),'|',pari('den2'))
+pari('N=numerator(u*v)*denominator(u*v)')  # w^2 = u v  ->  square-class equivalent quartic
+print('quartic:',pari('Q=numerator(u*v)*denominator(u*v)/content(numerator(u*v)*denominator(u*v))'))
+print('deg',pari('poldegree(Q)'))
+Q=pari('Q=numerator(u)*numerator(v)'); print('quartic in m:',Q)
+c=pari('content(Q)'); print('content',c)
+E=pari.ellminimalmodel(pari.ellinit(pari.ellfromeqn(pari('y^2-subst(Q,m,x)'))))
+print('third quotient: model',E[:5],'conductor',pari.ellglobalred(E)[0])
+print('ellrank',pari.ellrank(E)[:3],'analytic rank',pari.ellanalyticrank(E)[0],'torsion',pari.elltors(E))
