@@ -1,3 +1,5 @@
+*Note (9 December 2026): the cases k = 3 and k = 4 were published earlier by Danesh and Bianchetti (IJMTT 72(9), 2026), and complete proofs of k = 5 have been announced by k4its1t and by T. Julsgaard; see the README. This draft predates finding that work and must cite it before being posted anywhere.*
+
 **Problem 677: the cases k = 3 and k = 4, a bound for k = 5, and a result for all k**
 
 Write $L_k(a)=[a,a+1,\dots,a+k-1]$ (so $M(n,k)=L_k(n+1)$). For $k=3$ and $k=4$ the answer is yes: $M(n,k)\neq M(m,k)$ for all $m\ge n+k$. The only equalities at all are the overlapping ones $[3,4,5]=[4,5,6]=60$ and $[2,\dots,5]=[3,\dots,6]=60$.
@@ -10,11 +12,11 @@ Write $L_k(a)=[a,a+1,\dots,a+k-1]$ (so $M(n,k)=L_k(n+1)$). For $k=3$ and $k=4$ t
 
 **All k.** Let $A=\{n+1,\dots,n+k\}$, $B=\{m+1,\dots,m+k\}$, $m\ge n+k$, with equal lcm. A prime power divides the lcm iff it divides an element, so $A$ and $B$ are hit by the same primes. Also $\prod/\mathrm{lcm}$ of a block lies between $k!/\mathrm{lcm}(1..k)$ and $k!$ in the divisibility order (the upper part is Farhi–Kane), which gives $m+k<2.826(n+k)$. A prime $p\in A$ has a multiple $pb\in B$ with $b\ge2$, so $p\in J_b=(m/b,(m+k)/b]$; conversely a prime in $J_b$ must lie in some $I_a=(n/a,(n+k)/a]$. Comparing the two families of windows:
 
-*Theorem.* In any such collision, $n\ge5k$, $B$ contains no prime, and either $J_2$ (length $k/2$) or $J_3$ (length $k/3$, inside $[(n+k)/2,\,n]$) contains no prime.
+*Theorem.* In any such collision, $n\ge5k$ and $B$ contains no prime. Moreover, with $J=\lfloor\sqrt{m/2k}\rfloor$, there is at most one reduced fraction $a/b$ with $b\le J$ in $\big(\tfrac{n}{m+k},\tfrac{n+k}{m}\big)$, and every window $J_j$ with $j\le J$, $b\nmid j$, contains no prime.
 
-So a collision forces a prime gap longer than $k/3$ below $1.42(n+k)$. With the verified table of prime gaps below $4\cdot10^{18}$ (largest gap 1476): for every $k\ge4428$, any collision has $n+k>2.8\cdot10^{18}$. With Dusart's bound: for $k\ge336$, $n+k>8.33\,k\ln^2(n+k)$. With Baker–Harman–Pintz: $n>k^{1.9}$ for large $k$. This says nothing for small $k$, and the method cannot go much beyond $n\approx k^2$.
+So a collision forces a gap of more than $k$ between consecutive primes below $2.83(n+k)$, together with many shorter prime-free windows. With the verified table of prime gaps below $4\cdot10^{18}$ (largest gap 1476): for every $k\ge1476$, any collision has $n+k>1.4\cdot10^{18}$. With Dusart's bound: for $k\ge336$, $n+k>8.33\,k\ln^2(n+k)$. With Baker–Harman–Pintz: $n>k^{1.9}$ for large $k$. This says nothing for small $k$.
 
-**Checks.** For $k=4$ the two curves give the same answer independently, and Sage and Magma agree. Direct search: no non-overlapping collision for $3\le k\le100$, $n\le10^7$. The window lemmas for all $k$ were tested in exact arithmetic on about $2.5$ million configurations; the $k/4$ version of the argument was also re-derived in a separate check with its own scripts, the $k/3$ refinement was not. Full proofs, code and a list of what is checked versus assumed: https://github.com/nik190799/math-proofs/tree/main/erdos-677
+**Checks.** For $k=4$ the two curves give the same answer independently, and Sage and Magma agree. Direct search: no non-overlapping collision for $3\le k\le100$, $n\le10^7$. The window lemmas for all $k$ were tested in exact arithmetic on about $2.5$ million configurations; the first version of the argument was also re-derived in a separate check with its own scripts; the many-windows refinement was not. Full proofs, code and a list of what is checked versus assumed: https://github.com/nik190799/math-proofs/tree/main/erdos-677
 
 The equation $P(b)=2P(a)$ for four-term products was solved by Cohn (Pacific J. Math. 37, 1971); I could not find the ratio-3 equation or the all-$k$ statement in the literature, though the latter is elementary and may be folklore. Corrections and references welcome.
 

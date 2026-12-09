@@ -4,8 +4,8 @@ Proofs of small cases of open math problems, each with re-runnable code and an e
 
 | Problem | Result | Status |
 |---|---|---|
-| [Erdős 677](erdos-677/) (equal LCMs of two blocks of k consecutive integers) | No non-overlapping collision for k = 3 and k = 4 | Proved here, not peer reviewed |
-| [Erdős 677, k = 5](erdos-677/k5/) | Any counterexample has more than 1000 digits | Partial result, not a proof; k = 5 open |
+| [Erdős 677](erdos-677/) (equal LCMs of two blocks of k consecutive integers) | No non-overlapping collision for k = 3 and k = 4 | Proved here independently; first published by Danesh and Bianchetti (2026) |
+| [Erdős 677, k = 5](erdos-677/k5/) | Any counterexample has more than 1000 digits; curves, ranks and other data | Partial results; complete proofs of k = 5 announced by others (see folder README) |
 
 Each problem lives in its own folder with a README, the proofs, `code/` and `figures/`.
 
