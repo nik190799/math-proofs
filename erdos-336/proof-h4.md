@@ -176,10 +176,10 @@ following Sections 2 to 5. It uses core Lean 4 only. It compiles under Lean 4.36
 (live.lean-lang.org, December 2026); `#print axioms erdos336_h4` reports `propext`, `Classical.choice`,
 `Quot.sound`. Sections 1.1, 1.2 and 6 are not formalised.
 
-## 8. Limits
+## 8. The next case
 
-The method does not extend to h = 5 as it stands: the analogue of Lemma F fails there (for example the classes
-{6, 15} mod 16 have first echo 6).
+The analogue of Lemma F fails for h = 5 (for example the classes {6, 15} mod 16 have first echo 6), so the
+argument above does not carry over unchanged. The case h = 5 is treated in `proof-h5.md`.
 
 ## References
 
