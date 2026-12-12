@@ -4,6 +4,7 @@ Work on hard open problems in mathematics: proofs, partial results and computed 
 
 | Problem | What is here |
 |---|---|
+| [Erdős 336](erdos-336/): if every large number is a sum of at most r numbers from a set, how many are needed when the count must be exactly the same every time? | The value for r = 4 is 10 (it was known to be 10 or 11), with a proof checked in Lean 4 |
 | [Erdős 677](erdos-677/): can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Proofs for small block lengths, bounds for every block length, and the arithmetic of the curves behind the problem |
 
 Each problem has its own folder with a README, the write-ups, `code/` and `figures/`. Every step in a write-up is marked as checked or assumed.
