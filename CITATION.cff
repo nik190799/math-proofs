@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite the archived version."
-title: "h(4) = 10 and h(5) = 15: exact orders of additive bases of order 4 and 5"
+title: "h(4) = 10, h(5) = 15 and h(6) = 20: exact orders of additive bases of order 4, 5 and 6"
 type: software
 authors:
   - family-names: Kadalge
     given-names: Nikhil
-doi: 10.5281/zenodo.25119232
+doi: 10.5281/zenodo.25132805
 url: "https://github.com/nik190799/math-proofs/tree/main/erdos-336"
 date-released: 2026-12-12
 keywords:
@@ -18,11 +18,11 @@ keywords:
   - formal verification
 preferred-citation:
   type: article
-  title: "h(4) = 10 and h(5) = 15: exact orders of additive bases of order 4 and 5"
+  title: "h(4) = 10, h(5) = 15 and h(6) = 20: exact orders of additive bases of order 4, 5 and 6"
   authors:
     - family-names: Kadalge
       given-names: Nikhil
   year: 2026
-  doi: 10.5281/zenodo.25119232
+  doi: 10.5281/zenodo.25132805
   publisher:
     name: Zenodo

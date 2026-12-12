@@ -4,7 +4,7 @@
 
 **Results.** h(4) = 10, h(5) = 15, h(6) = 20, h(7) = 25, h(8) = 32 and h(9) = 39. In each case h(r) = ⌊r(r+4)/3⌋, the lower bound of Plagne (2004); the same holds for the known values h(2) = 4 and h(3) = 7.
 
-Archived version with DOI: [10.5281/zenodo.25119232](https://doi.org/10.5281/zenodo.25119232).
+Archived version (r = 4, 5, 6) with DOI: [10.5281/zenodo.25132805](https://doi.org/10.5281/zenodo.25132805). The DOI [10.5281/zenodo.25119231](https://doi.org/10.5281/zenodo.25119231) always points to the latest archived version.
 
 **Theorem (r = 4).** Let B be a set of non-negative integers such that every large integer is a sum of at most 4 elements of B, and such that the differences of elements of B have greatest common divisor 1. Then every large integer is a sum of exactly 10 elements of B.
 
@@ -43,5 +43,5 @@ respectively the same line with `erdos336_h5`, …, `erdos336_h9`.
 - The Lean files prove the six Theorems. The short steps that turn them into the values of h(r) (a set with an exact order has differences with gcd 1; the examples mod 11, 16, 21, 26, 33 and 40) are proved by hand in Sections 1.1 and 1.2 of the write-ups, and are not formalised.
 - The statements are about h(r) as defined on the problem page. The values of the Erdős–Graham function X(r) for the removal of an arbitrary element of a basis are not claimed; see `proof-h4.md`, Section 1.3.
 - Plagne (2004) records that a proof of X(4) = 10 was announced by Li around 1989 and never published. No published proof of any of these six values was found in a search of the literature, preprint servers and public repositories in December 2026.
-- Whether h(r) = ⌊r(r+4)/3⌋ for every r is not settled here. The archived version (DOI above) may not cover all cases listed here.
+- Whether h(r) = ⌊r(r+4)/3⌋ for every r is not settled here. The archived version (DOI above) covers r = 4, 5, 6.
 - Worked out with the help of an AI assistant.
