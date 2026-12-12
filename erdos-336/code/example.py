@@ -2,6 +2,7 @@
 #   h(4) >= 10: A = positive integers congruent to 2 or 3 mod 11.
 #   h(5) >= 15: A = positive integers congruent to 2 or 5 mod 16.
 #   h(6) >= 20: A = positive integers congruent to 3 or 5 mod 21.
+#   h(7) >= 25, h(8) >= 32, h(9) >= 39: classes {7,8} mod 26, {9,10} mod 33, {11,12} mod 40.
 # For each: sums of at most r elements cover every large n, sums of at most r - 1 do not,
 # sums of exactly k - 1 elements miss a whole residue class, sums of exactly k cover every large n.
 LIMIT = 6000
@@ -23,3 +24,6 @@ def check(mod, classes, r, k, bad):
 check(11, {2, 3}, 4, 10, 6)
 check(16, {2, 5}, 5, 15, 9)
 check(21, {3, 5}, 6, 20, 13)
+check(26, {7, 8}, 7, 25, 11)
+check(33, {9, 10}, 8, 32, 14)
+check(40, {11, 12}, 9, 39, 17)
