@@ -4,6 +4,8 @@
 
 **Results.** h(4) = 10 and h(5) = 15.
 
+Archived version with DOI: [10.5281/zenodo.25119232](https://doi.org/10.5281/zenodo.25119232).
+
 **Theorem (r = 4).** Let B be a set of non-negative integers such that every large integer is a sum of at most 4 elements of B, and such that the differences of elements of B have greatest common divisor 1. Then every large integer is a sum of exactly 10 elements of B.
 
 **Theorem (r = 5).** The same with at most 5 elements in the hypothesis and exactly 15 elements in the conclusion.
