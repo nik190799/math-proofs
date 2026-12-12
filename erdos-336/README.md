@@ -1,31 +1,37 @@
-# Erdős problem 336: h(4) = 10
+# Erdős problem 336: h(4) = 10 and h(5) = 15
 
-[Erdős problem 336](https://www.erdosproblems.com/336) concerns additive bases. A set A of natural numbers is a basis of order r if every large integer is a sum of at most r elements of A, and it has exact order k if k is the least number such that every large integer is a sum of exactly k elements of A. h(r) is the largest exact order that a basis of order r can have. Erdős and Graham proved h(2) = 4, Nash proved h(3) = 7, and Plagne (2004) proved 10 ≤ h(4) ≤ 11.
+[Erdős problem 336](https://www.erdosproblems.com/336) concerns additive bases. A set A of natural numbers is a basis of order r if every large integer is a sum of at most r elements of A, and it has exact order k if k is the least number such that every large integer is a sum of exactly k elements of A. h(r) is the largest exact order that a basis of order r can have. Erdős and Graham proved h(2) = 4, Nash proved h(3) = 7, and Plagne (2004) proved 10 ≤ h(4) ≤ 11 and 15 ≤ h(5) ≤ 17.
 
-**Result.** h(4) = 10.
+**Results.** h(4) = 10 and h(5) = 15.
 
-**Theorem.** Let B be a set of non-negative integers such that every large integer is a sum of at most 4 elements of B, and such that the differences of elements of B have greatest common divisor 1. Then every large integer is a sum of exactly 10 elements of B.
+**Theorem (r = 4).** Let B be a set of non-negative integers such that every large integer is a sum of at most 4 elements of B, and such that the differences of elements of B have greatest common divisor 1. Then every large integer is a sum of exactly 10 elements of B.
 
-The proof is elementary. It does not use Kneser's theorem and makes no periodicity assumption on B.
+**Theorem (r = 5).** The same with at most 5 elements in the hypothesis and exactly 15 elements in the conclusion.
+
+The proofs are elementary. They do not use Kneser's theorem and make no periodicity assumption on B.
 
 | File | Content |
 |---|---|
-| `proof-h4.md` | The proof, the link to the definition of h(4), and the lower-bound example |
-| `H4.lean` | Lean 4 formalisation of the Theorem (core Lean only, no Mathlib) |
-| `code/example.py` | Checks the example showing that 9 summands are not enough |
-| `figures/` | Three explanatory pictures |
+| `proof-h4.md` | The proof for r = 4, the link to the definition of h(4), and the lower-bound example |
+| `H4.lean` | Lean 4 formalisation of the Theorem for r = 4 (core Lean only, no Mathlib) |
+| `proof-h5.md` | The proof for r = 5, the link to the definition of h(5), and the lower-bound example |
+| `H5.lean` | Lean 4 formalisation of the Theorem for r = 5 (core Lean only, no Mathlib) |
+| `code/example.py` | Checks the two examples showing that 9, respectively 14, summands are not enough |
+| `figures/` | Three explanatory pictures for r = 4 |
 
-## Checking the Lean file
+## Checking the Lean files
 
-Paste `H4.lean` into [live.lean-lang.org](https://live.lean-lang.org), or run `lean H4.lean` with Lean 4. The expected output is the single line
+Paste `H4.lean` or `H5.lean` into [live.lean-lang.org](https://live.lean-lang.org), or run `lean H4.lean` and `lean H5.lean` with Lean 4. The expected output is the single line
 
     'erdos336_h4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+respectively the same line with `erdos336_h5`.
 
 ## Status and caveats
 
 - Not peer reviewed.
-- The Lean file proves the Theorem. The two short steps that turn it into h(4) = 10 (a set with an exact order has differences with gcd 1; the example mod 11) are proved by hand in `proof-h4.md`, Sections 1.1 and 1.2, and are not formalised.
-- The statement is about h(4) as defined on the problem page. The value of the Erdős–Graham function X(4) for the removal of an arbitrary element of a basis is not claimed; see `proof-h4.md`, Section 1.3.
-- Plagne (2004) records that a proof of X(4) = 10 was announced by Li around 1989 and never published. No published proof of h(4) = 10 was found in a search of the literature, preprint servers and public repositories in December 2026.
-- The method does not settle h(5).
+- The Lean files prove the two Theorems. The short steps that turn them into h(4) = 10 and h(5) = 15 (a set with an exact order has differences with gcd 1; the examples mod 11 and mod 16) are proved by hand in Sections 1.1 and 1.2 of the two write-ups, and are not formalised.
+- The statements are about h(r) as defined on the problem page. The values of the Erdős–Graham function X(4), X(5) for the removal of an arbitrary element of a basis are not claimed; see `proof-h4.md`, Section 1.3.
+- Plagne (2004) records that a proof of X(4) = 10 was announced by Li around 1989 and never published. No published proof of h(4) = 10 or h(5) = 15 was found in a search of the literature, preprint servers and public repositories in December 2026.
+- h(6) is not settled here.
 - Worked out with the help of an AI assistant.

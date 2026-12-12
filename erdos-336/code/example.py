@@ -1,15 +1,23 @@
-# Lower-bound example for h(4) >= 10: A = positive integers congruent to 2 or 3 mod 11.
-# Checks on [0, LIMIT]: sums of at most 4 elements cover every n >= 2, sums of at most 3 do not,
-# sums of exactly 9 miss the class 6 mod 11, sums of exactly 10 cover every n >= 20.
+# Lower-bound examples.
+#   h(4) >= 10: A = positive integers congruent to 2 or 3 mod 11.
+#   h(5) >= 15: A = positive integers congruent to 2 or 5 mod 16.
+# For each: sums of at most r elements cover every large n, sums of at most r - 1 do not,
+# sums of exactly k - 1 elements miss a whole residue class, sums of exactly k cover every large n.
 LIMIT = 6000
-A = [n for n in range(1, LIMIT + 1) if n % 11 in (2, 3)]
-exact = [{0}]
-for j in range(1, 11):
-    prev = exact[-1]
-    exact.append({x + a for x in prev for a in A if x + a <= LIMIT})
-upto = lambda r: set().union(*exact[1:r + 1])
-assert all(n in upto(4) for n in range(2, LIMIT + 1))
-assert any(n not in upto(3) for n in range(LIMIT - 11, LIMIT + 1))
-assert all(n not in exact[9] for n in range(LIMIT + 1) if n % 11 == 6)
-assert all(n in exact[10] for n in range(20, LIMIT + 1))
-print("order 4, exact order 10: verified up to", LIMIT)
+
+def check(mod, classes, r, k, bad):
+    A = [n for n in range(1, LIMIT + 1) if n % mod in classes]
+    exact = [{0}]
+    for j in range(1, k + 1):
+        prev = exact[-1]
+        exact.append({x + a for x in prev for a in A if x + a <= LIMIT})
+    upto = lambda t: set().union(*exact[1:t + 1])
+    start = k * max(classes)
+    assert all(n in upto(r) for n in range(start, LIMIT + 1))
+    assert any(n not in upto(r - 1) for n in range(LIMIT - mod, LIMIT + 1))
+    assert all(n not in exact[k - 1] for n in range(LIMIT + 1) if n % mod == bad)
+    assert all(n in exact[k] for n in range(start, LIMIT + 1))
+    print(f"mod {mod}, classes {sorted(classes)}: order {r}, exact order {k}: verified up to {LIMIT}")
+
+check(11, {2, 3}, 4, 10, 6)
+check(16, {2, 5}, 5, 15, 9)
