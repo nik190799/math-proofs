@@ -10,3 +10,5 @@ Work on hard open problems in mathematics: proofs, partial results and computed 
 Each problem has its own folder with a README, the write-ups, `code/` and `figures/`. Every step in a write-up is marked as checked or assumed.
 
 Worked out with the help of an AI assistant. Not peer reviewed.
+
+Licensed under [CC BY 4.0](LICENSE).
