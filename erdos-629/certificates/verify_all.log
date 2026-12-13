@@ -1,0 +1,119 @@
+== censuses (regenerated here) ==
+  stars d=5 a=2 on 13 points (left tails disjoint): 52 multisets, 10 classes (Burnside)
+  stars d=5 a=2 on 14 points: 10 multisets, 3 classes (Burnside)
+  stars d=6 a=0 on 16 points: 140 multisets, 4 classes (Burnside)
+  stars d=6 a=1 on 16 points: 140 multisets, 9 classes (Burnside)
+  stars d=6 a=2 on 15 points: 995 multisets, 62 classes (Burnside)
+  stars d=6 a=2 on 16 points: 140 multisets, 15 classes (Burnside)
+  stars d=6 a=3 on 14 points: 5496 multisets, 295 classes (Burnside)
+  stars d=6 a=3 on 15 points: 995 multisets, 73 classes (Burnside)
+  stars d=6 a=3 on 16 points: 140 multisets, 17 classes (Burnside)
+  stars d=7 a=2 on 16 points: 118300 multisets, 1182 classes (Burnside)
+  stars d=7 a=3 on 15 points: 595456 multisets, 6925 classes (Burnside)
+  stars d=7 a=3 on 16 points: 118300 multisets, 1725 classes (Burnside)
+  k distinct triples in a 12-set, k=0..4: 1/1/3/12/66 classes
+  k distinct triples in a 13-set, k=0..4: 1/1/3/12/66 classes
+  k distinct triples in a 14-set, k=0..4: 1/1/3/12/66 classes
+  k distinct triples in a 15-set, k=0..4: 1/1/3/12/66 classes
+  4x4 matrices, line sums 3: 2008 matrices, 12 classes
+  5x5 matrices, line sums (3,3,3,3,2): 70512 matrices, 129 classes
+  5x5 matrices, line sums 3: 153040 matrices, 30 classes
+== n = 13 ==
+  n=13  d=4 a=0 (x blue, 0 left tails)                 N_out=27  laws=-  worst p=1/33  N_out*p=0.818182  OK
+  n=13  d=4 a=1 (x blue, 1 left tails)                 N_out=27  laws=-  worst p=1040749/31500000  N_out*p=0.892071  OK
+  n=13  d=4 a=2 (x blue, 2 left tails)                 N_out=27  laws=-  worst p=21241381/600000000  N_out*p=0.955862  OK
+  n=13  d=5 a=0 (x blue, 0 left tails)                 N_out=26  laws=-  worst p=1/33  N_out*p=0.787879  OK
+  n=13  d=5 a=1 (x blue, 1 left tails)                 N_out=26  laws=-  worst p=1040749/31500000  N_out*p=0.859031  OK
+  n=13  d=5 a=2 (x blue, 2 left tails)                 N_out=26  laws=-  worst p=21241381/600000000  N_out*p=0.920460  OK
+  n=13  d=6 a=0 (x blue, 0 left tails)                 N_out=25  laws=-  worst p=1/33  N_out*p=0.757576  OK
+  n=13  d=6 a=1 (x blue, 1 left tails)                 N_out=25  laws=-  worst p=1040749/31500000  N_out*p=0.825991  OK
+  n=13  d=6 a=2 (x blue, 2 left tails)                 N_out=25  laws=-  worst p=21241381/600000000  N_out*p=0.885058  OK
+  n=13  d=6 a=3 (x blue, 3 left tails)                 N_out=25  laws=-  worst p=1109603/30000000  N_out*p=0.924669  OK
+  n=13  d=7 a=0 (x blue, 0 left tails)                 N_out=24  laws=-  worst p=1/33  N_out*p=0.727273  OK
+  n=13  d=7 a=1 (x blue, 1 left tails)                 N_out=24  laws=-  worst p=1040749/31500000  N_out*p=0.792952  OK
+  n=13  d=7 a=2 (x blue, 2 left tails)                 N_out=24  laws=-  worst p=21241381/600000000  N_out*p=0.849655  OK
+  n=13  d=7 a=3 (x blue, 3 left tails)                 N_out=24  laws=-  worst p=1109603/30000000  N_out*p=0.887682  OK
+  n=13  d=8 a=0 (x blue, 0 left tails)                 N_out=23  laws=-  worst p=1/33  N_out*p=0.696970  OK
+  n=13  d=8 a=1 (x blue, 1 left tails)                 N_out=23  laws=-  worst p=1040749/31500000  N_out*p=0.759912  OK
+  n=13  d=8 a=2 (x blue, 2 left tails)                 N_out=23  laws=-  worst p=21241381/600000000  N_out*p=0.814253  OK
+  n=13  d=8 a=3 (x blue, 3 left tails)                 N_out=23  laws=-  worst p=1109603/30000000  N_out*p=0.850696  OK
+  n=13  d=8 a=4 (x blue, 4 left tails)                 N_out=23  laws=-  worst p=402299/10000000  N_out*p=0.925288  OK
+  n=13  d=9 a=0 (x blue, 0 left tails)                 N_out=22  laws=-  worst p=1/33  N_out*p=0.666667  OK
+  n=13  d=9 a=1 (x blue, 1 left tails)                 N_out=22  laws=-  worst p=1040749/31500000  N_out*p=0.726872  OK
+  n=13  d=9 a=2 (x blue, 2 left tails)                 N_out=22  laws=-  worst p=21241381/600000000  N_out*p=0.778851  OK
+  n=13  d=9 a=3 (x blue, 3 left tails)                 N_out=22  laws=-  worst p=1109603/30000000  N_out*p=0.813709  OK
+  n=13  d=9 a=4 (x blue, 4 left tails)                 N_out=22  laws=-  worst p=402299/10000000  N_out*p=0.885058  OK
+== n = 14 ==
+  n=14  d=5 a=0 (x blue, 0 left tails)                 N_out=26  laws=-  worst p=5/143  N_out*p=0.909091  OK
+  n=14  d=5 a=1 (x blue, 1 left tails)                 N_out=26  laws=-  worst p=1840987/50000000  N_out*p=0.957313  OK
+  n=14  d=5 a=2 left tails meeting (x blue)            N_out=26  laws=2  worst p=8544441/224000000  N_out*p=0.991765  OK
+  n=14  d=5 a=2 left tails disjoint (x in T allowed)   N_out=26  laws=10  worst p=352853/10000000  N_out*p=0.917418  OK
+  n=14  d=6 a=0 (x blue, 0 left tails)                 N_out=25  laws=-  worst p=5/143  N_out*p=0.874126  OK
+  n=14  d=6 a=1 (x blue, 1 left tails)                 N_out=25  laws=-  worst p=1840987/50000000  N_out*p=0.920493  OK
+  n=14  d=6 a=2 (x blue, 2 left tails)                 N_out=25  laws=-  worst p=77111/2000000  N_out*p=0.963888  OK
+  n=14  d=6 a=3 (x blue, 3 left tails)                 N_out=25  laws=-  worst p=397819/10000000  N_out*p=0.994548  OK
+  n=14  d=7 a=0 (x blue, 0 left tails)                 N_out=24  laws=-  worst p=5/143  N_out*p=0.839161  OK
+  n=14  d=7 a=1 (x blue, 1 left tails)                 N_out=24  laws=-  worst p=1840987/50000000  N_out*p=0.883674  OK
+  n=14  d=7 a=2 (x blue, 2 left tails)                 N_out=24  laws=-  worst p=77111/2000000  N_out*p=0.925332  OK
+  n=14  d=7 a=3 (x blue, 3 left tails)                 N_out=24  laws=-  worst p=397819/10000000  N_out*p=0.954766  OK
+  n=14  d=8 a=0 (x blue, 0 left tails)                 N_out=23  laws=-  worst p=5/143  N_out*p=0.804196  OK
+  n=14  d=8 a=1 (x blue, 1 left tails)                 N_out=23  laws=-  worst p=1840987/50000000  N_out*p=0.846854  OK
+  n=14  d=8 a=2 (x blue, 2 left tails)                 N_out=23  laws=-  worst p=77111/2000000  N_out*p=0.886776  OK
+  n=14  d=8 a=3 (x blue, 3 left tails)                 N_out=23  laws=-  worst p=397819/10000000  N_out*p=0.914984  OK
+  n=14  d=8 a=4 (x blue, 4 left tails)                 N_out=23  laws=-  worst p=1501193/35000000  N_out*p=0.986498  OK
+  (for information: x-blue law for two disjoint left tails gives 26p = 1.002443, not < 1; not used)
+== n = 15 ==
+  n=15  d=5 a=0 (x blue, 0 left tails)                 N_out=26  laws=-  worst p=5/143  N_out*p=0.909091  OK
+  n=15  d=5 a=1 (x blue, 1 left tails)                 N_out=26  laws=-  worst p=4112023/110000000  N_out*p=0.971933  OK
+  n=15  d=5 a=2 (x in T allowed)                       N_out=26  laws=3  worst p=705983/20000000  N_out*p=0.917778  OK
+  n=15  d=6 a=0 (x blue, 0 left tails)                 N_out=25  laws=-  worst p=5/143  N_out*p=0.874126  OK
+  n=15  d=6 a=1 (x blue, 1 left tails)                 N_out=25  laws=-  worst p=4112023/110000000  N_out*p=0.934551  OK
+  n=15  d=6 a=2 (x blue, 2 left tails)                 N_out=25  laws=-  worst p=787059/20000000  N_out*p=0.983824  OK
+  n=15  d=6 a=3 (x in T allowed)                       N_out=25  laws=295  worst p=361373/10000000  N_out*p=0.903432  OK
+  n=15  d=7 a=0 (x blue, 0 left tails)                 N_out=24  laws=-  worst p=5/143  N_out*p=0.839161  OK
+  n=15  d=7 a=1 (x blue, 1 left tails)                 N_out=24  laws=-  worst p=4112023/110000000  N_out*p=0.897169  OK
+  n=15  d=7 a=2 (x blue, 2 left tails)                 N_out=24  laws=-  worst p=787059/20000000  N_out*p=0.944471  OK
+  n=15  d=7 a=3 (x blue, 3 left tails)                 N_out=24  laws=-  worst p=63303/1562500  N_out*p=0.972334  OK
+  n=15  d=8 a=0 (x blue, 0 left tails)                 N_out=23  laws=-  worst p=5/143  N_out*p=0.804196  OK
+  n=15  d=8 a=1 (x blue, 1 left tails)                 N_out=23  laws=-  worst p=4112023/110000000  N_out*p=0.859787  OK
+  n=15  d=8 a=2 (x blue, 2 left tails)                 N_out=23  laws=-  worst p=787059/20000000  N_out*p=0.905118  OK
+  n=15  d=8 a=3 (x blue, 3 left tails)                 N_out=23  laws=-  worst p=63303/1562500  N_out*p=0.931820  OK
+  n=15  d=8 a=4 (x blue, 4 left tails)                 N_out=23  laws=-  worst p=4320969/100000000  N_out*p=0.993823  OK
+== n = 16 ==
+  n=16  two colours of degree 5 (two stars)            N_out=22  laws=12  worst p=338287417/7875000000  N_out*p=0.945057  OK
+  n=16  a colour of degree 6, a=0 (x blue)             N_out=25  laws=-  worst p=1/26  N_out*p=0.961538  OK
+  n=16  a colour of degree 6, a=1 (x blue)             N_out=25  laws=-  worst p=98400233/2475000000  N_out*p=0.993942  OK
+  n=16  a colour of degree 6, a=2 (x in T allowed)     N_out=25  laws=62  worst p=48421/1250000  N_out*p=0.968420  OK
+  n=16  a colour of degree 6, a=3 (x in T allowed)     N_out=25  laws=73  worst p=775827/20000000  N_out*p=0.969784  OK
+  n=16  a colour of degree 7, a=0 (x blue)             N_out=24  laws=-  worst p=1/26  N_out*p=0.923077  OK
+  n=16  a colour of degree 7, a=1 (x blue)             N_out=24  laws=-  worst p=98400233/2475000000  N_out*p=0.954184  OK
+  n=16  a colour of degree 7, a=2 (x blue)             N_out=24  laws=-  worst p=51371/1250000  N_out*p=0.986323  OK
+  n=16  a colour of degree 7, a=3 (x in T allowed)     N_out=24  laws=6925  worst p=408363203/10000000065  N_out*p=0.980072  OK
+  pure-Python cross-check of the worst d=7 a=3 law (line 5249): identical (408363203/10000000065)
+== n = 17 ==
+  n=17  degree 6, a=0 (x in T allowed)                 N_out=25  laws=4  worst p=128205141/3333332575  N_out*p=0.961539  OK
+  n=17  degree 6, a=1 (x in T allowed)                 N_out=25  laws=9  worst p=198000221/5000000828  N_out*p=0.990001  OK
+  n=17  degree 6, a=2 (x in T allowed)                 N_out=25  laws=15  worst p=397537274/10000000333  N_out*p=0.993843  OK
+  n=17  degree 6, a=3 (x in T allowed)                 N_out=25  laws=17  worst p=396885928/9999999781  N_out*p=0.992215  OK
+  n=17  degree 7, a=0 (x blue)                         N_out=24  laws=1  worst p=1/26  N_out*p=0.923077  OK
+  n=17  degree 7, a=1 (x blue)                         N_out=24  laws=1  worst p=36762805/909090793  N_out*p=0.970538  OK
+  n=17  degree 7, a=2 (x in T allowed)                 N_out=24  laws=1182  worst p=204742584/4999999975  N_out*p=0.982764  OK
+  pure-Python cross-check of the worst d=7 a=2 law (line 237): identical
+  n=17  degree 7, a=3 (x in T allowed)                 N_out=24  laws=1725  worst p=411995929/9999999833  N_out*p=0.988790  OK
+  pure-Python cross-check of the worst d=7 a=3 law (line 193): identical
+== n = 18 ==
+  n=18  two degree-6 colours sharing 1 list (type I)   N_out=20  laws=129  worst p=2177035207577/43553999738676  N_out*p=0.999695  OK
+  n=18  two degree-6 colours sharing 2 lists (type II) N_out=21  laws=12  worst p=4930147633/107999999892  N_out*p=0.958640  OK
+== n = 19 ==
+  n=19  two degree-6 colours (two stars)               N_out=20  laws=30  worst p=678353172139/14295937500000  N_out*p=0.949015  OK
+== summary ==
+PALETTE n=13: CERTIFIED  worst N_out*p = 0.955862 (191172429/200000000)  [83 laws; least degree d=4..9, a<=d/2]
+PALETTE n=14: CERTIFIED  worst N_out*p = 0.994548 (397819/400000)  [83 + 10 laws; least degree d=5..8, a<=d/2]
+PALETTE n=15: CERTIFIED  worst N_out*p = 0.993823 (99382287/100000000)  [83 + 3 + 295 laws; least degree d=5..8, a<=d/2]
+PALETTE n=16: CERTIFIED  worst N_out*p = 0.993942 (98400233/99000000)  [12 + 83 + 62 + 73 + 6925 laws; cases: two colours of degree 5 / a colour of degree 6 / a colour of degree 7]
+PALETTE n=17: CERTIFIED  worst N_out*p = 0.993843 (9938431850/10000000333)  [45 + 2 + 1182 + 1725 laws; a colour of degree 6 or 7, a<=3]
+PALETTE n=18: CERTIFIED  worst N_out*p = 0.999695 (10885176037885/10888499934669)  [129 + 12 laws; two colours of degree 6]
+PALETTE n=19: CERTIFIED  worst N_out*p = 0.949015 (678353172139/714796875000)  [30 laws; two colours of degree 6]
+arithmetic check 6*31 = 186 < C(20,2) = 190; C(12,6) = 924 = 33 * C(8,6) = 33 * 28
+elapsed 67 s, 4 processes
+ALL PALETTES CERTIFIED
