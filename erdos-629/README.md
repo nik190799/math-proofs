@@ -31,4 +31,6 @@ The proof here does not use it.
 | 18 | 0.999695 |
 | 19 | 0.949015 |
 
+Archived on Zenodo: [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013).
+
 Not peer reviewed. Not formalised in Lean.
