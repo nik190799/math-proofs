@@ -3,6 +3,7 @@
 #   h(5) >= 15: A = positive integers congruent to 2 or 5 mod 16.
 #   h(6) >= 20: A = positive integers congruent to 3 or 5 mod 21.
 #   h(7) >= 25, h(8) >= 32, h(9) >= 39: classes {7,8} mod 26, {9,10} mod 33, {11,12} mod 40.
+#   h(10) >= 46, h(11) >= 55: classes {10,11} mod 47, {12,13} mod 56.
 # For each: sums of at most r elements cover every large n, sums of at most r - 1 do not,
 # sums of exactly k - 1 elements miss a whole residue class, sums of exactly k cover every large n.
 LIMIT = 6000
@@ -27,3 +28,5 @@ check(21, {3, 5}, 6, 20, 13)
 check(26, {7, 8}, 7, 25, 11)
 check(33, {9, 10}, 8, 32, 14)
 check(40, {11, 12}, 9, 39, 17)
+check(47, {10, 11}, 10, 46, 26)
+check(56, {12, 13}, 11, 55, 31)
