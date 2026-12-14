@@ -23,7 +23,7 @@ a counterexample to n(4) = 40 is a pair of families of 4-sets of colours. The no
 palette by palette: at most 11 colours, or exactly 22, need total 40; 12 colours need 36; 13 need 35; 20 need 35;
 21 need 37. This does not improve 33 ≤ n(4) ≤ 40.
 
-- [proof-palettes.md](proof-palettes.md) with [certificates-palettes/](certificates-palettes/): statements,
+- [proof-palettes.md](proof-palettes.md) ([PDF](proof-palettes.pdf)) with [certificates-palettes/](certificates-palettes/): statements,
   proofs and a verifier (`python3 verify_all.py`, about 1 minute, Python with numpy and gcc; last line:
   ALL THEOREMS CERTIFIED).
 
