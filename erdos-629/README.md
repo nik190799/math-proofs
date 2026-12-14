@@ -4,18 +4,27 @@ Let n(k) be the least number of vertices of a bipartite graph that is not k-choo
 ([erdosproblems.com/629](https://www.erdosproblems.com/629)). Known: n(2) = 6, n(3) = 14, and n(4) ≤ 40
 (Hanson, MacGillivray and Toft, 1996). The best published lower bound is n(4) ≥ 25 (Erdős, Rubin and Taylor,
 1980, with m(4) = 23 by Östergård, 2014); an unreviewed computer-assisted claim online gives n(4) ≥ 31.
-The proof here does not use it.
+The proofs here do not use it.
 
 ## Result
 
-**n(4) ≥ 32.** Every bipartite graph with at most 31 vertices is 4-choosable. So 32 ≤ n(4) ≤ 40.
+**n(4) ≥ 33.** Every bipartite graph with at most 32 vertices is 4-choosable. So 33 ≤ n(4) ≤ 40.
 
-- [proof-n4-32.md](proof-n4-32.md): the proof. Sections 2–4 are by hand and reduce the theorem to finitely many
-  cells on palettes of 13 to 19 colours. Each cell is closed by explicit probability laws whose inequalities are
-  checked in exact integer arithmetic.
-- [certificates/](certificates/): all 10,837 laws and one verifier.
+- [proof-n4-33.md](proof-n4-33.md) with [certificates-n4-33/](certificates-n4-33/): the proof of n(4) ≥ 33. It uses
+  n(4) ≥ 32 once.
+- [proof-n4-32.md](proof-n4-32.md) with [certificates/](certificates/): the proof of n(4) ≥ 32. Sections 2–4 are by
+  hand and reduce the theorem to finitely many cells on palettes of 13 to 19 colours. Each cell is closed by
+  explicit probability laws whose inequalities are checked in exact integer arithmetic.
 
 ## Check it yourself
+
+For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):
+
+    cd certificates-n4-33
+    sha256sum -c SHA256SUMS
+    python3 verify_all.py        # last line: ALL PALETTES CERTIFIED
+
+For n(4) ≥ 32:
 
     cd certificates
     sha256sum -c SHA256SUMS

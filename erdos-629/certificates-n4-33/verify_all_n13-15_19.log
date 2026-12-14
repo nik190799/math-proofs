@@ -1,0 +1,181 @@
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [13, 14, 15, 19]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 4 check scripts ==
+  [finished n=13 one star, x blue                                                0 s, exit 0]
+  [finished n=14 one star, x blue / x-bit; cell (8,4)                           10 s, exit 0]
+  [finished n=15 one star: P_0..P_6, x-bit, structure-free and extension la     36 s, exit 0]
+  [finished n=19 two colours of degree 6                                         4 s, exit 0]
+
+==============================================================================================================
+== n = 13: one star, x blue  [n13/check_n13.py, 0 s]
+==============================================================================================================
+census of k distinct triples in a 12-set, k=0..4: 1/1/3/12/66 classes; one law each
+  P_0 = 1/33 = 0.030303
+  P_1 = 1040749/31500000 = 0.033040
+  P_2 = 21241381/600000000 = 0.035402
+  P_3 = 1109603/30000000 = 0.036987
+  P_4 = 402299/10000000 = 0.040230
+  cell (d,a)=(4,0): (32-d)*P_a = 28/33 = 0.848485 OK
+  cell (d,a)=(4,1): (32-d)*P_a = 1040749/1125000 = 0.925110 OK
+  cell (d,a)=(4,2): (32-d)*P_a = 148689667/150000000 = 0.991264 OK
+  cell (d,a)=(5,0): (32-d)*P_a = 9/11 = 0.818182 OK
+  cell (d,a)=(5,1): (32-d)*P_a = 3122247/3500000 = 0.892071 OK
+  cell (d,a)=(5,2): (32-d)*P_a = 191172429/200000000 = 0.955862 OK
+  cell (d,a)=(6,0): (32-d)*P_a = 26/33 = 0.787879 OK
+  cell (d,a)=(6,1): (32-d)*P_a = 13529737/15750000 = 0.859031 OK
+  cell (d,a)=(6,2): (32-d)*P_a = 276137953/300000000 = 0.920460 OK
+  cell (d,a)=(6,3): (32-d)*P_a = 14424839/15000000 = 0.961656 OK
+  cell (d,a)=(7,0): (32-d)*P_a = 25/33 = 0.757576 OK
+  cell (d,a)=(7,1): (32-d)*P_a = 1040749/1260000 = 0.825991 OK
+  cell (d,a)=(7,2): (32-d)*P_a = 21241381/24000000 = 0.885058 OK
+  cell (d,a)=(7,3): (32-d)*P_a = 1109603/1200000 = 0.924669 OK
+  cell (d,a)=(8,0): (32-d)*P_a = 8/11 = 0.727273 OK
+  cell (d,a)=(8,1): (32-d)*P_a = 1040749/1312500 = 0.792952 OK
+  cell (d,a)=(8,2): (32-d)*P_a = 21241381/25000000 = 0.849655 OK
+  cell (d,a)=(8,3): (32-d)*P_a = 1109603/1250000 = 0.887682 OK
+  cell (d,a)=(8,4): (32-d)*P_a = 1206897/1250000 = 0.965518 OK
+  cell (d,a)=(9,0): (32-d)*P_a = 23/33 = 0.696970 OK
+  cell (d,a)=(9,1): (32-d)*P_a = 23937227/31500000 = 0.759912 OK
+  cell (d,a)=(9,2): (32-d)*P_a = 488551763/600000000 = 0.814253 OK
+  cell (d,a)=(9,3): (32-d)*P_a = 25520869/30000000 = 0.850696 OK
+  cell (d,a)=(9,4): (32-d)*P_a = 9252877/10000000 = 0.925288 OK
+PALETTE n=13: CERTIFIED  worst 0.991264 = 148689667/150000000 at (d,a)=(4, 2)  [83 laws]
+-- PASSED
+
+==============================================================================================================
+== n = 14: one star, x blue / x-bit; cell (8,4)  [n14/check_n14.py, 10 s]
+==============================================================================================================
+x-blue laws: census 1/1/3/12/66 classes on 13 points, one law each
+  P_0 = 5/143 = 0.034965
+  P_1 = 1840987/50000000 = 0.036820
+  P_2 = 77111/2000000 = 0.038555
+  P_3 = 397819/10000000 = 0.039782
+  P_4 = 1501193/35000000 = 0.042891
+x-bit laws (d,a)=(5, 2): 65 type multisets, 14 classes (Burnside), 14 laws; worst p = 882779/25000000
+x-bit laws (d,a)=(6, 2): 24038 type multisets, 839 classes (Burnside), 839 laws; worst p = 3556624/99999999
+x-bit laws (d,a)=(6, 3): 24038 type multisets, 1047 classes (Burnside), 1047 laws; worst p = 3570007/99999995
+  cell (5,0) x blue                     N_out=27  N_out*p = 135/143 = 0.944056 OK
+  cell (5,1) x blue                     N_out=27  N_out*p = 49706649/50000000 = 0.994133 OK
+  cell (5,2) x-bit                      N_out=27  N_out*p = 23835033/25000000 = 0.953401 OK
+  cell (6,0) x blue                     N_out=26  N_out*p = 10/11 = 0.909091 OK
+  cell (6,1) x blue                     N_out=26  N_out*p = 23932831/25000000 = 0.957313 OK
+  cell (6,2) x-bit                      N_out=26  N_out*p = 92472224/99999999 = 0.924722 OK
+  cell (6,3) x-bit                      N_out=26  N_out*p = 92820182/99999995 = 0.928202 OK
+  cell (7,0) x blue                     N_out=25  N_out*p = 125/143 = 0.874126 OK
+  cell (7,1) x blue                     N_out=25  N_out*p = 1840987/2000000 = 0.920493 OK
+  cell (7,2) x blue                     N_out=25  N_out*p = 77111/80000 = 0.963888 OK
+  cell (7,3) x blue                     N_out=25  N_out*p = 397819/400000 = 0.994548 OK
+  cell (8,0) x blue                     N_out=24  N_out*p = 120/143 = 0.839161 OK
+  cell (8,1) x blue                     N_out=24  N_out*p = 5522961/6250000 = 0.883674 OK
+  cell (8,2) x blue                     N_out=24  N_out*p = 231333/250000 = 0.925332 OK
+  cell (8,3) x blue                     N_out=24  N_out*p = 1193457/1250000 = 0.954766 OK
+  cell (8,4): the only class with 24p >= 1 is K4 = (3, 5, 6, 9, 10, 12) (6 points, each in two tails), 24p = 1.029389; all other 65 classes: 24p <= 0.998952
+  cell (8,4) left tails not K4          N_out=24  N_out*p = 124869/125000 = 0.998952 OK
+  cell (8,4) with K4 on both sides: the 8 tails cover at most 6 + 6 = 12 < 13 points: impossible
+  cell (9,0) x blue                     N_out=23  N_out*p = 115/143 = 0.804196 OK
+  cell (9,1) x blue                     N_out=23  N_out*p = 42342701/50000000 = 0.846854 OK
+  cell (9,2) x blue                     N_out=23  N_out*p = 1773553/2000000 = 0.886776 OK
+  cell (9,3) x blue                     N_out=23  N_out*p = 9149837/10000000 = 0.914984 OK
+  cell (9,4) x blue                     N_out=23  N_out*p = 34527439/35000000 = 0.986498 OK
+PALETTE n=14: CERTIFIED  worst 0.998952 = 124869/125000 at (8,4) left tails not K4  [83 + 14 + 839 + 1047 laws]
+-- PASSED
+
+==============================================================================================================
+== n = 15: one star: P_0..P_6, x-bit, structure-free and extension laws  [n15/check_n15.py, 36 s]
+==============================================================================================================
+census of k distinct triples in a 14-set: k=0: 1, k=1: 1, k=2: 3, k=3: 12, k=4: 66, k=5: 444, k=6: 4262  (k <= 5 by enumeration, k = 6 by augmentation of the 5-classes)
+  P_0 = 5/143 = 0.0349650  (1 laws)
+  P_1 = 4112023/110000000 = 0.0373820  (1 laws)
+  P_2 = 787059/20000000 = 0.0393529  (3 laws)
+  P_3 = 63303/1562500 = 0.0405139  (12 laws)
+  P_4 = 4320969/100000000 = 0.0432097  (66 laws)
+  P_5 = 10581850/233333331 = 0.0453508  (444 laws)
+  P_6 = 348768939/7000000028 = 0.0498241  (4262 laws)
+x-bit laws (d,a)=(5, 1): 2 classes (Burnside), 2 laws, worst p = 3509059/100000003
+x-bit laws (d,a)=(5, 2): 3 classes (Burnside), 3 laws, worst p = 705983/20000000
+x-bit laws (d,a)=(6, 2): 243 classes (Burnside), 243 laws, worst p = 7166859/200000014
+x-bit laws (d,a)=(6, 3): 295 classes (Burnside), 295 laws, worst p = 361373/10000000
+== low degrees ==
+  cell (5,0) x blue                 value 135/143 = 0.944056 OK
+  cell (5,1) x-bit                  value 94744593/100000003 = 0.947446 OK
+  cell (5,2) x-bit                  value 19061541/20000000 = 0.953077 OK
+  cell (6,0) x blue                 value 10/11 = 0.909091 OK
+  cell (6,1) x blue                 value 53456299/55000000 = 0.971933 OK
+  cell (6,2) x-bit                  value 93169167/100000007 = 0.931692 OK
+  cell (6,3) x-bit                  value 4697849/5000000 = 0.939570 OK
+  cell (7,0) x blue                 value 125/143 = 0.874126 OK
+  cell (7,1) x blue                 value 4112023/4400000 = 0.934551 OK
+  cell (7,2) x blue                 value 787059/800000 = 0.983824 OK
+  cell (7,3) not killed (allowed in a surviving jam)
+  cell (8,0) x blue                 value 120/143 = 0.839161 OK
+  cell (8,1) x blue                 value 12336069/13750000 = 0.897169 OK
+  cell (8,2) x blue                 value 2361177/2500000 = 0.944471 OK
+  cell (8,3) x blue                 value 379818/390625 = 0.972334 OK
+  cell (8,4) not killed (allowed in a surviving jam)
+  cell (9,0) x blue                 value 115/143 = 0.804196 OK
+  cell (9,1) x blue                 value 94576529/110000000 = 0.859787 OK
+  cell (9,2) x blue                 value 18102357/20000000 = 0.905118 OK
+  cell (9,3) x blue                 value 1455969/1562500 = 0.931820 OK
+  cell (9,4) x blue                 value 99382287/100000000 = 0.993823 OK
+  cell (10,0) x blue                value 10/13 = 0.769231 OK
+  cell (10,1) x blue                value 4112023/5000000 = 0.822405 OK
+  cell (10,2) x blue                value 8657649/10000000 = 0.865765 OK
+  cell (10,3) x blue                value 696333/781250 = 0.891306 OK
+  cell (10,4) x blue                value 47530659/50000000 = 0.950613 OK
+  cell (10,5) x blue                value 21163700/21212121 = 0.997717 OK
+  cell (11,0) x blue                value 105/143 = 0.734266 OK
+  cell (11,1) x blue                value 86352483/110000000 = 0.785023 OK
+  cell (11,2) x blue                value 16528239/20000000 = 0.826412 OK
+  cell (11,3) x blue                value 1329363/1562500 = 0.850792 OK
+  cell (11,4) x blue                value 90740349/100000000 = 0.907403 OK
+  cell (11,5) x blue                value 10581850/11111111 = 0.952367 OK
+== degrees >= 12 (d <= 30, since every other colour has degree >= 7 once degrees 5, 6 are killed) ==
+  cell (12,0) x blue                value 100/143 = 0.699301 OK
+  cell (12,1) x blue                value 4112023/5500000 = 0.747641 OK
+  cell (12,2) x blue                value 787059/1000000 = 0.787059 OK
+  cell (12,3) x blue                value 63303/78125 = 0.810278 OK
+  cell (12,4) x blue                value 4320969/5000000 = 0.864194 OK
+  cell (12,5) x blue                value 211637000/233333331 = 0.907016 OK
+  cell (12,6) x blue                value 1743844695/1750000007 = 0.996483 OK
+  cell (14,7) extension, base k=6   value 9682598147/10000000000 = 0.968260 OK
+  cell (15,7) extension, base k=6   value 32705561166/35000000315 = 0.934445 OK
+  cell (16,7) extension, base k=6   value 31688182479/35000000315 = 0.905377 OK
+  cell (16,8) extension, base k=6   value 2903757631/2999999994 = 0.967919 OK
+  cell (17,7) extension, base k=6   value 30670803792/35000000315 = 0.876309 OK
+  cell (17,8) extension, base k=6   value 6551715263/6999999986 = 0.935959 OK
+  cell (18,7) extension, base k=6   value 5930685021/7000000063 = 0.847241 OK
+  cell (18,8) extension, base k=6   value 31810284074/35000000315 = 0.908865 OK
+  cell (18,9) extension, base k=6   value 2984605421/2999999997 = 0.994868 OK
+  cell (19,7) extension, base k=6   value 5610578637/7000000028 = 0.801511 OK
+  cell (19,8) extension, base k=6   value 30792905387/35000000315 = 0.879797 OK
+  cell (19,9) extension, base k=6   value 2374645961/2500000005 = 0.949858 OK
+  cell (20,8) extension, base k=6   value 5955105340/7000000063 = 0.850729 OK
+  cell (20,9) extension, base k=6   value 754164538/833333335 = 0.904997 OK
+  cell (20,10) extension, base k=5  value 6521637209/7000000007 = 0.931662 OK
+  cell (21,10) extension, base k=5  value 6214398969/7000000007 = 0.887771 OK
+  all (d, a) with a <= 6, 12 <= d <= 30: (32-d) P_a < 1 (worst (12,6): 20 P_6 = 0.996483)
+  structure-free law closes 65 cells with a >= 7 (worst E = 0.989011); the other cells use extension laws
+  cells closed by extension laws: [(14, 7), (15, 7), (16, 7), (16, 8), (17, 7), (17, 8), (18, 7), (18, 8), (18, 9), (19, 7), (19, 8), (19, 9), (20, 8), (20, 9), (20, 10), (21, 10)]
+PALETTE n=15: CERTIFIED  worst 0.997717 at (10,5) x blue  (surviving colours have degree 7 (a=3) or 8 (a=4); 15*8 = 120 < 128)
+-- PASSED
+
+==============================================================================================================
+== n = 19: two colours of degree 6  [n19/check_n19.py, 4 s]
+==============================================================================================================
+5x5 matrices with line sums 3: 153040 matrices, 30 classes
+30 class laws; worst p = 678353172139/14295937500000, 21 p = 0.996466 (law_2100011100011100011100012.txt)
+PALETTE n=19: CERTIFIED  worst 21*p = 0.996466
+-- PASSED
+
+== summary ==
+PALETTE n=13: CERTIFIED  (1 check script)
+PALETTE n=14: CERTIFIED  (1 check script)
+PALETTE n=15: CERTIFIED  (1 check script)
+PALETTE n=19: CERTIFIED  (1 check script)
+elapsed 51 s
+PALETTES [13, 14, 15, 19] CERTIFIED (run without arguments to check all seven)

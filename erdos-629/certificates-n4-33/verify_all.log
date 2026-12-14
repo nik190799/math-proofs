@@ -1,0 +1,528 @@
+verify_all.py --combine: outputs of 4 runs of verify_all.py, made palette group by palette group
+
+##############################################################################################################
+# run: verify_all_n13-15_19.log
+##############################################################################################################
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [13, 14, 15, 19]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 4 check scripts ==
+  [finished n=13 one star, x blue                                                0 s, exit 0]
+  [finished n=14 one star, x blue / x-bit; cell (8,4)                           10 s, exit 0]
+  [finished n=15 one star: P_0..P_6, x-bit, structure-free and extension la     36 s, exit 0]
+  [finished n=19 two colours of degree 6                                         4 s, exit 0]
+
+==============================================================================================================
+== n = 13: one star, x blue  [n13/check_n13.py, 0 s]
+==============================================================================================================
+census of k distinct triples in a 12-set, k=0..4: 1/1/3/12/66 classes; one law each
+  P_0 = 1/33 = 0.030303
+  P_1 = 1040749/31500000 = 0.033040
+  P_2 = 21241381/600000000 = 0.035402
+  P_3 = 1109603/30000000 = 0.036987
+  P_4 = 402299/10000000 = 0.040230
+  cell (d,a)=(4,0): (32-d)*P_a = 28/33 = 0.848485 OK
+  cell (d,a)=(4,1): (32-d)*P_a = 1040749/1125000 = 0.925110 OK
+  cell (d,a)=(4,2): (32-d)*P_a = 148689667/150000000 = 0.991264 OK
+  cell (d,a)=(5,0): (32-d)*P_a = 9/11 = 0.818182 OK
+  cell (d,a)=(5,1): (32-d)*P_a = 3122247/3500000 = 0.892071 OK
+  cell (d,a)=(5,2): (32-d)*P_a = 191172429/200000000 = 0.955862 OK
+  cell (d,a)=(6,0): (32-d)*P_a = 26/33 = 0.787879 OK
+  cell (d,a)=(6,1): (32-d)*P_a = 13529737/15750000 = 0.859031 OK
+  cell (d,a)=(6,2): (32-d)*P_a = 276137953/300000000 = 0.920460 OK
+  cell (d,a)=(6,3): (32-d)*P_a = 14424839/15000000 = 0.961656 OK
+  cell (d,a)=(7,0): (32-d)*P_a = 25/33 = 0.757576 OK
+  cell (d,a)=(7,1): (32-d)*P_a = 1040749/1260000 = 0.825991 OK
+  cell (d,a)=(7,2): (32-d)*P_a = 21241381/24000000 = 0.885058 OK
+  cell (d,a)=(7,3): (32-d)*P_a = 1109603/1200000 = 0.924669 OK
+  cell (d,a)=(8,0): (32-d)*P_a = 8/11 = 0.727273 OK
+  cell (d,a)=(8,1): (32-d)*P_a = 1040749/1312500 = 0.792952 OK
+  cell (d,a)=(8,2): (32-d)*P_a = 21241381/25000000 = 0.849655 OK
+  cell (d,a)=(8,3): (32-d)*P_a = 1109603/1250000 = 0.887682 OK
+  cell (d,a)=(8,4): (32-d)*P_a = 1206897/1250000 = 0.965518 OK
+  cell (d,a)=(9,0): (32-d)*P_a = 23/33 = 0.696970 OK
+  cell (d,a)=(9,1): (32-d)*P_a = 23937227/31500000 = 0.759912 OK
+  cell (d,a)=(9,2): (32-d)*P_a = 488551763/600000000 = 0.814253 OK
+  cell (d,a)=(9,3): (32-d)*P_a = 25520869/30000000 = 0.850696 OK
+  cell (d,a)=(9,4): (32-d)*P_a = 9252877/10000000 = 0.925288 OK
+PALETTE n=13: CERTIFIED  worst 0.991264 = 148689667/150000000 at (d,a)=(4, 2)  [83 laws]
+-- PASSED
+
+==============================================================================================================
+== n = 14: one star, x blue / x-bit; cell (8,4)  [n14/check_n14.py, 10 s]
+==============================================================================================================
+x-blue laws: census 1/1/3/12/66 classes on 13 points, one law each
+  P_0 = 5/143 = 0.034965
+  P_1 = 1840987/50000000 = 0.036820
+  P_2 = 77111/2000000 = 0.038555
+  P_3 = 397819/10000000 = 0.039782
+  P_4 = 1501193/35000000 = 0.042891
+x-bit laws (d,a)=(5, 2): 65 type multisets, 14 classes (Burnside), 14 laws; worst p = 882779/25000000
+x-bit laws (d,a)=(6, 2): 24038 type multisets, 839 classes (Burnside), 839 laws; worst p = 3556624/99999999
+x-bit laws (d,a)=(6, 3): 24038 type multisets, 1047 classes (Burnside), 1047 laws; worst p = 3570007/99999995
+  cell (5,0) x blue                     N_out=27  N_out*p = 135/143 = 0.944056 OK
+  cell (5,1) x blue                     N_out=27  N_out*p = 49706649/50000000 = 0.994133 OK
+  cell (5,2) x-bit                      N_out=27  N_out*p = 23835033/25000000 = 0.953401 OK
+  cell (6,0) x blue                     N_out=26  N_out*p = 10/11 = 0.909091 OK
+  cell (6,1) x blue                     N_out=26  N_out*p = 23932831/25000000 = 0.957313 OK
+  cell (6,2) x-bit                      N_out=26  N_out*p = 92472224/99999999 = 0.924722 OK
+  cell (6,3) x-bit                      N_out=26  N_out*p = 92820182/99999995 = 0.928202 OK
+  cell (7,0) x blue                     N_out=25  N_out*p = 125/143 = 0.874126 OK
+  cell (7,1) x blue                     N_out=25  N_out*p = 1840987/2000000 = 0.920493 OK
+  cell (7,2) x blue                     N_out=25  N_out*p = 77111/80000 = 0.963888 OK
+  cell (7,3) x blue                     N_out=25  N_out*p = 397819/400000 = 0.994548 OK
+  cell (8,0) x blue                     N_out=24  N_out*p = 120/143 = 0.839161 OK
+  cell (8,1) x blue                     N_out=24  N_out*p = 5522961/6250000 = 0.883674 OK
+  cell (8,2) x blue                     N_out=24  N_out*p = 231333/250000 = 0.925332 OK
+  cell (8,3) x blue                     N_out=24  N_out*p = 1193457/1250000 = 0.954766 OK
+  cell (8,4): the only class with 24p >= 1 is K4 = (3, 5, 6, 9, 10, 12) (6 points, each in two tails), 24p = 1.029389; all other 65 classes: 24p <= 0.998952
+  cell (8,4) left tails not K4          N_out=24  N_out*p = 124869/125000 = 0.998952 OK
+  cell (8,4) with K4 on both sides: the 8 tails cover at most 6 + 6 = 12 < 13 points: impossible
+  cell (9,0) x blue                     N_out=23  N_out*p = 115/143 = 0.804196 OK
+  cell (9,1) x blue                     N_out=23  N_out*p = 42342701/50000000 = 0.846854 OK
+  cell (9,2) x blue                     N_out=23  N_out*p = 1773553/2000000 = 0.886776 OK
+  cell (9,3) x blue                     N_out=23  N_out*p = 9149837/10000000 = 0.914984 OK
+  cell (9,4) x blue                     N_out=23  N_out*p = 34527439/35000000 = 0.986498 OK
+PALETTE n=14: CERTIFIED  worst 0.998952 = 124869/125000 at (8,4) left tails not K4  [83 + 14 + 839 + 1047 laws]
+-- PASSED
+
+==============================================================================================================
+== n = 15: one star: P_0..P_6, x-bit, structure-free and extension laws  [n15/check_n15.py, 36 s]
+==============================================================================================================
+census of k distinct triples in a 14-set: k=0: 1, k=1: 1, k=2: 3, k=3: 12, k=4: 66, k=5: 444, k=6: 4262  (k <= 5 by enumeration, k = 6 by augmentation of the 5-classes)
+  P_0 = 5/143 = 0.0349650  (1 laws)
+  P_1 = 4112023/110000000 = 0.0373820  (1 laws)
+  P_2 = 787059/20000000 = 0.0393529  (3 laws)
+  P_3 = 63303/1562500 = 0.0405139  (12 laws)
+  P_4 = 4320969/100000000 = 0.0432097  (66 laws)
+  P_5 = 10581850/233333331 = 0.0453508  (444 laws)
+  P_6 = 348768939/7000000028 = 0.0498241  (4262 laws)
+x-bit laws (d,a)=(5, 1): 2 classes (Burnside), 2 laws, worst p = 3509059/100000003
+x-bit laws (d,a)=(5, 2): 3 classes (Burnside), 3 laws, worst p = 705983/20000000
+x-bit laws (d,a)=(6, 2): 243 classes (Burnside), 243 laws, worst p = 7166859/200000014
+x-bit laws (d,a)=(6, 3): 295 classes (Burnside), 295 laws, worst p = 361373/10000000
+== low degrees ==
+  cell (5,0) x blue                 value 135/143 = 0.944056 OK
+  cell (5,1) x-bit                  value 94744593/100000003 = 0.947446 OK
+  cell (5,2) x-bit                  value 19061541/20000000 = 0.953077 OK
+  cell (6,0) x blue                 value 10/11 = 0.909091 OK
+  cell (6,1) x blue                 value 53456299/55000000 = 0.971933 OK
+  cell (6,2) x-bit                  value 93169167/100000007 = 0.931692 OK
+  cell (6,3) x-bit                  value 4697849/5000000 = 0.939570 OK
+  cell (7,0) x blue                 value 125/143 = 0.874126 OK
+  cell (7,1) x blue                 value 4112023/4400000 = 0.934551 OK
+  cell (7,2) x blue                 value 787059/800000 = 0.983824 OK
+  cell (7,3) not killed (allowed in a surviving jam)
+  cell (8,0) x blue                 value 120/143 = 0.839161 OK
+  cell (8,1) x blue                 value 12336069/13750000 = 0.897169 OK
+  cell (8,2) x blue                 value 2361177/2500000 = 0.944471 OK
+  cell (8,3) x blue                 value 379818/390625 = 0.972334 OK
+  cell (8,4) not killed (allowed in a surviving jam)
+  cell (9,0) x blue                 value 115/143 = 0.804196 OK
+  cell (9,1) x blue                 value 94576529/110000000 = 0.859787 OK
+  cell (9,2) x blue                 value 18102357/20000000 = 0.905118 OK
+  cell (9,3) x blue                 value 1455969/1562500 = 0.931820 OK
+  cell (9,4) x blue                 value 99382287/100000000 = 0.993823 OK
+  cell (10,0) x blue                value 10/13 = 0.769231 OK
+  cell (10,1) x blue                value 4112023/5000000 = 0.822405 OK
+  cell (10,2) x blue                value 8657649/10000000 = 0.865765 OK
+  cell (10,3) x blue                value 696333/781250 = 0.891306 OK
+  cell (10,4) x blue                value 47530659/50000000 = 0.950613 OK
+  cell (10,5) x blue                value 21163700/21212121 = 0.997717 OK
+  cell (11,0) x blue                value 105/143 = 0.734266 OK
+  cell (11,1) x blue                value 86352483/110000000 = 0.785023 OK
+  cell (11,2) x blue                value 16528239/20000000 = 0.826412 OK
+  cell (11,3) x blue                value 1329363/1562500 = 0.850792 OK
+  cell (11,4) x blue                value 90740349/100000000 = 0.907403 OK
+  cell (11,5) x blue                value 10581850/11111111 = 0.952367 OK
+== degrees >= 12 (d <= 30, since every other colour has degree >= 7 once degrees 5, 6 are killed) ==
+  cell (12,0) x blue                value 100/143 = 0.699301 OK
+  cell (12,1) x blue                value 4112023/5500000 = 0.747641 OK
+  cell (12,2) x blue                value 787059/1000000 = 0.787059 OK
+  cell (12,3) x blue                value 63303/78125 = 0.810278 OK
+  cell (12,4) x blue                value 4320969/5000000 = 0.864194 OK
+  cell (12,5) x blue                value 211637000/233333331 = 0.907016 OK
+  cell (12,6) x blue                value 1743844695/1750000007 = 0.996483 OK
+  cell (14,7) extension, base k=6   value 9682598147/10000000000 = 0.968260 OK
+  cell (15,7) extension, base k=6   value 32705561166/35000000315 = 0.934445 OK
+  cell (16,7) extension, base k=6   value 31688182479/35000000315 = 0.905377 OK
+  cell (16,8) extension, base k=6   value 2903757631/2999999994 = 0.967919 OK
+  cell (17,7) extension, base k=6   value 30670803792/35000000315 = 0.876309 OK
+  cell (17,8) extension, base k=6   value 6551715263/6999999986 = 0.935959 OK
+  cell (18,7) extension, base k=6   value 5930685021/7000000063 = 0.847241 OK
+  cell (18,8) extension, base k=6   value 31810284074/35000000315 = 0.908865 OK
+  cell (18,9) extension, base k=6   value 2984605421/2999999997 = 0.994868 OK
+  cell (19,7) extension, base k=6   value 5610578637/7000000028 = 0.801511 OK
+  cell (19,8) extension, base k=6   value 30792905387/35000000315 = 0.879797 OK
+  cell (19,9) extension, base k=6   value 2374645961/2500000005 = 0.949858 OK
+  cell (20,8) extension, base k=6   value 5955105340/7000000063 = 0.850729 OK
+  cell (20,9) extension, base k=6   value 754164538/833333335 = 0.904997 OK
+  cell (20,10) extension, base k=5  value 6521637209/7000000007 = 0.931662 OK
+  cell (21,10) extension, base k=5  value 6214398969/7000000007 = 0.887771 OK
+  all (d, a) with a <= 6, 12 <= d <= 30: (32-d) P_a < 1 (worst (12,6): 20 P_6 = 0.996483)
+  structure-free law closes 65 cells with a >= 7 (worst E = 0.989011); the other cells use extension laws
+  cells closed by extension laws: [(14, 7), (15, 7), (16, 7), (16, 8), (17, 7), (17, 8), (18, 7), (18, 8), (18, 9), (19, 7), (19, 8), (19, 9), (20, 8), (20, 9), (20, 10), (21, 10)]
+PALETTE n=15: CERTIFIED  worst 0.997717 at (10,5) x blue  (surviving colours have degree 7 (a=3) or 8 (a=4); 15*8 = 120 < 128)
+-- PASSED
+
+==============================================================================================================
+== n = 19: two colours of degree 6  [n19/check_n19.py, 4 s]
+==============================================================================================================
+5x5 matrices with line sums 3: 153040 matrices, 30 classes
+30 class laws; worst p = 678353172139/14295937500000, 21 p = 0.996466 (law_2100011100011100011100012.txt)
+PALETTE n=19: CERTIFIED  worst 21*p = 0.996466
+-- PASSED
+
+== summary ==
+PALETTE n=13: CERTIFIED  (1 check script)
+PALETTE n=14: CERTIFIED  (1 check script)
+PALETTE n=15: CERTIFIED  (1 check script)
+PALETTE n=19: CERTIFIED  (1 check script)
+elapsed 51 s
+PALETTES [13, 14, 15, 19] CERTIFIED (run without arguments to check all seven)
+
+##############################################################################################################
+# run: verify_all_n16.log
+##############################################################################################################
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [16]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 5 check scripts ==
+  [finished n=16 at most one colour of degree 5                                  1 s, exit 0]
+  [finished n=16 sided one-star tables, two-star kinds, cases (A)/(B) reduc     27 s, exit 0]
+  [finished n=16 kinds K1 = 3M3N@(9,9), K2 = 2M4N@(10,8)                       296 s, exit 0]
+  [finished n=16 extension-law cells and profile enumeration                    34 s, exit 0]
+  [finished n=16 type (9;5,4) at e = 1 (pruned base tree)                       38 s, exit 0]
+
+==============================================================================================================
+== n = 16: at most one colour of degree 5  [n16/caseA/check_two5.py, 1 s]
+==============================================================================================================
+4x4 matrices with line sums 3: 2008 matrices, 12 classes
+two colours of degree 5: 12 class laws; worst p = 338287417/7875000000, 23 p = 0.988014
+n=16 two colours of degree 5, N_out=23: CERTIFIED
+-- PASSED
+
+==============================================================================================================
+== n = 16: sided one-star tables, two-star kinds, cases (A)/(B) reduced to K1, K2  [n16/tables/sided16.py, 27 s]
+==============================================================================================================
+== one-star tables, x blue, u = 15 (sided: Lo*p_out + Ro*p_in) ==
+  k=0: 1 classes (census count checked); splits 25; worst value 0.974359
+  k=1: 1 classes (census count checked); splits 17; worst value 0.995091
+  k=2: 3 classes (census count checked); splits 16; worst value 0.991473
+  k=3: 12 classes (census count checked); splits 14; worst value 0.986888
+  k=4: 66 classes (census count checked); splits 12; worst value 0.988502
+  k=5: 445 classes (census count checked); splits 2; worst value 0.986041
+== two-star fixed-bit kinds, u = 14 ==
+  0M+0N at (12,12): 1 classes (census count checked); worst 0.839161 = 120/143
+  0M+1N at (12,11): 1 classes (census count checked); worst 0.855437 = 56458852949/66000000000
+  0M+2N at (12,10): 3 classes (census count checked); worst 0.864081 = 864081469/1000000000
+  0M+3N at (12,9): 12 classes (census count checked); worst 0.850737 = 850737480/1000000003
+  0M+4N at (12,8): 66 classes (census count checked); worst 0.862879 = 30200761169/34999999965
+  1M+1N at (11,11): 4 classes (census count checked); worst 0.888889 = 4000000001/4500000000
+  1M+2N at (11,10): 23 classes (census count checked); worst 0.884568 = 148607350643/167999999832
+  1M+3N at (11,9): 180 classes (census count checked); worst 0.871102 = 18293142878/20999999937
+  1M+4N at (11,8): 1790 classes (census count checked); worst 0.900508 = 1801015733/1999999996
+  2M+2N at (10,10): 260 classes (census count checked); worst 0.933333 = 14/15
+  2M+3N at (10,9): 3380 classes (census count checked); worst 0.904175 = 25316908509/28000000028
+== reductions from verified values only (padding and complementing; NO dropping of conditions) ==
+  e=0 (|L|=16): one-star-open types of degree <= 11: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (6, 2, 4), (6, 3, 3), (6, 4, 2), (7, 3, 4), (7, 4, 3), (8, 4, 4)]
+  e=1 (|L|=17): one-star-open types of degree <= 11: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 2, 4), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 3, 4), (7, 4, 3), (7, 5, 2), (8, 4, 4), (8, 5, 3), (9, 5, 4)]
+  e=2 (|L|=18): one-star-open types of degree <= 11: [(5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 4, 3), (7, 5, 2), (8, 5, 3), (10, 6, 4), (11, 6, 5)]
+  e=3 (|L|=19): one-star-open types of degree <= 11: [(5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 3, 3), (6, 4, 2), (6, 5, 1), (6, 6, 0), (7, 4, 3), (7, 5, 2), (8, 5, 3), (9, 5, 4), (10, 5, 5), (10, 6, 4), (11, 5, 6), (11, 6, 5), (11, 7, 4)]
+  (A) e=0, all (8;4,4), pair with m >= 2: 22 setups; not covered by certified kinds: [(2, 4, 10, 8), (3, 3, 9, 9), (4, 2, 8, 10)]; all covered once K1=3M3N@(9,9), K2=2M4N@(10,8) hold
+  (B) e=1, x=(8;4,4) blue, z=(8;5,3) red, m >= 1: 19 setups; not covered by certified kinds: [(3, 3, 9, 8), (4, 2, 8, 9)]; all covered once K1=3M3N@(9,9), K2=2M4N@(10,8) hold
+ALL CHECKS PASSED  (27 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: kinds K1 = 3M3N@(9,9), K2 = 2M4N@(10,8)  [n16/k1k2/check_k1k2.py, 296 s]
+==============================================================================================================
+K1 = 3M3N@(9,9): census rebuilt, 36213 classes, completeness count and non-isomorphism checked (95s)
+K1: 36213 classes checked, failures 0, worst exact value 0.956045 = 6692319/7000007 (class [9, 9, 18, 18, 36, 36, 63]); cross-checks passed (141s)
+K2 = 2M4N@(10,8): census rebuilt, 54063 classes, completeness count and non-isomorphism checked (93s)
+K2: 54063 classes checked, failures 0, worst exact value 0.952565 = 13335921/14000014 (class [12, 21, 25, 38, 42, 51]); cross-checks passed (153s)
+ALL CHECKS PASSED  (295 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: extension-law cells and profile enumeration  [n16/cells/check_cells.py, 34 s]
+==============================================================================================================
+(1) sided16 one-star tables re-checked: 86 (k, Lo, Ro) entries, all < 1 (14 s)
+(2) extension-law cells checked: 1039; by base (kL,kR): {(0, 0): 904, (1, 0): 28, (2, 0): 36, (3, 0): 36, (4, 0): 25, (5, 0): 10}; worst E = 0.998023 (32 s)
+  e=0: types occurring in a surviving profile: [(8, 4, 4)]
+  e=0: surviving profiles: [{(8, 4, 4): 16}]
+  e=1: types occurring in a surviving profile: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 2, 4), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 3, 4), (7, 4, 3), (7, 5, 2), (8, 4, 4), (8, 5, 3), (9, 5, 4)]
+  e=1: surviving profiles once (9;5,4) is excluded: [{(8, 4, 4): 12, (8, 5, 3): 4}]
+  e=2: types occurring in a surviving profile: []
+  e=3: types occurring in a surviving profile: []
+  e=4: types occurring in a surviving profile: []
+  e=5: types occurring in a surviving profile: []
+  e=6: types occurring in a surviving profile: []
+  e=7: types occurring in a surviving profile: []
+  e=8: types occurring in a surviving profile: []
+  e=9: types occurring in a surviving profile: []
+  e=10: types occurring in a surviving profile: []
+  e=11: types occurring in a surviving profile: []
+  e=12: types occurring in a surviving profile: []
+  e=13: types occurring in a surviving profile: []
+  e=14: types occurring in a surviving profile: []
+  e=15: types occurring in a surviving profile: []
+CASE SPLIT: e = 0 -> 16 x (8;4,4) [case A]; e = 1 -> 12 x (8;4,4) + 4 x (8;5,3) [case B] or a colour of type (9;5,4); e >= 2 -> none
+DONE (33 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: type (9;5,4) at e = 1 (pruned base tree)  [n16/type954/check_type954.py, 38 s]
+==============================================================================================================
+level 1 universe: 1791 systems (census count-checked; equals extensions of census(0,4)) (2 s)
+level 1: universe 1791, certified 1647, worst exact E = 0.999811, uncertified 144 (5 s)
+level 2: universe 4717, certified 4717, worst exact E = 0.994157, uncertified 0 (31 s)
+  brute force agrees on the worst law of level 1: 0.999811
+  brute force agrees on the worst law of level 2: 0.994157
+ALL CHECKS PASSED: no jam at n = 16, e = 1 has a colour of type (9;5,4) (38 s)
+-- PASSED
+
+== summary ==
+PALETTE n=16: CERTIFIED  (5 check scripts)
+elapsed 395 s
+PALETTES [16] CERTIFIED (run without arguments to check all seven)
+
+##############################################################################################################
+# run: verify_all_n17.log
+##############################################################################################################
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [17]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 4 check scripts ==
+  [finished n=17 Lemma M* kinds                                                 19 s, exit 0]
+  [finished n=17 case (gamma): K1, K2, K3 with the free x-bit; m = 3           187 s, exit 0]
+  [finished n=17 Lemma H* tables                                               212 s, exit 0]
+  [finished n=17 case (alpha): sided tables, cell enumeration, Lemma A4 dat    270 s, exit 0]
+
+==============================================================================================================
+== n = 17: Lemma M* kinds  [n17/check_mstar.py, 19 s]
+==============================================================================================================
+kind (2 hit, 3 nc) N_out=20: 3381 classes, labelled 19330037699700 / expected 19330037699700 OK; fails 0; worst 20*84000000014/1707808933152 = 0.983717 | brute agrees | brute agrees
+kind (2 hit, 2 nc) N_out=21: 260 classes, labelled 42671164900 / expected 42671164900 OK; fails 0; worst 21*114210526332/2431578947280 = 0.986364 | brute agrees | brute agrees
+kind (1 hit, 3 nc) N_out=21: 180 classes, labelled 42577175550 / expected 42577175550 OK; fails 0; worst 21*117108133212/2567187960468 = 0.957963 | brute agrees | brute agrees
+kind (1 hit, 2 nc) N_out=22: 23 classes, labelled 93989350 / expected 93989350 OK; fails 0; worst 22*112241805354/2589334541670 = 0.953650 | brute agrees | brute agrees
+kind (0 hit, 3 nc) N_out=22: 12 classes, labelled 93576210 / expected 93576210 OK; fails 0; worst 22*29896968724/702565252116 = 0.936188 | brute agrees | brute agrees
+kind (1 hit, 1 nc) N_out=23: 4 classes, labelled 207025 / expected 207025 OK; fails 0; worst 23*198000000000/4752000000000 = 0.958333 | brute agrees | brute agrees
+kind (0 hit, 2 nc) N_out=23: 3 classes, labelled 206570 / expected 206570 OK; fails 0; worst 23*75676795626/1841429834676 = 0.945225 | brute agrees | brute agrees
+kind (0 hit, 1 nc) N_out=24: 1 classes, labelled 455 / expected 455 OK; fails 0; worst 24*228461538525/5746351644693 = 0.954184 | brute agrees
+kind (0 hit, 0 nc) N_out=25: 1 classes, labelled 1 / expected 1 OK; fails 0; worst 25*495000000000/12870000000000 = 0.961538 | brute agrees
+Lemma M* kinds: CERTIFIED (19s)
+-- PASSED
+
+==============================================================================================================
+== n = 17: Lemma H* tables  [n17/check_mstar.py H, 212 s]
+==============================================================================================================
+kind (0 hit, 4 nc) N_out=22: 66 classes, labelled 42296446920 / expected 42296446920 OK; fails 0; worst 22*13863636381/306789687678 = 0.994166 | brute agrees | brute agrees
+kind (0 hit, 5 nc) N_out=21: 445 classes, labelled 19075697560920 / expected 19075697560920 OK; fails 0; worst 21*49886515394/1068474232158 = 0.980479 | brute agrees | brute agrees
+kind (0 hit, 6 nc) N_out=19: 4273 classes, labelled 8584063902414000 / expected 8584063902414000 OK; fails 0; worst 19*5457920838/105826732612 = 0.979908 | brute agrees | brute agrees
+Lemma H* tables (k distinct triples, by complement = k hit triples): CERTIFIED (212s)
+-- PASSED
+
+==============================================================================================================
+== n = 17: case (gamma): K1, K2, K3 with the free x-bit; m = 3  [n17/check_gamma.py, 187 s]
+==============================================================================================================
+  K1 base class (4, 4, 4, 9, 9, 18, 18, 27): fixed-bit 21*p = 1.001602 fails; 103600 labelled extensions, 45 classes, worst free-x-bit 21*p = 0.896317
+  K1 base class (4, 4, 9, 9, 18, 18, 31): fixed-bit 21*p = 1.021284 fails; 103600 labelled extensions, 27 classes, worst free-x-bit 21*p = 0.897627
+K1 (2 hit, 3 nc) N_out=21: unrestricted census 3381 classes, labelled 19330037699700 / expected 19330037699700 OK; restricted (excess<=2) 1597 classes; 1595 certified with fixed bits (worst 21*p = 0.996741), 2 sent to extensions; fails 0
+  K2 base class (1, 4, 5, 10, 11, 14): fixed-bit 22*p = 1.002110 fails; 12600 labelled extensions, 3 classes, worst free-x-bit 22*p = 0.923936
+  K2 base class (5, 5, 10, 10, 15): fixed-bit 22*p = 1.033333 fails; 12600 labelled extensions, 1 classes, worst free-x-bit 22*p = 0.930025
+K2 (2 hit, 2 nc) N_out=22: unrestricted census 260 classes, labelled 42671164900 / expected 42671164900 OK; restricted (excess<=1) 130 classes; 128 certified with fixed bits (worst 22*p = 0.998430), 2 sent to extensions; fails 0
+K3 (1 hit, 3 nc) N_out=22: unrestricted census 180 classes, labelled 42577175550 / expected 42577175550 OK; restricted (excess<=1) 26 classes; 26 certified with fixed bits (worst 22*p = 0.979584), 0 sent to extensions; fails 0
+m=3 kind (1 hit, 2 nc) N_out=23 (Mstar laws, sha256 OK): 23 classes, labelled OK; fails 0; worst 23*p = 0.996998
+m=3 kind (0 hit, 3 nc) N_out=23 (Mstar laws, sha256 OK): 12 classes, labelled OK; fails 0; worst 23*p = 0.978742
+  brute force (4, 4, 9, 9, 18, 22, 27) N_out=21: 21*p = 0.996741 agrees
+  brute force (4, 5, 8, 9, 19, 22, 26) N_out=21: 21*p = 0.994709 agrees
+  brute force (5, 5, 10, 10, 31, 32, 32, 32, 64, 64, 144, 144, 192) N_out=21: 21*p = 0.897627 agrees
+  brute force (5, 5, 10, 10, 31, 32, 32, 32, 64, 64, 64, 128, 144, 144) N_out=21: 21*p = 0.896462 agrees
+  brute force (3, 5, 6, 9, 10, 12) N_out=22: 22*p = 0.998430 agrees
+  brute force (1, 1, 4, 4, 10, 10, 15) N_out=22: 22*p = 0.997784 agrees
+  brute force (5, 5, 10, 10, 15, 16, 16, 16, 32, 32, 32, 64, 64) N_out=22: 22*p = 0.930025 agrees
+  brute force (1, 5, 10, 11, 14, 16, 16, 16, 32, 32, 32, 64, 68) N_out=22: 22*p = 0.923936 agrees
+  brute force (2, 2, 3, 4, 4, 5, 8, 8, 9) N_out=22: 22*p = 0.979584 agrees
+  brute force (2, 2, 3, 4, 5, 8, 9, 12) N_out=22: 22*p = 0.977096 agrees
+  brute force (2, 2, 5, 5, 7) N_out=23: 23*p = 0.996998 agrees
+  brute force (1, 2, 3, 4, 5, 6) N_out=23: 23*p = 0.978742 agrees
+Case (gamma) kinds: CERTIFIED (187s)
+-- PASSED
+
+==============================================================================================================
+== n = 17: case (alpha): sided tables, cell enumeration, Lemma A4 data  [n17/check_alpha.py, 270 s]
+==============================================================================================================
+unsided kinds (x blue, y red; by complement (0,k) = k meet triples):
+  (2,3) Mstar                  census  3381 classes, labelled OK; worst p = 0.049186
+  (2,2) Mstar                  census   260 classes, labelled OK; worst p = 0.046970
+  (1,3) Mstar                  census   180 classes, labelled OK; worst p = 0.045617
+  (1,2) Mstar                  census    23 classes, labelled OK; worst p = 0.043348
+  (0,3) Mstar                  census    12 classes, labelled OK; worst p = 0.042554
+  (1,1) Mstar                  census     4 classes, labelled OK; worst p = 0.041667
+  (0,2) Mstar                  census     3 classes, labelled OK; worst p = 0.041097
+  (0,1) Mstar                  census     1 classes, labelled OK; worst p = 0.039758
+  (0,0) Mstar                  census     1 classes, labelled OK; worst p = 0.038462
+  (0,4) Mstar                  census    66 classes, labelled OK; worst p = 0.045189
+  (0,5) Mstar                  census   445 classes, labelled OK; worst p = 0.046689
+  (0,6) Mstar                  census  4273 classes, labelled OK; worst p = 0.051574
+  (1,4) new                    census  1791 classes, labelled OK; worst p = 0.049633
+  K3 (1,3) nc-excess<=1        census    26 classes, labelled OK; worst p = 0.044527
+sided kinds:
+  B t=2 q=1 (1,18)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.538125
+  B t=2 q=1 (1,20)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.584976
+  B t=2 q=1 (10,11)            census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.991191
+  B t=2 q=1 (10,9)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.873896
+  B t=2 q=1 (11,10)            census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.967163
+  B t=2 q=1 (11,8)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.843225
+  B t=2 q=1 (12,9)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.937456
+  B t=2 q=1 (2,17)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.630602
+  B t=2 q=1 (2,19)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.677796
+  B t=2 q=1 (3,16)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.719176
+  B t=2 q=1 (3,18)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.767196
+  B t=2 q=1 (4,15)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.790439
+  B t=2 q=1 (4,17)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.845535
+  B t=2 q=1 (5,14)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.843552
+  B t=2 q=1 (5,16)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.908319
+  B t=2 q=1 (6,13)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.872281
+  B t=2 q=1 (6,15)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.947181
+  B t=2 q=1 (7,12)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.888387
+  B t=2 q=1 (7,14)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.970145
+  B t=2 q=1 (8,11)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.902977
+  B t=2 q=1 (8,13)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.985879
+  B t=2 q=1 (9,10)             census    16 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.897586
+  B t=4 q=1 (0,19)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.646809
+  B t=4 q=1 (1,18)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.731125
+  B t=4 q=1 (10,9)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.940343
+  B t=4 q=1 (2,17)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.814418
+  B t=4 q=1 (3,16)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.896552
+  B t=4 q=1 (4,15)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.930129
+  B t=4 q=1 (5,14)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.966764
+  B t=4 q=1 (6,13)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.988264
+  B t=4 q=1 (7,12)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 1.001255
+  B t=4 q=1 (8,11)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.996320
+  B t=4 q=1 (9,10)             census   897 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.975101
+  M (1,4) (9,12)               census  1791 classes, labelled OK; worst Lo*p_out+Ro*p_in = 0.963527
+cells:
+  3368 ordered cells checked over e = -12..-1; options used: {'(0,4)': 419, '(1,2)': 855, 'B(2, 1, 1, 20)': 15, 'K3': 12, '(0,3)': 333, '(1,3)': 206, 'B(2, 1, 2, 19)': 29, '(2,2)': 294, '(1,4)': 38, '(0,5)': 133, '(2,3)': 453, 'B(2, 1, 3, 18)': 36, '(0,2)': 142, 'B(4, 1, 0, 19)': 3, 'B(2, 1, 1, 18)': 3, 'B(2, 1, 2, 17)': 5, 'B(2, 1, 3, 16)': 6, 'B(2, 1, 4, 17)': 36, 'B(4, 1, 1, 18)': 3, 'B(2, 1, 4, 15)': 6, 'B(2, 1, 5, 16)': 36, '(0,6)': 11, 'B(4, 1, 2, 17)': 3, 'B(2, 1, 5, 14)': 6, 'B(2, 1, 6, 15)': 36, 'B(4, 1, 3, 16)': 3, 'B(2, 1, 6, 13)': 6, 'B(2, 1, 7, 14)': 36, 'B(4, 1, 4, 15)': 3, 'B(2, 1, 7, 12)': 6, 'B(2, 1, 8, 13)': 36, 'B(4, 1, 5, 14)': 3, 'B(2, 1, 10, 11)': 70, 'B(4, 1, 6, 13)': 3, 'Ms(1, 4, 9, 12)': 6, 'B(2, 1, 11, 10)': 42, 'B(4, 1, 8, 11)': 3, 'B(2, 1, 12, 9)': 25, 'B(4, 1, 9, 10)': 3, 'B(4, 1, 10, 9)': 3}
+  OPEN cell (-4, (7, 3, 4), (7, 3, 4), 1, 0, (4, 1, 7, 12))
+Lemma A4 data: B(4,1) at (7,12) failing classes: [(1, 2, 7, 12, 12, 19, 24)]
+   class (1, 2, 7, 12, 12, 19, 24) : a triple disjoint from all other sets: False ; eligible points: 2
+brute force (worst class of each new kind):
+  (1,4) new                    0.049633 agrees
+  K3 (1,3) nc-excess<=1        0.044527 agrees
+  B t=2 q=1 (1,18)             0.538125 agrees
+  B t=2 q=1 (1,20)             0.584976 agrees
+  B t=2 q=1 (10,11)            0.991191 agrees
+  B t=2 q=1 (10,9)             0.873896 agrees
+  B t=2 q=1 (11,10)            0.967163 agrees
+  B t=2 q=1 (11,8)             0.843225 agrees
+  B t=2 q=1 (12,9)             0.937456 agrees
+  B t=2 q=1 (2,17)             0.630602 agrees
+  B t=2 q=1 (2,19)             0.677796 agrees
+  B t=2 q=1 (3,16)             0.719176 agrees
+  B t=2 q=1 (3,18)             0.767196 agrees
+  B t=2 q=1 (4,15)             0.790439 agrees
+  B t=2 q=1 (4,17)             0.845535 agrees
+  B t=2 q=1 (5,14)             0.843552 agrees
+  B t=2 q=1 (5,16)             0.908319 agrees
+  B t=2 q=1 (6,13)             0.872281 agrees
+  B t=2 q=1 (6,15)             0.947181 agrees
+  B t=2 q=1 (7,12)             0.888387 agrees
+  B t=2 q=1 (7,14)             0.970145 agrees
+  B t=2 q=1 (8,11)             0.902977 agrees
+  B t=2 q=1 (8,13)             0.985879 agrees
+  B t=2 q=1 (9,10)             0.897586 agrees
+  B t=4 q=1 (0,19)             0.646809 agrees
+  B t=4 q=1 (1,18)             0.731125 agrees
+  B t=4 q=1 (10,9)             0.940343 agrees
+  B t=4 q=1 (2,17)             0.814418 agrees
+  B t=4 q=1 (3,16)             0.896552 agrees
+  B t=4 q=1 (4,15)             0.930129 agrees
+  B t=4 q=1 (5,14)             0.966764 agrees
+  B t=4 q=1 (6,13)             0.988264 agrees
+  B t=4 q=1 (7,12)             1.001255 agrees
+  B t=4 q=1 (8,11)             0.996320 agrees
+  B t=4 q=1 (9,10)             0.975101 agrees
+  M (1,4) (9,12)               0.963527 agrees
+Case (alpha): CERTIFIED (all cells closed except the Lemma A4 cell, whose failing classes have the required properties) (269s)
+-- PASSED
+
+== summary ==
+PALETTE n=17: CERTIFIED  (4 check scripts)
+elapsed 270 s
+PALETTES [17] CERTIFIED (run without arguments to check all seven)
+
+##############################################################################################################
+# run: verify_all_n18.log
+##############################################################################################################
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [18]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 3 check scripts ==
+  [finished n=18 case B: kind M2                                                15 s, exit 0]
+  [finished n=18 case B: kind H                                                354 s, exit 0]
+  [finished n=18 case A: two colours of degree 6 (types I, II)                   4 s, exit 0]
+
+==============================================================================================================
+== n = 18: case A: two colours of degree 6 (types I, II)  [n18/caseA/check_caseA.py, 4 s]
+==============================================================================================================
+type I : 70512 matrices, 129 classes, 129 laws; N_out = 21; worst N_out*p = 21*15793465107751/332030657473208 = 0.998892 (I_1110011010101100111000002.txt) CERTIFIED
+  worst law recomputed by the pure-Python routine: p = 15793465107751/332030657473208, agrees
+type II: 2008 matrices, 12 classes, 12 laws; N_out = 22; worst N_out*p = 22*16122336490486/375344753211840 = 0.944975 (II_3000021001020021.txt) CERTIFIED
+  worst law recomputed by the pure-Python routine: p = 16122336490486/375344753211840, agrees
+n=18, two colours of degree 6, N <= 32: CERTIFIED
+-- PASSED
+
+==============================================================================================================
+== n = 18: case B: kind M2  [n18/caseB/check_caseB.py M2, 15 s]
+==============================================================================================================
+M2 census 3381 classes; labelled systems 54680675212800 expected 54680675212800 OK
+M2 laws checked: fails 0 ; worst 19p = 19*120000000078/2412280676622 = 0.945164 class (4, 9, 13, 18, 22, 27)
+  brute force (4, 9, 13, 18, 22, 27) 19p = 0.945164 agrees
+  brute force (4, 4, 9, 9, 18, 18, 31) 19p = 0.938187 agrees
+  brute force (4, 4, 4, 9, 9, 18, 18, 27) 19p = 0.935337 agrees
+n=18 case B, kinds ['M2'] , N_out=19: CERTIFIED (15s)
+-- PASSED
+
+==============================================================================================================
+== n = 18: case B: kind H  [n18/caseB/check_caseB.py H, 354 s]
+==============================================================================================================
+H census 36262 classes; labelled systems 30511816768742400 expected 30511816768742400 OK
+H laws checked: fails 0 ; worst 19p = 19*6742326794/129953707414 = 0.985768 class (7, 9, 18, 28, 36, 42, 49)
+  brute force (7, 9, 18, 28, 36, 42, 49) 19p = 0.985768 agrees
+  brute force (3, 12, 21, 26, 38, 41, 48) 19p = 0.985768 agrees
+  brute force (1, 8, 9, 18, 20, 34, 36, 63) 19p = 0.977182 agrees
+n=18 case B, kinds ['H'] , N_out=19: CERTIFIED (353s)
+-- PASSED
+
+== summary ==
+PALETTE n=18: CERTIFIED  (3 check scripts)
+elapsed 357 s
+PALETTES [18] CERTIFIED (run without arguments to check all seven)
+
+== combined summary ==
+PALETTE n=13: CERTIFIED
+PALETTE n=14: CERTIFIED
+PALETTE n=15: CERTIFIED
+PALETTE n=16: CERTIFIED
+PALETTE n=17: CERTIFIED
+PALETTE n=18: CERTIFIED
+PALETTE n=19: CERTIFIED
+ALL PALETTES CERTIFIED

@@ -1,0 +1,106 @@
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [16]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 5 check scripts ==
+  [finished n=16 at most one colour of degree 5                                  1 s, exit 0]
+  [finished n=16 sided one-star tables, two-star kinds, cases (A)/(B) reduc     27 s, exit 0]
+  [finished n=16 kinds K1 = 3M3N@(9,9), K2 = 2M4N@(10,8)                       296 s, exit 0]
+  [finished n=16 extension-law cells and profile enumeration                    34 s, exit 0]
+  [finished n=16 type (9;5,4) at e = 1 (pruned base tree)                       38 s, exit 0]
+
+==============================================================================================================
+== n = 16: at most one colour of degree 5  [n16/caseA/check_two5.py, 1 s]
+==============================================================================================================
+4x4 matrices with line sums 3: 2008 matrices, 12 classes
+two colours of degree 5: 12 class laws; worst p = 338287417/7875000000, 23 p = 0.988014
+n=16 two colours of degree 5, N_out=23: CERTIFIED
+-- PASSED
+
+==============================================================================================================
+== n = 16: sided one-star tables, two-star kinds, cases (A)/(B) reduced to K1, K2  [n16/tables/sided16.py, 27 s]
+==============================================================================================================
+== one-star tables, x blue, u = 15 (sided: Lo*p_out + Ro*p_in) ==
+  k=0: 1 classes (census count checked); splits 25; worst value 0.974359
+  k=1: 1 classes (census count checked); splits 17; worst value 0.995091
+  k=2: 3 classes (census count checked); splits 16; worst value 0.991473
+  k=3: 12 classes (census count checked); splits 14; worst value 0.986888
+  k=4: 66 classes (census count checked); splits 12; worst value 0.988502
+  k=5: 445 classes (census count checked); splits 2; worst value 0.986041
+== two-star fixed-bit kinds, u = 14 ==
+  0M+0N at (12,12): 1 classes (census count checked); worst 0.839161 = 120/143
+  0M+1N at (12,11): 1 classes (census count checked); worst 0.855437 = 56458852949/66000000000
+  0M+2N at (12,10): 3 classes (census count checked); worst 0.864081 = 864081469/1000000000
+  0M+3N at (12,9): 12 classes (census count checked); worst 0.850737 = 850737480/1000000003
+  0M+4N at (12,8): 66 classes (census count checked); worst 0.862879 = 30200761169/34999999965
+  1M+1N at (11,11): 4 classes (census count checked); worst 0.888889 = 4000000001/4500000000
+  1M+2N at (11,10): 23 classes (census count checked); worst 0.884568 = 148607350643/167999999832
+  1M+3N at (11,9): 180 classes (census count checked); worst 0.871102 = 18293142878/20999999937
+  1M+4N at (11,8): 1790 classes (census count checked); worst 0.900508 = 1801015733/1999999996
+  2M+2N at (10,10): 260 classes (census count checked); worst 0.933333 = 14/15
+  2M+3N at (10,9): 3380 classes (census count checked); worst 0.904175 = 25316908509/28000000028
+== reductions from verified values only (padding and complementing; NO dropping of conditions) ==
+  e=0 (|L|=16): one-star-open types of degree <= 11: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (6, 2, 4), (6, 3, 3), (6, 4, 2), (7, 3, 4), (7, 4, 3), (8, 4, 4)]
+  e=1 (|L|=17): one-star-open types of degree <= 11: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 2, 4), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 3, 4), (7, 4, 3), (7, 5, 2), (8, 4, 4), (8, 5, 3), (9, 5, 4)]
+  e=2 (|L|=18): one-star-open types of degree <= 11: [(5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 4, 3), (7, 5, 2), (8, 5, 3), (10, 6, 4), (11, 6, 5)]
+  e=3 (|L|=19): one-star-open types of degree <= 11: [(5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 3, 3), (6, 4, 2), (6, 5, 1), (6, 6, 0), (7, 4, 3), (7, 5, 2), (8, 5, 3), (9, 5, 4), (10, 5, 5), (10, 6, 4), (11, 5, 6), (11, 6, 5), (11, 7, 4)]
+  (A) e=0, all (8;4,4), pair with m >= 2: 22 setups; not covered by certified kinds: [(2, 4, 10, 8), (3, 3, 9, 9), (4, 2, 8, 10)]; all covered once K1=3M3N@(9,9), K2=2M4N@(10,8) hold
+  (B) e=1, x=(8;4,4) blue, z=(8;5,3) red, m >= 1: 19 setups; not covered by certified kinds: [(3, 3, 9, 8), (4, 2, 8, 9)]; all covered once K1=3M3N@(9,9), K2=2M4N@(10,8) hold
+ALL CHECKS PASSED  (27 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: kinds K1 = 3M3N@(9,9), K2 = 2M4N@(10,8)  [n16/k1k2/check_k1k2.py, 296 s]
+==============================================================================================================
+K1 = 3M3N@(9,9): census rebuilt, 36213 classes, completeness count and non-isomorphism checked (95s)
+K1: 36213 classes checked, failures 0, worst exact value 0.956045 = 6692319/7000007 (class [9, 9, 18, 18, 36, 36, 63]); cross-checks passed (141s)
+K2 = 2M4N@(10,8): census rebuilt, 54063 classes, completeness count and non-isomorphism checked (93s)
+K2: 54063 classes checked, failures 0, worst exact value 0.952565 = 13335921/14000014 (class [12, 21, 25, 38, 42, 51]); cross-checks passed (153s)
+ALL CHECKS PASSED  (295 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: extension-law cells and profile enumeration  [n16/cells/check_cells.py, 34 s]
+==============================================================================================================
+(1) sided16 one-star tables re-checked: 86 (k, Lo, Ro) entries, all < 1 (14 s)
+(2) extension-law cells checked: 1039; by base (kL,kR): {(0, 0): 904, (1, 0): 28, (2, 0): 36, (3, 0): 36, (4, 0): 25, (5, 0): 10}; worst E = 0.998023 (32 s)
+  e=0: types occurring in a surviving profile: [(8, 4, 4)]
+  e=0: surviving profiles: [{(8, 4, 4): 16}]
+  e=1: types occurring in a surviving profile: [(5, 1, 4), (5, 2, 3), (5, 3, 2), (5, 4, 1), (5, 5, 0), (6, 2, 4), (6, 3, 3), (6, 4, 2), (6, 5, 1), (7, 3, 4), (7, 4, 3), (7, 5, 2), (8, 4, 4), (8, 5, 3), (9, 5, 4)]
+  e=1: surviving profiles once (9;5,4) is excluded: [{(8, 4, 4): 12, (8, 5, 3): 4}]
+  e=2: types occurring in a surviving profile: []
+  e=3: types occurring in a surviving profile: []
+  e=4: types occurring in a surviving profile: []
+  e=5: types occurring in a surviving profile: []
+  e=6: types occurring in a surviving profile: []
+  e=7: types occurring in a surviving profile: []
+  e=8: types occurring in a surviving profile: []
+  e=9: types occurring in a surviving profile: []
+  e=10: types occurring in a surviving profile: []
+  e=11: types occurring in a surviving profile: []
+  e=12: types occurring in a surviving profile: []
+  e=13: types occurring in a surviving profile: []
+  e=14: types occurring in a surviving profile: []
+  e=15: types occurring in a surviving profile: []
+CASE SPLIT: e = 0 -> 16 x (8;4,4) [case A]; e = 1 -> 12 x (8;4,4) + 4 x (8;5,3) [case B] or a colour of type (9;5,4); e >= 2 -> none
+DONE (33 s)
+-- PASSED
+
+==============================================================================================================
+== n = 16: type (9;5,4) at e = 1 (pruned base tree)  [n16/type954/check_type954.py, 38 s]
+==============================================================================================================
+level 1 universe: 1791 systems (census count-checked; equals extensions of census(0,4)) (2 s)
+level 1: universe 1791, certified 1647, worst exact E = 0.999811, uncertified 144 (5 s)
+level 2: universe 4717, certified 4717, worst exact E = 0.994157, uncertified 0 (31 s)
+  brute force agrees on the worst law of level 1: 0.999811
+  brute force agrees on the worst law of level 2: 0.994157
+ALL CHECKS PASSED: no jam at n = 16, e = 1 has a colour of type (9;5,4) (38 s)
+-- PASSED
+
+== summary ==
+PALETTE n=16: CERTIFIED  (5 check scripts)
+elapsed 395 s
+PALETTES [16] CERTIFIED (run without arguments to check all seven)

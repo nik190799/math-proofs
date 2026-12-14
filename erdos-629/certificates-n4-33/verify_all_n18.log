@@ -1,0 +1,48 @@
+verify_all.py: certificates for n(4) >= 33 (no jam of total 32); palettes [18]
+== hand arithmetic ==
+  n <= 12: C(12,6) = 924 = 33 * C(8,6) = 33 * 28, so a jam on <= 12 colours has total >= 33
+  n = 20: every degree >= 7 (3d >= 19), degree sum >= 140 > 128
+  n >= 21: C(n,2) >= 210 > 192 = 6 * 32 (pair count)
+  degree bounds: n=13: 4 <= d_min <= 9; n=14: 5..9; n=15: d >= 5; n=16: d >= 5; n=17, 18, 19: d >= 6
+  n=18 case B degree multisets and n=19 two degree-6 colours: 6 + 18*7 = 132 > 128; 6 + 17*7 = 125 <= 128
+== running 3 check scripts ==
+  [finished n=18 case B: kind M2                                                15 s, exit 0]
+  [finished n=18 case B: kind H                                                354 s, exit 0]
+  [finished n=18 case A: two colours of degree 6 (types I, II)                   4 s, exit 0]
+
+==============================================================================================================
+== n = 18: case A: two colours of degree 6 (types I, II)  [n18/caseA/check_caseA.py, 4 s]
+==============================================================================================================
+type I : 70512 matrices, 129 classes, 129 laws; N_out = 21; worst N_out*p = 21*15793465107751/332030657473208 = 0.998892 (I_1110011010101100111000002.txt) CERTIFIED
+  worst law recomputed by the pure-Python routine: p = 15793465107751/332030657473208, agrees
+type II: 2008 matrices, 12 classes, 12 laws; N_out = 22; worst N_out*p = 22*16122336490486/375344753211840 = 0.944975 (II_3000021001020021.txt) CERTIFIED
+  worst law recomputed by the pure-Python routine: p = 16122336490486/375344753211840, agrees
+n=18, two colours of degree 6, N <= 32: CERTIFIED
+-- PASSED
+
+==============================================================================================================
+== n = 18: case B: kind M2  [n18/caseB/check_caseB.py M2, 15 s]
+==============================================================================================================
+M2 census 3381 classes; labelled systems 54680675212800 expected 54680675212800 OK
+M2 laws checked: fails 0 ; worst 19p = 19*120000000078/2412280676622 = 0.945164 class (4, 9, 13, 18, 22, 27)
+  brute force (4, 9, 13, 18, 22, 27) 19p = 0.945164 agrees
+  brute force (4, 4, 9, 9, 18, 18, 31) 19p = 0.938187 agrees
+  brute force (4, 4, 4, 9, 9, 18, 18, 27) 19p = 0.935337 agrees
+n=18 case B, kinds ['M2'] , N_out=19: CERTIFIED (15s)
+-- PASSED
+
+==============================================================================================================
+== n = 18: case B: kind H  [n18/caseB/check_caseB.py H, 354 s]
+==============================================================================================================
+H census 36262 classes; labelled systems 30511816768742400 expected 30511816768742400 OK
+H laws checked: fails 0 ; worst 19p = 19*6742326794/129953707414 = 0.985768 class (7, 9, 18, 28, 36, 42, 49)
+  brute force (7, 9, 18, 28, 36, 42, 49) 19p = 0.985768 agrees
+  brute force (3, 12, 21, 26, 38, 41, 48) 19p = 0.985768 agrees
+  brute force (1, 8, 9, 18, 20, 34, 36, 63) 19p = 0.977182 agrees
+n=18 case B, kinds ['H'] , N_out=19: CERTIFIED (353s)
+-- PASSED
+
+== summary ==
+PALETTE n=18: CERTIFIED  (3 check scripts)
+elapsed 357 s
+PALETTES [18] CERTIFIED (run without arguments to check all seven)
