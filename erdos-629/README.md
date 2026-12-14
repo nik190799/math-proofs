@@ -40,6 +40,6 @@ For n(4) ≥ 32:
 | 18 | 0.999695 |
 | 19 | 0.949015 |
 
-Archived on Zenodo: [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013).
+Archived on Zenodo: [doi:10.5281/zenodo.25167012](https://doi.org/10.5281/zenodo.25167012) (all versions; version 2 = n(4) ≥ 33 is [doi:10.5281/zenodo.25176576](https://doi.org/10.5281/zenodo.25176576), version 1 = n(4) ≥ 32 is [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013)).
 
 Not peer reviewed. Not formalised in Lean.
