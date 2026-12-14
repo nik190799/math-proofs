@@ -16,6 +16,17 @@ The proofs here do not use it.
   hand and reduce the theorem to finitely many cells on palettes of 13 to 19 colours. Each cell is closed by
   explicit probability laws whose inequalities are checked in exact integer arithmetic.
 
+## Where a smaller example could be
+
+**Any jam of total at most 39 has between 12 and 21 colours.** In the list form of the problem (see the proofs),
+a counterexample to n(4) = 40 is a pair of families of 4-sets of colours. The note below proves lower bounds
+palette by palette: at most 11 colours, or exactly 22, need total 40; 12 colours need 36; 13 need 35; 20 need 35;
+21 need 37. This does not improve 33 ≤ n(4) ≤ 40.
+
+- [proof-palettes.md](proof-palettes.md) with [certificates-palettes/](certificates-palettes/): statements,
+  proofs and a verifier (`python3 verify_all.py`, about 1 minute, Python with numpy and gcc; last line:
+  ALL THEOREMS CERTIFIED).
+
 ## Check it yourself
 
 For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):
