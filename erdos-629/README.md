@@ -52,5 +52,6 @@ For n(4) ≥ 32:
 | 19 | 0.949015 |
 
 Archived on Zenodo: [doi:10.5281/zenodo.25167012](https://doi.org/10.5281/zenodo.25167012) (all versions; version 2 = n(4) ≥ 33 is [doi:10.5281/zenodo.25176576](https://doi.org/10.5281/zenodo.25176576), version 1 = n(4) ≥ 32 is [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013)).
+The palette note is archived separately: [doi:10.5281/zenodo.25210874](https://doi.org/10.5281/zenodo.25210874).
 
 Not peer reviewed. Not formalised in Lean.
