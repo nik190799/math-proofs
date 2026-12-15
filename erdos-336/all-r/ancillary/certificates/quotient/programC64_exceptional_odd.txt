@@ -1,0 +1,16 @@
+r=26 n=23 m=3 TGT=257 labels=25 kills=227/300 kill1=0 nodes=84560 leaves=5 nonmin=8 prunedCert=7236 certLeaf=5 excluded=0 FAIL=0 branches=26 coverCalls=39005 cpu=0.0s
+r=26 n=25 m=1 TGT=259 labels=25 kills=181/300 kill1=0 nodes=159422 leaves=6 nonmin=27 prunedCert=45308 certLeaf=6 excluded=0 FAIL=0 branches=44 coverCalls=229820 cpu=0.1s
+r=27 n=25 m=2 TGT=277 labels=26 kills=225/325 kill1=0 nodes=131329 leaves=6 nonmin=31 prunedCert=25736 certLeaf=6 excluded=0 FAIL=0 branches=44 coverCalls=131568 cpu=0.1s
+r=28 n=25 m=3 TGT=295 labels=27 kills=274/351 kill1=0 nodes=100297 leaves=3 nonmin=17 prunedCert=7499 certLeaf=3 excluded=0 FAIL=0 branches=10 coverCalls=40783 cpu=0.0s
+r=29 n=29 m=0 TGT=319 labels=28 kills=223/378 kill1=0 nodes=387455 leaves=10 nonmin=28 prunedCert=98287 certLeaf=10 excluded=0 FAIL=0 branches=34 coverCalls=502268 cpu=0.2s
+r=30 n=29 m=1 TGT=339 labels=29 kills=257/406 kill1=0 nodes=343809 leaves=9 nonmin=33 prunedCert=76728 certLeaf=9 excluded=0 FAIL=0 branches=64 coverCalls=390843 cpu=0.1s
+r=31 n=29 m=2 TGT=359 labels=30 kills=335/435 kill1=0 nodes=174256 leaves=5 nonmin=34 prunedCert=11783 certLeaf=5 excluded=0 FAIL=0 branches=32 coverCalls=66641 cpu=0.0s
+r=32 n=29 m=3 TGT=381 labels=31 kills=377/465 kill1=0 nodes=208342 leaves=5 nonmin=34 prunedCert=13841 certLeaf=5 excluded=0 FAIL=0 branches=32 coverCalls=78516 cpu=0.1s
+r=31 n=31 m=0 TGT=361 labels=30 kills=264/435 kill1=0 nodes=648384 leaves=10 nonmin=37 prunedCert=143118 certLeaf=10 excluded=0 FAIL=0 branches=32 coverCalls=737373 cpu=0.3s
+r=32 n=31 m=1 TGT=383 labels=31 kills=306/465 kill1=0 nodes=576580 leaves=7 nonmin=42 prunedCert=110244 certLeaf=7 excluded=0 FAIL=0 branches=48 coverCalls=562937 cpu=0.2s
+r=33 n=31 m=2 TGT=405 labels=32 kills=372/496 kill1=0 nodes=354447 leaves=7 nonmin=41 prunedCert=52326 certLeaf=7 excluded=0 FAIL=0 branches=48 coverCalls=272456 cpu=0.1s
+r=34 n=31 m=3 TGT=427 labels=33 kills=432/528 kill1=0 nodes=272762 leaves=3 nonmin=31 prunedCert=16654 certLeaf=3 excluded=0 FAIL=0 branches=12 coverCalls=96625 cpu=0.1s
+r=35 n=35 m=0 TGT=455 labels=34 kills=409/561 kill1=0 nodes=714747 leaves=8 nonmin=18 prunedCert=164530 certLeaf=8 excluded=0 FAIL=0 branches=30 coverCalls=900927 cpu=0.5s
+r=36 n=35 m=1 TGT=479 labels=35 kills=446/595 kill1=0 nodes=600548 leaves=7 nonmin=22 prunedCert=125906 certLeaf=7 excluded=0 FAIL=0 branches=56 coverCalls=713758 cpu=0.3s
+r=37 n=35 m=2 TGT=503 labels=36 kills=525/630 kill1=0 nodes=247196 leaves=3 nonmin=24 prunedCert=13574 certLeaf=3 excluded=0 FAIL=0 branches=24 coverCalls=80041 cpu=0.1s
+r=38 n=35 m=3 TGT=529 labels=37 kills=567/666 kill1=0 nodes=311298 leaves=3 nonmin=20 prunedCert=16511 certLeaf=3 excluded=0 FAIL=0 branches=24 coverCalls=97727 cpu=0.1s

@@ -1,0 +1,30 @@
+Checksums of Programs B and C
+=============================
+
+The computations were run with files having these checksums:
+  Program B (programB.cpp)  md5 2a10b56f6eb8e6b00c6003146b86d13b
+  Program C (programC.cpp)  md5 b7fef764a38355289461878f6cda08b5
+
+They are the checksums of the files as they were used for the computations. The files in
+this bundle differ from them only in comment lines. No code, string literal or blank line changed,
+and the line count is unchanged:
+
+  programB.cpp: comment lines 1, 5 and 12 (header description and usage line)
+  programC.cpp: comment lines 1, 7 and 16 (header description, usage line, section heading)
+
+Checksums of the files in this bundle:
+  programB.cpp  md5 2ce7607e958353a340157e269e23b927
+  programC.cpp  md5 24af5e34a130b3c0667a738aec2de2c3
+
+With those comment lines removed, the file used for the computations and the file in this bundle are
+byte-identical:
+  sed '1d;5d;12d' programB.cpp | md5sum    ->  8851a404840fbe26fb5aed2fe0a50734
+  sed '1d;7d;16d' programC.cpp | md5sum    ->  d9467a9b9d5394c5795535c8f89d6079
+
+How the equivalence was checked:
+  - g++ -O2 -S on both versions gives identical assembly. The same holds for every C/C++ source in this bundle.
+  - Identical output on test runs (CPU-time fields ignored):
+      programB 40 1 123 1 -1 0 0
+      programC 26 23
+
+The same applies to programC64.cpp (comment lines 1, 7 and 16 changed; md5 91b74bc4cd1627943665e514aa16ba1b).

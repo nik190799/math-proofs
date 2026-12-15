@@ -1,4 +1,6 @@
-# Erdős problem 336: h(r) = ⌊r(r+4)/3⌋ for r = 4, …, 11
+# Erdős problem 336: h(r) = ⌊r(r+4)/3⌋
+
+**New: for every r ≥ 2.** A computer-assisted proof that h(r) = ⌊r(r+4)/3⌋ for all r is in [`all-r/`](all-r/) (paper and all programs and certificates). The material below covers r = 4, …, 11 with Lean 4 proofs.
 
 [Erdős problem 336](https://www.erdosproblems.com/336) concerns additive bases. A set A of natural numbers is a basis of order r if every large integer is a sum of at most r elements of A, and it has exact order k if k is the least number such that every large integer is a sum of exactly k elements of A. h(r) is the largest exact order that a basis of order r can have. Erdős and Graham proved h(2) = 4, Nash proved h(3) = 7, and Plagne (2004) proved ⌊r(r+4)/3⌋ ≤ h(r) ≤ r(r+1)/2 + ⌈(r−1)/3⌉ for all r, in particular 10 ≤ h(4) ≤ 11, 15 ≤ h(5) ≤ 17, 20 ≤ h(6) ≤ 23, 25 ≤ h(7) ≤ 30, 32 ≤ h(8) ≤ 39, 39 ≤ h(9) ≤ 48, 46 ≤ h(10) ≤ 58 and 55 ≤ h(11) ≤ 70.
 
