@@ -1,5 +1,7 @@
 # Erdős problem 336 for every r: h(r) = ⌊r(r+4)/3⌋
 
+Archived version: [doi:10.5281/zenodo.25250461](https://doi.org/10.5281/zenodo.25250461) (Zenodo; paper, programs and certificates).
+
 **Theorem.** For every r ≥ 2, the largest exact order of a basis of order r is h(r) = ⌊r(r+4)/3⌋.
 
 Equivalently (upper bound): if B is a set of non-negative integers such that every large integer is a sum of at most r elements of B, and the differences of elements of B have greatest common divisor 1, then every large integer is a sum of exactly ⌊r(r+4)/3⌋ elements of B. The lower bound is Plagne's construction (2004). As a corollary, lim h(r)/r² = 1/3.

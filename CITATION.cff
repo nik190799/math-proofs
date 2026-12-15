@@ -1,28 +1,36 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite the archived version."
-title: "h(4) = 10, h(5) = 15 and h(6) = 20: exact orders of additive bases of order 4, 5 and 6"
+title: "h(r) = ⌊r(r+4)/3⌋ for every r: the maximal exact order of a basis of order r (Erdős problem 336)"
 type: software
 authors:
   - family-names: Kadalge
     given-names: Nikhil
-doi: 10.5281/zenodo.25132805
-url: "https://github.com/nik190799/math-proofs/tree/main/erdos-336"
-date-released: 2026-12-12
+doi: 10.5281/zenodo.25250461
+url: "https://github.com/nik190799/math-proofs/tree/main/erdos-336/all-r"
+date-released: 2026-12-15
 keywords:
   - Erdős problem 336
   - additive basis
   - exact order
-  - additive combinatorics
   - additive number theory
+  - additive combinatorics
+  - computer-assisted proof
   - Lean 4
-  - formal verification
 preferred-citation:
   type: article
-  title: "h(4) = 10, h(5) = 15 and h(6) = 20: exact orders of additive bases of order 4, 5 and 6"
+  title: "h(r) = ⌊r(r+4)/3⌋ for every r: the maximal exact order of a basis of order r (Erdős problem 336)"
   authors:
     - family-names: Kadalge
       given-names: Nikhil
   year: 2026
-  doi: 10.5281/zenodo.25132805
+  doi: 10.5281/zenodo.25250461
   publisher:
     name: Zenodo
+references:
+  - type: article
+    title: "h(4) = 10, h(5) = 15 and h(6) = 20: exact orders of additive bases of order 4, 5 and 6"
+    authors:
+      - family-names: Kadalge
+        given-names: Nikhil
+    year: 2026
+    doi: 10.5281/zenodo.25132805

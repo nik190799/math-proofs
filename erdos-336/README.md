@@ -1,6 +1,6 @@
 # Erdős problem 336: h(r) = ⌊r(r+4)/3⌋
 
-**New: for every r ≥ 2.** A computer-assisted proof that h(r) = ⌊r(r+4)/3⌋ for all r is in [`all-r/`](all-r/) (paper and all programs and certificates). The material below covers r = 4, …, 11 with Lean 4 proofs.
+**New: for every r ≥ 2.** A computer-assisted proof that h(r) = ⌊r(r+4)/3⌋ for all r is in [`all-r/`](all-r/) (paper and all programs and certificates), archived at [doi:10.5281/zenodo.25250461](https://doi.org/10.5281/zenodo.25250461). The material below covers r = 4, …, 11 with Lean 4 proofs.
 
 [Erdős problem 336](https://www.erdosproblems.com/336) concerns additive bases. A set A of natural numbers is a basis of order r if every large integer is a sum of at most r elements of A, and it has exact order k if k is the least number such that every large integer is a sum of exactly k elements of A. h(r) is the largest exact order that a basis of order r can have. Erdős and Graham proved h(2) = 4, Nash proved h(3) = 7, and Plagne (2004) proved ⌊r(r+4)/3⌋ ≤ h(r) ≤ r(r+1)/2 + ⌈(r−1)/3⌉ for all r, in particular 10 ≤ h(4) ≤ 11, 15 ≤ h(5) ≤ 17, 20 ≤ h(6) ≤ 23, 25 ≤ h(7) ≤ 30, 32 ≤ h(8) ≤ 39, 39 ≤ h(9) ≤ 48, 46 ≤ h(10) ≤ 58 and 55 ≤ h(11) ≤ 70.
 
@@ -47,5 +47,5 @@ respectively the same line with `erdos336_h5`, …, `erdos336_h11`.
 - The Lean files prove the eight Theorems. The short steps that turn them into the values of h(r) (a set with an exact order has differences with gcd 1; the examples mod 11, 16, 21, 26, 33, 40, 47 and 56) are proved by hand in Sections 1.1 and 1.2 of the write-ups, and are not formalised.
 - The statements are about h(r) as defined on the problem page. The values of the Erdős–Graham function X(r) for the removal of an arbitrary element of a basis are not claimed; see `proof-h4.md`, Section 1.3.
 - Plagne (2004) records that a proof of X(4) = 10 was announced by Li around 1989 and never published. No published proof of any of these eight values was found in a search of the literature, preprint servers and public repositories in December 2026.
-- Whether h(r) = ⌊r(r+4)/3⌋ for every r is not settled here. The archived version (DOI above) covers r = 4, 5, 6.
+- The archived version for r = 4, 5, 6 has the DOI above; the proof for every r is archived separately at doi:10.5281/zenodo.25250461.
 - Worked out with the help of an AI assistant.
