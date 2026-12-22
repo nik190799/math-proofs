@@ -11,12 +11,16 @@ With the known lower bound 18, **R₄(C₆) is 18 or 19**. The published bounds 
 **R(C₆, C₆, C₆, C₄) ≤ 19 and R(C₆, C₆, C₄, C₄) ≤ 19.** The same holds when one or two of the four colours have to avoid
 quadrilaterals C₄ instead of hexagons. Both numbers are **18 or 19**; the published bounds we know of are 18 and 20.
 
-These are small cases, and the last two are mixed relatives of the problem. They do not solve problem 555.
+**R(C₄, C₈, C₈) = 13.** With three colours, one avoiding C₄ and two avoiding C₈, the edges of K₁₂ can be coloured and those
+of K₁₃ cannot. We know of no published value for this number.
+
+These are small cases, and all but the first are mixed relatives of the problem. They do not solve problem 555.
 
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
+- [proof-4-8-8.md](proof-4-8-8.md): the exact value R(C₄, C₈, C₈) = 13
 - [data/](data/): the dense graphs without a hexagon on 19 vertices, one graph per line as 19 neighbour bitmasks,
-  and the lists of pairs
+  and the lists of pairs; for R(C₄, C₈, C₈), the colouring of K₁₂ and the 21 graphs used in the proof
 - [code/](code/): the programs; [results/](results/): the counts for each pair
 
 ## Check it yourself
@@ -26,7 +30,8 @@ Needs [nauty](https://pallini.di.uniroma1.it/) 2.8, a C and a C++ compiler, and 
     NAUTY=/path/to/nauty JOBS=4 sh verify.sh quick   # lists, lemmas, 200 random pairs: a few minutes
     NAUTY=/path/to/nauty JOBS=4 sh verify.sh         # everything: about 2.5 core-hours
 
-For the mixed cases, use `verify-mixed.sh` in the same way (full run: about 2.5 core-hours).
+For the mixed cases, use `verify-mixed.sh` in the same way (full run: about 2.5 core-hours). For R(C₄, C₈, C₈) = 13, use
+`verify-4-8-8.sh` (about half a core-hour; also needs python-sat).
 
 The last line should be ALL CHECKS PASSED.
 
