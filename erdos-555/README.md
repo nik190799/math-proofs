@@ -19,6 +19,7 @@ to us.
 
 These are small cases, and all but the first are mixed relatives of the problem. They do not solve problem 555.
 
+- [paper.pdf](paper.pdf): all six results in one paper
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
 - [proof-4-8-8.md](proof-4-8-8.md): the exact value R(C₄, C₈, C₈) = 13
