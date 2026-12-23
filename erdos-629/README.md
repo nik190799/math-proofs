@@ -48,6 +48,9 @@ D. G. Zhu ([Annals of Combinatorics 27, 2023](https://doi.org/10.1007/s00026-022
 of b up to 60 and for an infinite family of b.
 
 - [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
+- [lists-2-b/exact-values/](lists-2-b/exact-values/exact-values.md): the least number of vertices n(2,b) is within a factor 1 − 1/(6 log₂ b) of the simple formula
+  min over k of 2^k + b₁² + … + b_k² (b split into k near-equal parts), for every b ≥ 2, and equals it for ten more values of b, among them 5, 11, 21, 22, 23, 26, 37 and 64. So the formula is
+  exact for every b ≤ 26 except possibly 10, 17, 18 and 19. The note also shows which examples give equality in M · log₂N ≥ b². `python3 check.py` there takes one to two minutes (Python 3 and g++).
 
 ## Upper bounds for larger k
 
