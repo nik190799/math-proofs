@@ -36,4 +36,6 @@ Python 3 with python-flint, sympy, numpy, scipy, networkx and mpmath, and g++ wi
 
 Each line printed should say `exit 0`; the [guide](verify/README.md) lists what to look for in each output file.
 
+Archived on Zenodo: [doi:10.5281/zenodo.25573765](https://doi.org/10.5281/zenodo.25573765) (all versions; version 1 is [doi:10.5281/zenodo.25573766](https://doi.org/10.5281/zenodo.25573766)).
+
 Worked out with the help of an AI assistant.
