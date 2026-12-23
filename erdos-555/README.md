@@ -26,9 +26,10 @@ to us.
   |---|---|---|---|---|---|---|---|
   | for every k ≥ | 62 | 120 | 193 | 284 | 392 | 511 | 651 |
 
+- **R_k(C₄) ≤ k² + k − 2 for every odd k ≥ 33** (stronger than the table for odd k from 33 to 119)
 - **R_k(C₄) ≤ k² + k − 1 for every odd k ≥ 7**
 - **R_k(C₄) ≤ k² + k + 1 − ⌊√(k/6)⌋ for every even k ≥ 54**
-- R_k(C₄) ≤ k² + k for every odd k ≥ 5 (for k ≥ 7 the second bound is stronger)
+- R_k(C₄) ≤ k² + k for every odd k ≥ 5 (for k ≥ 7 the bound k² + k − 1 is stronger)
 - for every t there is k₀(t) with R_k(C₄) ≤ k² + k + 1 − t for all k ≥ k₀(t), with k₀(t) not explicit. This one is not new: it
   follows from earlier and stronger bounds for a single colour, [derekblair/math-proofs, pull request 276](https://github.com/derekblair/math-proofs/pull/276)
   (merged 4 December 2026)
@@ -41,6 +42,8 @@ only. None of this solves problem 555.
 
 - [proof-quadrilaterals-all-k.md](proof-quadrilaterals-all-k.md): the bound with √k/4 for every k ≥ 25, by hand, with numeric
   conditions checked exactly by [code/quadrilaterals.py](code/quadrilaterals.py)
+- [proof-quadrilaterals-odd-33.md](proof-quadrilaterals-odd-33.md): k² + k − 2 for odd k ≥ 33, by hand, with a finite list of
+  integer inequalities for k ≤ 81 checked by [code/quadrilaterals_odd_33.py](code/quadrilaterals_odd_33.py)
 - [proof-quadrilaterals-odd-7.md](proof-quadrilaterals-odd-7.md): k² + k − 1 for odd k ≥ 7, by hand
 - [proof-quadrilaterals-even.md](proof-quadrilaterals-even.md), [proof-quadrilaterals-odd.md](proof-quadrilaterals-odd.md),
   [proof-quadrilaterals-large.md](proof-quadrilaterals-large.md): the other three general bounds, by hand
@@ -55,10 +58,11 @@ only. None of this solves problem 555.
 
 ## Check it yourself
 
-Of the general bounds, only the one with √k/4 uses a program, to check its numeric conditions (needs Python and sympy, under a
-minute):
+Two of the general bounds use a program to check their numeric conditions. The first needs Python and sympy, the second only
+Python; each takes under a minute:
 
-    python3 code/quadrilaterals.py
+    python3 code/quadrilaterals.py          # the bound with √k/4
+    python3 code/quadrilaterals_odd_33.py   # k² + k − 2 for odd k ≥ 33, prints PASS
 
 The rest of this section is about the small cases.
 
@@ -73,4 +77,4 @@ R(C₆, C₈, C₈) = 15, use `verify-6-8.sh` (about 3 core-hours; with the argu
 
 The last line should be ALL CHECKS PASSED.
 
-Not peer reviewed. Not formalised in Lean.
+Not peer reviewed; no human expert has read these proofs yet. Not formalised in Lean.
