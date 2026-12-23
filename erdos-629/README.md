@@ -49,6 +49,15 @@ of b up to 60 and for an infinite family of b.
 
 - [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
 
+## Upper bounds for larger k
+
+**n(8) ≤ 2176, n(11) ≤ 45562, n(12) ≤ 96040, n(13) ≤ 327146, n(14) ≤ 835942, n(16) ≤ 6400000 and n(17) ≤ 16446766.** Each comes from an explicit
+example, put together from small ones whose two sides have lists of different sizes. The bound for k = 8 follows from D. G. Zhu's 2023 paper and the 1996 paper of
+Hanson, MacGillivray and Toft. The bounds are not claimed to be best possible.
+
+- [upper-bounds/proof.md](upper-bounds/proof.md): the rules, their proofs and the seven examples. `python3 upper-bounds/check.py` builds every example in full
+  (seconds, Python 3.10 or later with numpy; last line: ALL CHECKS PASSED).
+
 ## Check it yourself
 
 For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):

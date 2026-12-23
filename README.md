@@ -17,7 +17,7 @@ Proofs, partial results and computed data on open problems of Paul Erdős. The p
 |---|---|---|
 | [336](erdos-336/) | If every large number is a sum of at most r numbers from a set, how many are needed when the count must be the same every time? | The exact answer for every r ≥ 2 |
 | [555](erdos-555/) | How many points force a one-colour loop of a given even length when all lines between them are coloured? | Upper bounds for loops of length 4; R₄(C₆) is 18 or 19; three exact mixed values |
-| [629](erdos-629/) | What is the smallest bipartite graph that cannot always be coloured from lists of 4 colours? | n(4) ≥ 33 (a later computer-assisted preprint by [A. Castro Puertas](https://hexagonmath.org/2612.06139v1), also not peer reviewed, claims n(4) = 40); n(3,4) = 25; the lists-of-2 theorem |
+| [629](erdos-629/) | What is the smallest bipartite graph that cannot always be coloured from lists of 4 colours? | n(4) ≥ 33 (a later computer-assisted preprint by [A. Castro Puertas](https://hexagonmath.org/2612.06139v1), also not peer reviewed, claims n(4) = 40); n(3,4) = 25; the lists-of-2 theorem; upper bounds for lists of 8 to 17 colours |
 | [677](erdos-677/) | Can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Independent proofs for lengths 3 and 4 ([first published by Danesh and Bianchetti](https://doi.org/10.14445/22315373/IJMTT-V72I9P101)), and bounds for every length |
 | [1088](erdos-1088/) | How many points of the plane force four whose six distances are all different? | 13 ≤ f₂(4) ≤ 30 |
 
