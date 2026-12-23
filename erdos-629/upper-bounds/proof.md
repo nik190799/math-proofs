@@ -30,6 +30,8 @@ Its type is $`(|A|,|B|)`$. Swapping the two families (and the words blue and red
 
 ## The rules
 
+Rules 1, 2 and 3 are not new. They are cases of the *full substitution* described on a page by Plasma AI [6], in which every colour of an outer pair is replaced by a whole pair and the list sizes add up. For Rule 2 the outer pair has three colours 0, 1, 2, with the sets {0,1}, {2} on one side and {0,2}, {1} on the other. Special cases are older, see [2] and [4]. What is added here is the choice of examples and the resulting numbers. Short proofs are given so that the page can be read on its own.
+
 In each rule the pairs that are combined live on disjoint sets of colours. For families $`F,G`$ write $`F\vee G=\{f\cup g: f\in F, g\in G\}`$.
 
 **Rule 1.** From an $`(a,b_1)`$-pair $`(A_1,B_1)`$ and an $`(a,b_2)`$-pair $`(A_2,B_2)`$, the families $`A_1\cup A_2`$ and $`B_1\vee B_2`$ form an $`(a,b_1+b_2)`$-pair of type $`(M_1+M_2,\ N_1N_2)`$.
@@ -98,3 +100,4 @@ The proofs and counts were also re-derived with separately written programs. No 
 3. H. L. Abbott and D. Hanson, *On a combinatorial problem of Erdős*, Canad. Math. Bull. 12 (1969), 823–829.
 4. H. L. Abbott and L. Moser, *On a combinatorial problem of Erdős and Hajnal*, Canad. Math. Bull. 7 (1964), 177–181. Rule 3 is the two-sided form of their product.
 5. Aglave, Amarnath, Shannigrahi and Singh, *Improved bounds for uniform hypergraphs without property B*, [arXiv:1602.00218](https://arxiv.org/abs/1602.00218).
+6. Plasma AI, [*Bad four-list assignments from order 26 to 40, and full substitution*](https://github.com/plasma-ai/erdos/blob/main/wiki/research/bipartite_four_list_search/_index.md), October to November 2026.

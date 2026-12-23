@@ -52,11 +52,20 @@ of b up to 60 and for an infinite family of b.
 ## Upper bounds for larger k
 
 **n(8) ≤ 2176, n(11) ≤ 45562, n(12) ≤ 96040, n(13) ≤ 327146, n(14) ≤ 835942, n(16) ≤ 6400000 and n(17) ≤ 16446766.** Each comes from an explicit
-example, put together from small ones whose two sides have lists of different sizes. The bound for k = 8 follows from D. G. Zhu's 2023 paper and the 1996 paper of
+example, put together from small ones whose two sides have lists of different sizes. The rules used are cases of the "full substitution" described by
+[Plasma AI](https://github.com/plasma-ai/erdos/blob/main/wiki/research/bipartite_four_list_search/_index.md) (2026). The bound for k = 8 follows from D. G. Zhu's 2023 paper and the 1996 paper of
 Hanson, MacGillivray and Toft. The bounds are not claimed to be best possible.
 
 - [upper-bounds/proof.md](upper-bounds/proof.md): the rules, their proofs and the seven examples. `python3 upper-bounds/check.py` builds every example in full
   (seconds, Python 3.10 or later with numpy; last line: ALL CHECKS PASSED).
+
+## Opposite lists without a common colour
+
+**A second question from the 1996 paper.** Hanson, MacGillivray and Toft asked whether, in a smallest example, every list on one side must share a colour with
+every list on the other side. The note gives a 40-vertex example with lists of 4 colours, from which no vertex can be removed, where 24 pairs of opposite lists have no
+common colour. So the answer is no if n(4) = 40, the value claimed in the preprint above.
+
+- [opposite-lists/note.md](opposite-lists/note.md), with `python3 opposite-lists/check.py` (seconds; last line: ALL CHECKS PASSED).
 
 ## Check it yourself
 
