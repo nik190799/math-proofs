@@ -36,6 +36,15 @@ preprint of A. Castro Puertas ([Hexagon 2612.06139v1](https://hexagonmath.org/26
 - [lists-3-4/proof.md](lists-3-4/proof.md) ([PDF](lists-3-4/proof.pdf)), with the programs in [lists-3-4/](lists-3-4/): `python3 verify.py` (Python 3 and g++ with OpenMP,
   about two hours on 4 cores; last line: ALL CHECKS PASSED).
 
+## Lists of 2 colours on one side, b on the other
+
+**M · log₂N ≥ b² for every b.** If M vertices with lists of 2 colours on one side and N vertices with lists of b colours on the other
+form a complete bipartite graph that cannot always be coloured, then M · log₂N ≥ b², and the constant is best possible. This proves Conjecture 4.12 of
+D. G. Zhu ([Annals of Combinatorics 27, 2023](https://doi.org/10.1007/s00026-022-00633-z)), where the bound is shown with about 0.79 b². It gives the least number of vertices exactly for 17 values
+of b up to 60 and for an infinite family of b.
+
+- [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
+
 ## Check it yourself
 
 For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):
