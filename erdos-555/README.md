@@ -14,13 +14,17 @@ quadrilaterals C₄ instead of hexagons. Both numbers are **18 or 19**; the publ
 **R(C₄, C₈, C₈) = 13.** With three colours, one avoiding C₄ and two avoiding C₈, the edges of K₁₂ can be coloured and those
 of K₁₃ cannot. We know of no published value for this number.
 
+**R(C₆, C₆, C₈) = 13 and R(C₆, C₈, C₈) = 15.** Two more exact values with three colours, again with no published value known
+to us.
+
 These are small cases, and all but the first are mixed relatives of the problem. They do not solve problem 555.
 
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
 - [proof-4-8-8.md](proof-4-8-8.md): the exact value R(C₄, C₈, C₈) = 13
+- [proof-6-8.md](proof-6-8.md): the exact values R(C₆, C₆, C₈) = 13 and R(C₆, C₈, C₈) = 15
 - [data/](data/): the dense graphs without a hexagon on 19 vertices, one graph per line as 19 neighbour bitmasks,
-  and the lists of pairs; for R(C₄, C₈, C₈), the colouring of K₁₂ and the 21 graphs used in the proof
+  and the lists of pairs; for the three-colour values, the colourings and the graphs used in the proofs
 - [code/](code/): the programs; [results/](results/): the counts for each pair
 
 ## Check it yourself
@@ -31,7 +35,8 @@ Needs [nauty](https://pallini.di.uniroma1.it/) 2.8, a C and a C++ compiler, and 
     NAUTY=/path/to/nauty JOBS=4 sh verify.sh         # everything: about 2.5 core-hours
 
 For the mixed cases, use `verify-mixed.sh` in the same way (full run: about 2.5 core-hours). For R(C₄, C₈, C₈) = 13, use
-`verify-4-8-8.sh` (about half a core-hour; also needs python-sat).
+`verify-4-8-8.sh` (about half a core-hour; also needs python-sat). For R(C₆, C₆, C₈) = 13 and
+R(C₆, C₈, C₈) = 15, use `verify-6-8.sh` (about 3 core-hours; with the argument `first`, only the first of the two).
 
 The last line should be ALL CHECKS PASSED.
 
