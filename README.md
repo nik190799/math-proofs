@@ -14,4 +14,7 @@ Each problem has its own folder with a README, the write-ups, `code/` and `figur
 
 Worked out with the help of an AI assistant. Not peer reviewed.
 
-Licensed under [CC BY 4.0](LICENSE).
+## Licence
+
+- **Code** is under the [MIT License](LICENSE): all programs, scripts and Lean files (`.py`, `.c`, `.cpp`, `.h`, `.hpp`, `.sh`, `.diff`, `.lean`), in every folder.
+- **Everything else** is under [CC BY 4.0](LICENSES/CC-BY-4.0.txt): the write-ups, PDFs, figures, data, certificates and program output.
