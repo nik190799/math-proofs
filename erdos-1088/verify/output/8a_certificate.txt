@@ -1,0 +1,122 @@
+# Recorded output of part 8long with the present programs (driver.py on all 85 charts), run as three calls, one core each, with CHARTS
+# split by chart number modulo 3, and merged in chart order; followed by the output of covering.py.
+orders done 643s, 651s, 611s (three calls)
+#    chart                                fam  te,sg          orders     certificate (K=10 sym, 8 in/out)
+0    middle                               0    0,1            ok         closed, bad boxes only in spot squares
+1    middle                               0    0,1            ok         bad 0
+2    rigid-strip                          0    1/3,1          ok         bad 0
+3    pi x=dU,d=T^2                        0    1/3,1          ok         bad 0
+4    pi x=+-U^2,d=U^2T                    0    1/3,1          ok         bad 0
+5    pi x=dU,d=T^2                        0    1/3,-1         ok         bad 0
+6    pi x=+-U^2,d=U^2T                    0    1/3,-1         ok         bad 0
+7    merge-edge                           0    0,1            ok         bad 0
+8    merge-edge                           0    0,1            ok         bad 0
+9    pi x=dU,d=T^2                        0    0,1            ok         bad 0
+10   pi x=+-U^2,d=U^2T                    0    0,1            ok         bad 0
+11   2pi/3 x=dU,d=T^2                     0    0,1            ok         bad 0
+12   2pi/3 x=+-U^2,d=U^2T                 0    0,1            ok         bad 0
+13   2pi/3 x=+-U^2,d=U^2T                 0    0,1            ok         bad 0
+14   merge-edge                           0    1,-1           ok         bad 0
+15   merge-edge                           0    1,-1           ok         bad 0
+16   pi x=dU,d=T^2                        0    1,-1           ok         bad 0
+17   pi x=+-U^2,d=U^2T                    0    1,-1           ok         bad 0
+18   2pi/3 x=dU,d=T^2                     0    1,-1           ok         bad 0
+19   2pi/3 x=dU,d=T^2                     0    1,-1           ok         bad 0
+20   2pi/3 x=dU,d=T^2 strip T>=.09        0    1,-1           ok         bad 0
+21   fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2  0    1,-1           ok         bad 0
+22   fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2  0    1,-1           ok         bad 0
+23   2pi/3 x=+-U^2,d=U^2T                 0    1,-1           ok         bad 0
+24   2pi/3 x=+-U^2,d=U^2T                 0    1,-1           ok         bad 0
+25   middle                               1    0,1            ok         bad 0
+26   middle                               1    0,1            ok         bad 0
+27   rigid-strip                          1    0.25,1         ok         bad 0
+28   pi x=dU,d=T^2                        1    0.25,1         ok         bad 0
+29   pi x=+-U^2,d=U^2T                    1    0.25,1         ok         bad 0
+30   pi x=dU,d=T^2                        1    0.25,-1        ok         bad 0
+31   pi x=+-U^2,d=U^2T                    1    0.25,-1        ok         bad 0
+32   merge-edge                           1    0,1            ok         bad 0
+33   merge-edge                           1    0,1            ok         bad 0
+34   pi x=dU,d=T^2                        1    0,1            ok         bad 0
+35   pi x=+-U^2,d=U^2T                    1    0,1            ok         bad 0
+36   2pi/3 x=dU,d=T^2                     1    0,1            ok         bad 0
+37   2pi/3 x=+-U^2,d=U^2T                 1    0,1            ok         bad 0
+38   2pi/3 x=+-U^2,d=U^2T                 1    0,1            ok         bad 0
+39   merge-edge                           1    0.5,-1         ok         bad 0
+40   merge-edge                           1    0.5,-1         ok         bad 0
+41   pi x=dU,d=T^2                        1    0.5,-1         ok         bad 0
+42   pi x=+-U^2,d=U^2T                    1    0.5,-1         ok         bad 0
+43   2pi/3 x=dU,d=T^2                     1    0.5,-1         ok         bad 0
+44   2pi/3 x=+-U^2,d=U^2T                 1    0.5,-1         ok         bad 0
+45   2pi/3 x=+-U^2,d=U^2T                 1    0.5,-1         ok         bad 0
+46   middle                               2    0,1            ok         bad 0
+47   middle                               2    0,1            ok         bad 0
+48   middle                               2    0,1            ok         bad 0
+49   rigid-strip                          2    0.25,1         ok         bad 0
+50   pi x=dU,d=T^2                        2    0.25,1         ok         bad 0
+51   pi x=+-U^2,d=U^2T                    2    0.25,1         ok         bad 0
+52   pi x=dU,d=T^2                        2    0.25,-1        ok         bad 0
+53   pi x=+-U^2,d=U^2T                    2    0.25,-1        ok         bad 0
+54   rigid-strip                          2    1/3,1          ok         closed, bad boxes only in spot squares
+55   pi x=dU,d=T^2                        2    1/3,1          ok         bad 0
+56   pi x=+-U^2,d=U^2T                    2    1/3,1          ok         bad 0
+57   pi x=dU,d=T^2                        2    1/3,-1         ok         bad 0
+58   pi x=+-U^2,d=U^2T                    2    1/3,-1         ok         bad 0
+59   merge-edge                           2    0,1            ok         bad 0
+60   merge-edge                           2    0,1            ok         bad 0
+61   pi x=dU,d=T^2                        2    0,1            ok         bad 0
+62   pi x=+-U^2,d=U^2T                    2    0,1            ok         bad 0
+63   2pi/3 x=dU,d=T^2                     2    0,1            ok         bad 0
+64   2pi/3 x=dU,d=T^2                     2    0,1            ok         bad 0
+65   2pi/3 x=+-U^2,d=U^2T                 2    0,1            ok         bad 0
+66   2pi/3 x=+-U^2,d=U^2T                 2    0,1            ok         bad 0
+67   2pi/3 x=dU,d=T^2 (strip, T>=.09)     2    0,1            ok         bad 0
+68   fold L=(2pi/3)/(1-d)+-d U^2,d=T^2    2    0,1            ok         bad 0
+69   fold L=(2pi/3)/(1-d)+-d U^2,d=T^2    2    0,1            ok         bad 0
+70   merge-edge                           2    0.5,-1         ok         bad 0
+71   merge-edge                           2    0.5,-1         ok         bad 0
+72   pi x=dU,d=T^2                        2    0.5,-1         ok         bad 0
+73   pi x=+-U^2,d=U^2T                    2    0.5,-1         ok         bad 0
+74   2pi/3 x=dU,d=T^2                     2    0.5,-1         ok         bad 0
+75   2pi/3 x=+-U^2,d=U^2T                 2    0.5,-1         ok         bad 0
+76   2pi/3 x=+-U^2,d=U^2T                 2    0.5,-1         ok         bad 0
+77   spot x=+-U,d=UT                      0    1/5,1          ok         bad 0
+78   spot x=UT,d=+-U                      0    1/5,1          ok         bad 0
+79   spot x=+-U,d=UT                      0    1/5,1          ok         bad 0
+80   spot x=UT,d=+-U                      0    1/5,-1         ok         bad 0
+81   spot x=+-U,d=UT                      2    1/3,1          ok         bad 0
+82   spot x=UT,d=+-U                      2    1/3,1          ok         bad 0
+83   spot x=+-U,d=UT                      2    1/3,1          ok         bad 0
+84   spot x=UT,d=+-U                      2    1/3,-1         ok         bad 0
+TOTAL 85 charts, NOT CLOSED 0, time 1015s + 844s + 740s (three calls)
+charts 85
+family 0 rectangles 15 uncovered cells 0 []
+family 1 rectangles 15 uncovered cells 0 []
+family 2 rectangles 19 uncovered cells 0 []
+   f0 t0=0 sg=1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f0 t0=0 sg=1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f0 t0=0 sg=1 pi side -1: corner |x|<=1/16, d<=64/625
+   f0 t0=1 sg=-1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f0 t0=1 sg=-1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f0 t0=1 sg=-1 pi side -1: corner |x|<=1/16, d<=64/625
+   f0 t0=1/3 sg=1 pi side -1: corner |x|<=1/16, d<=9/400
+   f0 t0=1/3 sg=-1 pi side -1: corner |x|<=1/16, d<=9/400
+   f1 t0=0 sg=1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f1 t0=0 sg=1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f1 t0=0 sg=1 pi side -1: corner |x|<=1/16, d<=64/625
+   f1 t0=1/2 sg=-1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f1 t0=1/2 sg=-1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f1 t0=1/2 sg=-1 pi side -1: corner |x|<=1/16, d<=64/625
+   f1 t0=1/4 sg=1 pi side -1: corner |x|<=1/16, d<=9/400
+   f1 t0=1/4 sg=-1 pi side -1: corner |x|<=1/16, d<=9/400
+   f2 t0=0 sg=1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f2 t0=0 sg=1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f2 t0=0 sg=1 pi side -1: corner |x|<=1/16, d<=64/625
+   f2 t0=1/2 sg=-1 2pi/3 side 1: corner |x|<=1/16, d<=64/625
+   f2 t0=1/2 sg=-1 2pi/3 side -1: corner |x|<=1/16, d<=64/625
+   f2 t0=1/2 sg=-1 pi side -1: corner |x|<=1/16, d<=64/625
+   f2 t0=1/4 sg=1 pi side -1: corner |x|<=1/16, d<=9/400
+   f2 t0=1/4 sg=-1 pi side -1: corner |x|<=1/16, d<=9/400
+   f2 t0=1/3 sg=1 pi side -1: corner |x|<=1/16, d<=9/400
+   f2 t0=1/3 sg=-1 pi side -1: corner |x|<=1/16, d<=9/400
+omitting one chart -> gap found for 77 of 77 (spot charts excluded); not needed: []
+COVERED

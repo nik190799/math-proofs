@@ -1,0 +1,4 @@
+NO RUNS / TOO FEW RUNS: 0 given, 1 needed - nothing is checked, FAIL
+exit 2
+NO RUNS / TOO FEW RUNS: 2 given, 4 needed - nothing is checked, FAIL
+exit 2 (2 runs given, MINRUNS=4)

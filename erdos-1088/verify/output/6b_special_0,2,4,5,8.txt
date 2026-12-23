@@ -1,0 +1,2 @@
+0,2,4,5,8 special angles 687 histogram of point counts {0: 640, 1: 46, 2: 1} smallest rejected residual 1.0e+00
+  MAX (2, 'deg12', 14.3736) 21s

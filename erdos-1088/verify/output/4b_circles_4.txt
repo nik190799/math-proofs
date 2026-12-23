@@ -1,0 +1,18 @@
+finite (u,s): 22
+L=4 N=240 nodes 1964
+  cell may hold 2 points: circle(4,3) angle 3.1154-3.1285
+  cell may hold 2 points: circle(4,3) angle 3.1285-3.1416
+edges 12250
+MAX CLIQUE 12 (calls 12)
+   (1.5,0) sg1 angle 0.0000 u 1.5000 h 3.1225
+   (1.5,0) sg-1 angle 0.0000 u 1.5000 h -3.1225
+   (4,3) sg1 angle 3.1350 u 1.0001 h 0.0196
+   (4,3) sg-1 angle 3.1350 u 1.0001 h -0.0196
+   (1,1) sg1 angle 0.0065 u 2.0000 h 0.0065
+   (1,1) sg1 angle 1.5643 u 1.0065 h 1.0000
+   (1,1) sg1 angle 3.1350 u 0.0000 h 0.0065
+   (1,1) sg-1 angle 0.0065 u 2.0000 h -0.0065
+   (1,1) sg-1 angle 1.5643 u 1.0065 h -1.0000
+   (1,1) sg-1 angle 3.1350 u 0.0000 h -0.0065
+   (1,3) sg1 angle 1.5643 u 1.0196 h 2.9999
+   (1,3) sg-1 angle 1.5643 u 1.0196 h -2.9999

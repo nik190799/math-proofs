@@ -1,0 +1,5 @@
+[    0] shape (0, 1, 2, 3, 5) atoms 32 triples 4960 identities 210 distinct Q 3032 factors 387
+[    0] generic t: at most 19 points
+[    8] special t: 154 angles; largest counts (points, degrees): [(27, [30.0]), (24, [25.7143]), (24, [12.0]), (23, [33.6035])]
+REAL points at special t: largest counts (points, degrees): [(19, 30.0), (17, 33.6035), (17, 32.7273), (16, 32.8996)]
+RESULT (0, 1, 2, 3, 5) at most 19 further points for every t ( 27 without the reality test ), so |S| <= 25

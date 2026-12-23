@@ -1,0 +1,2 @@
+[0, 2, 4, 5, 8] atoms 43 unequal triples 7 Q!=0: 11920 Q==0: 421 factors 2049 1s
+special t: 687 cyclotomic 15

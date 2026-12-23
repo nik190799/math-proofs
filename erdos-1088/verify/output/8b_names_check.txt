@@ -1,0 +1,3 @@
+fam 0 scalene triples 4 circles 16 pairs own 72 file 72 IDENTICAL two-cover 40 rational 20 comps with own gap (vacuous, harmless) 32
+fam 1 scalene triples 3 circles 19 pairs own 108 file 108 IDENTICAL two-cover 45 rational 24 comps with own gap (vacuous, harmless) 37
+fam 2 scalene triples 3 circles 19 pairs own 108 file 108 IDENTICAL two-cover 45 rational 24 comps with own gap (vacuous, harmless) 37

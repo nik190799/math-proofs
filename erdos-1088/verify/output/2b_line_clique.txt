@@ -1,0 +1,9 @@
+(0, 1, 2, 3, 4) pairs h^2>0: 22 points 44 max clique 6 => |S|<= 11
+(0, 2, 3, 4, 6) pairs h^2>0: 7 points 14 max clique 4 => |S|<= 9
+(0, 1, 2, 3, 5) pairs h^2>0: 6 points 12 max clique 2 => |S|<= 7
+(0, 1, 2, 3, 6) pairs h^2>0: 0 points 0 max clique 0 => |S|<= 5
+(0, 1, 2, 4, 5) pairs h^2>0: 5 points 10 max clique 2 => |S|<= 7
+(0, 1, 2, 4, 7) pairs h^2>0: 1 points 2 max clique 2 => |S|<= 7
+(0, 2, 4, 5, 8) pairs h^2>0: 0 points 0 max clique 0 => |S|<= 5
+(0, 1, 2, 3, 4, 5) pairs h^2>0: 4 points 8 max clique 2 => |S|<= 8
+generic all/offline: (9, 4, None)

@@ -1,0 +1,5 @@
+A crossing names 120
+generic names 38 special f from names 13 roots 13
+generic edges(sign-blind) 39 all special f 298 roots in (0,1) 321 time 0
+GENERIC t: max clique, sign-blind and reality-blind bound: 8
+special roots 321 max clique (8, '2*x + (-1)', 0.5, 28) histogram {8: 321}

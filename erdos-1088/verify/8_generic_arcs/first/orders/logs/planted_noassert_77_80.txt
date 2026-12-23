@@ -1,0 +1,42 @@
+# The disc, num and D4 plants of the charts 77 and 80, checked against the four runs alone (NOASSERT=1, the
+# equality of the stored orders with the interval orders A_k not asserted). All 12 are rejected; the unmodified tables are accepted.
+edge L kind d flat index 54 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 77 planted d seed 1, assertion off, exit 1
+edge L kind d flat index 102 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 77 planted d seed 2, assertion off, exit 1
+edge L kind num flat index 30 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 77 planted num seed 1, assertion off, exit 1
+edge L kind num flat index 74 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 77 planted num seed 2, assertion off, exit 1
+edge L kind D flat index 14 old 0 new 1
+positive 26519 rejected 4 | U: positive 26519 rejected 4
+chart 77 planted D seed 1, assertion off, exit 1
+edge L kind D flat index 26 old 0 new 1
+positive 26519 rejected 4 | U: positive 26519 rejected 4
+chart 77 planted D seed 2, assertion off, exit 1
+positive 26518 rejected 0 | U: positive 26518 rejected 0
+chart 77 unmodified, assertion off, exit 0
+edge L kind d flat index 54 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 80 planted d seed 1, assertion off, exit 1
+edge L kind d flat index 102 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 80 planted d seed 2, assertion off, exit 1
+edge L kind num flat index 30 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 80 planted num seed 1, assertion off, exit 1
+edge L kind num flat index 74 old 1 new 2
+positive 26518 rejected 4 | U: positive 26518 rejected 4
+chart 80 planted num seed 2, assertion off, exit 1
+edge L kind D flat index 14 old 0 new 1
+positive 26519 rejected 4 | U: positive 26519 rejected 4
+chart 80 planted D seed 1, assertion off, exit 1
+edge L kind D flat index 26 old 0 new 1
+positive 26519 rejected 4 | U: positive 26519 rejected 4
+chart 80 planted D seed 2, assertion off, exit 1
+positive 26518 rejected 0 | U: positive 26518 rejected 0
+chart 80 unmodified, assertion off, exit 0

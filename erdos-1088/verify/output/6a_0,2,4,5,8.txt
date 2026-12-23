@@ -1,0 +1,5 @@
+[    2] shape (0, 2, 4, 5, 8) atoms 43 triples 12341 identities 421 distinct Q 8023 factors 2050
+[    2] generic t: at most 0 points
+[   81] special t: 687 angles; largest counts (points, degrees): [(2, [14.3736]), (1, [22.1024]), (1, [21.9281]), (1, [21.5023])]
+REAL points at special t: largest counts (points, degrees): [(2, 14.3736), (1, 22.1024), (1, 21.9281), (1, 21.5023)]
+RESULT (0, 2, 4, 5, 8) at most 2 further points for every t ( 2 without the reality test ), so |S| <= 8

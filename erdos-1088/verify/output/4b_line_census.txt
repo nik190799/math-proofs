@@ -1,0 +1,1 @@
+census: 4-sets 4060 tame 806 mismatch A|B 0 | false version A only: 596 | false version, 4th point outside only: 196

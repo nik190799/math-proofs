@@ -1,0 +1,2 @@
+77 OK spot x=+-U,d=UT tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+80 OK spot x=UT,d=+-U tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0

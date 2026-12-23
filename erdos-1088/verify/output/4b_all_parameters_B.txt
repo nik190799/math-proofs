@@ -1,0 +1,5 @@
+B crossing names 170
+generic names 72 special f from names 102 roots 114
+generic edges(sign-blind) 12 all special f 2735 roots in (0,1) 4100 time 1
+GENERIC t: max clique, sign-blind and reality-blind bound: 4
+special roots 4100 max clique (6, 'x^2 + 2*x + (-1)', 0.41421356237309503, 35) histogram {4: 4075, 6: 25}

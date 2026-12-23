@@ -1,0 +1,8 @@
+earlier dumps, chart 81: positive 274506 rejected 0 | U: positive 274506 rejected 0
+exit 0
+earlier dumps, chart 82: positive 274506 rejected 0 | U: positive 274506 rejected 0
+exit 0
+earlier dumps, chart 83: positive 274506 rejected 0 | U: positive 274506 rejected 0
+exit 0
+earlier dumps, chart 84: positive 274506 rejected 0 | U: positive 274506 rejected 0
+exit 0

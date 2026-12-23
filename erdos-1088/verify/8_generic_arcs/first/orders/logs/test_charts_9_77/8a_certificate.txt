@@ -1,0 +1,5 @@
+orders done 26s
+#    chart                                fam  te,sg          orders     certificate (K=10 sym, 8 in/out)
+9    pi x=dU,d=T^2                        0    0,1            ok         bad 0
+77   spot x=+-U,d=UT                      0    1/5,1          ok         bad 0
+TOTAL 2 charts, NOT CLOSED 0, time 27s
