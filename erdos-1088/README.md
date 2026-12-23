@@ -9,7 +9,7 @@ different. This is the case of four points in dimension 2 of
 **Any 30 points of the plane contain four whose six pairwise distances are all different.** So 13 ≤ f₂(4) ≤ 30. The lower bound
 comes from the regular 11-gon together with its centre: 12 points, among which any four repeat a distance.
 
-- [proof-30.md](proof-30.md): the proof. Arguments by hand reduce the statement to finitely many claims, which programs check.
+- [proof-30.md](proof-30.md) ([PDF](proof-30.pdf)): the proof. Arguments by hand reduce the statement to finitely many claims, which programs check.
 - [verify/](verify/): all programs, their recorded output and a [guide](verify/README.md).
 
 The best earlier bound I know of is f₂(4) ≤ 280, by Yitzchak Shmalo
