@@ -33,7 +33,7 @@ palette by palette: at most 11 colours, or exactly 22, need total 40; 12 colours
 of 3 colours and those on the other side lists of 4 colours, and for 25 vertices this is false. The lower bound is also implicit in a
 preprint of A. Castro Puertas ([Hexagon 2612.06139v1](https://hexagonmath.org/2612.06139v1), December 2026); the proof here is separate.
 
-- [lists-3-4/proof.md](lists-3-4/proof.md), with the programs in [lists-3-4/](lists-3-4/): `python3 verify.py` (Python 3 and g++ with OpenMP,
+- [lists-3-4/proof.md](lists-3-4/proof.md) ([PDF](lists-3-4/proof.pdf)), with the programs in [lists-3-4/](lists-3-4/): `python3 verify.py` (Python 3 and g++ with OpenMP,
   about two hours on 4 cores; last line: ALL CHECKS PASSED).
 
 ## Check it yourself
