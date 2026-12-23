@@ -98,7 +98,7 @@ From now on fix a normalised jam. For a colour $`v`$ let $`D_v`$ be its degree a
 **Lemma 2.** Let $`C=\{v_1,\dots,v_q\}`$ be a clique, $`a\ge0`$, $`z_i\ge-a`$, and let $`n_P`$ be the number of members $`S`$ with $`S\cap C=P`$. Then
 
 ```math
-\sum_{P\subseteq C}n_P\,2^{E_P}\ge1,\qquad E_P=a^2M-2ab+a\sum_iD_{v_i}z_i+\sum_{i<j}z_iz_j-2\sum_{v_i\in P}z_i .
+\sum_{P\subseteq C}n_P\,2^{E_P}\ge1,\qquad E_P=a^2M-2ab+a\sum_iD_{v_i}z_i+\sum_{i\lt j}z_iz_j-2\sum_{v_i\in P}z_i .
 ```
 
 *Proof.* Theorem 4 with weight $`a+z_i`$ at $`v_i`$ and $`a`$ elsewhere. ∎
