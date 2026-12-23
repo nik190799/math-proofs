@@ -6,9 +6,13 @@ Let n(k) be the least number of vertices of a bipartite graph that is not k-choo
 1980, with m(4) = 23 by Östergård, 2014); an unreviewed computer-assisted claim online gives n(4) ≥ 31.
 The proofs here do not use it.
 
+**Later claim of the exact value.** On 22 December 2026 A. Castro Puertas posted a computer-assisted preprint claiming
+**n(4) = 40** ([Hexagon 2612.06139v1](https://hexagonmath.org/2612.06139v1)), which would settle this case and is stronger than the
+bound below. It is not peer reviewed. Its published check was rerun here and passes; no separate second program has been written.
+
 ## Result
 
-**n(4) ≥ 33.** Every bipartite graph with at most 32 vertices is 4-choosable. So 33 ≤ n(4) ≤ 40.
+**n(4) ≥ 33.** Every bipartite graph with at most 32 vertices is 4-choosable. With the known upper bound, 33 ≤ n(4) ≤ 40.
 
 - [proof-n4-33.md](proof-n4-33.md) with [certificates-n4-33/](certificates-n4-33/): the proof of n(4) ≥ 33. It uses
   n(4) ≥ 32 once.
@@ -71,6 +75,7 @@ For n(4) ≥ 32:
 
 Archived on Zenodo: [doi:10.5281/zenodo.25167012](https://doi.org/10.5281/zenodo.25167012) (all versions; version 2 = n(4) ≥ 33 is [doi:10.5281/zenodo.25176576](https://doi.org/10.5281/zenodo.25176576), version 1 = n(4) ≥ 32 is [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013)).
 The palette note is archived separately: [doi:10.5281/zenodo.25210874](https://doi.org/10.5281/zenodo.25210874).
+The proof of n(3,4) = 25 is archived separately: [doi:10.5281/zenodo.25572980](https://doi.org/10.5281/zenodo.25572980).
 The lists-of-2 inequality is archived separately: [doi:10.5281/zenodo.25574161](https://doi.org/10.5281/zenodo.25574161).
 
 Not peer reviewed. Not formalised in Lean.

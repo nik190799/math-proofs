@@ -1,18 +1,29 @@
 # Math proofs
 
-Work on hard open problems in mathematics: proofs, partial results and computed data, each with code that reproduces every computation.
+Proofs, partial results and computed data on open problems of Paul Erdős. The programs, data and certificates behind the computer-assisted proofs are here, so that anyone can re-run the checks.
 
-| Problem | What is here |
-|---|---|
-| [Erdős 336](erdos-336/): if every large number is a sum of at most r numbers from a set, how many are needed when the count must be exactly the same every time? | h(r) = ⌊r(r+4)/3⌋ for every r ≥ 2, by a computer-assisted proof with all programs and certificates; the values for r = 4, …, 11 (10, 15, 20, 25, 32, 39, 46, 55) also have proofs checked in Lean 4 |
-| [Erdős 555](erdos-555/): how many points force a one-colour loop of a given even length when all lines between them are coloured? | R₄(C₆), R(C₆, C₆, C₆, C₄) and R(C₆, C₆, C₄, C₄) are each 18 or 19 (in print: 18 to 20), and R(C₄, C₈, C₈) = 13, R(C₆, C₆, C₈) = 13, R(C₆, C₈, C₈) = 15, by a computer-assisted proof with all programs and data. For loops of length 4 and k colours: at most k² + k + 1 − ⌊√k/4⌋ points for every k ≥ 25, at most k² + k − 1 for odd k ≥ 7, and at most k² + k + 1 − ⌊√(k/6)⌋ for even k ≥ 54 |
-| [Erdős 629](erdos-629/): what is the smallest bipartite graph that cannot always be coloured from lists of 4 colours? | n(4) ≥ 33 (in print: 25 ≤ n(4) ≤ 40; an unreviewed online claim gives 31), by a computer-assisted proof with exact certificates and a verifier; also: any example with fewer than 40 vertices would need 12 to 21 colours; with lists of 3 colours on one side and 4 on the other, the smallest has exactly 25 vertices; with M lists of 2 colours on one side and N lists of b on the other, M · log₂N ≥ b² for every b, with the best possible constant (a 2023 conjecture of D. G. Zhu), proved by hand |
-| [Erdős 677](erdos-677/): can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Proofs for small block lengths, bounds for every block length, and the arithmetic of the curves behind the problem |
-| [Erdős 1088](erdos-1088/): how many points of the plane force four whose six distances are all different? | 13 ≤ f₂(4) ≤ 30 (best earlier upper bound I know of: 280), by a computer-assisted proof with all programs; one step is a randomised check with error probability at most 2⁻⁸⁰ |
+**None of this is peer reviewed, and no human expert has read the proofs yet.** Corrections are welcome: please [open an issue](https://github.com/nik190799/math-proofs/issues).
 
-Each problem has its own folder with a README, the write-ups, `code/` and `figures/`. Every step in a write-up is marked as checked or assumed.
+## Main results
 
-Worked out with the help of an AI assistant. Not peer reviewed.
+- **Erdős 336, the exact value for every r:** h(r) = ⌊r(r+4)/3⌋. Computer-assisted; the cases r = 4 to 11 are also checked in Lean 4. [Folder](erdos-336/all-r/) · [Paper](erdos-336/all-r/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25250460)
+- **Erdős 629, lists of 2 colours against lists of b:** M · log₂N ≥ b² for every b, with the best possible constant. This proves a 2023 conjecture of D. G. Zhu, by hand. [Folder](erdos-629/lists-2-b/) · [Paper](erdos-629/lists-2-b/proof.pdf) · [DOI](https://doi.org/10.5281/zenodo.25574161)
+- **Erdős 1088, four points in the plane:** any 30 points contain four whose six distances are all different, so 13 ≤ f₂(4) ≤ 30. The best earlier bound I know of is 280. Computer-assisted, with one randomised step. [Folder](erdos-1088/) · [Paper](erdos-1088/proof-30.pdf) · [DOI](https://doi.org/10.5281/zenodo.25573765)
+- **Erdős 555, loops of length 4 in k colours:** R_k(C₄) ≤ k² + k + 1 − ⌊√k/4⌋ for every k ≥ 25, by hand. [Folder](erdos-555/) · [Proof](erdos-555/proof-quadrilaterals-all-k.md)
+
+## All problems
+
+| Problem | Question | What is here |
+|---|---|---|
+| [336](erdos-336/) | If every large number is a sum of at most r numbers from a set, how many are needed when the count must be the same every time? | The exact answer for every r ≥ 2 |
+| [555](erdos-555/) | How many points force a one-colour loop of a given even length when all lines between them are coloured? | Upper bounds for loops of length 4; R₄(C₆) is 18 or 19; three exact mixed values |
+| [629](erdos-629/) | What is the smallest bipartite graph that cannot always be coloured from lists of 4 colours? | n(4) ≥ 33 (a later computer-assisted preprint by [A. Castro Puertas](https://hexagonmath.org/2612.06139v1), also not peer reviewed, claims n(4) = 40); n(3,4) = 25; the lists-of-2 theorem |
+| [677](erdos-677/) | Can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Independent proofs for lengths 3 and 4 ([first published by Danesh and Bianchetti](https://doi.org/10.14445/22315373/IJMTT-V72I9P101)), and bounds for every length |
+| [1088](erdos-1088/) | How many points of the plane force four whose six distances are all different? | 13 ≤ f₂(4) ≤ 30 |
+
+Each folder has a README with the exact statements, what has been checked and what has not, related work by others, and how to re-run the checks.
+
+Worked out with the help of an AI assistant.
 
 ## Licence
 
