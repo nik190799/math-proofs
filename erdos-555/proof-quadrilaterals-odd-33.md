@@ -46,7 +46,7 @@ By (T1) and $`\sum_VS=\sum_Vd\,\delta`$, $`\sum_Vm=(2k+1)(P-Q)-\sum_V\delta^2-3n
 Inserting $`l=P-E`$, $`X=P+2E+Y`$ and $`P=3k+3-b+Q`$ gives
 
 ```math
-5E+B+S_{LL}+Y+\sum_Hjf=9k+15-(k+3)b+3Q,\qquad\text{so}\qquad 5E\le 9k+15-(k+3)b+3Q. \tag{E}
+5E+B+S_{LL}+Y+\sum_Hjf=9k+15-(k+3)b+3Q,\qquad\text{so}\qquad 5E\le 9k+15-(k+3)b+3Q. \qquad\qquad \text{(E)}
 ```
 
 **(X)** $`X\le 9k+15-(k+3)b+3Q=3P+6-kb\le 7k+9+3Q`$.
@@ -104,7 +104,7 @@ If $`Q=1`$ this is $`(k-5)^2+1\le7k-2`$, false for $`k\ge33`$. If $`2\le Q\le18`
 **From now on $`H=\emptyset`$, $`Q=0`$, $`P=3k+3-b`$.** By (T1), $`S(v)=3+m(v)`$ for $`v\in F`$, and $`S(v)=3`$ for $`v\in V_0`$. For $`v\in V_0`$ and $`u\ne v`$, (T2) gives
 
 ```math
-|N(v)\cap M(u)|=\begin{cases}\delta(u)&u,v\text{ not adjacent},\\0&u,v\text{ adjacent.}\end{cases}\tag{2}
+|N(v)\cap M(u)|=\begin{cases}\delta(u)&u,v\text{ not adjacent},\\0&u,v\text{ adjacent.}\end{cases} \qquad\qquad \text{(2)}
 ```
 
 ## 3. Two budgets and nine cases
@@ -112,13 +112,13 @@ If $`Q=1`$ this is $`(k-5)^2+1\le7k-2`$, false for $`k\ge33`$. If $`2\le Q\le18`
 Put $`s=E+b`$, so $`l=3k+3-s`$, and $`t(v)=T(v)-3`$ for $`v\in F`$. Note $`\sigma=\sum_L(S-T)`$. With $`Q=0`$, (MH) reads
 
 ```math
-\sum_F(t^2+t)+\sum_L(T-1)(T-2)+(B-B'')+2\sigma+Y=R:=s^2-(2k+5)s-2b+12k+6. \tag{M}
+\sum_F(t^2+t)+\sum_L(T-1)(T-2)+(B-B'')+2\sigma+Y=R:=s^2-(2k+5)s-2b+12k+6. \qquad\qquad \text{(M)}
 ```
 
 Moreover
 
 ```math
-2B+\sum_F(t^2-t)+\sum_L(T-1)(T-2)+(B-B'')+4\sigma+3Y=C_1:=12k+6+s^2-7E-(2k+7)b. \tag{C}
+2B+\sum_F(t^2-t)+\sum_L(T-1)(T-2)+(B-B'')+4\sigma+3Y=C_1:=12k+6+s^2-7E-(2k+7)b. \qquad\qquad \text{(C)}
 ```
 
 *Proof of (C).* On $`F`$, $`t=m-(S-T)`$, and
@@ -134,17 +134,17 @@ since $`\sum_{u\in L}(\delta(u)-1)T(u)=\sum_L(S-T)=\sigma`$. So $`2\sum_Ft=2B-2(
 All of $`t^2\pm t`$, $`(T-1)(T-2)`$, $`S-T`$ (on $`L`$), $`B-B''`$, $`Y`$ are non-negative integers, so
 
 ```math
-2B+\sum_L[(T-1)(T-2)+4(S-T)]\le C_1, \tag{C'}
+2B+\sum_L[(T-1)(T-2)+4(S-T)]\le C_1, \qquad\qquad \text{(C′)}
 ```
 
 ```math
-\sum_F(t^2+t)+\sum_L[(T-1)(T-2)+2(S-T)]\le R. \tag{M'}
+\sum_F(t^2+t)+\sum_L[(T-1)(T-2)+2(S-T)]\le R. \qquad\qquad \text{(M′)}
 ```
 
 A vertex outside $`V_0`$ is low, or full with $`m\ge1`$; so $`|V\setminus V_0|\le l+B`$, and
 
 ```math
-|V_0|\ge n-l-\tfrac12C_1+\tfrac12\sum_L[(T-1)(T-2)+4(S-T)],\qquad |V_0|\ge W:=k^2-2k-5+s-\lfloor C_1/2\rfloor. \tag{3}
+|V_0|\ge n-l-\tfrac12C_1+\tfrac12\sum_L[(T-1)(T-2)+4(S-T)],\qquad |V_0|\ge W:=k^2-2k-5+s-\lfloor C_1/2\rfloor. \qquad\qquad \text{(3)}
 ```
 
 $`C_1`$ equals $`8k-4+E^2-3E`$, $`4k-6+E^2+E`$, $`0`$ for $`b=2,4,6`$. So in all cases $`C_1\le8k`$, $`n-l-\frac12C_1\ge k^2-6k-1`$, and $`W\ge k^2-6k-1`$. At most $`E\le4`$ vertices have $`\delta\ge2`$, and $`0\le S(v)-T(v)\le E`$ for all $`v`$.
@@ -197,14 +197,14 @@ For sets of low vertices both bounds improve.
 **Corollary 3.** *$`|Z(\theta)|\le z`$ holds if*
 
 ```math
-J_1(z+1,\theta)>C_1,\quad\text{or}\quad z\ge E\ \text{and}\ J_2(z-E+1,\theta)>R. \tag{J}
+J_1(z+1,\theta)>C_1,\quad\text{or}\quad z\ge E\ \text{and}\ J_2(z-E+1,\theta)>R. \qquad\qquad \text{(J)}
 ```
 
 (Otherwise take $`z+1`$ vertices of $`Z(\theta)`$, respectively $`z-E+1`$ vertices of $`Z(\theta)`$ with $`\delta\le1`$.)
 In the same way, $`|Z(\theta)\cap L|\le z`$ holds if
 
 ```math
-J_1^L(z+1,\theta)>C_1,\quad\text{or}\quad z\ge E\ \text{and}\ J_2^L(z-E+1,\theta)>R. \tag{JL}
+J_1^L(z+1,\theta)>C_1,\quad\text{or}\quad z\ge E\ \text{and}\ J_2^L(z-E+1,\theta)>R. \qquad\qquad \text{(JL)}
 ```
 
 **Parameters.** For the given $`k`$ and the case $`(b,E)`$ of $`G`$ fix integers $`z_0,\theta,\kappa,z_1,\theta_2`$ as follows. For $`k\ge43`$, in all nine cases,
@@ -238,15 +238,15 @@ $`K=\min_{0\le i\le E}\big[(\kappa-i-1)(\kappa-i-2)+4i\big]`$ and $`K'=\min_{0\l
 * **(e)** Let $`q,g,a_1,a_2,a_3,r`$ be integers with $`-2\le q\le\kappa-3`$, $`0\le g\le\theta`$, $`a_1\ge a_2\ge a_3\ge0`$, $`a_1+a_2+a_3+g=k+q`$, $`r\le k-a_1`$, $`r\ge-2`$, $`q+r\ge0`$. If
 
 ```math
-W\le(k-1)\min(g,E)+a_1(k+2-a_2)+(a_2+a_3)(k+2-a_1),\tag{7}
+W\le(k-1)\min(g,E)+a_1(k+2-a_2)+(a_2+a_3)(k+2-a_1), \qquad\qquad \text{(7)}
 ```
 
 ```math
-W\le k(k-r)+(q+r)(2+r),\tag{8}
+W\le k(k-r)+(q+r)(2+r), \qquad\qquad \text{(8)}
 ```
 
 ```math
-J_1^L(q+r,\,r+2)\le C_1,\qquad\text{and}\quad J_2^L(q+r-E,\,r+2)\le R\ \text{ if }q+r>E,\tag{8'}
+J_1^L(q+r,\,r+2)\le C_1,\qquad\text{and}\quad J_2^L(q+r-E,\,r+2)\le R\ \text{ if }q+r>E, \qquad\qquad \text{(8′)}
 ```
 
 then $`\min(r+2,\,q+r)\le\theta_2`$.
