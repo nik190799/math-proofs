@@ -11,7 +11,7 @@ For C8 the proof uses the numbers with the reality test (19, 4, 18, 4, 2); the f
 Requirements: Python 3 with python-flint (0.9.0 was used), sympy, numpy, scipy, networkx, mpmath; g++ with C++17.
 
     sh run_all.sh                          # everything, about 4 hours 15 minutes on one core
-    sh run_all.sh 1 2 3 4 5 6 8 9 10       # everything without the long certificate and its test, about 15 minutes
+    sh run_all.sh 1 2 3 4 5 6 8 9 10       # everything without 8long, 8edges, 8orders and 8test (the main part of Claim C9), about 15 minutes
     sh run_all.sh 8long                    # the long certificate, about 75 minutes on one core, 40 on two (NP=2)
     sh run_all.sh 8long 8orders            # the certificate and the randomised check of its orders (Appendix A), about 2.5 hours
     CHARTS="2 9" sh run_all.sh 8long 8orders   # the same for two charts, about 5 minutes (recorded: orders/logs/test_two_charts)
@@ -22,7 +22,7 @@ Requirements: Python 3 with python-flint (0.9.0 was used), sympy, numpy, scipy, 
 Output goes to `output/`, one file per program; `output/times.txt` lists exit status and seconds. Some programs leave `.pkl` files
 in their folder, which the next program of the same folder reads; they can be deleted afterwards. The C++ program is compiled into a
 scratch directory. In every part, `first/` and `second/` share no code (the main program of part 8 and `edges_check.py` have no counterpart). File prefix `a` = first, `b` = second.
-The programs must be run in the order of `run_all.sh`. All recorded runs of the parts 1 to 10 ended with exit status 0. `output/8a_certificate.txt` is the recorded output of a complete run of `8long` with the present programs, made as three calls with the charts split by number modulo 3 and merged in chart order.
+The programs must be run in the order of `run_all.sh`. All recorded runs of the parts 1 to 10 ended with exit status 0 (the recorded `times.txt` has no lines for 8long, 8orders and 8test, which were run in separate calls). `output/8a_certificate.txt` is the recorded output of a complete run of `8long` with the present programs, made as three calls with the charts split by number modulo 3 and merged in chart order.
 
 | part | claim | output file | line to look for | seconds |
 |---|---|---|---|---|
@@ -104,10 +104,11 @@ for each chart, the interval table and four independent runs (random prime p = 1
 the angles (Appendix A.1), `summarize.py` prints the probability bound, `squares.py` the census of squares, and `plantall.sh` raises single stored
 orders by one and checks that every such table is rejected. Since the runs are random, the output differs from run to run except in the
 lines to look for. `orders/logs/` holds the recorded run for all charts with tables (four runs each): 78 charts accepted, 0 entries rejected
-(`logs/summary.txt`; the runs of the charts 77 to 84 are in `logs/run_a.txt` to `logs/run_d.txt`, the others in `logs/run_s*.txt`). The recorded logs come from several runs, not from one call; see `summarize.py`. The runs of 62, 65 and 66 with 12 coefficients in U are in `logs/nu12.txt`.
+(`logs/run_s0.txt` to `logs/run_s2.txt`, `logs/summary.txt`, `logs/squares.txt`). It was made with the present programs, starting from a clean copy with `8long`, as three calls with the charts split by number modulo 3; each call writes a file `run_s0.txt`, and those of the second and third call were renamed.
+`logs/earlier/` holds an earlier complete set of four runs per chart, made with several forms of the program; it gives the same `summary.txt`.
 
 Two points of the acceptance rules are visible in the code. `check.py` caps the order m of a run at `MCAP` = 9 in the rule (r2), the number of
-Taylor coefficients of the interval table, since the runs of the charts 61 to 69 carry 13 (Appendix A.5); `logs/recheck_cap.txt` is the recorded
+Taylor coefficients of the interval table, since the runs of the charts 61 to 69 carry 13 (Appendix A.5); `logs/earlier/recheck_cap.txt` is a recorded
 run of `check.py` with this cap on the dumps of all 78 charts, and the two calls with too few run dumps at its end. And `check.py` exits with
 status 2 if it gets fewer than `MINRUNS` run dumps (`run_orders.py` passes `MINRUNS` = `RUNS`), so that a chart whose runs stopped cannot be
 reported as "rejected 0" by an empty conjunction (`logs/check_no_runs.txt`).

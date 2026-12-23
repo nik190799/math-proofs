@@ -9,7 +9,7 @@ import re,glob,math,sys,os
 from math import comb
 LOG=sys.argv[1]; del sys.argv[1]
 R={}
-# run_s*.txt: the charts whose runs are recorded there; run_a.txt .. run_d.txt: the charts 77 to 84, whose entries
+# run_s*.txt: the charts whose runs are recorded there; only in logs/earlier/ also run_a.txt .. run_d.txt: the charts 77 to 84, whose entries
 # REPLACE an earlier record of the same chart (the runs of these charts were repeated).
 for f in sorted(glob.glob(LOG+'/run_s*.txt'))+sorted(glob.glob(LOG+'/run_[a-d].txt')):
     if os.path.basename(f)[4] in 'abcd':
@@ -37,7 +37,7 @@ def total(npr,rows,sharp=False):
         else:
             t+=d['pos']*min(1,(10+NANG)*e)**Rn
     return t
-# charts 62, 65 and 66 reject on the U edge at NU=8 (truncation, see Appendix A.4 and README); logs/nu12.txt holds their
+# charts 62, 65 and 66 reject on the U edge at NU=8 (truncation, see Appendix A.4 and README); logs/earlier/nu12.txt holds their
 # four runs with -DNU=12 -DNT=12, where they are accepted.  D and Lambda are taken from those runs.
 try:
     pend=None

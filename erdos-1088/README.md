@@ -21,7 +21,7 @@ the same covering idea and adds strong bounds on how many points one line or one
 - **One step is randomised.** Certain stored orders of vanishing are checked at random points modulo random primes. The proof shows
   that this check accepts a wrong order with probability at most 2⁻⁸⁰ (Appendix A).
 - **Two parts rest on a single program:** the main part of Claim C9, and Claim C10 on one very short range of angles. The other claims
-  are each checked by two separate programs.
+  are each checked by two separate programs; for C3 to C8 one of the two is rigorous and the other is a check.
 - **Rounding in Claim C10** is covered by a padding of 10⁻⁷; the rounding error is estimated, not bounded by a proof.
 - **Not peer reviewed.** No human expert has read the proof yet, and it is not formalised.
 - **Earlier work not consulted:** I could not check Erdős's 1975 paper, MathSciNet or zbMATH, so an earlier bound may exist there.
@@ -31,7 +31,7 @@ the same covering idea and adds strong bounds on how many points one line or one
 Python 3 with python-flint, sympy, numpy, scipy, networkx and mpmath, and g++ with C++17:
 
     cd verify
-    sh run_all.sh 1 2 3 4 5 6 8 9 10     # everything except the long certificate, about 15 minutes on one core
+    sh run_all.sh 1 2 3 4 5 6 8 9 10     # without the main part of Claim C9, about 15 minutes on one core
     sh run_all.sh                        # everything, about 4 hours 15 minutes on one core
 
 Each line printed should say `exit 0`; the [guide](verify/README.md) lists what to look for in each output file.
