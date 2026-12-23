@@ -35,7 +35,13 @@ to us.
   (merged 4 December 2026)
 
 The upper bounds by others that we know of are k² + k + 1 for every k ≥ 2 (Chung 1974, Irving 1974) and k² + k − 1 for even
-k ≥ 6 (Li and Lin 2025), and the last item above. We know of no earlier explicit bound below k² + k + 1 for odd k.
+k ≥ 6 (Li and Lin 2025), and the last item above. One more is needed for a fair picture. J. Davies,
+[Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037) (18 December 2026, a preprint),
+proves in Theorem 5 that dense arrays without a rectangle complete to a projective plane. It does not mention R_k(C₄), but
+applied to the adjacency matrix of one colour, together with Baer's theorem on absolute points, it gives
+R_k(C₄) ≤ k² + k + 1 − ⌊√k/3⌋ for every k ≥ 9. That is at least as strong as our bound with √k/4 and its table above, and it
+is earlier. So we do not claim those as new; the proof here is a different one. The bounds for smaller k (k² + k − 1 for odd
+k from 7 to 35, k² + k − 2 for odd k from 33 to 79) do not follow from it in this way.
 
 The numbers above are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general bounds are upper bounds
 only. None of this solves problem 555.
