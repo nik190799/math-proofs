@@ -27,6 +27,15 @@ palette by palette: at most 11 colours, or exactly 22, need total 40; 12 colours
   proofs and a verifier (`python3 verify_all.py`, about 1 minute, Python with numpy and gcc; last line:
   ALL THEOREMS CERTIFIED).
 
+## Lists of 3 colours on one side, 4 on the other
+
+**n(3,4) = 25.** Every bipartite graph with at most 24 vertices can be coloured whenever the vertices on one side have lists
+of 3 colours and those on the other side lists of 4 colours, and for 25 vertices this is false. The lower bound is also implicit in a
+preprint of A. Castro Puertas ([Hexagon 2612.06139v1](https://hexagonmath.org/2612.06139v1), December 2026); the proof here is separate.
+
+- [lists-3-4/proof.md](lists-3-4/proof.md), with the programs in [lists-3-4/](lists-3-4/): `python3 verify.py` (Python 3 and g++ with OpenMP,
+  about two hours on 4 cores; last line: ALL CHECKS PASSED).
+
 ## Check it yourself
 
 For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):
