@@ -2,7 +2,7 @@
 
 $`R_k(C_4)`$ is the least $`N`$ such that every colouring of the edges of $`K_N`$ with $`k`$ colours contains a monochromatic $`4`$-cycle. The classical bound is $`R_k(C_4)\le k^2+k+1`$. We improve it by order $`k^{2/3}`$ when $`k`$ is even.
 
-Earlier upper bounds by others known to us: $`k^2+k+1`$ for every $`k\ge2`$ (Chung 1974, Irving 1974); $`k^2+k-1`$ for even $`k\ge6`$ (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286–294); and $`k^2+k+1-\lfloor\sqrt k/3\rfloor`$ for $`k\ge9`$, which follows from Theorem 5 of J. Davies, [Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037) (preprint, 18 December 2026), together with Baer's theorem.
+Earlier upper bounds by others known to us: $`k^2+k+1`$ for every $`k\ge2`$ (Chung 1974, Irving 1974); $`k^2+k-1`$ for even $`k\ge6`$ (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286–294); and $`k^2+k+1-\lfloor\sqrt k/3\rfloor`$ for $`k\ge9`$, which follows from Theorem 5 of J. Davies, [Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037) (preprint, 18 December 2026), together with Baer's theorem. That last bound is at least as strong as the row $`c=1/8`$ below for even $`k`$ from $`36`$ to $`402`$; from $`k=404`$ on the bound here is stronger.
 
 The proof is by hand, except that a list of explicit inequalities for even $`k\le10^6`$ is checked by a short exact program. It has not been peer reviewed, and no human expert has read it yet. It is not formalised in Lean.
 

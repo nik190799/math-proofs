@@ -3,6 +3,7 @@
 R_k(C₄) is the least N such that every colouring of the edges of K_N with k colours has a one-coloured 4-cycle C₄.  
 Upper bounds by others known to us: k²+k+1 for every k ≥ 2 (Chung 1974, Irving 1974), and k²+k-1 for even k ≥ 6  
 (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286-294).  
+For k ≥ 36 the bound below also follows from Theorem 5 of J. Davies, [Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037) (preprint, 18 December 2026), together with Baer's theorem. That work is earlier; the part not covered by it is odd k from 7 to 35.  
 
 **Theorem.** Let k ≥ 7 be odd, n = k²+k-1. Every C₄-free graph on n points has σ := Σ_v (k+1-d(v)) ≥ 2k+2. Hence R_k(C₄) ≤ k²+k-1.  
 

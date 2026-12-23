@@ -2,6 +2,9 @@
 
 Upper bounds by others known to us: k² + k + 1 for every k ≥ 2 (Chung 1974, Irving 1974), and k² + k − 1 for even k ≥ 6
 (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286-294).
+For k ≥ 81 the bound below also follows from Theorem 5 of J. Davies, [Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037)
+(preprint, 18 December 2026), together with Baer's theorem. That work is earlier; the part not covered by it is odd k from 33 to 79.
+
 The proof is by hand, except that a finite list of integer inequalities for 33 ≤ k ≤ 81 is checked by a short program.
 It has not been peer reviewed, and no human expert has read it yet.
 

@@ -30,7 +30,7 @@ to us.
 
 - **R_k(C₄) ≤ k² + k − 2 for every odd k ≥ 33** (stronger than the table for odd k from 33 to 119)
 - **R_k(C₄) ≤ k² + k − 1 for every odd k ≥ 7**
-- **R_k(C₄) ≤ k² + k + 1 − ⌊√(k/6)⌋ for every even k ≥ 54**
+- **R_k(C₄) ≤ k² + k + 1 − ⌊√(k/6)⌋ for every even k ≥ 54** (from k = 404 on the first bound above is stronger)
 - R_k(C₄) ≤ k² + k for every odd k ≥ 5 (for k ≥ 7 the bound k² + k − 1 is stronger)
 - for every t there is k₀(t) with R_k(C₄) ≤ k² + k + 1 − t for all k ≥ k₀(t), with k₀(t) not explicit. This one is not new: it
   follows from earlier and stronger bounds for a single colour, [derekblair/math-proofs, pull request 276](https://github.com/derekblair/math-proofs/pull/276)
@@ -41,9 +41,13 @@ k ≥ 6 (Li and Lin 2025), and the last item above. One more is needed for a fai
 [Completing rectangle-free arrays to projective planes](https://hexagonmath.org/pdf/2612.04037) (18 December 2026, a preprint),
 proves in Theorem 5 that dense arrays without a rectangle complete to a projective plane. It does not mention R_k(C₄), but
 applied to the adjacency matrix of one colour, together with Baer's theorem on absolute points, it gives
-R_k(C₄) ≤ k² + k + 1 − ⌊√k/3⌋ for every k ≥ 9. That is at least as strong as our bound with √k/4 and its table above, and it
-is earlier. So we do not claim those as new; the proof here is a different one. The bounds for smaller k (k² + k − 1 for odd
-k from 7 to 35, k² + k − 2 for odd k from 33 to 79) do not follow from it in this way.
+R_k(C₄) ≤ k² + k + 1 − ⌊√k/3⌋ for every k ≥ 9. This is earlier than our bounds, and it covers
+
+- our bound with √k/4 and its table,
+- k² + k − 1 for odd k from 37 up, and k² + k − 2 for odd k from 81 up.
+
+We do not claim those as new; the proofs here are different ones. What does not follow from it in this way: k² + k − 1 for odd
+k from 7 to 35, k² + k − 2 for odd k from 33 to 79, and the bound with k^(2/3) for even k ≥ 404.
 
 The numbers above are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general bounds are upper bounds
 only. None of this solves problem 555.
