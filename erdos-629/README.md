@@ -67,6 +67,16 @@ common colour. So the answer is no if n(4) = 40, the value claimed in the prepri
 
 - [opposite-lists/note.md](opposite-lists/note.md), with `python3 opposite-lists/check.py` (seconds; last line: ALL CHECKS PASSED).
 
+## The gap above Property B
+
+**n(k) > m(k) + 0.12 · 2^k / √(k ln k) for every k ≥ 6**, where m(k) is the least number of k-sets without property B. Erdős, Rubin and Taylor showed
+m(k) ≤ n(k) ≤ 2m(k). The best earlier bound found on the difference, by
+[Plasma AI](https://github.com/plasma-ai/erdos/blob/main/wiki/theory/combinatorics/L276_bipartite_choosability_property_b_excess/_index.md) (2026), has order 2^k / k and is
+better for small k. This does not determine n(k) or improve the known lower bounds for n(k) alone.
+
+- [property-b-gap/proof.md](property-b-gap/proof.md): the proof, by hand. `python3 property-b-gap/check.py` tests the inequalities and computes the table
+  (seconds; last line: ALL CHECKS PASSED).
+
 ## Check it yourself
 
 For n(4) ≥ 33 (about 20 minutes on 4 cores; it can also be run palette by palette, see its README):
