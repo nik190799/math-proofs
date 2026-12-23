@@ -4,7 +4,11 @@ R_k(C₄) is the least N such that every colouring of the edges of K_N with k co
 Previous upper bounds known to us: k²+k+1 for every k ≥ 2 (Chung 1974, Irving 1974), and k²+k-1 for even k ≥ 6  
 (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286-294).  
 
-The proof gives no explicit value for k0(t).  
+The proof gives no explicit value for k0(t). For an explicit range see [proof-quadrilaterals-all-k.md](proof-quadrilaterals-all-k.md).  
+
+**Earlier work.** The bound on this page is not new. It follows, by averaging over the colours, from earlier and stronger bounds on the  
+number of edges of a single C₄-free graph on q²+q+1-r points, for fixed r and all sufficiently large q: [derekblair/math-proofs, pull request 276](https://github.com/derekblair/math-proofs/pull/276)  
+(merged 4 December 2026, filed under Erdős problem 552). We learned of that work after this page was first posted. The proof below is a separate one.  
 
 **Theorem.** For each t ≥ 1 there is k0(t) such that for k ≥ k0(t) (any parity) every C₄-free graph on n = k²+k+1-t points has sum (k+1-d(v)) > t(k+1). Hence R_k(C₄) ≤ k²+k+1-t.  
 

@@ -4,6 +4,8 @@ R_k(C₄) is the least N such that every colouring of the edges of K_N with k co
 Previous upper bounds known to us: k²+k+1 for every k ≥ 2 (Chung 1974, Irving 1974), and k²+k-1 for even k ≥ 6  
 (T. Li, Q. Lin, Acta Math. Appl. Sin. Engl. Ser. 41 (2025), 286-294).  
 
+For odd k ≥ 7 the stronger bound k²+k-1 is proved in [proof-quadrilaterals-odd-7.md](proof-quadrilaterals-odd-7.md).  
+
 **Theorem.** Let k ≥ 5 be odd and G a C₄-free graph on n = k²+k points with e edges. Then 2e < (k+1)(k²+k-1).  
 **Corollary.** R_k(C₄) ≤ k²+k for odd k ≥ 5 (every k-colouring of the edges of K_n has a one-coloured C₄).  
 *Proof of the corollary.* The k colours have k(k+1)(k²+k-1) edge-ends in total, so some colour has 2e ≥ (k+1)(k²+k-1), and by the Theorem it contains a C₄.  

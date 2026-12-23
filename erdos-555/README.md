@@ -19,18 +19,31 @@ to us.
 
 **General upper bounds for quadrilaterals.** For loops of length 4 and k colours:
 
-- **R_k(C₄) ≤ k² + k + 1 − ⌊√(k/6)⌋ for every even k ≥ 54**
-- **R_k(C₄) ≤ k² + k for every odd k ≥ 5**
-- **for every t there is k₀(t) with R_k(C₄) ≤ k² + k + 1 − t for all k ≥ k₀(t)**, odd or even; k₀(t) is not explicit
+- **R_k(C₄) ≤ k² + k + 1 − ⌊√k/4⌋ for every k ≥ 25**, odd or even. More precisely, R_k(C₄) ≤ k² + k + 1 − t for t ≥ 2 and
+  k ≥ 16t²; for small t this starts earlier:
 
-The upper bounds we know of before these are k² + k + 1 for every k ≥ 2 (Chung 1974, Irving 1974) and k² + k − 1 for even
-k ≥ 6 (Li and Lin 2025).
+  | R_k(C₄) ≤ | k² + k − 1 | k² + k − 2 | k² + k − 3 | k² + k − 4 | k² + k − 5 | k² + k − 6 | k² + k − 7 |
+  |---|---|---|---|---|---|---|---|
+  | for every k ≥ | 62 | 120 | 193 | 284 | 392 | 511 | 651 |
+
+- **R_k(C₄) ≤ k² + k − 1 for every odd k ≥ 7**
+- **R_k(C₄) ≤ k² + k + 1 − ⌊√(k/6)⌋ for every even k ≥ 54**
+- R_k(C₄) ≤ k² + k for every odd k ≥ 5 (for k ≥ 7 the second bound is stronger)
+- for every t there is k₀(t) with R_k(C₄) ≤ k² + k + 1 − t for all k ≥ k₀(t), with k₀(t) not explicit. This one is not new: it
+  follows from earlier and stronger bounds for a single colour, [derekblair/math-proofs, pull request 276](https://github.com/derekblair/math-proofs/pull/276)
+  (merged 4 December 2026)
+
+The upper bounds by others that we know of are k² + k + 1 for every k ≥ 2 (Chung 1974, Irving 1974) and k² + k − 1 for even
+k ≥ 6 (Li and Lin 2025), and the last item above. We know of no earlier explicit bound below k² + k + 1 for odd k.
 
 The numbers above are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general bounds are upper bounds
 only. None of this solves problem 555.
 
+- [proof-quadrilaterals-all-k.md](proof-quadrilaterals-all-k.md): the bound with √k/4 for every k ≥ 25, by hand, with numeric
+  conditions checked exactly by [code/quadrilaterals.py](code/quadrilaterals.py)
+- [proof-quadrilaterals-odd-7.md](proof-quadrilaterals-odd-7.md): k² + k − 1 for odd k ≥ 7, by hand
 - [proof-quadrilaterals-even.md](proof-quadrilaterals-even.md), [proof-quadrilaterals-odd.md](proof-quadrilaterals-odd.md),
-  [proof-quadrilaterals-large.md](proof-quadrilaterals-large.md): the three general bounds, each proved by hand
+  [proof-quadrilaterals-large.md](proof-quadrilaterals-large.md): the other three general bounds, by hand
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
@@ -42,7 +55,12 @@ only. None of this solves problem 555.
 
 ## Check it yourself
 
-The general bounds need no computer. This section is about the small cases.
+Of the general bounds, only the one with √k/4 uses a program, to check its numeric conditions (needs Python and sympy, under a
+minute):
+
+    python3 code/quadrilaterals.py
+
+The rest of this section is about the small cases.
 
 Needs [nauty](https://pallini.di.uniroma1.it/) 2.8, a C and a C++ compiler, and Python 3.10 or newer.
 
