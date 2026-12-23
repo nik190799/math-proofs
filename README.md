@@ -7,6 +7,7 @@ Proofs, partial results and computed data on open problems of Paul Erdős. The p
 ## Main results
 
 - **Erdős 336, the exact value for every r:** h(r) = ⌊r(r+4)/3⌋. Computer-assisted; the cases r = 4 to 11 are also checked in Lean 4. [Folder](erdos-336/all-r/) · [Paper](erdos-336/all-r/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25250460)
+- **Deleting one element from a basis, a companion of 336:** the Erdős–Graham function X(h) is ⌊h(h+4)/3⌋ for every h ≥ 2, and the same bound holds in every infinite abelian group; in groups of exponent 2 or 3 the exact value is 2h, and for exponent p it is at most about (p+1)h/2. Partly rests on the proof for 336. [Folder](erdos-336/deletion/) · [Proof](erdos-336/deletion/proof.md)
 - **Erdős 629, lists of 2 colours against lists of b:** M · log₂N ≥ b² for every b, with the best possible constant. This proves a 2023 conjecture of D. G. Zhu, by hand and also in Lean 4. [Folder](erdos-629/lists-2-b/) · [Paper](erdos-629/lists-2-b/proof.pdf) · [DOI](https://doi.org/10.5281/zenodo.25574161)
 - **Erdős 629, lower bounds for lists of 5 to 8 colours:** n(5) ≥ 68, n(6) ≥ 138, n(7) ≥ 287, n(8) ≥ 596. The best earlier bounds I found are 53, 113, 237 and 320. Computer-assisted. [Folder](erdos-629/larger-lists/) · [Paper](erdos-629/larger-lists/note.pdf) · [DOI](https://doi.org/10.5281/zenodo.25613495)
 - **Erdős 1088, four points in the plane:** any 22 points contain four whose six distances are all different, so 13 ≤ f₂(4) ≤ 22. The best earlier bound I know of is 280. Computer-assisted, with one randomised step. [Folder](erdos-1088/) · [Paper](erdos-1088/proof-22.pdf) · [DOI](https://doi.org/10.5281/zenodo.25573765)
@@ -20,7 +21,7 @@ Proofs, partial results and computed data on open problems of Paul Erdős. The p
 
 | Problem | Question | What is here |
 |---|---|---|
-| [336](erdos-336/) | If every large number is a sum of at most r numbers from a set, how many are needed when the count must be the same every time? | The exact answer for every r ≥ 2 |
+| [336](erdos-336/) | If every large number is a sum of at most r numbers from a set, how many are needed when the count must be the same every time? | The exact answer for every r ≥ 2, and for [deleting one element](erdos-336/deletion/) |
 | [555](erdos-555/) | How many points force a one-colour loop of a given even length when all lines between them are coloured? | Upper bounds for loops of length 4; lower bounds for lengths 6 and 10; long loops, even and odd; R₄(C₆) is 18 or 19; three exact mixed values |
 | [629](erdos-629/) | What is the smallest bipartite graph that cannot always be coloured from lists of 4 colours? | n(4) ≥ 33 (a later computer-assisted preprint by [A. Castro Puertas](https://hexagonmath.org/2612.06139v1), also not peer reviewed, claims n(4) = 40); n(5) ≥ 68, n(6) ≥ 138, n(7) ≥ 287, n(8) ≥ 596; n(3,4) = 25; the lists-of-2 theorem; lists of 3 against five and of 4 against six lists of b; upper bounds for lists of 8 to 17 colours; a lower bound on the gap to Property B |
 | [677](erdos-677/) | Can two disjoint blocks of consecutive integers of the same length have the same least common multiple? | Independent proofs for lengths 3 and 4 ([first published by Danesh and Bianchetti](https://doi.org/10.14445/22315373/IJMTT-V72I9P101)), and bounds for every length |

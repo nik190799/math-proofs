@@ -46,7 +46,7 @@ this on [0, 6000].) Hence h(4) >= 10, as in Plagne (2004).
 - Scope. Erdős and Graham's function X(h) is the largest order of A∖{a} over exact bases A of order h and
   a ∈ A for which A∖{a} is still a basis. The statement here corresponds to removing the least element. Removing
   another element leads, after translation, to sets with finitely many negative elements, which the Theorem as
-  stated does not cover. X(4) = 10 in that generality is not claimed here.
+  stated does not cover. X(4) = 10 in that generality is not claimed here; see `deletion/proof.md` for it.
 
 ## 2. Fixed data
 
