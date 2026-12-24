@@ -94,7 +94,8 @@ The limit (1 − 1/e)² for these graphs, proved by Lee, does not need it.
 **n(8) ≤ 2176, n(11) ≤ 45562, n(12) ≤ 96040, n(13) ≤ 327146, n(14) ≤ 835942, n(16) ≤ 6400000 and n(17) ≤ 16446766.** Each comes from an explicit
 example, put together from small ones whose two sides have lists of different sizes. The rules used are cases of the "full substitution" described by
 [Plasma AI](https://github.com/plasma-ai/erdos/blob/main/wiki/research/bipartite_four_list_search/_index.md) (2026). The bound for k = 8 follows from D. G. Zhu's 2023 paper and the 1996 paper of
-Hanson, MacGillivray and Toft. The bounds are not claimed to be best possible.
+Hanson, MacGillivray and Toft. The bounds are not claimed to be best possible. On 24 December 2026
+[rolottr](https://github.com/rolottr/erdos-629-bipartite-choosability-bounds) claimed smaller ones for three of them: n(13) ≤ 321002, n(14) ≤ 815134 and n(17) ≤ 16443166 (not checked here).
 
 - [upper-bounds/proof.md](upper-bounds/proof.md): the rules, their proofs and the seven examples. `python3 upper-bounds/check.py` builds every example in full
   (seconds, Python 3.10 or later with numpy; last line: ALL CHECKS PASSED).
