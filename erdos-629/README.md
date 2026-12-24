@@ -48,12 +48,12 @@ D. G. Zhu ([Annals of Combinatorics 27, 2023](https://doi.org/10.1007/s00026-022
 of b up to 60 and for an infinite family of b.
 
 - [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. The inequality and its sharpness are also proved in Lean 4 ([lists-2-b/lean/](lists-2-b/lean/TwoLists.lean)). `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
-- [lists-2-b/exact-values/](lists-2-b/exact-values/exact-values.md): the least number of vertices n(2,b) is within a factor 1 − 1/(6 log₂ b) of the simple formula
+- [lists-2-b/exact-values/](lists-2-b/exact-values/exact-values.md) ([PDF](lists-2-b/exact-values/exact-values.pdf)): the least number of vertices n(2,b) is within a factor 1 − 1/(6 log₂ b) of the simple formula
   min over k of 2^k + b₁² + … + b_k² (b split into k near-equal parts), for every b ≥ 2, and equals it for 13 more values of b, among them 5, 10, 11, 21, 22, 23, 26, 37, 40, 43 and 64. So the formula is
   exact for every b ≤ 26 except possibly 17, 18 and 19. The note also shows which examples give equality in M · log₂N ≥ b². `python3 check.py` there takes about two minutes (Python 3 and g++), and `python3 check10.py` a few seconds.
-- [lists-2-b/five-lists/](lists-2-b/five-lists/five-lists.md): with five vertices on the side with lists of b colours, a bad choice of lists exists exactly when M ≥ b²/2, for every b.
+- [lists-2-b/five-lists/](lists-2-b/five-lists/five-lists.md) ([PDF](lists-2-b/five-lists/five-lists.pdf)): with five vertices on the side with lists of b colours, a bad choice of lists exists exactly when M ≥ b²/2, for every b.
   A fifth vertex does not help: four already give the same number. The proof ends in a finite search, checked in exact integers (C++, about a minute).
-- [lists-2-b/six-lists/](lists-2-b/six-lists/six-lists.md): with six vertices on that side, M ≥ 3b²/7 for every b, and this is the exact answer after rounding up unless b is 2 or 5 mod 7, where it may be one more.
+- [lists-2-b/six-lists/](lists-2-b/six-lists/six-lists.md) ([PDF](lists-2-b/six-lists/six-lists.pdf)): with six vertices on that side, M ≥ 3b²/7 for every b, and this is the exact answer after rounding up unless b is 2 or 5 mod 7, where it may be one more.
   `python3 verify6.py cert6.json` checks the certificate in about 10 seconds.
 
 ## Upper bounds for larger k
@@ -111,6 +111,6 @@ For n(4) ≥ 32:
 Archived on Zenodo: [doi:10.5281/zenodo.25167012](https://doi.org/10.5281/zenodo.25167012) (all versions; version 2 = n(4) ≥ 33 is [doi:10.5281/zenodo.25176576](https://doi.org/10.5281/zenodo.25176576), version 1 = n(4) ≥ 32 is [doi:10.5281/zenodo.25167013](https://doi.org/10.5281/zenodo.25167013)).
 The palette note is archived separately: [doi:10.5281/zenodo.25210874](https://doi.org/10.5281/zenodo.25210874).
 The proof of n(3,4) = 25 is archived separately: [doi:10.5281/zenodo.25572980](https://doi.org/10.5281/zenodo.25572980).
-The lists-of-2 inequality is archived separately: [doi:10.5281/zenodo.25574161](https://doi.org/10.5281/zenodo.25574161).
+The lists-of-2 inequality, with the Lean proof, the exact values and the cases of five and six lists, is archived separately: [doi:10.5281/zenodo.25574161](https://doi.org/10.5281/zenodo.25574161) (all versions).
 
 Not peer reviewed. Not formalised in Lean.
