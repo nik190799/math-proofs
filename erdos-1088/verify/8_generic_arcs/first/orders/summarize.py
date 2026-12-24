@@ -5,17 +5,14 @@
 # P_chart <= positive * ((10 + NANG)*eps1)^R,  P_total = sum over charts.  The mixed cases (some of the R runs spoiled
 # by an angle, the rest by the entry) are the reason for the sum 10 + NANG; the sharper bound
 # sum_t C(R,t) (NANG*eps1)^t * min(1, positive*(10*eps1)^(R-t)) is printed as well.
+# Last lines: both sums at N_pr - 2 = 2^49.87 (Appendix A.7), alone and multiplied by C(RUNMAX,4) (Appendix A.5: every chart
+# was run at most RUNMAX = 100 times, and any four of these runs could be the recorded ones).
 import re,glob,math,sys,os
 from math import comb
 LOG=sys.argv[1]; del sys.argv[1]
 R={}
-# run_s*.txt: the charts whose runs are recorded there; only in logs/earlier/ also run_a.txt .. run_d.txt: the charts 77 to 84, whose entries
-# REPLACE an earlier record of the same chart (the runs of these charts were repeated).
-for f in sorted(glob.glob(LOG+'/run_s*.txt'))+sorted(glob.glob(LOG+'/run_[a-d].txt')):
-    if os.path.basename(f)[4] in 'abcd':
-        for l in open(f):
-            m=re.match(r'(\d+) interval rc',l)
-            if m: R.pop(int(m[1]),None)
+# run_s*.txt: the logs of the recorded runs (run_orders.py), one line per run and one CHECK line per chart
+for f in sorted(glob.glob(LOG+'/run_s*.txt')):
     for l in open(f):
         m=re.match(r'(\d+) \S+ run (\d+) rc (\d+) .*degmax ([\d.]+) log2lenmax ([\d.]+) nsmax (\d) badcoef (\d+)',l)
         if m:
@@ -37,22 +34,6 @@ def total(npr,rows,sharp=False):
         else:
             t+=d['pos']*min(1,(10+NANG)*e)**Rn
     return t
-# charts 62, 65 and 66 reject on the U edge at NU=8 (truncation, see Appendix A.4 and README); logs/earlier/nu12.txt holds their
-# four runs with -DNU=12 -DNT=12, where they are accepted.  D and Lambda are taken from those runs.
-try:
-    pend=None
-    for l in open(LOG+'/nu12.txt'):
-        m=re.match(r'(\d+) cert_deg\S* rc 0 .*degmax ([\d.]+) log2lenmax ([\d.]+) nsmax (\d) badcoef (\d+)',l)
-        if m:
-            k=int(m[1]); d=R.setdefault(k,{'D':0,'L':0,'runs':0,'pos':0,'rej':0,'rc':0,'bad':0,'ns':0,'chk':-1})
-            d['D']=max(d['D'],float(m[2])); d['L']=max(d['L'],float(m[3])); d['bad']=int(m[5]); d['nu12']=1
-        m=re.search(r'^positive (\d+) rejected (\d+) \|',l)
-        if m: pend=(int(m[1]),int(m[2]))          # the counts of the CHECK line that follows
-        m=re.match(r'(\d+) CHECK exit (\d+)',l)
-        if m:
-            d=R[int(m[1])]; d['chk']=int(m[2]); d['runs']=4
-            if pend: d['pos'],d['rej']=pend; pend=None
-except FileNotFoundError: pass
 
 if __name__=='__main__':
     print('%3s %4s %8s %9s %9s %4s %4s %6s %s'%('ch','runs','D','log2len','positive','rej','chk','badcf','log2 P(fail), N_pr=2^49'))
@@ -76,3 +57,6 @@ if __name__=='__main__':
         if total(mid,R)<=2**-80: hi=mid
         else: lo=mid
     print('  N_pr >= 2^%.1f'%math.log2(hi))
+    RUNMAX=100; NP=2**49.87-2; t=total(NP,R); u=total(NP,R,True); f=math.log2(comb(RUNMAX,4))
+    print('\nwith N_pr - 2 = 2^49.87: four given runs per chart P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(math.log2(t),math.log2(u)))
+    print('times C(%d,4) = %d = 2^%.3f: P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(RUNMAX,comb(RUNMAX,4),f,math.log2(t)+f,math.log2(u)+f))

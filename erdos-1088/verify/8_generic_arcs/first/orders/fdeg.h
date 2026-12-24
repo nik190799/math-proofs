@@ -69,7 +69,7 @@ static void sqreport(){ for(int ed=0;ed<2;ed++){ auto&V=SQS[ed]; if(V.empty())co
   fprintf(stderr,"SQREPORT edge %d samples %zu radicands %d witnessed %d products %d witnessed %d zeroradicand %ld%s%s\n",ed,V.size(),nr,sr,np,sp,SQZERO,bad.empty()?" ALLOK":" NOWITNESS:",bad.c_str()); } }
 static int newF(int dg,double ln){Fdg.push_back(dg);Fln.push_back(ln);return Fdg.size()-1;}
 // Angle inverses (Appendix A.4): sc() sets ANGKEY = (context, lattice coordinates) of the angle; the lattice
-// coordinates are unique at the point (runtime check in sc) and the angle is identically n1*GW0+n2*GW1 [hand], so the same key
+// coordinates are unique at the point (runtime check in sc) and the angle is identically n1*GW0+n2*GW1, so the same key
 // means the same rational function theta. The first inverse's bookkeeping (Delta*Q / F, F = its numerator) is then valid for every
 // later angle with that key, whatever its own representation, and it is reused. FRESHANG=1: a fresh factor for every angle inverse.
 static int ACTX=0; static long long ANGKEY=-1; static map<long long,I> ANGC; static long NANGHIT=0,NANGNEW=0;

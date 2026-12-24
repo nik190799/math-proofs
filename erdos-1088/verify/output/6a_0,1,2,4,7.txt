@@ -1,5 +1,5 @@
 [    1] shape (0, 1, 2, 4, 7) atoms 43 triples 12341 identities 410 distinct Q 7898 factors 1881
 [    1] generic t: at most 0 points
-[   81] special t: 677 angles; largest counts (points, degrees): [(4, [20.0]), (2, [25.0608]), (2, [24.0]), (2, [16.0296])]
+[   83] special t: 677 angles; largest counts (points, degrees): [(4, [20.0]), (2, [25.0608]), (2, [24.0]), (2, [16.0296])]
 REAL points at special t: largest counts (points, degrees): [(4, 20.0), (2, 25.0608), (2, 24.0), (2, 16.0296)]
 RESULT (0, 1, 2, 4, 7) at most 4 further points for every t ( 4 without the reality test ), so |S| <= 10

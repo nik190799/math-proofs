@@ -91,3 +91,6 @@ P(fail) over all charts run, as a function of N_pr  (R = runs per chart, see the
 
 smallest N_pr that gives P(fail) <= 2^-80 over these charts:
   N_pr >= 2^44.5
+
+with N_pr - 2 = 2^49.87: four given runs per chart P(fail) <= 2^-101.292 (sharper form 2^-103.507)
+times C(100,4) = 3921225 = 2^21.903: P(fail) <= 2^-79.389 (sharper form 2^-81.604)

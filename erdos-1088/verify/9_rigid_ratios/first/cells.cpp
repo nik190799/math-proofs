@@ -3,7 +3,7 @@
 // Units: chord c1=2sin(t/2)=1. z on circle (a,n): z=p_a+R_n e^{i(a t+s)}. Affine forms in (t, s, s') + error radius.
 #include <bits/stdc++.h>
 using namespace std;
-const double PAD=1e-7, PI=acos(-1.0);   // padding of every comparison; see Section 9 of the paper for the size of rounding errors
+const double PAD=1e-7, PI=acos(-1.0);   // padding of every comparison; see Section 11 of the paper for the size of rounding errors
 struct A{double c,t,u,v,e; double rad()const{return fabs(t)+fabs(u)+fabs(v)+e;}};
 A operator+(A x,A y){return{x.c+y.c,x.t+y.t,x.u+y.u,x.v+y.v,x.e+y.e};}
 A operator-(A x,A y){return{x.c-y.c,x.t-y.t,x.u-y.u,x.v-y.v,x.e+y.e};}
@@ -89,7 +89,7 @@ int compat(const V&v,const V&w,const Glob&G){ // 0 no; 1 yes; for one cell with 
    A h1=v.h[q],h2=sw(w.h[q]);if(!z0(h1+h2))continue; // mirror images: h=-h'
    if(!eq(dz,4*(h1*h1)))continue; return 1;}
  return lines==0?0:lines==1?2:4;}
-// hand cap (proof, Lemma 20, Step 3 (iii)): cell on circle (a,2) containing p_j, |j-a|=2, with p_{j-1},p_{j+1} in the base: at most 2 further points
+// hand cap (proof of Lemma 25, Step 3 (iii)): cell on circle (a,2) containing p_j, |j-a|=2, with p_{j-1},p_{j+1} in the base: at most 2 further points
 int capw(const V&v,const Glob&G){Cur C=cur[v.c];if(C.n!=2||G.t0<0.3||v.s1-v.s0>0.05||G.t1-G.t0>0.05)return 4;
  for(int e=-1;e<=1;e+=2){int j=C.a+2*e;if(idx(j)<0||idx(j-1)<0||idx(j+1)<0)continue;double off=e<0?PI:0;
   double x=e*G.t0,y=e*G.t1;if(x>y)swap(x,y);if(has2(v.s0-y-off,v.s1-x-off,0))return 2;}return 4;}
@@ -98,20 +98,23 @@ struct Iv{double a,b;};
 struct Dist{int n=0;vector<Iv> z;vector<array<Iv,5>> b;Iv bb[5][5];}; // squared distances (units c1): between cells, cells to base (4=O), base-base
 Iv iv(const A&x){double r=x.rad()+PAD;return{x.c-r,x.c+r};}
 bool sep(const Iv*d){for(int i=0;i<6;i++)for(int j=0;j<i;j++)if(d[i].a<=d[j].b&&d[j].a<=d[i].b)return false;return true;} // six certainly different distances
-struct Clq{Dist*D=0;int n;vector<B>&adj;vector<int>&w;int best;long nodes=0,lim;vector<int> cs,bs;
+// cap[c]: a circle about a point of S carries at most 4 points of S, the points p_j on it included; cu[c]: weight already used on circle c
+struct Clq{Dist*D=0;int n;vector<int> cv;int cap[32],cu[32];
+ int gain(int v){int c=cv[v];return min(w[v],cap[c]-cu[c]);}
+ vector<B>&adj;vector<int>&w;int best;long nodes=0,lim;vector<int> cs,bs;
  // is there a clique of weight > best
- bool rec(vector<int>P,int W){if(++nodes>lim)return true; if(P.empty()){return false;}
+ bool rec(vector<int>P,int W){if(++nodes>lim)return true; {vector<int>P2;for(int v:P)if(gain(v)>0)P2.push_back(v);P.swap(P2);} if(P.empty()){return false;}
   // greedy colour, weight = max in class
   vector<vector<int>> cl;vector<int> cw;for(int v:P){size_t c=0;for(;c<cl.size();c++){bool f=true;for(int u:cl[c])if(adj[v][u>>6]>>(u&63)&1){f=false;break;}if(f)break;}
-   if(c==cl.size()){cl.push_back({});cw.push_back(0);}cl[c].push_back(v);cw[c]=max(cw[c],w[v]);}
+   if(c==cl.size()){cl.push_back({});cw.push_back(0);}cl[c].push_back(v);cw[c]=max(cw[c],gain(v));}
   vector<int> ord,ub;int s=0;for(size_t c=0;c<cl.size();c++){s+=cw[c];for(int v:cl[c]){ord.push_back(v);ub.push_back(s);}}
-  for(int k=ord.size()-1;k>=0;k--){if(W+ub[k]<=best)return false;int v=ord[k];cs.push_back(v);if(W+w[v]>best){bs=cs;return true;}
+  for(int k=ord.size()-1;k>=0;k--){if(W+ub[k]<=best)return false;int v=ord[k];int gv=gain(v);cs.push_back(v);if(W+gv>best){bs=cs;return true;}
    vector<int>Q;for(int m=0;m<k;m++)if(adj[v][ord[m]>>6]>>(ord[m]&63)&1)Q.push_back(ord[m]);
    if(D&&cs.size()>1){vector<int>Q2;for(int q:Q){bool ok=true;for(size_t x=0;x+1<cs.size()&&ok;x++){int u=cs[x];Iv vu=D->z[v*D->n+u],vq=D->z[v*D->n+q],uq=D->z[u*D->n+q];
       for(int e=0;e<5&&ok;e++){Iv d[6]={vu,vq,uq,D->b[v][e],D->b[u][e],D->b[q][e]};if(sep(d))ok=false;}
       for(size_t y=0;y<x&&ok;y++){int w2=cs[y];Iv d[6]={vu,vq,uq,D->z[v*D->n+w2],D->z[u*D->n+w2],D->z[q*D->n+w2]};if(sep(d))ok=false;}}
      if(ok)Q2.push_back(q);}Q.swap(Q2);}
-   if(rec(Q,W+w[v]))return true;cs.pop_back();}
+   cu[cv[v]]+=gv;if(rec(Q,W+gv))return true;cu[cv[v]]-=gv;cs.pop_back();}
   return false;}};
 int KK,MD,HD=99;const int M0=48;const double OFF=-3.1002;long nnode=0;int maxd=0;double done=0;int fails=0;
 void run(double t0,double t1,vector<V> vs,vector<B>*padj,vector<int>*par,int dep){
@@ -126,7 +129,7 @@ void run(double t0,double t1,vector<V> vs,vector<B>*padj,vector<int>*par,int dep
  vector<int> P;for(int i=0;i<n;i++)if(al[i])P.push_back(i);
  if(getenv("VERB"))printf("%*s[%.5f,%.5f] n=%d core=%zu\n",dep,"",t0,t1,n,P.size());
  vector<int> w(n);for(int i=0;i<n;i++)w[i]=U[i].w;
- bool bad=false;Clq q{0,n,adj,w,KK};q.lim=dep>=MD?2000000:3000;
+ bool bad=false;Clq q{0,n,{},{},{},adj,w,KK};for(int i=0;i<n;i++)q.cv.push_back(U[i].c);for(int c=0;c<32;c++){q.cap[c]=9;q.cu[c]=0;}for(size_t c=0;c<cur.size();c++)q.cap[c]=4-(idx(cur[c].a+cur[c].n)>=0)-(idx(cur[c].a-cur[c].n)>=0);q.lim=dep>=MD?2000000:3000;
  Dist D;if(!P.empty()&&dep>=HD&&P.size()<=700){D.n=n;D.z.assign((size_t)n*n,Iv{0,0});D.b.resize(n);A io=G.c1*G.c1;for(int i:P){for(int j=0;j<4;j++)D.b[i][j]=iv(U[i].d[j]);
    double l=io.c-io.rad()-PAD,h=io.c+io.rad()+PAD;A o=U[i].O2;double ol=max(0.0,o.c-o.rad()-PAD),oh=o.c+o.rad()+PAD;D.b[i][4]=l>0?Iv{ol/h*(1-1e-12),oh/l*(1+1e-12)}:Iv{0,1e300};
    for(int j:P)if(i!=j){A dx=U[i].x-sw(U[j].x),dy=U[i].y-sw(U[j].y);D.z[(size_t)i*n+j]=iv(dx*dx+dy*dy);}}q.D=&D;}

@@ -1,4 +1,0 @@
-orders done 24s
-#    chart                                fam  te,sg          orders     certificate (K=10 sym, 8 in/out)
-30   pi x=dU,d=T^2                        1    0.25,-1        ok         bad 0
-TOTAL 1 charts, NOT CLOSED 0, time 24s

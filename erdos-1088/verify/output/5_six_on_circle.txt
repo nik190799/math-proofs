@@ -1,0 +1,2 @@
+unit 45 degrees: five-point shape (1, 1, 2, 2, 2) six-point sets: []
+unit 36 degrees: five-point shape (1, 1, 2, 4, 2) six-point sets: []

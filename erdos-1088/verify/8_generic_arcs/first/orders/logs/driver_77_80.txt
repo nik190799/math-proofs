@@ -1,5 +1,0 @@
-orders done 28s
-#    chart                                fam  te,sg          orders     certificate (K=10 sym, 8 in/out)
-77   spot x=+-U,d=UT                      0    1/5,1          ok         bad 0
-80   spot x=UT,d=+-U                      0    1/5,-1         ok         bad 0
-TOTAL 2 charts, NOT CLOSED 0, time 28s

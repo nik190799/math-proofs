@@ -1,4 +1,4 @@
-# Second program for the inequalities of Lemma 21, in ball arithmetic (python-flint). usage: balls.py [t0|w|N]  (with an argument: a deliberately wrong constant is used, and the program must report a failure)
+# Second program for the inequalities of Lemma 26, in ball arithmetic (python-flint). usage: balls.py [t0|w|N]  (with an argument: a deliberately wrong constant is used, and the program must report a failure)
 import sys
 from flint import arb,ctx,fmpq
 ctx.prec=120; PL=sys.argv[1] if len(sys.argv)>1 else ''

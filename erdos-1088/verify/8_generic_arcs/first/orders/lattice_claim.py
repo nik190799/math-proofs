@@ -1,4 +1,4 @@
-# lattice_claim.py  [hand + checked exact]: every angle passed to sc() in EVERY chart lies IDENTICALLY in the
+# lattice_claim.py (exact arithmetic): every angle passed to sc() in EVERY chart lies IDENTICALLY in the
 # lattice n1*GW[0] + n2*GW[1] that sc() searches, with integers |n1| <= 60, |n2| <= 120.
 #
 # Angles. base() calls sc() only from pnt(tau), chord(tau) (theta = L*tau/2) and rot(tau), i.e. theta = h*L*tau

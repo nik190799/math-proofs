@@ -1,5 +1,0 @@
-chart 2: driver table byte-identical to the stored table tab_2
-chart 9: driver table byte-identical to the stored table tab_9
-chart 30: driver table byte-identical to the stored table tab_30
-chart 63: driver table byte-identical to the stored table tab_63
-chart 68: driver table byte-identical to the stored table tab_68

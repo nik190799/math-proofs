@@ -13,16 +13,15 @@ curve (2,1) kind 2
 curve (2,2) kind 2
 curve (2,3) kind 2
 curve (4,2) kind 2
-slab [0.00000,0.06545] nodes 3 fails 0 maxdepth 1 0.0s
-slab [0.06545,0.13090] nodes 3 fails 0 maxdepth 1 0.0s
-slab [0.13090,0.19635] nodes 5 fails 0 maxdepth 2 0.0s
-slab [0.19635,0.26180] nodes 13 fails 0 maxdepth 4 0.1s
-slab [0.26180,0.32725] nodes 13 fails 0 maxdepth 4 0.1s
-slab [0.32725,0.39270] nodes 13 fails 0 maxdepth 4 0.1s
-slab [0.39270,0.45815] nodes 5 fails 0 maxdepth 4 0.0s
-slab [0.45815,0.52360] nodes 11 fails 0 maxdepth 4 0.1s
-slab [0.52360,0.58905] nodes 11 fails 0 maxdepth 4 0.1s
-slab [0.58905,0.65450] nodes 7 fails 0 maxdepth 4 0.0s
-slab [0.65450,0.71995] nodes 3 fails 0 maxdepth 4 0.0s
-slab [0.71995,0.78540] nodes 3 fails 0 maxdepth 4 0.0s
-K=16 covered 0.78539820 of 0.78539820 fails 0
+slab [0.06250,0.12822] nodes 3 fails 0 maxdepth 1 0.0s
+slab [0.12822,0.19394] nodes 3 fails 0 maxdepth 1 0.0s
+slab [0.19394,0.25965] nodes 7 fails 0 maxdepth 3 0.1s
+slab [0.25965,0.32537] nodes 11 fails 0 maxdepth 4 0.1s
+slab [0.32537,0.39109] nodes 13 fails 0 maxdepth 4 0.1s
+slab [0.39109,0.45681] nodes 5 fails 0 maxdepth 4 0.0s
+slab [0.45681,0.52253] nodes 7 fails 0 maxdepth 4 0.1s
+slab [0.52253,0.58824] nodes 11 fails 0 maxdepth 4 0.1s
+slab [0.58824,0.65396] nodes 3 fails 0 maxdepth 4 0.0s
+slab [0.65396,0.71968] nodes 3 fails 0 maxdepth 4 0.0s
+slab [0.71968,0.78540] nodes 3 fails 0 maxdepth 4 0.0s
+K=14 covered 0.72289820 of 0.72289820 fails 0

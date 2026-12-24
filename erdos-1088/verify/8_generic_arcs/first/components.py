@@ -1,4 +1,4 @@
-# Test, in addition to edges_check.py, of a consequence of (O) and (E') of Section 7.5: on each edge of a chart the stored order of vanishing is not larger than the order at any point of the edge.
+# Test, in addition to edges_check.py, of a consequence of (O) and (E') of Section 8.5: on each edge of a chart the stored order of vanishing is not larger than the order at any point of the edge.
 # usage: components.py WORKDIR [chart numbers]; WORKDIR is the folder used by driver.py (it holds the final tables tab_k).
 # A copy of certificate.cpp is changed so that, instead of the certificate, it does this on every edge that has a table: at 1500 equally spaced points
 # of the edge it computes which names are real; the edge falls into runs on which this pattern is constant; at the middle of every run the interval

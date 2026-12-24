@@ -1,3 +1,0 @@
-chart  2 edge 1 samples   4 radicands  52 proved-nonsquare  32 SQUARE  20 | pairs  1326 proved   996 SQUARE  330
-chart  9 edge 1 samples   4 radicands  42 proved-nonsquare   4 SQUARE  38 | pairs   861 proved   152 SQUARE  709
-TOTAL over all edges of all charts: radicands 94, of which square 58; pairs 2187, of which square 1039; samples 8

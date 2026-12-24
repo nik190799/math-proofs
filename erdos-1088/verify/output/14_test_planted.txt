@@ -1,0 +1,2 @@
+boxes 128, closed although the points exist 17, limit reached 0, most further points 8
+followed: 373 times, 2019 points, 5024 pairs, LOST 617

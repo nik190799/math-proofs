@@ -1,0 +1,463 @@
+families 43 with a parameter value where all arcs are <= 1/2: 43
+M0 boxes 145 closed 72 unresolved 1 maxcount 17 free 0 depth 20 curves 43 triples 7 conc 36 time 0.2
+  bad [0.0317459787642,0.0317460468838] of [0,0.0714286]
+  codes 18:1
+M1 boxes 199 closed 97 unresolved 3 maxcount 17 free 0 depth 20 curves 38 triples 7 conc 101 time 0.3
+  bad [0.0238094329834,0.023809671402] of [0,0.0833334]
+  codes 18:3
+M2 boxes 419 closed 200 unresolved 10 maxcount 17 free 0 depth 20 curves 32 triples 7 conc 164 time 0.6
+  bad [0,1.90734863282e-07] of [0,0.100001]
+  bad [0.0333331108094,0.0333335876465] of [0,0.100001]
+  bad [0.0571427345276,0.0571430206299] of [0,0.100001]
+  codes 18:10
+M3 boxes 95 closed 48 unresolved 0 maxcount 17 free 0 depth 6 curves 43 triples 7 conc 206 time 0.2
+M4 boxes 407 closed 194 unresolved 10 maxcount 17 free 0 depth 20 curves 33 triples 8 conc 257 time 0.6
+  bad [0,1.90734863282e-07] of [0,0.100001]
+  bad [0.0333331108094,0.0333335876465] of [0,0.100001]
+  bad [0.0571427345276,0.0571430206299] of [0,0.100001]
+  codes 18:10
+M5 boxes 369 closed 177 unresolved 8 maxcount 17 free 0 depth 20 curves 43 triples 7 conc 321 time 0.4
+  bad [0,1.90734863282e-07] of [0,0.100001]
+  bad [0.0285713195801,0.0285716056824] of [0,0.100001]
+  bad [0.0999997138978,0.100000000001] of [0,0.100001]
+  codes 18:8
+M6 boxes 189 closed 91 unresolved 4 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 358 time 0.2
+  bad [0,1.90734863282e-07] of [0,0.0500001]
+  bad [0.0499998092652,0.0500000000001] of [0,0.0500001]
+  codes 18:4
+M7 boxes 233 closed 113 unresolved 4 maxcount 17 free 0 depth 22 curves 42 triples 7 conc 392 time 0.3
+  bad [0,1.19209289551e-07] of [0,0.25]
+  bad [0.249999880791,0.25] of [0,0.25]
+  codes 18:4
+M8 boxes 415 closed 197 unresolved 11 maxcount 17 free 0 depth 20 curves 43 triples 7 conc 479 time 0.6
+  bad [0,5.56310017904e-07] of [0,0.0833334]
+  bad [0.0476189454397,0.0476191043854] of [0,0.0833334]
+  bad [0.0833331743877,0.0833333333334] of [0,0.0833334]
+  codes 18:11
+M9 boxes 91 closed 44 unresolved 2 maxcount 17 free 0 depth 18 curves 43 triples 7 conc 491 time 0.1
+  bad [0.0249998092652,0.0250000000001] of [0,0.0250001]
+  codes 18:2
+M10 boxes 191 closed 91 unresolved 5 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 547 time 0.3
+  bad [0.0416662693024,0.0416666666667] of [0,0.0416667]
+  codes 18:5
+M11 boxes 203 closed 97 unresolved 5 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 590 time 0.3
+  bad [0.0476185934885,0.0476190476191] of [0,0.0476191]
+  codes 18:5
+M12 boxes 281 closed 134 unresolved 7 maxcount 17 free 0 depth 20 curves 43 triples 7 conc 647 time 0.4
+  bad [0,3.81469726563e-07] of [0,0.0666667]
+  bad [0.0666666030884,0.0666666666667] of [0,0.0666667]
+  codes 18:7
+M13 boxes 2763 closed 840 unresolved 542 maxcount 17 free 0 depth 20 curves 43 triples 7 conc 719 time 3.1
+  bad [0.0713916506087,0.0714285714286] of [0,0.0714286]
+  codes 18:542
+M14 boxes 4327 closed 1329 unresolved 835 maxcount 17 free 0 depth 20 curves 32 triples 7 conc 805 time 4.9
+  bad [0,1.90734863282e-07] of [0,0.100001]
+  bad [0.0166666030884,0.0166666984559] of [0,0.100001]
+  bad [0.0285713195801,0.028571510315] of [0,0.100001]
+  bad [0.0999188423157,0.0999267578126] of [0,0.100001]
+  bad [0.0999287605286,0.100000000001] of [0,0.100001]
+  codes 18:835
+M15 boxes 97 closed 47 unresolved 2 maxcount 17 free 0 depth 19 curves 38 triples 7 conc 833 time 0.1
+  bad [0,1.27156575521e-07] of [0,0.0333334]
+  codes 18:2
+M16 boxes 267 closed 128 unresolved 6 maxcount 17 free 0 depth 21 curves 37 triples 8 conc 927 time 0.5
+  bad [0,7.94728597006e-08] of [0,0.166667]
+  bad [0.166666269303,0.166666666667] of [0,0.166667]
+  codes 18:6
+M17 boxes 327 closed 156 unresolved 8 maxcount 17 free 0 depth 20 curves 38 triples 7 conc 991 time 0.5
+  bad [0,1.90734863282e-07] of [0,0.0666667]
+  bad [0.0666663487753,0.0666666666667] of [0,0.0666667]
+  codes 18:8
+M18 boxes 385 closed 183 unresolved 10 maxcount 17 free 0 depth 20 curves 38 triples 7 conc 1079 time 0.5
+  bad [0,7.94728597006e-08] of [0,0.0833334]
+  bad [0.0357141494751,0.0357143878937] of [0,0.0833334]
+  bad [0.0833328564962,0.0833333333334] of [0,0.0833334]
+  codes 18:10
+M19 boxes 549 closed 262 unresolved 13 maxcount 17 free 0 depth 22 curves 37 triples 8 conc 1201 time 0.9
+  bad [0,4.76837158204e-07] of [0,0.333334]
+  bad [0.166666587194,0.16666674614] of [0,0.333334]
+  bad [0.33333293597,0.333333333334] of [0,0.333334]
+  codes 18:13
+M20 boxes 3681 closed 1136 unresolved 705 maxcount 17 free 0 depth 20 curves 33 triples 8 conc 1271 time 4.4
+  bad [0,1.90734863282e-07] of [0,0.100001]
+  bad [0.0285713195801,0.0285716056824] of [0,0.100001]
+  bad [0.0999332427979,0.100000000001] of [0,0.100001]
+  codes 18:705
+M21 boxes 629 closed 298 unresolved 17 maxcount 17 free 0 depth 20 curves 38 triples 7 conc 1342 time 0.6
+  bad [0,2.86102294922e-07] of [0,0.100001]
+  bad [0.0285713195801,0.028571510315] of [0,0.100001]
+  bad [0.0999988555909,0.100000000001] of [0,0.100001]
+  codes 18:17
+M22 boxes 6901 closed 2028 unresolved 1423 maxcount 17 free 0 depth 22 curves 30 triples 8 conc 1415 time 8.1
+  bad [0,5.96046447754e-08] of [0,0.25]
+  bad [0.0833331942559,0.0833334326745] of [0,0.25]
+  bad [0.249915480614,0.25] of [0,0.25]
+  codes 18:1423
+M23 boxes 139 closed 67 unresolved 3 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1455 time 0.2
+  bad [0,7.94728597006e-08] of [0,0.0416667]
+  bad [0.0238094329834,0.0238095919292] of [0,0.0416667]
+  codes 18:3
+M24 boxes 221 closed 106 unresolved 5 maxcount 17 free 0 depth 19 curves 32 triples 7 conc 1506 time 0.3
+  bad [0,2.86102294922e-07] of [0,0.0500001]
+  bad [0.0499998092652,0.0500000000001] of [0,0.0500001]
+  codes 18:5
+M25 boxes 83 closed 40 unresolved 2 maxcount 17 free 0 depth 18 curves 43 triples 7 conc 1513 time 0.1
+  bad [0,1.81652250745e-07] of [0,0.0238096]
+  codes 18:2
+M26 boxes 179 closed 86 unresolved 4 maxcount 17 free 0 depth 19 curves 33 triples 8 conc 1578 time 0.3
+  bad [0,1.90734863282e-07] of [0,0.0500001]
+  bad [0.0499998092652,0.0500000000001] of [0,0.0500001]
+  codes 18:4
+M27 boxes 97 closed 47 unresolved 2 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1597 time 0.1
+  bad [0,1.08991350447e-07] of [0,0.0285715]
+  codes 18:2
+M28 boxes 143 closed 69 unresolved 3 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1621 time 0.2
+  bad [0,2.04358782088e-07] of [0,0.0357143]
+  codes 18:3
+M29 boxes 207 closed 100 unresolved 4 maxcount 17 free 0 depth 21 curves 37 triples 8 conc 1712 time 0.3
+  bad [0,3.17891438803e-07] of [0,0.166667]
+  codes 18:4
+M30 boxes 155 closed 74 unresolved 4 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1725 time 0.2
+  bad [0,1.27156575521e-07] of [0,0.0333334]
+  bad [0.0333332061768,0.0333333333334] of [0,0.0333334]
+  codes 18:4
+M31 boxes 139 closed 67 unresolved 3 maxcount 17 free 0 depth 21 curves 39 triples 6 conc 1745 time 0.2
+  bad [0,9.53674316407e-08] of [0,0.200001]
+  bad [0.199999809266,0.200000000001] of [0,0.200001]
+  codes 18:3
+M32 boxes 351 closed 167 unresolved 9 maxcount 17 free 0 depth 20 curves 33 triples 8 conc 1789 time 0.5
+  bad [0,3.81469726563e-07] of [0,0.0666667]
+  bad [0.0666664759319,0.0666666666667] of [0,0.0666667]
+  codes 18:9
+M33 boxes 457 closed 217 unresolved 12 maxcount 17 free 0 depth 20 curves 33 triples 8 conc 1851 time 0.7
+  bad [0,4.76837158204e-07] of [0,0.0833334]
+  bad [0.0476189454397,0.0476191838583] of [0,0.0833334]
+  bad [0.0833330949148,0.0833333333334] of [0,0.0833334]
+  codes 18:12
+M34 boxes 115 closed 56 unresolved 2 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1885 time 0.2
+  bad [0.0333332061768,0.0333333333334] of [0,0.0333334]
+  codes 18:2
+M35 boxes 487 closed 232 unresolved 12 maxcount 17 free 0 depth 22 curves 39 triples 6 conc 1942 time 0.5
+  bad [0,1.90734863282e-07] of [0,0.400001]
+  bad [0.199999713898,0.20000038147] of [0,0.400001]
+  bad [0.399999713898,0.400000000001] of [0,0.400001]
+  codes 18:12
+M36 boxes 239 closed 114 unresolved 6 maxcount 17 free 0 depth 19 curves 43 triples 7 conc 1972 time 0.3
+  bad [0,2.86102294922e-07] of [0,0.0500001]
+  bad [0.0499997138978,0.0500000000001] of [0,0.0500001]
+  codes 18:6
+M37 boxes 313 closed 149 unresolved 8 maxcount 17 free 0 depth 20 curves 32 triples 7 conc 2045 time 0.5
+  bad [0,3.81469726563e-07] of [0,0.0666667]
+  bad [0.0666665395101,0.0666666666667] of [0,0.0666667]
+  codes 18:8
+M38 boxes 115 closed 55 unresolved 3 maxcount 17 free 0 depth 21 curves 39 triples 6 conc 2072 time 0.2
+  bad [0,1.90734863282e-07] of [0,0.200001]
+  bad [0.199999904633,0.200000000001] of [0,0.200001]
+  codes 18:3
+M39 boxes 143 closed 69 unresolved 3 maxcount 17 free 0 depth 19 curves 38 triples 7 conc 2117 time 0.2
+  bad [0,1.90734863282e-07] of [0,0.0500001]
+  bad [0.0499999046326,0.0500000000001] of [0,0.0500001]
+  codes 18:3
+M40 boxes 127 closed 62 unresolved 2 maxcount 17 free 0 depth 22 curves 38 triples 6 conc 2147 time 0.2
+  bad [0,5.96046447754e-08] of [0,0.25]
+  bad [0.249999940396,0.25] of [0,0.25]
+  codes 18:2
+M41 boxes 381 closed 181 unresolved 10 maxcount 17 free 0 depth 20 curves 32 triples 7 conc 2227 time 0.6
+  bad [0,1.58945719402e-07] of [0,0.0833334]
+  bad [0.035714228948,0.0357143878937] of [0,0.0833334]
+  bad [0.0833328564962,0.0833333333334] of [0,0.0833334]
+  codes 18:10
+M42 boxes 421 closed 200 unresolved 11 maxcount 17 free 0 depth 22 curves 27 triples 9 conc 2352 time 0.8
+  bad [0,3.17891438803e-07] of [0,0.333334]
+  bad [0.166666507721,0.166666825613] of [0,0.333334]
+  bad [0.333333094915,0.333333333334] of [0,0.333334]
+  codes 18:11
+clusters 88 not located 0 special parameters (two chords equal) 176 sides 107
+M0@2/63+|s full 0 nodes 0 free 0 cut 0
+M0@2/63-|s full 0 nodes 0 free 0 cut 0
+M1@1/42+|s full 0 nodes 0 free 0 cut 0
+M1@1/42-|s full 0 nodes 0 free 0 cut 0
+M2@0+|s full 2 nodes 13 free 0 cut 0
+M2@1/30+|s full 2 nodes 17 free 0 cut 0
+M2@1/30-|s full 4 nodes 15 free 0 cut 0
+M2@2/35+|s full 2 nodes 17 free 0 cut 0
+M2@2/35-|s full 2 nodes 17 free 0 cut 0
+M4@0+|s full 2 nodes 13 free 0 cut 0
+M4@1/30+|s full 2 nodes 11 free 0 cut 0
+M4@1/30-|s full 4 nodes 13 free 0 cut 0
+M4@2/35+|s full 2 nodes 11 free 0 cut 0
+M4@2/35-|s full 2 nodes 11 free 0 cut 0
+M5@0+|s full 0 nodes 0 free 0 cut 0
+M5@1/35+|s full 0 nodes 0 free 0 cut 0
+M5@1/35-|s full 0 nodes 0 free 0 cut 0
+M5@1/10-|s full 7 nodes 9 free 0 cut 0
+M6@0+|s full 0 nodes 0 free 0 cut 0
+M6@1/20-|s full 1 nodes 1 free 0 cut 0
+M7@0+|s full 1 nodes 1 free 0 cut 0
+M7@1/4-|s full 1 nodes 1 free 0 cut 0
+M8@0+|s full 2 nodes 2 free 0 cut 0
+M8@1/21+|s full 0 nodes 0 free 0 cut 0
+M8@1/21-|s full 0 nodes 0 free 0 cut 0
+M8@1/12-|s full 1 nodes 1 free 0 cut 0
+M9@1/40-|s full 0 nodes 0 free 0 cut 0
+M10@1/24-|s full 2 nodes 2 free 0 cut 0
+M11@1/21-|s full 2 nodes 2 free 0 cut 0
+M12@0+|s full 2 nodes 2 free 0 cut 0
+M12@1/15-|s full 0 nodes 0 free 0 cut 0
+M13@1/14-|s full 3 nodes 4 free 0 cut 0
+M14@0+|s full 2 nodes 13 free 0 cut 0
+M14@1/60+|s full 2 nodes 17 free 0 cut 0
+M14@1/60-|s full 2 nodes 13 free 0 cut 0
+M14@1/35+|s full 2 nodes 17 free 0 cut 0
+M14@1/35-|s full 2 nodes 17 free 0 cut 0
+M14@1/10-|s full 5 nodes 27 free 0 cut 0
+M15@0+|s full 0 nodes 0 free 0 cut 0
+M16@0+|s full 0 nodes 0 free 0 cut 0
+M16@1/6-|s full 0 nodes 0 free 0 cut 0
+M17@0+|s full 0 nodes 0 free 0 cut 0
+M17@1/15-|s full 0 nodes 0 free 0 cut 0
+M18@0+|s full 0 nodes 0 free 0 cut 0
+M18@1/28+|s full 0 nodes 0 free 0 cut 0
+M18@1/28-|s full 0 nodes 0 free 0 cut 0
+M18@1/12-|s full 0 nodes 0 free 0 cut 0
+M19@0+|s full 0 nodes 0 free 0 cut 0
+M19@1/6+|s full 0 nodes 0 free 0 cut 0
+M19@1/6-|s full 0 nodes 0 free 0 cut 0
+M19@1/3-|s full 0 nodes 0 free 0 cut 0
+M20@0+|s full 2 nodes 13 free 0 cut 0
+M20@1/35+|s full 2 nodes 13 free 0 cut 0
+M20@1/35-|s full 2 nodes 13 free 0 cut 0
+M20@1/10-|s full 3 nodes 20 free 0 cut 0
+M21@0+|s full 0 nodes 0 free 0 cut 0
+M21@1/35+|s full 0 nodes 0 free 0 cut 0
+M21@1/35-|s full 0 nodes 0 free 0 cut 0
+M21@1/10-|s full 1 nodes 2 free 0 cut 0
+M22@0+|s full 3 nodes 19 free 0 cut 0
+M22@1/12+|s full 3 nodes 17 free 0 cut 0
+M22@1/12-|s full 5 nodes 19 free 0 cut 0
+M22@1/4-|s full 3 nodes 19 free 0 cut 0
+M23@0+|s full 0 nodes 0 free 0 cut 0
+M23@1/42+|s full 0 nodes 0 free 0 cut 0
+M23@1/42-|s full 0 nodes 0 free 0 cut 0
+M24@0+|s full 2 nodes 19 free 0 cut 0
+M24@1/20-|s full 2 nodes 13 free 0 cut 0
+M25@0+|s full 0 nodes 0 free 0 cut 0
+M26@0+|s full 2 nodes 13 free 0 cut 0
+M26@1/20-|s full 2 nodes 13 free 0 cut 0
+M27@0+|s full 0 nodes 0 free 0 cut 0
+M28@0+|s full 0 nodes 0 free 0 cut 0
+M29@0+|s full 1 nodes 2 free 0 cut 0
+M30@0+|s full 0 nodes 0 free 0 cut 0
+M30@1/30-|s full 0 nodes 0 free 0 cut 0
+M31@0+|s full 1 nodes 1 free 0 cut 0
+M31@1/5-|s full 1 nodes 1 free 0 cut 0
+M32@0+|s full 2 nodes 10 free 0 cut 0
+M32@1/15-|s full 2 nodes 13 free 0 cut 0
+M33@0+|s full 8 nodes 15 free 0 cut 0
+M33@1/21+|s full 2 nodes 11 free 0 cut 0
+M33@1/21-|s full 2 nodes 11 free 0 cut 0
+M33@1/12-|s full 2 nodes 13 free 0 cut 0
+M34@1/30-|s full 0 nodes 0 free 0 cut 0
+M35@0+|s full 1 nodes 1 free 0 cut 0
+M35@1/5+|s full 1 nodes 1 free 0 cut 0
+M35@1/5-|s full 1 nodes 1 free 0 cut 0
+M35@2/5-|s full 1 nodes 1 free 0 cut 0
+M36@0+|s full 0 nodes 0 free 0 cut 0
+M36@1/20-|s full 0 nodes 0 free 0 cut 0
+M37@0+|s full 6 nodes 16 free 0 cut 0
+M37@1/15-|s full 2 nodes 13 free 0 cut 0
+M38@0+|s full 1 nodes 1 free 0 cut 0
+M38@1/5-|s full 1 nodes 1 free 0 cut 0
+M39@0+|s full 0 nodes 0 free 0 cut 0
+M39@1/20-|s full 0 nodes 0 free 0 cut 0
+M40@0+|s full 1 nodes 2 free 0 cut 0
+M40@1/4-|s full 2 nodes 3 free 0 cut 0
+M41@0+|s full 2 nodes 19 free 0 cut 0
+M41@1/28+|s full 2 nodes 17 free 0 cut 0
+M41@1/28-|s full 2 nodes 17 free 0 cut 0
+M41@1/12-|s full 8 nodes 17 free 0 cut 0
+M42@0+|s full 4 nodes 29 free 0 cut 0
+M42@1/6+|s full 4 nodes 29 free 0 cut 0
+M42@1/6-|s full 4 nodes 29 free 0 cut 0
+M42@1/3-|s full 4 nodes 29 free 0 cut 0
+SIDES largest bound 8
+two points coincide at M0 0
+mirror-symmetric, not treated here: M0 2/63 arcs 2/9 1/3 2/9 1/9 1/9
+two points coincide at M1 0
+mirror-symmetric, not treated here: M1 1/18 arcs 1/3 1/3 1/9 1/9 1/9
+mirror-symmetric, not treated here: M1 1/42 arcs 1/7 3/7 1/7 1/7 1/7
+two points coincide at M2 0
+mirror-symmetric, not treated here: M2 2/35 arcs 2/7 2/7 1/7 1/7 1/7
+mirror-symmetric, not treated here: M2 1/30 arcs 1/6 1/3 1/6 1/6 1/6
+two points coincide at M3 0
+mirror-symmetric, not treated here: M3 1/72 arcs 1/9 1/3 1/9 2/9 2/9
+two points coincide at M4 0
+mirror-symmetric, not treated here: M4 2/35 arcs 2/7 1/7 2/7 1/7 1/7
+mirror-symmetric, not treated here: M4 1/30 arcs 1/6 1/6 1/3 1/6 1/6
+two points coincide at M5 0
+two points coincide at M5 1/10
+mirror-symmetric, not treated here: M5 2/45 arcs 1/3 2/9 1/9 1/9 2/9
+mirror-symmetric, not treated here: M5 1/35 arcs 2/7 1/7 1/7 1/7 2/7
+two points coincide at M6 0
+two points coincide at M6 1/20
+mirror-symmetric, not treated here: M6 1/45 arcs 1/3 1/3 1/9 1/9 1/9
+two points coincide at M7 0
+two points coincide at M7 1/4
+two points coincide at M8 0
+two points coincide at M8 1/12
+mirror-symmetric, not treated here: M8 1/21 arcs 3/7 1/7 1/7 1/7 1/7
+two points coincide at M9 0
+two points coincide at M9 1/40
+two points coincide at M10 0
+two points coincide at M10 1/24
+two points coincide at M11 0
+two points coincide at M11 1/21
+two points coincide at M12 0
+two points coincide at M12 1/15
+two points coincide at M13 0
+two points coincide at M13 1/14
+mirror-symmetric, not treated here: M13 1/63 arcs 1/3 1/3 1/9 1/9 1/9
+two points coincide at M14 0
+two points coincide at M14 1/10
+mirror-symmetric, not treated here: M14 1/35 arcs 3/7 1/7 1/7 1/7 1/7
+two points coincide at M15 0
+two points coincide at M15 1/30
+two points coincide at M16 0
+two points coincide at M16 1/6
+two points coincide at M17 0
+two points coincide at M17 1/15
+two points coincide at M18 0
+two points coincide at M18 1/12
+mirror-symmetric, not treated here: M18 1/28 arcs 2/7 2/7 1/7 1/7 1/7
+two points coincide at M19 0
+mirror-symmetric, not treated here: M19 1/6 arcs 1/3 1/6 1/6 1/6 1/6
+two points coincide at M19 1/3
+two points coincide at M20 0
+two points coincide at M20 1/10
+mirror-symmetric, not treated here: M20 1/35 arcs 2/7 2/7 1/7 1/7 1/7
+two points coincide at M21 0
+two points coincide at M21 1/10
+mirror-symmetric, not treated here: M21 2/45 arcs 1/3 1/9 2/9 2/9 1/9
+mirror-symmetric, not treated here: M21 1/35 arcs 2/7 1/7 1/7 2/7 1/7
+two points coincide at M22 0
+mirror-symmetric, not treated here: M22 1/12 arcs 1/3 1/6 1/6 1/6 1/6
+two points coincide at M22 1/4
+two points coincide at M23 0
+two points coincide at M23 1/24
+mirror-symmetric, not treated here: M23 1/42 arcs 2/7 1/7 1/7 2/7 1/7
+two points coincide at M24 0
+two points coincide at M24 1/20
+two points coincide at M25 0
+two points coincide at M25 1/42
+two points coincide at M26 0
+two points coincide at M26 1/20
+two points coincide at M27 0
+two points coincide at M27 1/35
+two points coincide at M28 0
+two points coincide at M28 1/28
+two points coincide at M29 0
+two points coincide at M29 1/6
+two points coincide at M30 0
+two points coincide at M30 1/30
+two points coincide at M31 0
+two points coincide at M31 1/5
+two points coincide at M32 0
+two points coincide at M32 1/15
+two points coincide at M33 0
+mirror-symmetric, not treated here: M33 1/21 arcs 3/7 1/7 1/7 1/7 1/7
+two points coincide at M33 1/12
+two points coincide at M34 0
+two points coincide at M34 1/30
+two points coincide at M35 0
+two points coincide at M35 2/5
+mirror-symmetric, not treated here: M35 1/5 arcs 1/5 1/5 1/5 1/5 1/5
+two points coincide at M36 0
+mirror-symmetric, not treated here: M36 1/36 arcs 1/3 1/9 2/9 2/9 1/9
+two points coincide at M36 1/20
+two points coincide at M37 0
+two points coincide at M37 1/15
+two points coincide at M38 0
+two points coincide at M38 1/5
+mirror-symmetric, not treated here: M38 1/10 arcs 1/5 2/5 1/5 1/10 1/10
+two points coincide at M39 0
+mirror-symmetric, not treated here: M39 1/45 arcs 2/9 1/3 2/9 1/9 1/9
+two points coincide at M39 1/20
+mirror-symmetric, not treated here: M40 1/8 arcs 1/4 1/4 1/4 1/8 1/8
+two points coincide at M40 1/4
+two points coincide at M40 0
+two points coincide at M41 0
+mirror-symmetric, not treated here: M41 1/28 arcs 2/7 1/7 2/7 1/7 1/7
+two points coincide at M41 1/12
+two points coincide at M42 0
+mirror-symmetric, not treated here: M42 1/6 arcs 1/3 1/6 1/6 1/6 1/6
+two points coincide at M42 1/3
+M0@3/70:10 bound 5 nodes 23 clique 5 free 0 triples 6
+M0@6/91:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M0@4/77:11 bound 6 nodes 33 clique 6 free 0 triples 5
+M0@1/56:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M0@5/84:12 bound 2 nodes 21 clique 2 free 0 triples 6
+M1@5/66:11 bound 6 nodes 20 clique 6 free 0 triples 6
+M1@1/24:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M1@1/15:10 bound 5 nodes 29 clique 5 free 0 triples 6
+M2@4/45:9 bound 4 nodes 52 clique 4 free 0 triples 6
+M2@3/40:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M3@3/56:14 bound 1 nodes 3 clique 1 free 0 triples 6
+M3@1/24:12 bound 4 nodes 10 clique 4 free 0 triples 7
+M3@1/40:10 bound 5 nodes 46 clique 5 free 0 triples 5
+M3@5/104:13 bound 1 nodes 9 clique 1 free 0 triples 6
+M3@3/88:11 bound 6 nodes 20 clique 6 free 0 triples 6
+M4@4/45:9 bound 4 nodes 44 clique 4 free 0 triples 6
+M4@3/40:8 bound 3 nodes 43 clique 3 free 0 triples 7
+M5@4/65:13 bound 1 nodes 5 clique 1 free 0 triples 6
+M5@3/55:11 bound 6 nodes 14 clique 6 free 0 triples 6
+M5@1/60:12 bound 4 nodes 10 clique 4 free 0 triples 7
+M6@2/65:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M6@1/70:14 bound 1 nodes 3 clique 1 free 0 triples 6
+M7@1/8:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M7@1/6:12 bound 2 nodes 21 clique 2 free 0 triples 6
+M7@1/12:12 bound 4 nodes 10 clique 4 free 0 triples 7
+M8@2/33:11 bound 6 nodes 18 clique 6 free 0 triples 6
+M8@1/39:13 bound 1 nodes 9 clique 1 free 0 triples 6
+M8@1/30:10 bound 5 nodes 50 clique 5 free 0 triples 5
+M9@1/104:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M10@1/88:11 bound 6 nodes 20 clique 6 free 0 triples 6
+M10@1/56:14 bound 1 nodes 3 clique 1 free 0 triples 6
+M11@1/70:10 bound 5 nodes 29 clique 5 free 0 triples 6
+M11@2/91:13 bound 1 nodes 5 clique 1 free 0 triples 6
+M12@1/33:11 bound 6 nodes 33 clique 6 free 0 triples 5
+M12@1/24:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M12@2/39:13 bound 1 nodes 9 clique 1 free 0 triples 6
+M13@3/91:13 bound 1 nodes 9 clique 1 free 0 triples 6
+M13@2/77:11 bound 6 nodes 33 clique 6 free 0 triples 5
+M14@2/45:9 bound 4 nodes 44 clique 4 free 0 triples 6
+M14@1/60:12 bound 7 nodes 24 clique 7 free 0 triples 7
+M15@1/55:11 bound 6 nodes 18 clique 6 free 0 triples 6
+M16@1/18:9 bound 4 nodes 52 clique 4 free 0 triples 6
+M16@1/12:12 bound 6 nodes 13 clique 6 free 0 triples 7
+M17@1/40:8 bound 3 nodes 71 clique 3 free 0 triples 5
+M17@2/55:11 bound 6 nodes 14 clique 6 free 0 triples 6
+M18@1/20:10 bound 5 nodes 23 clique 5 free 0 triples 6
+M18@1/44:11 bound 6 nodes 20 clique 6 free 0 triples 6
+M19@2/9:9 bound 4 nodes 56 clique 4 free 0 triples 6
+M19@1/9:9 bound 4 nodes 56 clique 4 free 0 triples 6
+M20@2/45:9 bound 4 nodes 56 clique 4 free 0 triples 6
+M21@3/55:11 bound 6 nodes 19 clique 6 free 0 triples 6
+M22@1/8:8 bound 3 nodes 43 clique 3 free 0 triples 7
+M23@1/78:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M24@1/36:9 bound 4 nodes 56 clique 4 free 0 triples 6
+M25@1/78:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M26@1/36:9 bound 4 nodes 52 clique 4 free 0 triples 6
+M27@1/60:12 bound 2 nodes 21 clique 2 free 0 triples 6
+M28@1/44:11 bound 6 nodes 33 clique 6 free 0 triples 5
+M29@1/9:9 bound 4 nodes 44 clique 4 free 0 triples 6
+M30@1/66:11 bound 6 nodes 33 clique 6 free 0 triples 5
+M31@1/10:10 bound 5 nodes 50 clique 5 free 0 triples 5
+M32@1/24:8 bound 3 nodes 43 clique 3 free 0 triples 7
+M34@1/66:11 bound 6 nodes 19 clique 6 free 0 triples 6
+M35@3/10:10 bound 5 nodes 46 clique 5 free 0 triples 5
+M35@1/10:10 bound 5 nodes 46 clique 5 free 0 triples 5
+M36@1/52:13 bound 1 nodes 11 clique 1 free 0 triples 6
+M37@1/24:8 bound 3 nodes 71 clique 3 free 0 triples 5
+POINTS 67 largest bound 7
+FREE curves (serving all scalene triples): main intervals 0 sides 0 points 0
+RESULT OK at most 17 further points

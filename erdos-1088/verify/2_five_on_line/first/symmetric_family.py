@@ -1,5 +1,5 @@
 # Symmetric family {-1,-r,0,r,1}, exact: generic r and every special r, the latter in Q[r]/(f).
-# Counts pairs (u,s) without discarding h^2<=0 (points of the line itself are included).
+# Counts all pairs (u,s), and those off the line, that is with s != u^2 (pairs with s < u^2, which give no real point, are included).
 from flint import fmpq_poly as P, fmpq, fmpz_poly
 from itertools import combinations
 import sympy as sp
@@ -28,7 +28,7 @@ def run(ts,f):
     for i in range(n): assert not all(i in t for t in tri)
     for i,j in combinations(range(n),2):
         assert not all(any(key(red(ts[a]+ts[b]))==key(red(ts[i]+ts[j])) for a,b in combinations(t,2)) for t in tri)
-    return good
+    return good,[1 for u,s in good if red(s-u*u)!=0]
 if __name__=="__main__":
     r=P([0,1]);o=P([1]);ts=[-o,-r,P([0]),r,o];ch=[1-r,o,1+r,2*o,r,2*r]
     A=[(t*-2,o,c*c-t*t) for t in ts for c in ch]+[(2*o,P([0]),c) for c in [P([0]),-1-r,-o,r-1,-r,r,1-r,o,1+r]]
@@ -44,5 +44,6 @@ if __name__=="__main__":
         if p.count_roots(0,1)-(p.eval(0)==0)-(p.eval(1)==0)>0: good.append(f)
     print("special factors",len(good),"max degree",max(f.degree() for f in good))
     g=P([fmpq(-1000003,3141592),1]); assert all(f(fmpq(1000003,3141592))!=0 for f in good)
-    print("generic",len(run([t%g for t in ts],g)))
-    w=sorted(((len(run([t%P(f) for t in ts],P(f))),str(f)) for f in good),reverse=True); print(w[:10])
+    G=run([t%g for t in ts],g); print("generic: all pairs",len(G[0]),"off the line",len(G[1]))
+    w=sorted(((len(o),len(k),str(f)) for f in good for k,o in [run([t%P(f) for t in ts],P(f))]),reverse=True)
+    print("special r: (pairs off the line, all pairs, factor)"); print(*w[:10],sep="\n")

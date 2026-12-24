@@ -1,7 +1,0 @@
-133 curves with systems; 754 isolated-capable systems; 0 s
-spec present ['3*s*t^2 - s - t^3 + 3*t', 's*t^2 - s + 2*t']
-weights Counter({2: 94, 0: 26, 4: 9, 6: 2, -1: 2})
-D=0 curves [('s^2 + 1', 0), ('t^2 + 1', 0)]
-729 factors, max degree (15, 11) alive at start 453 0
-TARGET 16 boxes 1627 max accepted 16 bad 11 1 s
-undecided boxes inside the neighbourhoods treated by corner.py: 11 of 11

@@ -1,3 +1,0 @@
-8 scalene triples; 1024 minimal systems
-Counter({(4, True): 504, (4, False): 194, (3, False): 136, (5, True): 96, (3, True): 68, (5, False): 18, (6, True): 8})
-bis(i,j) with both circles i,j: 96

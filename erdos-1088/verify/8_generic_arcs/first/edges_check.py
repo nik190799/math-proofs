@@ -1,4 +1,4 @@
-# Check of the statement (E') of Section 7.5.  usage: edges_check.py WORKDIR TABLES [chart numbers]; WORKDIR is a scratch folder, TABLES the folder with the
+# Check of the statement (E') of Section 8.5.  usage: edges_check.py WORKDIR TABLES [chart numbers]; WORKDIR is a scratch folder, TABLES the folder with the
 # order tables tab_0, tab_1, ... written by driver.py. About 3 minutes for all charts.
 # (E'): on every edge and for every pair of circles the set where the discriminant, divided by its power of U or T, is positive is empty or one interval.
 # A copy of certificate.cpp is changed so that, instead of the certificate, it does the following on every edge that has a table, in interval arithmetic

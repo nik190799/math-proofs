@@ -1,3 +1,0 @@
-2 CHECK exit 0 positive 21946 rejected 0 | T: positive 21946 rejected 0
-9 CHECK exit 0 positive 77970 rejected 0 | T: positive 77970 rejected 0
-RESULT all charts accepted

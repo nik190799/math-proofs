@@ -1,4 +1,4 @@
-# Interval check of the numerical inequalities used in the proof of Lemma 21 (mpmath.iv, outward rounded). Usage: inequalities.py [t0]  (default 1.0138)
+# Interval check of the numerical inequalities used in the proof of Lemma 26 (mpmath.iv, outward rounded). Usage: inequalities.py [t0]  (default 1.0138)
 import sys
 from mpmath import iv, mp, mpf
 iv.dps=30; mp.dps=40

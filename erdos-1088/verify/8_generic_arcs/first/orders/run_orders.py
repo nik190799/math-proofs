@@ -1,5 +1,5 @@
-# run_orders.py WORK TABDIR LOGDIR CHART...   (Appendix A of proof-30.md)
-# Randomised check of the stored orders of vanishing of Section 7.5.  For every chart given:
+# run_orders.py WORK TABDIR LOGDIR CHART...   (Appendix A)
+# Randomised check of the stored orders of vanishing of Section 8.5.  For every chart given:
 #  (0) the stored table TABDIR/tab_K (made by driver.py, part 8long) must have the sha256 listed in stored_tables.sha256;
 #  (1) the interval run gives the certified table A_K (v >= true order);
 #  (2) RUNS (default 4) independent runs of cert_deg, each with its own random prime p = 1 mod 144 in [2^61, 2^62),

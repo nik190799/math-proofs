@@ -1,0 +1,1 @@
+part 0 checked {'seen': 104210, 'K': 92990, 'Q': 6138, 'S': 1032, 'V': 524, 'E': 12882} not zero at every conjugate/sign {} max|l0| 16 max|E0| 1024 time 128
