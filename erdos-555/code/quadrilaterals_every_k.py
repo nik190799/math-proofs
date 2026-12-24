@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Verification of the numerical conditions (C1)-(C12) of the proof (Section 9 of the text
-proof-quadrilaterals-every-k.md).
+"""Verification of the numerical conditions (C1)-(C12) of the proof (Section 9 of the text,
+proof-quadrilaterals-every-k-conditions.md).
 
 A row is (c, k0) with constants alpha, beta, gamma, eps, theta, zeta. With tau = t/k^(3/5) and e = k^(-1/10) put
   q1 = 1/k = e^10,          q2 = k^(-1/2) = e^5,          q3 = t/k = tau e^4,   q4 = t^(3/2)/k = tau^(3/2) e,

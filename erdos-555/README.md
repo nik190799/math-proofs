@@ -59,7 +59,8 @@ only. None of this solves problem 555.
 - [proof-quadrilaterals-even-two-thirds.md](proof-quadrilaterals-even-two-thirds.md): the bound with k^(2/3) for even k, by
   hand, with explicit inequalities for k ≤ 10⁶ checked by [code/quadrilaterals_even.py](code/quadrilaterals_even.py)
 - [proof-quadrilaterals-every-k.md](proof-quadrilaterals-every-k.md): the bound with k^(3/5) for every k, by hand, with numeric
-  conditions checked exactly by [code/quadrilaterals_every_k.py](code/quadrilaterals_every_k.py)
+  conditions proved in [a second file](proof-quadrilaterals-every-k-conditions.md) and checked exactly by
+  [code/quadrilaterals_every_k.py](code/quadrilaterals_every_k.py)
 - [proof-quadrilaterals-all-k.md](proof-quadrilaterals-all-k.md): the bound with √k/4 for every k ≥ 25, by hand, with numeric
   conditions checked exactly by [code/quadrilaterals.py](code/quadrilaterals.py)
 - [proof-quadrilaterals-odd-33.md](proof-quadrilaterals-odd-33.md): k² + k − 2 for odd k ≥ 33, by hand, with a finite list of
