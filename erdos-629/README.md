@@ -58,6 +58,13 @@ of b up to 60 and for an infinite family of b.
 - [lists-2-b/seven-lists/](lists-2-b/seven-lists/seven-lists.md): with seven vertices on that side, the least M is at least 0.38 b² for every b, and about 5b²/12 is enough. The exact value is open.
   `python3 verify7.py cert7.json` checks the certificate in about 4 minutes.
 
+## Lists of 3 against five lists of b
+
+**13b³/27.** If five vertices on one side have lists of b colours and the vertices on the other side have lists of 3 colours, a bad choice of lists needs at least 13b³/27 vertices
+on the other side, for every b. This is exact when 3 divides b, and otherwise the answer is at most (6b + 8)/27 above it. For b = 3 the value 13 was known (Allagan, Bobga, Pereyra, Ngwane and Gao, 2026).
+
+- [lists-3-against-five/note.md](lists-3-against-five/note.md): the proof, by hand up to 14 polynomial inequalities. `python3 check.py` there checks their certificates exactly in about 15 seconds.
+
 ## Upper bounds for larger k
 
 **n(8) ≤ 2176, n(11) ≤ 45562, n(12) ≤ 96040, n(13) ≤ 327146, n(14) ≤ 835942, n(16) ≤ 6400000 and n(17) ≤ 16446766.** Each comes from an explicit
