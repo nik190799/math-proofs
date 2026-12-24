@@ -55,6 +55,8 @@ of b up to 60 and for an infinite family of b.
   A fifth vertex does not help: four already give the same number. The proof ends in a finite search, checked in exact integers (C++, about a minute).
 - [lists-2-b/six-lists/](lists-2-b/six-lists/six-lists.md) ([PDF](lists-2-b/six-lists/six-lists.pdf)): with six vertices on that side, M ≥ 3b²/7 for every b, and this is the exact answer after rounding up unless b is 2 or 5 mod 7, where it may be one more.
   `python3 verify6.py cert6.json` checks the certificate in about 10 seconds.
+- [lists-2-b/seven-lists/](lists-2-b/seven-lists/seven-lists.md): with seven vertices on that side, the least M is at least 0.38 b² for every b, and about 5b²/12 is enough. The exact value is open.
+  `python3 verify7.py cert7.json` checks the certificate in about 4 minutes.
 
 ## Upper bounds for larger k
 

@@ -18,7 +18,7 @@ with equality if $`b`$ is not $`2`$ or $`5`$ modulo $`7`$. In the two remaining 
 
 So the constant $`3/7`$ is exact. The proof is by hand up to one certificate, which a program checks in exact arithmetic in a few seconds.
 
-**Relation to earlier results.** The inequality $`M\log_2N\ge b^2`$ of [proof.md](../proof.md) gives $`0.387\,b^2`$ for $`N=6`$. For four and five long lists the answer is $`\lceil b^2/2\rceil`$, see [five-lists.md](../five-lists/five-lists.md). I know of no earlier statement of the case $`N=6`$.
+**Relation to earlier results.** The inequality $`M\log_2N\ge b^2`$ of [proof.md](../proof.md) gives $`0.387\,b^2`$ for $`N=6`$. For four and five long lists the answer is $`\lceil b^2/2\rceil`$, see [five-lists.md](../five-lists/five-lists.md). I know of no earlier statement of the case $`N=6`$. For $`N=7`$ see [seven-lists.md](../seven-lists/seven-lists.md).
 
 **Upper bound.** Let $`2s+t=b`$ with integers $`s,t\ge0`$. Take the disjoint union of the complete tripartite graph with parts $`P_1,P_2,P_3`$ of size $`s`$ and $`K_{t,t}`$ with sides $`R_1,R_2`$, and the six sets $`P_i\cup P_j\cup R_k`$. An independent set meets at most one $`P_i`$ and at most one $`R_k`$, so it misses one of the six sets. By Lemma 3 of [proof.md](../proof.md) this gives $`m(6,b)\le 3s^2+t^2`$, and
 
