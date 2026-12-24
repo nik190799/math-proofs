@@ -110,7 +110,7 @@ def lower(b,U):                      # min over M of M + least N with N^M >= 2^(
             else: lo=mid+1
         best=min(best,M+lo)
     return best
-VALUES={5:17,11:47,14:66,15:73,21:121,22:130,23:139,26:168,37:293,64:714}
+VALUES={5:17,11:47,14:66,15:73,21:121,22:130,23:139,26:168,37:293,40:332,43:373,64:714}
 if __name__=="__main__":
     equal=[]
     for b in range(2,267):           # U-L <= U/(6 log2 b)  <=>  b^(6(U-L)) <= 2^U

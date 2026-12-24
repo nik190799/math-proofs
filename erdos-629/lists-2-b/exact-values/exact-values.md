@@ -20,13 +20,13 @@ with $`b=b_1+\dots+b_k`$ split as equally as possible. By [proof.md](../proof.md
 
 **Theorem B.** Equality $`M\log_2N=b^2`$ in Theorem 1 holds if and only if, for some $`k,t\ge1`$ with $`b=kt`$, the 2-lists are distinct and are the edges of $`k`$ disjoint copies of $`K_{t,t}`$, and the $`b`$-lists are the $`2^k`$ unions of one side of each copy, each occurring once.
 
-**Theorem C.** $`n(2,b)=U(b)`$ for the following ten values of $`b`$.
+**Theorem C.** $`n(2,b)=U(b)`$ for the following twelve values of $`b`$, and for $`b=10`$, where $`n(2,10)=42`$ ([b10.md](b10.md)).
 
-| $`b`$ | 5 | 11 | 14 | 15 | 21 | 22 | 23 | 26 | 37 | 64 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| $`n(2,b)`$ | 17 | 47 | 66 | 73 | 121 | 130 | 139 | 168 | 293 | 714 |
+| $`b`$ | 5 | 11 | 14 | 15 | 21 | 22 | 23 | 26 | 37 | 40 | 43 | 64 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $`n(2,b)`$ | 17 | 47 | 66 | 73 | 121 | 130 | 139 | 168 | 293 | 332 | 373 | 714 |
 
-Together with proof.md this gives $`n(2,b)=U(b)`$ for every $`b\le26`$ except 10, 17, 18 and 19, where the question is open. I know of no $`b`$ with $`n(2,b)<U(b)`$. Theorems A (for $`b\ge267`$) and B are proved by hand; Theorem A for $`b\le266`$ and Theorem C use the program described in Section 4.
+Together with proof.md this gives $`n(2,b)=U(b)`$ for every $`b\le26`$ except 17, 18 and 19, where the question is open. I know of no $`b`$ with $`n(2,b)<U(b)`$. Theorems A (for $`b\ge267`$) and B are proved by hand; Theorem A for $`b\le266`$ and Theorem C use the program described in Section 4; $`b=10`$ needs two more lemmas and has its own note and program.
 
 **Earlier work.** The construction behind $`U(b)`$ uses the examples of Füredi and Kantor [FK, Lemma 1], and D. G. Zhu [Z] also gives the examples with equality in Theorem B. Alon, Cambie and Kang [ACK, Proposition 5] settle the extreme cases $`N=2`$ (least $`M=b^2`$) and $`M=b`$ (least $`N=2^b`$). Füredi and Kantor also use the idea of giving colours of the same type the same neighbours. I found no earlier statement of Theorems A, B or C; I did not read Heinold's work on sum choice numbers of $`K_{3,q}`$, and MathSciNet and Google Scholar were not searched.
 
@@ -91,7 +91,7 @@ Theorem 4 says that $`2^{Q(w)}\sum_{S}4^{-w(S)}\ge1`$ for every jam and all weig
 
 *Proof.* Shrink the members to size $`b`$. Delete a colour that lies in no member, with its edges. If a colour $`v`$ lies in no edge, delete it and all members containing it; this leaves a jam, since for independent $`I`$ some member is disjoint from $`I\cup\{v\}`$. Repeat until neither step applies; $`\mathcal R`$ never becomes empty, since the empty set must be disjoint from a member. Now $`\{v\}`$ is disjoint from some member, so $`v`$ lies in at most $`N_1-1`$ of the $`N_1`$ members, and $`bN_1\le|V|(N_1-1)`$ gives $`|V|\ge b+1`$. Repeat a member to reach $`N`$ members, and add edges to reach $`M`$; there is room, as a complete graph on $`V`$ has at least $`b(b+1)/2`$ edges. ∎
 
-So $`n(2,b)=U(b)`$ follows if there is no normalised jam with $`M+N=U(b)-1`$. (Here $`N\ge2`$, and in each case $`U(b)-3<b(b+1)/2`$.) By Theorem 1 only the pairs with $`N^M\ge2^{b^2}`$ remain. These are 50 pairs for the ten values of $`b`$; for $`b=11`$ they are $`(M,N)=(31,15),(32,14),(33,13),(34,12),(35,11)`$.
+So $`n(2,b)=U(b)`$ follows if there is no normalised jam with $`M+N=U(b)-1`$. (Here $`N\ge2`$, and in each case $`U(b)-3<b(b+1)/2`$.) By Theorem 1 only the pairs with $`N^M\ge2^{b^2}`$ remain. These are 72 pairs for the twelve values of $`b`$; for $`b=11`$ they are $`(M,N)=(31,15),(32,14),(33,13),(34,12),(35,11)`$.
 
 From now on fix a normalised jam. For a colour $`v`$ let $`D_v`$ be its degree and $`r_v`$ the number of members containing it; $`(D_v,r_v)`$ is its *type*. So $`1\le D_v\le M`$ and $`1\le r_v\le N-1`$. For an edge $`uv`$ let $`x_{uv}`$ be the number of members containing both ends.
 
@@ -119,7 +119,7 @@ For $`q=1`$ and $`q=2`$ the numbers $`n_P`$ are given by the types and $`x_{uv}`
 
 *Proof.* (a) Theorem 4 for the smaller jam with constant weight $`c`$, and $`4^{ck}\le1+k(4^{cD}-1)/D`$ on $`[0,D]`$ by convexity. (b) A single member must be empty, since a point of it would be an independent set that meets it. (c) The two members are disjoint and completely joined, since otherwise one or two points would form an independent set meeting both. (d) Lemma 6. (e) is clear. ∎
 
-Case (e) is used only at $`b=22`$ and $`b=37`$. There the smaller statement has its own certificate, for the pair $`(M',N-r)`$ at $`b-D`$, together with Lemma 1.
+Case (e) is used only at $`b=22`$, $`b=37`$ and $`b=43`$. There the smaller statement has its own certificate, for the pair $`(M',N-r)`$ at $`b-D`$, together with Lemma 1.
 
 **Lemma 5.** Let $`m`$ be the number of neighbours $`u`$ of $`v`$ for which a triangle through the edge $`uv`$, with the given types and $`x_{uv}`$, is not excluded. Then $`t\le\lfloor\frac12\sum\min(m-1,D_u-1)\rfloor`$, summed over these $`u`$. If no $`K_4`$ through the type of $`v`$ is possible, then also $`t\le\lfloor m^2/4\rfloor`$.
 
@@ -145,7 +145,7 @@ Adding the inequalities over all colours of a normalised jam would give $`0<2My_
 
 ## 4. The program
 
-`python3 check.py` (Python 3 and g++ with OpenMP, one to two minutes; last line: ALL CHECKS PASSED) checks Theorem A for $`b\le266`$, that the 50 pairs are all the remaining pairs, and one certificate for each, with 8 more for the smaller statements in Lemma 4(e).
+`python3 check.py` (Python 3 and g++ with OpenMP, about two minutes; last line: ALL CHECKS PASSED) checks Theorem A for $`b\le266`$, that the 72 pairs are all the remaining pairs, and one certificate for each, with 9 more for the smaller statements in Lemma 4(e).
 
 - Every excluded type, value $`x_{uv}`$, triangle, $`K_4`$ and column needs a witness in the certificate file; a missing witness is an error. Powers of 2 are bounded by integers rounded in the safe direction (`exact.py`). No floating point is used.
 - `dp.cpp` finds the largest left side over all possible columns by dynamic programming in integers. When there are at most 300,000 columns, `check.py` also lists them all in plain Python and compares.
@@ -154,7 +154,7 @@ A second program, written separately from the statements above, confirmed all th
 
 ## 5. Status
 
-Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. Everything rests on Theorem 4 of proof.md. At $`b=10`$ the value is 40, 41 or 42 by Theorem 1 and the construction, and it is not settled.
+Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. Everything rests on Theorem 4 of proof.md. The values $`b=17,18,19`$ are the first open ones.
 
 ## References
 
