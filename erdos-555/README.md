@@ -66,8 +66,28 @@ this but did not prove it), and the proofs use a known theorem of Kahn on nearly
 forces a one-colour hexagon is **(1 + o(1))·k^(3/2)**. For two groups of N points it is at least (1.1033 − o(1))·k^(3/2) and at
 most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it.
 
-The exact values and the bounds for R₄(C₆) are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general
-bounds go in one direction only: upper bounds for length 4, lower bounds for lengths 6 and 10. None of this solves problem 555.
+**Long loops of even length, many colours.** For every ε in (0, 1] there is a constant C'(ε) with
+
+- **R_k(C₂ₙ) ≤ (2 + ε)·k·n whenever n ≥ C'(ε)·log k**, and C'(ε) = 2·10¹⁶/ε⁶ works. When k and n/log k both grow, the value is
+  (2 + o(1))·k·n. This comes from a theorem on one graph: more than (1 + ε)·n·N edges on N points and n ≥ (10¹¹/ε⁵)·log N force a loop
+  of length exactly 2n
+- the same for two or more groups of points of any sizes, and for several separate loops
+- with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
+  better leading factors; the page lists them
+
+**Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
+Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
+
+- **R_k(C₂ₗ₊₁) = 2ᵏ·l + 1 for every k ≥ 2 and every l ≥ 2^(12k + 182)**, an explicit range. The formula is known to fail for some
+  small l when k is large
+- for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
+  R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
+
+For two and three colours better results are known or claimed by others. We found no earlier explicit range for four or more colours,
+but our search was short.
+
+The small exact values and the bounds for R₄(C₆) are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general
+bounds for short loops go in one direction only: upper bounds for length 4, lower bounds for lengths 6 and 10. None of this solves problem 555.
 
 - [proof-quadrilaterals-even-two-thirds.md](proof-quadrilaterals-even-two-thirds.md): the bound with k^(2/3) for even k, by
   hand, with explicit inequalities for k ≤ 10⁶ checked by [code/quadrilaterals_even.py](code/quadrilaterals_even.py)
@@ -87,6 +107,15 @@ bounds go in one direction only: upper bounds for length 4, lower bounds for len
   checked by [code/cycles_10_limsup.py](code/cycles_10_limsup.py)
 - [proof-cycles-two-groups.md](proof-cycles-two-groups.md): two groups of points, loops of length 6 and 10, by hand; small
   cases checked by [code/cycles_two_groups.py](code/cycles_two_groups.py)
+- [proof-cycles-long.md](proof-cycles-long.md): long even loops, the main theorem, by hand; steps tested by
+  [code/cycles_long.py](code/cycles_long.py)
+- [proof-cycles-hosts.md](proof-cycles-hosts.md) (groups of points), [proof-cycles-several.md](proof-cycles-several.md) (several
+  loops) and [proof-cycles-explicit.md](proof-cycles-explicit.md) (small constants), by hand; tested by
+  [code/cycles_hosts.py](code/cycles_hosts.py) and [code/cycles_side.py](code/cycles_side.py)
+- [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md): the exact value for long odd loops, by hand; small cases tested by
+  [code/cycles_odd_exact.py](code/cycles_odd_exact.py)
+- [proof-cycles-odd.md](proof-cycles-odd.md): the bounds for shorter odd loops, by hand; small cases tested by
+  [code/cycles_odd.py](code/cycles_odd.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
@@ -112,6 +141,15 @@ The proofs for loops of length 6 and 10 do not depend on a program. These check 
     python3 code/cycles_6_10.py             # prints PASS
     python3 code/cycles_10_limsup.py        # prints PASS
     python3 code/cycles_two_groups.py       # prints PASS
+
+The proofs for long loops do not depend on a program either. These test their steps on small cases, with Python only; the first
+takes about a minute, the others a few seconds each:
+
+    python3 code/cycles_long.py             # last line starts with ALL OK
+    python3 code/cycles_hosts.py            # last line starts with ALL OK
+    python3 code/cycles_side.py             # last line starts with ALL OK
+    python3 code/cycles_odd_exact.py        # all checks passed
+    python3 code/cycles_odd.py              # ALL CHECKS PASSED
 
 The rest of this section is about the small cases.
 
