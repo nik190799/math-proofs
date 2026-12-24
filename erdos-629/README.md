@@ -65,6 +65,22 @@ on the other side, for every b. This is exact when 3 divides b, and otherwise th
 
 - [lists-3-against-five/note.md](lists-3-against-five/note.md): the proof, by hand up to 14 polynomial inequalities. `python3 check.py` there checks their certificates exactly in about 15 seconds.
 
+## Lists of 4 against six lists of b
+
+**0.46543…·b⁴.** If six vertices on one side have lists of b colours and the vertices on the other side have lists of 4 colours, a bad choice of lists needs at least e₄·b⁴ vertices
+on the other side, for every b, where e₄ = 0.4654336476… is the minimum of an explicit polynomial. The constant is best possible: e₄·b⁴ + O(b²) vertices are enough. For b = 5 the answer is exactly 291;
+for b = 4 the value 122 was known (Allagan, Bobga, Pereyra, Ngwane and Gao, 2026).
+
+- [lists-4-against-six/note.md](lists-4-against-six/note.md): the proof, by hand up to 12 polynomial inequalities. `python3 check.py` there checks their certificates exactly in about 10 seconds.
+
+## The exact minimum of the five-list problem
+
+**Ω_S = 0.464246435636….** This minimum comes from the paper of Allagan, Bobga, Pereyra, Ngwane and Gao ([arXiv:2612.00371](https://arxiv.org/abs/2612.00371)) on the least n for which K(ℓ+2, n) is not ℓ-choosable.
+Y.-J. Lee ([Zenodo, 2026](https://doi.org/10.5281/zenodo.24837339)) found the value numerically and named the exact value as open. It is a root of an explicit polynomial of degree 4, and it is attained at exactly one point.
+The limit (1 − 1/e)² for these graphs, proved by Lee, does not need it.
+
+- [five-list-minimum/note.md](five-list-minimum/note.md): the proof, by hand up to 8 polynomial inequalities. `python3 check.py` there checks their certificates exactly in about 30 seconds.
+
 ## Upper bounds for larger k
 
 **n(8) ≤ 2176, n(11) ≤ 45562, n(12) ≤ 96040, n(13) ≤ 327146, n(14) ≤ 835942, n(16) ≤ 6400000 and n(17) ≤ 16446766.** Each comes from an explicit
