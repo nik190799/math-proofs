@@ -4,19 +4,19 @@
 
 Graphs are finite and simple. C_q is the cycle with q edges. R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) is the least N such that every colouring of the edges of the complete graph K_N with the colours 0, 1, ..., r contains a C_{2n} with all edges of colour 0, or for some i ≥ 1 a C_{2l_i+1} with all edges of colour i. Colour 0 is called **blue**; the colours 1, ..., r are the *odd colours*.
 
-**Theorem 1 (exact value).** For every r ≥ 1 there are n0, C0 and γ > 0, depending only on r, such that
+**Theorem 1 (exact value).** For r ≥ 1 put C0(r) = r²·2^{3r+36} and n0(r) = 2^{12r+136}.
 
-R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) = 2^r·(2n-1) + 1
+(i) R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) = 2^r·(2n-1) + 1 for all n ≥ n0(r) and all integers l_1, ..., l_r with C0(r) ≤ l_i ≤ (1+1/20)n.
 
-for all n ≥ n0 and all integers l_1, ..., l_r with C0 ≤ l_i ≤ (1+γ)n.
+(ii) There is an absolute constant n∗ (it does not depend on r) such that the same holds for all n ≥ max{n0(r), n∗} and all l_i with C0(r) ≤ l_i ≤ (1+1/12)n.
 
-**Theorem 2 (asymptotic bound).** For every r ≥ 1 and 0 < ε ≤ 1 there is C0(r,ε) such that
+**Theorem 2 (asymptotic bound).** Let r ≥ 1, 0 < ε ≤ 1, ρ = ε/((4r+5)·4^{r+3}) and Λ = ln(1/ρ). Then
 
 R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) ≤ (1+ε)·2^{r+1}·n
 
-for all n and l_1, ..., l_r with C0(r,ε) ≤ l_i ≤ n.
+for all n ≥ 2^{11}·Λ²/(ερ³) and all l_1, ..., l_r with 5Λ/(2ρ) ≤ l_i ≤ n.
 
-**The constants are not explicit.** The proof of Theorem 1 has one compactness step (Lemma 6), and we give no values for n0, C0 and γ. For Theorem 2 we also give no value of C0(r,ε). In both theorems C0 does not depend on n. So the odd cycles may be much shorter than the even one.
+**The constants.** In Theorem 1(i) all constants are explicit. In (ii) only n∗ is not: it comes from a quoted theorem on 2-coloured graphs of large minimum degree, whose proof gives no value. The range of the l_i does not shrink when r grows. In Theorem 2 everything is explicit. In both theorems the lower bound for the l_i does not depend on n. So the odd cycles may be much shorter than the even one.
 
 **What was known.** For r = 1 the Ramsey numbers of all pairs of cycles are classical (Faudree and Schelp, Rosta). For r = 2 the asymptotic value is due to Figaj and Łuczak and the exact value to Ferguson, for large n (lengths proportional to n). So Theorem 1 is of interest mainly for r ≥ 3. See Section 9.
 
@@ -26,7 +26,7 @@ for all n and l_1, ..., l_r with C0(r,ε) ≤ l_i ≤ n.
 
 (1) R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) ≥ 2^{r-1}·(2l+n-1) + 1, l = max l_i.
 
-This is larger than 2^r·(2n-1) + 1 if and only if 2l+n-1 > 4n-2, that is, 2l ≥ 3n. So the formula of Theorem 1 is false as soon as max l_i ≥ 1.5n, for every r, and γ in Theorem 1 must be smaller than 1/2. We do not know the value between (1+γ)n and 1.5n for r ≥ 3.
+This is larger than 2^r·(2n-1) + 1 if and only if 2l+n-1 > 4n-2, that is, 2l ≥ 3n. So the formula of Theorem 1 is false as soon as max l_i ≥ 1.5n, for every r. We do not know the value for (1+1/12)n < max l_i < 1.5n and r ≥ 3.
 
 Two or more even colours are not covered by this page.
 
@@ -35,8 +35,12 @@ Two or more even colours are not covered by this page.
 **Quoted theorems.**
 
 - **Erdős–Gallai.** A graph with h ≥ 1 points and more than (q-1)h/2 edges contains a path with q edges (q ≥ 1).
-- **Kopylov.** Let u > K ≥ 3. A connected graph with u points and without a path on K+1 points has at most max{ C(K-1,2) + (u-K+1), C(⌈(K+1)/2⌉,2) + ⌊(K-1)/2⌋·(u-⌈(K+1)/2⌉) } edges. Here C(a,2) = a(a-1)/2.
 - **Dirac.** A graph with h ≥ 3 points and all degrees at least h/2 has a Hamilton cycle.
+- **Jackson.** Let G be a bipartite graph with sides A and B, 2 ≤ |A| ≤ k and |B| ≤ 2k-2, where every point of A has degree at least k. Then G contains a cycle with 2|A| edges. (B. Jackson, Cycles in bipartite graphs, 1981; quoted as Theorem 3.9 in arXiv 1906.02854.)
+
+Only for part (ii) of Theorem 1 we also use:
+
+- **Balogh, Kostochka, Lavrov and Liu.** There is an absolute constant n_1 such that for every graph G with u = 3t+h > n_1 points (h ∈ {0,1,2}) and all degrees at least (3u-1)/4, every colouring of the edges of G with two colours contains a cycle with at least 2t+h edges, all of one colour. (Monochromatic paths and cycles in 2-edge-coloured graphs with large minimum degree, arXiv 1906.02854, Theorem 2.2.)
 
 We also use two lemmas of the companion page [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md), called [OE] here, where they are proved in full: Lemma 1, and parts (i) and (ii) of the proof of Lemma 2 (and so Lemma 2 itself). They are stated in Section 2. Everything else is proved here, also the statements for bipartite graphs, which are not in [OE].
 
@@ -188,7 +192,9 @@ With (6) we get in the setting of Section 3
 
 (9) M ≤ |y| + 2^r·β ≤ 2^r + (2^r+1)β/2 + 2^r·β ≤ 2^r + 2^{r+1}·β.
 
-*Proof of Theorem 2.* Put ρ = ε/((4r+5)·4^{r+3}). So ρ ≤ 1/250, and ρ, s and p depend on r and ε only. Let C0 = C0(r,ε) be so large that 2C0 ≥ p+2, C0 ≥ 2^{r+4}/ε, and g(2^{r+2}·n) ≤ εn/8 for all n ≥ C0. The last condition is possible because g(h) grows like ln h. Let C0 ≤ l_i ≤ n for all i. As r ≥ 1, this includes n ≥ C0.
+*Proof of Theorem 2.* Let ρ and Λ be as in the theorem. So ρ ≤ 1/2304, Λ > 7.7, and ρ, s and p depend on r and ε only. Let n ≥ C := 2^{11}·Λ²/(ερ³) and 5Λ/(2ρ) ≤ l_i ≤ n. Then 2l_i ≥ s, 2n ≥ p+2 and n ≥ 2^{r+4}/ε.
+
+*We have g(2^{r+2}·n) ≤ εn/8.* With h = 2^{r+2}·n and X = (4/ρ²)·ln(h²p) we have p ≤ 5Λ/ρ+1 ≤ X, so g(h) ≤ (p-1)(X+1) ≤ pX ≤ (21Λ/ρ³)·ln(h²p). So it is enough that 168Λ·ln(4^{r+2}n²p) ≤ ερ³n. As ln(4^{r+2}n²p)/n decreases with n, we may take n = C, and then this says 168·ln(4^{r+2}C²p) ≤ 2^{11}·Λ. Now 4^{r+2} ≤ 1/ρ and 1/ε ≤ 1/(2304ρ). So ln(4^{r+2}) ≤ Λ, ln p ≤ Λ+ln(5Λ+1), and 2 ln C ≤ 22 ln 2 + 4 ln Λ + 2(Λ-7.7) + 6Λ ≤ 8Λ + 4 ln Λ - 0.1. The sum is at most 10Λ + 4 ln Λ + ln(5Λ+1) ≤ 11.6Λ+0.1 ≤ 12Λ, as (4 ln Λ + ln(5Λ+1))/Λ decreases for Λ ≥ 7.7 and is less than 1.6 there. And 168·12 = 2016 < 2^{11}.
 
 Suppose there is a colouring without the required cycles on N = ⌊(1+ε)·2^{r+1}·n⌋ points. (If there is one on more points, keep only N of them.) Then N ≤ 2^{r+2}·n, so g ≤ εn/8, and (4) holds as p ≥ s. Now L = n, so δ = 0. As m ≥ n, we have M ≤ N/(2n) ≤ 2^{r+1}. So
 
@@ -198,139 +204,249 @@ and by (9) M ≤ 2^r(1+ε/4). So N = 2mM ≤ (1+ε/8)(1+ε/4)·2^{r+1}·n ≤ (1
 
 ## 5. Stability
 
-**Lemma 6.** Let x° be the vector with x°_τ = 1 for all τ of weight 0 and x°_τ = 0 for all other τ.
+In this section 0 ≤ γ ≤ 1/12 and 1.58 ≤ W ≤ 1.9 are numbers with
 
-(a) Let x be capped with |x| ≥ 2^r, F(x) ≤ 0, and x_τ ≤ 1.995 for all τ of weight 1. Then x = x°.
+G := (2-W)² - 2γ > 0.
 
-(b) For every η > 0 there is ζ = ζ(r,η) > 0 such that every capped x with 2^r - ζ ≤ |x| ≤ 2^r, F(x) ≤ ζ, and x_τ ≤ 1.995 for all τ of weight 1, satisfies |x-x°| ≤ η.
+Let F_γ(x) = Q(x) - Σ (1+(1+γ)ω(τ))x_τ. The idea is to count |x| with the factor 2-γ and not 2: put
 
-*Proof.* (a) We have H(x) = 2|x| - F(x) ≥ 2^{r+1}. With Lemma 5, H(x) = 2^{r+1}. Let Y be the random terminal vector of (7). Always H(Y) ≤ 2^{r+1}, and E H(Y) = 2^{r+1}. So H(Y) = 2^{r+1} for every value that Y takes. By (8) and the list of cases, every such value has the following form: the support of Y is a set of words whose subcubes are points and edges of the cube, and these subcubes are disjoint and cover the cube; Y is 1 on the points and 2 on the edges. (Note that a point of 𝓣 is in no Q(σ), σ ∈ 𝓢, as D_σ = 0.) So Y_σ = 2^{ω(σ)} = |Q(σ)| on the support.
+H_γ(x) = (2-γ)|x| - F_γ(x) = Σ (3-γ+(1+γ)ω(τ))·x_τ - Q(x) for x ≥ 0.
 
-Let Y' be an independent copy of Y. As E H(Y) = H(x) = H(E Y), and H is a linear function minus Q, we have E Q(Y) = Q(E Y). So E Q(Y-Y') = 2E Q(Y) - 2Q(E Y) = 0.
+Then a word of weight 1 has the coefficient 4, whatever γ is. Let x° be the vector with x°_τ = 1 for all τ of weight 0 and x°_τ = 0 for all other τ. So H_γ(x°) = (2-γ)·2^r. For a capped x put def(x) = (2-γ)·2^r - H_γ(x).
 
-On the other hand, let Y and Y' be any two vectors of the form just described, and let σ ∈ supp Y. The Q(τ) with τ ∈ supp Y' and τ∼σ cover Q(σ). So the sum of Y'\_τ = |Q(τ)| over these τ is at least |Q(σ)| = Y_σ, with equality only if all these Q(τ) lie in Q(σ). Multiply by Y_σ and sum over σ: Q(Y,Y') ≥ Σ Y_σ² = Q(Y). In the same way Q(Y,Y') ≥ Q(Y'). So
+**Lemma 6 (stability).** Let x be capped with x_τ ≤ W for all τ of weight 1. Then def(x) ≥ 0 and
 
--Q(Y-Y') = 2Q(Y,Y') - Q(Y) - Q(Y') ≥ 0.
+|x-x°| ≤ √(5·2^r·def(x)) + (40/G+10)·def(x).
 
-If this is 0, then for all σ ∈ supp Y and τ ∈ supp Y' with Q(σ)∩Q(τ) ≠ ∅ each of Q(σ), Q(τ) lies in the other. So σ = τ, and hence Y = Y'. As the expectation of Q(Y-Y') is 0, we have Y = Y' always. So Y is constant, and x = E Y = Y has the form above. An edge in its support would give x_τ = 2 > 1.995 for a word of weight 1. So there is none, and x = x°.
+So |x-x°| ≤ η as soon as def(x) ≤ min{η²/(20·2^r), Gη/(80+20G)}: this is the explicit form of the stability.
 
-(b) Suppose this is false for some η > 0. Then for ζ_j = 1/j, j = 1, 2, ..., there are vectors x^{(j)} which satisfy the conditions with ζ = ζ_j, and |x^{(j)}-x°| > η. They lie in the bounded set of all x ≥ 0 with |x| ≤ 2^r. So a subsequence converges to a vector x. All conditions are closed and F is continuous. So x satisfies the conditions of (a), and |x-x°| ≥ η. This contradicts (a). ∎
+*Proof. Compression.* We compress as in the proof of Lemma 5, but now with the cap W also for words of weight 1. So σ is *free* if x_σ > 0 and σ is not a word of weight 0 with x_σ = 1 or a word of weight 1 with x_σ = W. If σ ≠ τ are free and σ∼τ, then H_γ is affine on the line x + t(e_σ-e_τ), and the same random steps give a random vector Y with finitely many values such that Y has the same caps, E Y = x, E H_γ(Y) = H_γ(x), and any two different free words of Y are distinguishable. So E def(Y) = def(x). We show for every value of Y that def(Y) ≥ 0 and
 
-Lemma 6(b) is the only step that gives no explicit constant.
+(10) |Y-x°| ≤ √(5·2^r·def(Y)) + (40/G+10)·def(Y).
 
-**Lemma 7 (two colours on almost 4n points).** Let n ≥ 100, let K be an integer with 3 ≤ K ≤ 2.02n, and let U_0 be a set of points with 3.98n ≤ |U_0| ≤ 4n. Let every pair of points of U_0 be red or blue or uncoloured, and let there be no red path and no blue path on K+1 points. Then more than 10^{-5}·n² pairs are uncoloured.
+The square root is concave. So taking expectations gives the lemma: |x-x°| = |E(Y-x°)| ≤ E|Y-x°|.
 
-*Proof.* Suppose at most 10^{-5}·n² pairs are uncoloured. Fewer than 0.011n points are on more than n/500 uncoloured pairs. Remove them. This leaves a set U' of at least 3.969n points.
+*Splitting def(Y) over the points of the cube.* Words of weight 0 are points c of the cube; let p_c = Y_c ∈ [0,1]. Words of weight 1 with positive value are called *edges*; an edge e has the value z_e ∈ (0,W] and two ends. Words σ of weight at least 2 with y_σ = Y_σ > 0 are called *big*. All big words are free. We use:
 
-*One of the two colours is connected on a set U ⊆ U' with |U| ≥ 3.96n.* Consider the red components on U'. First suppose that the union A of some of them satisfies n/500 < |A| ≤ |U'|/2, and let B = U' \ A. All coloured pairs between A and B are blue. Two points of A have a common blue neighbour in B, as |B| > 2n/500. Every point of B has a blue neighbour in A, as |A| > n/500. So blue is connected on U = U'. Now suppose there is no such A. Then some component has more than |U'|/2 points. Otherwise all components would have at most n/500 points, and adding them one by one we would find a union A as above. All other components together have at most |U'|/2 points, so at most n/500 points. So we can take the large component as U, and red is connected on it.
+- Two free words are distinguishable. So the Q(σ), σ big, are disjoint. All edges at a point c have the value W, with at most one exception. If 0 < p_c < 1, then all edges at c have the value W.
+- If σ is big, then every edge e∼σ has the value W, and p_c ∈ {0,1} for every c ∈ Q(σ).
+- Two different edges e∼e' share exactly one end. An edge e∼σ has one or two ends in Q(σ).
 
-*Count.* Let u = |U|, so 3.96n ≤ u ≤ 4n and u > K. Let c be the colour that is connected on U. By Kopylov's theorem c has at most max{T_1,T_2} edges in U, where T_1 = C(K-1,2)+(u-K+1) ≤ K²/2 + u, and T_2 = C(a,2)+b(u-a) with a = ⌈(K+1)/2⌉ and b = ⌊(K-1)/2⌋. As K/2 ≤ a ≤ K/2+1 and b ≤ K/2,
+For a point c let y_c = y_σ if c lies in Q(σ) for a big σ, and y_c = 0 otherwise. Put
 
-T_2 ≤ (K/2+1)(K/2)/2 + (K/2)(u-K/2) = Ku/2 - K²/8 + K/4.
+φ_c = (2-γ) - (3-γ)p_c + p_c² - Σ_e (2z_e - z_e²/2) + 2p_c·Σ_e z_e + 2·Σ_{e,e'} z_e·z_{e'} + 2y_c·p_c + y_c·Σ_e z_e,
 
-By Erdős–Gallai with q = K the other colour has at most Ku/2 edges in U. At most un/1000 pairs in U are uncoloured. So u(u-1)/2 ≤ max{T_1,T_2} + Ku/2 + un/1000. We show that this is false.
+where e runs over the edges at c and {e,e'} over the pairs of different edges at c. For e∼σ with σ big, H_γ(Y) contains the product -2y_σz_e, and we give y_σz_e to each end of e in Q(σ). If there is only one such end, half of the product is dropped. So
 
-- *With T_2* it would say u²/2 - Ku + K²/8 ≤ u/2 + K/4 + un/1000. The left side increases with u for u ≥ K, and decreases when K grows (K ≤ 4u). So it is at least its value for u = 3.96n and K = 2.02n, which is more than 0.35n². The right side is at most 2n + 0.505n + 0.004n² < 0.03n², as n ≥ 100.
-- *With T_1* it would say u²/2 - Ku/2 - K²/2 ≤ 3u/2 + un/1000. In the same way the left side is at least 1.8n², and the right side is at most 6n + 0.004n² < 0.07n². ∎
+(11) def(Y) ≥ Σ_c φ_c + Σ_{σ big} ( y_σ² - (3-γ+(1+γ)ω(σ))·y_σ ).
+
+*Values with y_c = 0.* Let φ°_c be φ_c without the two terms that contain y_c, let k be the number of edges at c, and let dist_c = 1-p_c+Σ_e z_e/2, with the sum over the edges at c. So |Y-x°| = Σ_c dist_c + Σ_{σ big} y_σ. Note that for one edge with value z and p_c = 0
+
+φ°_c = (2-γ) - 2z + z²/2 = ((2-z)²-2γ)/2 ≥ G/2.
+
+Also note 0 < G < 1. We call c *light* if p_c = 1 and k = 1. We claim: φ°_c = z²/2 if c is light, and dist_c ≤ (4/G)·φ°_c for all other c.
+
+- k = 0. Then φ°_c = (1-p_c)(2-γ-p_c) ≥ (1-γ)(1-p_c) = (1-γ)·dist_c.
+- k = 1, p_c = 0. Then φ°_c ≥ G/2 and dist_c ≤ 1+W/2 < 2.
+- k = 1, 0 < p_c < 1. Then z = W, and φ°_c ≥ G/2 + p_c² + (2W-3+γ)p_c ≥ G/2, and dist_c < 2.
+- k = 1, p_c = 1. Then φ°_c = (2-γ)-(3-γ)+1-2z+z²/2+2z = z²/2.
+- k ≥ 2. Add the edges one by one, an edge with value W first. By the last three cases the first edge gives a value of at least G/2 (for p_c = 1 it is W²/2 > 1). Each further edge, with value z, changes φ° by at least -2z+z²/2+2Wz ≥ (2W-2)z ≥ 1.16z ≥ 0. So φ°_c ≥ G/2 + 1.16·S, where S is the sum of the values of all edges at c but the first. As dist_c ≤ 1+W/2+S/2 ≤ 2+S/2, the claim follows.
+
+In particular φ°_c ≥ 0 always.
+
+*Big words.* Let σ be big, ω = ω(σ) and y = y_σ. For c ∈ Q(σ) we have φ_c ≥ m := min{2-γ, 1.58y}. Indeed, if p_c = 0 and k = 0, then φ_c = 2-γ. If p_c = 1, then φ_c ≥ φ°_c+2y ≥ 2y. If p_c = 0 and k ≥ 1, then φ_c ≥ φ°_c+Wy ≥ 1.58y. We claim
+
+(12) 0.9·2^ω·m + y² - (3-γ+(1+γ)ω)·y ≥ y/10.
+
+As γ ≤ 1/12, we have 3.1-γ+(1+γ)ω =: a_ω ≤ 5.184 for ω = 2 and ≤ 6.267 for ω = 3, and a_{ω+1} ≤ a_ω+1.084. *If m = 1.58y*, it is enough that 1.422·2^ω ≥ a_ω. For ω = 2 the left side is 5.688, and it doubles if ω grows by 1, while a_ω grows by a factor less than 2. *If m = 2-γ ≥ 1.916*, it is enough that 1.724·2^ω ≥ a_ω²/4, as y²-a_ω·y ≥ -a_ω²/4. For ω = 2 this says 6.896 ≥ 6.719, for ω = 3 it says 13.79 ≥ 9.82, and from ω = 2 on, a_ω² grows by a factor of at most (1+1.084/5.083)² < 1.48. So (12) is proved.
+
+From (11), (12) and φ_c ≥ φ°_c ≥ 0 we get
+
+(13) def(Y) ≥ (1/10)·Σ_c φ°_c + (1/10)·Σ_{σ big} y_σ ≥ 0.
+
+*End of the proof.* For light c we have dist_c = z/2 = √(φ°_c/2). There are at most 2^r light points. So by Cauchy–Schwarz and (13) the sum of dist_c over the light points is at most √(2^r·Σ_c φ°_c/2) ≤ √(5·2^r·def(Y)). By the claim and (13) the sum over the other points is at most (4/G)·10·def(Y), and Σ y_σ ≤ 10·def(Y). Together this is (10). ∎
+
+**Lemma 7 (two colours, the caps).** Let 0 ≤ γ ≤ 1/12, let n and L be integers with 2^{100} ≤ n ≤ L ≤ (1+γ)n, and let U_0 be a set of points. Let every pair of points of U_0 be red or blue or uncoloured, with at most 2^{-26}·n² uncoloured pairs. Suppose there is no blue path on 2n+1 points and no red path on 2L+2 points.
+
+(i) If γ ≤ 1/20, then |U_0| < 3.3399n.
+
+(ii) There is an absolute constant n∗ such that for n ≥ n∗ we have |U_0| < 3.1699n.
+
+*Proof.* Put θ = 1/50000. Suppose that |U_0| ≥ 3.3399n in case (i) and |U_0| ≥ 3.1699n in case (ii). We may delete points and assume |U_0| ≤ 3.34n or |U_0| ≤ 3.17n. Remove the points on more than θn uncoloured pairs. These are at most (2/θ)·2^{-26}·n < 0.0015n points. This leaves a set U of u points, where u ≥ 3.3384n in case (i) and u ≥ 3.1684n in case (ii). Every point of U is on at most θn uncoloured pairs. "Path" and "neighbour" always refer to U.
+
+*Notation.* Let P = p_1p_2...p_q be a longest path of one colour, over both colours, and let D = U \ P. Let "red" stand for the colour of P, for the moment also if this is the blue of the lemma. For d ∈ D let R(d) be the set of the red neighbours of d on P, and B(d) the set of its blue neighbours on P. For X ⊆ P let X⁺ be the set of all p_{j+1} with p_j ∈ X and j < q. By Erdős–Gallai, applied to the colour with more edges, q ≥ 1.5n. No path of one colour has more than q points. So the following holds for all d, d' ∈ D.
+
+- (F1) R(d) contains no end of P and no two consecutive points of P. So R(d)⁺ is disjoint from R(d) and has |R(d)| points, |R(d)| ≤ q/2, and |B(d)| ≥ q/2-θn.
+- (F2) All coloured pairs inside {d} ∪ R(d)⁺ are blue. For d and a point of R(d)⁺ this is (F1). If c, c' ∈ R(d), c before c', and c⁺c'⁺ were red, then p_1...c d c'...c⁺ c'⁺...p_q would be a red path on q+1 points (the part from c' to c⁺ is run backwards).
+- (F3) If dd' is red, then R(d') is disjoint from R(d)⁺ and from R(d)⁺⁺. If c ∈ R(d) and c⁺ ∈ R(d'), we can insert d, d' between c and c⁺. If c⁺⁺ ∈ R(d'), we can replace c⁺ by d, d'. In both cases the red path gets longer.
+- (F4) If dd' is red and |B(d)∩B(d')| < n/10, then |R(d)|, |R(d')| ≤ |E|, where E is the set of the points of P in neither R(d) nor R(d'), by (F1) and (F3). As |E| ≤ n/10+2θn, we get q ≤ 3|E| < n, a contradiction. So **if dd' is a coloured pair, then dd' is blue or |B(d)∩B(d')| ≥ n/10.**
+
+**Step 1: if |D| ≥ 0.65q, there is a contradiction.** Now θn ≤ θq. All numbers below are to be rounded to integers; as q ≥ 2^{100}, this changes them by less than 10^{-20}·q, and there is always more room than this.
+
+*The set D_1.* If at least 0.505q points of D had at least 0.505q blue neighbours on P, then Jackson's theorem with k = ⌈0.505q⌉ (and k such points as A) would give a blue cycle with 2k > q points. So at least 0.145q points of D have fewer than 0.505q blue neighbours on P. Let D_1 be a set of 0.145q such points. For e ∈ D_1 we have |R(e)| ≥ (0.495-θ)q ≥ 0.494q.
+
+(14) *If d ∈ D, e ∈ D_1 and de is red, then |R(d)| ≤ 0.013q.* Indeed R(e)⁺ and R(e)⁺⁺ are disjoint by (F1), they have together at least 0.988q-1 points, and R(d) contains none of them by (F3).
+
+In particular all coloured pairs inside D_1 are blue. Fix a point d_0 ∈ D_1 and a set S ⊆ R(d_0)⁺ with |S| = 0.494q. By (F2) all coloured pairs inside S ∪ {d_0} are blue. For d ∈ D let a(d) = |R(d)∩S|.
+
+*Case 1: a(d) ≤ 0.11q for all d ∈ D.* Then every d ∈ D has at least (0.384-θ)q blue neighbours in S. Take a set A ⊆ D \ D_1 with |A| = 0.38q. By Jackson's theorem with k = 0.383q and with S as the side B there is a blue cycle C on 0.76q points in A ∪ S. The set X = S \ C has 0.114q points. By Dirac's theorem X and D_1 have blue Hamilton cycles. Take any e ∈ D_1. It has a blue neighbour x ∈ X, because it has at most (0.11+θ)q points in S which are not its blue neighbours. Let x' be a neighbour of x on the Hamilton cycle of X. The point x' has a blue neighbour s ∈ S∩C, as |S∩C| = 0.38q. Now go along C once, from a neighbour of s to s, then from x' through all of X to x, then to e and through all of D_1. This is a blue path on (0.76+0.114+0.145)q > q points, a contradiction.
+
+*Case 2: a(d) > 0.11q for some d ∈ D.* Take d with the largest value and let α = a(d)/q, so 0.11 ≤ α ≤ 0.494. Let T = (R(d)∩S)⁺, so |T| = αq up to rounding. T is disjoint from S, because S ⊆ R(d_0)⁺ and S⁺ ⊆ R(d_0)⁺⁺. By (F2) all coloured pairs inside T ∪ {d} are blue. By (14) all coloured pairs between d and D_1 are blue. (If d ∈ D_1, take it out of D_1. If d = d_0, then a(d) = 0 by (F1). So d ≠ d_0.) We call S, D_1 and T the *clusters*. Inside each cluster every point is joined in blue to all others but at most θq.
+
+*Extra points.* Let m = max{0, ⌈(0.363-α)q⌉} ≤ 0.254q. We choose m points f ∈ D \ (D_1 ∪ {d}), one after the other, and for each of them two blue neighbours b_f, b'\_f in the same cluster, all these points different, and different from d_0 and from one fixed blue neighbour e_1 ≠ d_0 of d in D_1. This is possible. Before each choice at most 2m+2 ≤ (0.726-2α)q+4 points of the clusters are used. If f has a red neighbour in D_1, then |R(f)| ≤ 0.013q by (14), so f has at least (0.494+α-0.013-θ)q blue neighbours in S ∪ T. Otherwise f has at least (0.145+0.494-α-2θ)q blue neighbours in D_1 ∪ S. Both numbers are larger than (0.726-2α)q+0.02q, as α ≥ 0.11. So there are 4 unused ones, and two of them lie in the same cluster. And D \ (D_1 ∪ {d}) has at least 0.505q-1 > m points.
+
+*The path.* In a cluster we call the triples b_f f b'\_f and the single other points *units*. Start with a unit and go on as follows: from the last point, which is a point of the cluster, go to an end of an unused unit of the same cluster along a blue edge, and run through this unit. This stops only when at most θq units are left. So at most 3θq points of the cluster and extra points are lost. Do this
+
+- in D_1, starting with d_0 and never using e_1. When it stops, delete units from the end until the last point is a blue neighbour of e_1; these are at most θq+1 units. Then add e_1 and d.
+- in S, starting with a unit that has an end which is a blue neighbour of d_0.
+- in T, starting with a unit that has an end which is a blue neighbour of d.
+
+Together this gives one blue path: S backwards, d_0, D_1, e_1, d, T. It has at least (0.494+0.145+α)q + m - 13θq > 1.001q points, a contradiction. This proves Step 1.
+
+**Step 2: if P has the red of the lemma, q ≥ 2.02n and |D| ≥ 1.0016n, there is a contradiction.** We construct a blue path on 2n+1 points.
+
+*A reserve.* Let t = ⌈5θn⌉, so t ≤ 0.00011n. We have q ≤ 2L+1 ≤ 2.17n. Choose P_0 ⊆ P with |P_0| = p_0 = ⌊q/200⌋ points at random (uniformly). For a fixed set X ⊆ P the number |X∩P_0| differs from |X|p_0/q by more than θn with probability at most 2·e^{-2θ²n²/p_0} ≤ 2·e^{-7·10^{-8}·n} (Hoeffding's bound, which holds also for choices without repetition). We use this for the at most 12n² sets B(d) and B(d)∩B(d'). As n ≥ 2^{100}, for some choice of P_0 none of them differs by more. Let B = P \ P_0. Then for all d, d' ∈ D
+
+- |B(d)∩B| ≥ 0.995(q/2-θn)-θn ≥ 0.4975q-2θn, and |B| ≤ 0.995q+1,
+- |B(d)∩B(d')∩P_0| ≥ 0.0004n if |B(d)∩B(d')| ≥ n/10.
+
+*Covering by few blue paths.* Let A ⊆ D be a set of n+t+1 points. Take the bipartite graph of the blue edges between A and B, and add t new points to the side of B, each joined to all points of A. Now all points of A have degree at least k := ⌈0.4975q-2θn⌉+t ≥ 1.004n ≥ |A|, and the other side has at most 0.995q+1+t ≤ 2k-2 points, because 2k-2 ≥ 0.995q-4θn+2t-2 and t ≥ 5θn ≥ 4θn+3. By Jackson's theorem there is a cycle with 2|A| points through all points of A. Delete the new points from it. If the cycle contains none of them, it is blue and has more than 2n+1 points, a contradiction. Otherwise we get f ≤ t disjoint blue paths Π_1, ..., Π_f. They contain all points of A, all their ends are in A, and together they have at least 2|A|-t = 2n+t+2 points. They do not meet P_0.
+
+*Linking.* For j = 1, ..., f-1 we join the last point a of Π_j to the first point a' of Π_{j+1} by a blue path whose inner points are in (D \ A) ∪ P_0 and were not used before. Choose an unused point w ∈ D \ A such that aw and wa' are coloured pairs. This is possible, as |D \ A| ≥ 0.0014n, and at most 2θn+t ≤ 0.0002n points are excluded. By (F4), aw is blue, or a and w have at least 0.0004n common blue neighbours in P_0. At most 2t ≤ 0.00022n points of P_0 are used in all links together. So a and w are joined by a blue edge or by a blue path with one unused inner point in P_0. The same holds for w and a'. So we get one blue path with at least 2n+t+2 points, a contradiction.
+
+**End of the proof of (i).** If q ≤ 2.02n, then |D| ≥ 3.3384n-q ≥ 1.3184n ≥ 0.65q, and Step 1 gives a contradiction. Let q > 2.02n. There is no blue path on 2n+1 points. So P is red, q ≤ 2L+1 ≤ 2.1n+1 and |D| ≥ 1.2n, and Step 2 gives a contradiction.
+
+**End of the proof of (ii).** Let n∗ ≥ 2^{100} be at least n_1. The coloured pairs form a graph on U with all degrees at least u-1-θn ≥ (3u-1)/4. By the theorem of Balogh, Kostochka, Lavrov and Liu there is a cycle of one colour with at least 2u/3-1 > 2.112n points. So q > 2.112n, and P is red. We have q ≤ 2L+1 ≤ (13/6)n+1, so |D| ≥ (3.1684-2.1667)n-1 ≥ 1.0016n, and Step 2 gives a contradiction. ∎
 
 ## 6. The constants for Theorem 1
 
-Let r ≥ 1. We choose the constants in the following order. Each one is defined by r and by constants that stand **above** it in the table.
+Let r ≥ 1. The constants are
 
-| step | constant | choice | depends on |
-|---|---|---|---|
-| 1 | η | η = 2^{-r}/400 | r |
-| 2 | ζ | ζ = min{ζ(r,η), η}, with ζ(r,η) from Lemma 6(b) | r, η |
-| 3 | γ | γ = min{1/200, ζ/(r·4^{r+2})} | r, ζ |
-| 4 | ρ | ρ = min{1/250, ζ/((4r+5)·2^{3r+4}), η²/((4r+5)·2^{2r+1})} | r, η, ζ |
-| 5 | s, p, g(·) | as in Section 2 | ρ |
-| 6 | C0 | C0 = max{⌈s/2⌉, 3·2^{r-1}} | r, s |
-| 7 | n0 | n0 ≥ 100, n0 ≥ 400·2^{3r+4}/ζ, 2n0 ≥ p+2, and g(2^{r+1}·n) ≤ ζn/2^{r+4} for all n ≥ n0 | r, ζ, p, g |
+| constant | value |
+|---|---|
+| γ, W | γ = 1/20 and W = 1.67 for part (i); γ = 1/12 and W = 1.585 for part (ii) |
+| G = (2-W)²-2γ | 0.0089 in case (i), more than 0.0055 in case (ii) |
+| ε | 2^{-r-23} |
+| ρ | 2^{-3r-30}/r |
+| Λ = ln(1/ρ) | (3r+30)·ln 2 + ln r |
+| C0 | r²·2^{3r+36} |
+| n0 | 2^{12r+136} (and n ≥ n∗ in case (ii)) |
 
-The number 1.995 in Lemma 6 and the numbers in Lemma 7 are absolute. So they come before step 1. The last condition in step 7 can be satisfied, because g(h) grows like ln h for fixed ρ. So all constants depend on r only. The colouring, n and the l_i are chosen after step 7.
+s, p and g(·) are defined by ρ as in Section 2. Note that ρ ≤ 1/250.
 
-**The setting for the rest of the proof.** Let n ≥ n0 and C0 ≤ l_i ≤ (1+γ)n. Suppose there is a colouring without the required cycles on N = 2^r·(2n-1)+1 points. We have N ≤ 2^{r+1}·n. By steps 5 to 7, g = g(N) ≤ ζn/2^{r+4} ≤ n and (4) holds. So we can use Section 3, with 0 ≤ δ ≤ γ and M ≤ N/(2n) ≤ 2^r. The table gives the following.
+**The setting for the rest of the proof.** Let n ≥ n0 (and n ≥ n∗ in case (ii)) and C0 ≤ l_i ≤ (1+γ)n. Suppose there is a colouring without the required cycles on N = 2^r·(2n-1)+1 points. We have N ≤ 2^{r+1}·n. Put g = g(N).
 
-(C1) *2^{r+1}·(β + 1/(2n) + g/n) ≤ ζ/2.* Indeed β ≤ (4r+5)ρ·4^r + γr·2^r + 2^r/(2n). Multiplied by 2^{r+1}, the first two terms are at most ζ/8 each, by steps 4 and 3. Also 2^{r+1}(2^r+1)/(2n) ≤ 2·4^r/n ≤ ζ/8 by step 7, and 2^{r+1}·g/n ≤ ζ/8.
+(C1) *2l_i ≥ s.* It is enough that 2C0 ≥ 5Λ/ρ, that is, Λ ≤ 25.6r. Now Λ/r = 3 ln 2 + (30 ln 2 + ln r)/r decreases with r, and Λ < 22.9 for r = 1.
 
-(C2) *|Del| ≤ η²n² ≤ 10^{-5}·n².* By (5) and step 4, |Del| ≤ ((4r+5)/2)·ρ·4^{r+1}·n² ≤ η²n², and η ≤ 1/800.
+(C2) *g ≤ 2^{-2r-26}·n.* Put X = (4/ρ²)·ln(N²p). Then p ≤ 5Λ/ρ+1 ≤ X, so g ≤ (p-1)(X+1) ≤ pX ≤ (21Λ/ρ³)·ln(N²p). As N ≤ 2^{r+1}n, and ln(4^{r+1}n²p)/n decreases with n for n ≥ 3, it is enough to prove 21Λ·ρ^{-3}·ln(4^{r+1}n²p) ≤ 2^{-2r-26}·n for n = n0 = 2^{12r+136}. As ρ^{-3} = r³·2^{9r+90}, this says
 
-(C3) *2^{r+1}·g ≤ ζn/8 ≤ 0.005n, g ≤ ηn, 4^r ≤ ηn and 2^{r+9}·r ≤ n.* The last two follow from n ≥ 400·2^{3r+4}/ζ and ζ ≤ η.
+T(r) := 21·Λ·r³·((26r+274)·ln 2 + ln p) ≤ 2^{r+20}, where ln p ≤ Λ + ln(5Λ+1).
 
-**Lemma 8 (weight one).** v_τ ≤ 1.995 for every τ of weight 1.
+For r ≤ 7 this is seen from the table.
 
-*Proof.* Let i be the place of the star of τ. Kept edges inside V_τ have colour i and lie in mixing parts of colour i, or they are blue: for an odd colour j ≠ i both ends lie on the same side of the bipartite parts of colour j. Fewer than N/(2n) ≤ 2^r parts of blue have more than 2n points, and at most 2^r mixing parts of colour i have more than 2L+1 points. For each of them take the set R of Lemma 4(a) or (b). (For (b) we use l = l_i and L ≥ n ≥ g, and 2l_i ≥ s by step 6.) Let R∗ be the union of these sets. So |R∗| ≤ 2^{r+1}·g ≤ 0.005n. In V_τ \ R∗ there is no path with 2n kept blue edges and no path with 2L+1 kept edges of colour i, because kept edges do not join two parts. So for K = 2L+1 no path on K+1 points exists in either colour. Here K ≤ 2(1+γ)n+1 ≤ 2.01n+1 ≤ 2.02n.
+| r | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| log_2 T(r) < | 16.8 | 20.1 | 22.1 | 23.6 | 24.8 | 25.7 | 26.6 |
+| r+20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 |
 
-Suppose |V_τ| ≥ 3.99n. Then V_τ \ R∗ has at least 3.985n points, and it has a subset U_0 with 3.98n ≤ |U_0| ≤ 4n. In Lemma 7 let the kept edges of colour i be red, the kept blue edges blue, and the deleted edges uncoloured. So more than 10^{-5}·n² edges are deleted, which contradicts (C2). So |V_τ| < 3.99n, and v_τ < 3.99n/(2m) ≤ 1.995. ∎
+For larger r we use induction. The numbers Λ/r, (26r+274)/r and (Λ+ln(5Λ+1))/r decrease with r. So T(r)/r^5, with the bound for ln p put in, decreases, and T(r+1)/T(r) ≤ ((r+1)/r)^5 ≤ (8/7)^5 < 2 for r ≥ 7.
 
-**The profile is close to x°.** Let y be as in Section 3. It is capped, and y_τ = v_τ ≤ 1.995 for τ of weight 1. Moreover |y| ≤ M ≤ 2^r, and F(y) ≤ (2^r+1)β ≤ ζ by (6) and (C1). Finally
+In particular g ≤ n, and 2n ≥ p+2. So (4) holds, and we can use Section 3, with 0 ≤ δ ≤ γ and M ≤ N/(2n) ≤ 2^r.
 
-M = (2^r(2n-1)+1)/(2(n+g)) ≥ 2^r(1 - 1/(2n))(1 - g/n) ≥ 2^r(1 - 1/(2n) - g/n),
+(C3) *|Del| ≤ 2^{-r-25}·n² ≤ 2^{-26}·n².* By (5) and 4r+5 ≤ 9r, |Del| ≤ (9r/2)·ρ·4^{r+1}·n² = 18·2^{-r-30}·n².
 
-so |y| ≥ M - 2^r·β ≥ 2^r - ζ by (C1). So Lemma 6(b) gives |y-x°| ≤ η. As |v-y| ≤ 2^r·β ≤ ζ/4 ≤ η, we have **|v-x°| ≤ 2η**. With n ≤ m ≤ (1+η)n this says:
+(C4) *4^r ≤ n/1000 and 2^{r+9}·r ≤ n.* This is clear.
 
-(P) |V_τ| ≥ (2-4η)n for every τ ∈ {0,1}^r, and |V_τ| ≤ 2(1+2η)(1+η)n ≤ 3n.
+**A sharper form of (a) and (b) of Section 3.** Put β' = (4r+5)ρM² + M/(2m). The inequality in (a), divided by 4m², where now the term with δ is kept in the linear part, says (as δ ≤ γ)
+
+F_γ(v) ≤ β'.
+
+In (b) let Del_τ be the number of deleted edges inside V_τ. For ω(τ) = 0 and v_τ > 1 we get v_τ-1 ≤ 2Del_τ/(4m²)+1/(2m), after division by v_τ. As |v| = M, fewer than M classes have v_τ > 1. So the sum of all the v_τ-1 with ω(τ) = 0 and v_τ > 1 is at most β'. With y as in Section 3 we get |v-y| ≤ β', |y| ≥ M-β' and F_γ(y) ≤ 2β'.
+
+**Lemma 8 (weight one).** v_τ ≤ W for every τ of weight 1.
+
+*Proof.* Let i be the place of the star of τ. Kept edges inside V_τ have colour i and lie in mixing parts of colour i, or they are blue: for an odd colour j ≠ i both ends lie on the same side of the bipartite parts of colour j. Fewer than N/(2n) ≤ 2^r parts of blue have more than 2n points, and at most 2^r mixing parts of colour i have more than 2L+1 points. For each of them take the set R of Lemma 4(a) or (b). (For (b) we use l = l_i, L ≥ n ≥ g and 2l_i ≥ s.) Let R∗ be the union of these sets. So |R∗| ≤ 2^{r+1}·g ≤ 2^{-r-25}·n < 0.0001n. In V_τ \ R∗ there is no path with 2n kept blue edges and no path with 2L+1 kept edges of colour i, because kept edges do not join two parts.
+
+Suppose v_τ > W. Then |V_τ| > 2mW ≥ 2Wn, which is 3.34n in case (i) and 3.17n in case (ii). So U_0 = V_τ \ R∗ has at least 3.3399n or 3.1699n points. Let the kept edges of colour i be red, the kept blue edges blue, and the deleted edges uncoloured. By (C3) there are at most 2^{-26}·n² of them, and L ≤ (1+γ)n. This contradicts Lemma 7. ∎
+
+**The profile is close to x°.** By Lemma 8 y satisfies the conditions of Lemma 6. We have
+
+M = (2^r(2n-1)+1)/(2(n+g)) ≥ 2^r(1 - 1/(2n))(1 - g/n) ≥ 2^r(1 - 1/(2n) - g/n).
+
+So def(y) = (2-γ)(2^r-|y|) + F_γ(y) ≤ 2·(2^r-M+β') + 2β' ≤ 2^r/n + 2^{r+1}·g/n + 4β'. Here
+
+4β' ≤ 36r·ρ·4^r + 2^{r+1}/n = 36·2^{-r-30} + 2^{r+1}/n.
+
+So def(y) ≤ 36·2^{-r-30} + 2^{-r-25} + 3·2^r/n ≤ 2^{-r-24}+2^{-r-25}+2^{-r-25} = ε, by (C2) and n ≥ n0. As 40/G+10 ≤ 7300, Lemma 6 gives
+
+|y-x°| ≤ √(5·2^{-23}) + 7300·2^{-23-r} < 0.0008+0.0005.
+
+With |v-y| ≤ β' ≤ ε this gives
+
+**(P)** |v-x°| ≤ 1/400.
 
 ## 7. End of the proof of Theorem 1
 
-We call a pair of points *bad* if its edge was deleted, and *good* otherwise. By (C2) there are at most η²n² bad pairs. In this section τ, σ are words in {0,1}^r, that is, points of the cube, and τ⊕i is τ with the i-th place changed. As in (b) of Section 3, all good pairs inside V_τ are blue.
+We call a pair of points *bad* if its edge was deleted, and *good* otherwise. By (C3) there are at most 2^{-26}·n² bad pairs. Put μ = 1/1000. In this section τ, σ are words in {0,1}^r, that is, points of the cube, and τ⊕i is τ with the i-th place changed. As in (b) of Section 3, all good pairs inside V_τ are blue. By (P) and n ≤ m ≤ 1.0001n we have for every τ ∈ {0,1}^r
 
-**(E1) Cores.** Remove from every V_τ the points that are on more than ηn bad pairs. These are at most 2ηn points in total, as there are at most η²n² bad pairs. Let V'\_τ be the rest. So |V'\_τ| ≥ (2-6η)n, and every point of V'\_τ is joined in blue to all other points of V'\_τ except at most ηn.
+1.995n ≤ |V_τ| ≤ 2.01n, and the V_τ with τ ∈ {0,1}^r have together at least 2m(2^r-1/400) ≥ 2^{r+1}·n - 0.0051n points.
 
-*Any two points a ≠ b of V'\_τ are joined by a blue path with exactly n-1 edges inside V'\_τ.* Choose the points of the path one after the other, starting from a; each new point is a blue neighbour of its predecessor, and the last one before b also of b. The path has n points, so each choice excludes at most n + 2ηn < (2-6η)n points.
+**(E1) Cores.** Remove from every V_τ the points that are on more than μn bad pairs. These are at most (2/μ)·2^{-26}·n ≤ 0.0001n points in total. Let V'\_τ be the rest. So |V'\_τ| ≥ 1.994n, and every point of V'\_τ is joined in blue to all other points of V'\_τ except at most μn.
 
-**(E2) No blue edges between cores.** Let σ ≠ τ. Suppose there are blue edges aa' and bb' (deleted or not) with different a, b ∈ V'\_σ and different a', b' ∈ V'\_τ. Join a to b in V'\_σ and a' to b' in V'\_τ by blue paths with n-1 edges each. Together this is a blue C_{2n}, a contradiction. So the blue edges between V'\_σ and V'\_τ form a bipartite graph without two disjoint edges. Such a graph is a star, or has no edge. Remove the centre of the star, for each pair {σ,τ}. These are at most 4^r ≤ ηn points in total. Let W_τ be the rest of V'\_τ. Then:
+*Any two points a ≠ b of V'\_τ are joined by a blue path with exactly n-1 edges inside V'\_τ.* Choose the points of the path one after the other, starting from a; each new point is a blue neighbour of its predecessor, and the last one before b also of b. The path has n points, so each choice excludes at most n + 2μn < 1.994n points.
 
-- |W_τ| ≥ (2-7η)n ≥ 1.99n, and |W_τ| ≤ 3n.
-- The set Z of all points in no W_τ has at most 2^{r+1}·n - 2^r(2-7η)n = 7·2^r·ηn ≤ n/50 points.
-- Every point of W_τ is on at most ηn bad pairs. There is no blue edge between W_σ and W_τ for σ ≠ τ.
+**(E2) No blue edges between cores.** Let σ ≠ τ. Suppose there are blue edges aa' and bb' (deleted or not) with different a, b ∈ V'\_σ and different a', b' ∈ V'\_τ. Join a to b in V'\_σ and a' to b' in V'\_τ by blue paths with n-1 edges each. Together this is a blue C_{2n}, a contradiction. So the blue edges between V'\_σ and V'\_τ form a bipartite graph without two disjoint edges. Such a graph is a star, or has no edge. Remove the centre of the star, for each pair {σ,τ}. These are at most 4^r ≤ μn points in total. Let W_τ be the rest of V'\_τ. Then:
+
+- 1.99n ≤ |W_τ| ≤ 3n.
+- The set Z of all points in no W_τ has at most 0.0051n + 0.0001n + μn ≤ n/50 points, as N ≤ 2^{r+1}·n.
+- Every point of W_τ is on at most μn bad pairs. There is no blue edge between W_σ and W_τ for σ ≠ τ.
 - A good pair between W_σ and W_τ has an odd colour j with σ_j ≠ τ_j. Indeed its edge is kept and not blue. The words σ, τ have no star, so it does not lie in a mixing part of colour j. So it joins V_0^j to V_1^j.
 - In particular all good pairs between W_τ and W_{τ⊕i} have colour i.
 
-For each pair σ ≠ τ let j(σ,τ) be an odd colour which occurs most often on the good pairs between W_σ and W_τ. By the above, the places number j(σ,τ) of σ and τ are different. There are at least |W_σ|(|W_τ|-ηn) ≥ 3n² good pairs, so at least 3n²/r of them have this colour.
+For each pair σ ≠ τ let j(σ,τ) be an odd colour which occurs most often on the good pairs between W_σ and W_τ. By the above, the places number j(σ,τ) of σ and τ are different. There are at least |W_σ|(|W_τ|-μn) ≥ 3n² good pairs, so at least 3n²/r of them have this colour.
 
 **(E3)** *For every point v ∈ V there is a τ such that v has at least n/2 blue neighbours in W_τ.* Suppose this is false for v. Then for every τ at least |W_τ|-1-n/2 ≥ n edges from v to W_τ have odd colours. So there is an odd colour f(τ) such that v has at least n/r neighbours of colour f(τ) in W_τ.
 
 Colour the edges of the complete graph on the 2^r+1 points {0,1}^r ∪ {v}: the edge vτ gets the colour f(τ), and the edge στ the colour j(σ,τ). If each of the r colours formed a bipartite graph, then the sides of a point in the r colours would give different words in {0,1}^r to all 2^r+1 points, which is impossible. So some colour i contains an odd cycle. On {0,1}^r colour i joins only words with different i-th places, so it is bipartite there. So the cycle goes through v. Let its points be v, τ_1, ..., τ_{2q}, in this order, with q ≥ 1. The τ_t are different, so 2q ≤ 2^r.
 
-*A short cycle in the original colouring.* Choose a point z_1 ∈ W_{τ_1} and a point y_{2q} ∈ W_{τ_{2q}} which are joined to v in colour i, and for t = 1, ..., 2q-1 an edge y_t z_{t+1} of colour i with y_t ∈ W_{τ_t} and z_{t+1} ∈ W_{τ_{t+1}}. We choose them one after the other so that all these 4q points are different from each other and from v. This is possible: there are at least n/r choices for z_1 and for y_{2q}, and at least 3n²/r edges to choose from for each y_t z_{t+1}. Each point is on at most 3n of these edges. So fewer than 4q+1 ≤ 2^{r+1}+1 < n/r used points do not destroy all choices, by (C3).
+*A short cycle in the original colouring.* Choose a point z_1 ∈ W_{τ_1} and a point y_{2q} ∈ W_{τ_{2q}} which are joined to v in colour i, and for t = 1, ..., 2q-1 an edge y_t z_{t+1} of colour i with y_t ∈ W_{τ_t} and z_{t+1} ∈ W_{τ_{t+1}}. We choose them one after the other so that all these 4q points are different from each other and from v. This is possible: there are at least n/r choices for z_1 and for y_{2q}, and at least 3n²/r edges to choose from for each y_t z_{t+1}. Each point is on at most 3n of these edges. So fewer than 4q+1 ≤ 2^{r+1}+1 < n/r used points do not destroy all choices, by (C4).
 
 For t = 2, ..., 2q join z_t to y_t by a path with 2 edges of colour i, whose middle point is in W_{τ_t⊕i}. For t = 1 join z_1 to y_1 by a path with d edges of colour i whose points lie alternately in W_{τ_1} and W_{τ_1⊕i}, where
 
 d = 2l_i + 2 - 6q.
 
-This number is even, and d ≥ 2, because l_i ≥ C0 ≥ 3·2^{r-1} ≥ 3q. All these paths are chosen point after point, and all points used before are avoided. Every point of W_{τ_t} is joined in colour i to all points of W_{τ_t⊕i} except at most ηn, and the other way round. A middle point must be a neighbour of its predecessor, and the last one also of the end of its path. The path with d edges uses at most d/2+1 ≤ (1+γ)n+1 points on each side. All other points together are at most 6q+1 ≤ 3·2^r+1. So each choice excludes at most (1+γ)n + 2ηn + 3·2^r + 2 < 1.1n points, and each W has at least 1.99n points.
+This number is even, and d ≥ 2, because l_i ≥ C0 ≥ 3·2^{r-1} ≥ 3q. All these paths are chosen point after point, and all points used before are avoided. Every point of W_{τ_t} is joined in colour i to all points of W_{τ_t⊕i} except at most μn, and the other way round. A middle point must be a neighbour of its predecessor, and the last one also of the end of its path. The path with d edges uses at most d/2+1 ≤ (1+γ)n+1 points on each side. All other points together are at most 6q+1 ≤ 3·2^r+1. So each choice excludes at most (1+γ)n + 2μn + 3·2^r + 2 < 1.1n points, and each W has at least 1.99n points.
 
 Together with v we have a cycle of colour i. It has the 2 edges at v, the 2q-1 edges y_t z_{t+1}, 2(2q-1) edges in the short paths, and d edges in the long one. The sum is 2 + (2q-1) + (4q-2) + 2l_i + 2 - 6q = 2l_i+1. So we have a C_{2l_i+1} of colour i, a contradiction. This proves (E3).
 
 **(E4) Conclusion.** Assign every point of W_τ to τ, and every point v ∈ Z to one τ as in (E3). There are 2^r words and 2^r·(2n-1)+1 points. So some τ gets at least 2n points. Let O be the set of the points of Z assigned to this τ. So |O| ≤ n/50, and |O|+|W_τ| ≥ 2n. Every u ∈ O has at least n/2 blue neighbours in W_τ. So we can choose for every u ∈ O two blue neighbours a_u, b_u in W_τ, all 2|O| points different. Choose a set P ⊆ W_τ with |P| = 2n-|O| that contains all these a_u and b_u. We show that **O ∪ P contains a blue cycle through all its 2n points**. This is the final contradiction.
 
-If O = ∅, then |P| = 2n and all blue degrees inside P are at least 2n-1-ηn ≥ n, and Dirac's theorem gives the cycle.
+If O = ∅, then |P| = 2n and all blue degrees inside P are at least 2n-1-μn ≥ n, and Dirac's theorem gives the cycle.
 
-Let O = {u_1, ..., u_f}, f ≥ 1. For e = 1, ..., f-1 choose a common blue neighbour c_e ∈ P of b_{u_e} and a_{u_{e+1}}, different from each other and from all a_u, b_u. This is possible, as each of the two points misses at most ηn points of P, and fewer than 3f ≤ 3n/50 points are excluded otherwise. Then
+Let O = {u_1, ..., u_f}, f ≥ 1. For e = 1, ..., f-1 choose a common blue neighbour c_e ∈ P of b_{u_e} and a_{u_{e+1}}, different from each other and from all a_u, b_u. This is possible, as each of the two points misses at most μn points of P, and fewer than 3f ≤ 3n/50 points are excluded otherwise. Then
 
 a_{u_1} u_1 b_{u_1} c_1 a_{u_2} u_2 b_{u_2} c_2 ... a_{u_f} u_f b_{u_f}
 
-is a blue path Π. It contains all points of O and 3f-1 points of P. Let a = a_{u_1} and b = b_{u_f} be its ends, and let P' be the set of the points of P that are not on Π. So |P'| = 2n-4f+1 ≥ 1.9n. All blue degrees inside P' are at least |P'|-1-ηn ≥ |P'|/2. By Dirac's theorem P' has a blue Hamilton cycle. Go around it in one direction. At most ηn+1 of its points are not joined to a in blue, and for at most ηn+1 of its points the successor is not joined to b in blue. As |P'| > 2ηn+2, there is a point x with successor x' on this cycle such that xa and x'b are blue. Remove the edge xx' and insert Π between x and x'. This is a blue cycle through all points of O ∪ P. It has 2n points, so it is a blue C_{2n}, a contradiction.
+is a blue path Π. It contains all points of O and 3f-1 points of P. Let a = a_{u_1} and b = b_{u_f} be its ends, and let P' be the set of the points of P that are not on Π. So |P'| = 2n-4f+1 ≥ 1.9n. All blue degrees inside P' are at least |P'|-1-μn ≥ |P'|/2. By Dirac's theorem P' has a blue Hamilton cycle. Go around it in one direction. At most μn+1 of its points are not joined to a in blue, and for at most μn+1 of its points the successor is not joined to b in blue. As |P'| > 2μn+2, there is a point x with successor x' on this cycle such that xa and x'b are blue. Remove the edge xx' and insert Π between x and x'. This is a blue cycle through all points of O ∪ P. It has 2n points, so it is a blue C_{2n}, a contradiction.
 
-So R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) ≤ 2^r·(2n-1) + 1 for n ≥ n0 and C0 ≤ l_i ≤ (1+γ)n. With the lower bound of Section 1 this proves Theorem 1. ∎
+So R(C_{2n}, C_{2l_1+1}, ..., C_{2l_r+1}) ≤ 2^r·(2n-1) + 1 for n ≥ n0 (and n ≥ n∗ in case (ii)) and C0 ≤ l_i ≤ (1+γ)n. With the lower bound of Section 1 this proves Theorem 1. ∎
 
 ## 8. Remarks
 
 *A lower bound on the l_i is needed.* The complete graph K_5 is not a union of two bipartite graphs, but it is a union of two cycles C_5, so of two graphs without triangles. Replace every point of this K_5 by a blue K_{2n-1}. This gives R(C_{2n}, C_3, C_3) ≥ 5(2n-1)+1, which is more than 4(2n-1)+1. (A triangle in one of the two odd colours would have its three points in three different copies, as edges inside a copy are blue.) So for r = 2 the formula is false for l_1 = l_2 = 1 and all n ≥ 2.
 
-*Where γ comes from.* The only reasons for γ < 1/2 being small are Lemma 6(b), where the longer odd cycles count as an error, and the room in Lemma 7. We made no attempt to find the best range.
+*Where γ comes from.* The proof needs two things for a class of weight 1 with at most 2Wn points: Lemma 7, and G = (2-W)²-2γ > 0 in Lemma 6. The colouring with one odd colour on 2L points and n-1 points joined to them in blue shows that no W below 1+1/2+γ is possible in Lemma 7. With W = 1.5+γ the condition G > 0 says γ < (3-√8)/2 = 0.0857... So 1/12 = 0.0833... is almost the best that this argument gives. Lemma 6 is then false for larger γ, but this does not mean that Theorem 1 is false there.
 
 ## 9. Related work and status
 
 - **Two colours (r = 1).** The Ramsey numbers of all pairs of cycles were found by Faudree and Schelp and by Rosta (1973 and 1974). We know them only as quoted. For r = 1 Theorem 1 is contained in them.
 - **Three colours (r = 2).** A. Figaj and T. Łuczak (The Ramsey number for a triple of large cycles, arXiv 0709.0048) found the asymptotic value for three cycles with lengths proportional to n, for all parities. D. G. Ferguson (The Ramsey number of mixed-parity cycles I, II, III, arXiv 1508.07154, 1508.07171, 1508.07176) found exact values for mixed parity and large n. For one even cycle C_a and two odd cycles C_b, C_c the third paper gives max{4a-3, a+2b-3, a+2c-3}. With a = 2n the first term is 8n-3 = 2²(2n-1)+1, in agreement with Theorem 1. With b = 2l+1 the second term is 2n+4l-1, which is the bound (1) for r = 2. So for r = 2 and lengths proportional to n much more is known than Theorem 1.
-- **All cycles odd.** M. Jenssen and J. Skokan (Exact Ramsey numbers of odd cycles via nonlinear optimisation, arXiv 1608.05705) proved the exact formula for any fixed number of long odd cycles of equal length, and they state it for different odd lengths (Theorem 9.15). They mention cycles of mixed parity as a direction for further work. The description of a colouring by subcubes of {0,1}^k with sizes as weights, and the idea of moving weight between two words that are not distinguishable, are theirs. The companion page proof-cycles-odd-exact.md gives a version with an explicit condition on the length. The method here is the one of that page. Different from that page are the bipartite parts for the even colour (Lemmas 1 to 4), the weights and caps (Lemmas 5 to 8) and Section 7.
-- **The quoted theorems.** Erdős–Gallai (1959), Kopylov (1977) and Dirac (1952). For places where the first two can be read see [OE], Section 1.
+- **All cycles odd.** M. Jenssen and J. Skokan (Exact Ramsey numbers of odd cycles via nonlinear optimisation, arXiv 1608.05705) proved the exact formula for any fixed number of long odd cycles of equal length, and they state it for different odd lengths (Theorem 9.15). They mention cycles of mixed parity as a direction for further work. The description of a colouring by subcubes of {0,1}^k with sizes as weights, and the idea of moving weight between two words that are not distinguishable, are theirs. The companion page proof-cycles-odd-exact.md gives a version with an explicit condition on the length. The method here is the one of that page. Different from that page are the bipartite parts for the even colour (Lemmas 1 to 4), the weights and caps (Lemmas 5 to 8), the two-colour lemma (Lemma 7), the way the stability lemma is proved (Lemma 6), and Section 7.
+- **The quoted theorems.** Erdős–Gallai (1959) and Dirac (1952); Jackson (1981); for part (ii) of Theorem 1 also Balogh, Kostochka, Lavrov and Liu (2019). For a place where the first one can be read see [OE], Section 1.
 
 We have not found Theorem 1 or Theorem 2 for r ≥ 3 in the literature. Our search was short, and we cannot exclude that they are known.
 
-**What was checked.** The program code/cycles_one_even.py checks the inequalities t_σ ≥ 0 in the proof of Lemma 5, with the cases of equality, exactly for all ω ≤ 40; Lemma 5 on random vectors for r ≤ 3; the inequality in Lemma 6(a) for all pairs of partitions of the cube into points and edges for r ≤ 3; the numbers in Lemma 2 and Lemma 7; the choice of the constants in Section 6 for r ≤ 12 and sample values of ζ; the length count in (E3); and the constructions of Sections 1 and 8 for small cases. It also confirms R(C_4,C_3) = 7 by a complete search. It does not test Lemmas 1, 3, 4 and 8 or the graph arguments in Section 7. These tests are not part of the proof, and the small cases are far below the range of Theorem 1. For r ≥ 3 we know of no independent result to compare with.
+**What was checked.** The program code/cycles_one_even.py checks the inequalities t_σ ≥ 0 in the proof of Lemma 5, Lemma 5 on random vectors for r ≤ 3, the numbers in Lemma 2, the length count in (E3), and the constructions of Sections 1 and 8 for small cases, and it confirms R(C_4,C_3) = 7 by a complete search. The program code/cycles_one_even_explicit.py checks Lemma 6 (the identity (11), the inequality (12), and the bound itself on local maxima and random vectors for r ≤ 3), the numbers in Lemma 7, the statements (F1) to (F3) for longest paths in random colourings of at most 9 points, and all inequalities between the constants in Section 6 for r = 1, ..., 200. Neither program tests Lemmas 1, 3, 4 and 8, the graph arguments in Lemma 7 and Section 7, or the quoted theorems. These tests are not part of the proof, and the small cases are far below the range of Theorem 1. For r ≥ 3 we know of no independent result to compare with.
 
 This text has not been peer reviewed, and no human expert has read it.
 

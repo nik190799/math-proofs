@@ -16,8 +16,8 @@ from fractions import Fraction as Fr
 
 FAULT = None
 FAULTS = {  # fault -> check that has to catch it
-    'linear': 'compression', 'bound': 'random', 'pairing': 'separation',
-    'steps': 'growth', 'kopylov': 'two_colours', 'gamma': 'constants',
+    'linear': 'compression', 'bound': 'random',
+    'steps': 'growth',
     'detour': 'lengths', 'clique': 'lower', 'cover': 'lower', 'small': 'small',
 }
 
@@ -90,46 +90,6 @@ def random_vectors():
 
 
 # ---------------------------------------------------------------- Lemma 6(a)
-def partitions(r):
-    """all partitions of the cube into points and edges, as frozensets of words"""
-    pts = list(itertools.product((0, 1), repeat=r))
-
-    def rec(left):
-        if not left:
-            yield ()
-            return
-        c = left[0]
-        for p in rec(left[1:]):
-            yield (c,) + p
-        for i in range(r):
-            if c[i] == 0:
-                d = c[:i] + (1,) + c[i + 1:]
-                if d in left:
-                    for p in rec([z for z in left[1:] if z != d]):
-                        yield (c[:i] + (2,) + c[i + 1:],) + p
-    return [frozenset(p) for p in rec(pts)]
-
-
-def separation():
-    out = []
-    for r in (1, 2, 3):
-        P = partitions(r)
-        val = lambda t: 2 - t.count(2) if FAULT == 'pairing' else 2 ** t.count(2)
-        simw = lambda s, t: all(a == b or 2 in (a, b) for a, b in zip(s, t))
-
-        def Q(A, B):
-            return sum(val(s) * val(t) for s in A for t in B if simw(s, t))
-        need(len(set(P)) == len(P), 'repeated partition')
-        for A in P:
-            need(sum(2 ** t.count(2) for t in A) == 2 ** r, 'not a partition')
-            for B in P:
-                d = 2 * Q(A, B) - Q(A, A) - Q(B, B)
-                need(d > 0 or (d == 0 and A == B), 'pair with -Q(Y-Y\')=%d' % d)
-        out.append(len(P))
-    need(out == [2, 7, 108], 'number of partitions %s' % out)
-    return '%s partitions for r=1,2,3, all pairs' % out
-
-
 # ---------------------------------------------------------------- Lemma 2
 def growth():
     """step count and side constants of Lemma 2, for 1/rho from 250 to 10^12"""
@@ -154,78 +114,7 @@ def growth():
 
 
 # ---------------------------------------------------------------- Lemma 7
-def two_colours():
-    """the full count of Lemma 7 with Kopylov's formula, n = 100 ... 10^6"""
-    cnt = 0
-    C2 = lambda a: a * (a - 1) // 2
-    for n in [100, 101, 137, 200, 499, 1000, 12345, 10 ** 6]:
-        Kmax = math.floor(Fr(202, 100) * n)
-        for K in sorted({3, 4, n, 2 * n, Kmax - 1, Kmax}):
-            lo = math.ceil(Fr(396, 100) * n)
-            for u in sorted({lo, lo + 1, (lo + 4 * n) // 2, 4 * n}):
-                a, b = (K + 2) // 2, (K - 1) // 2      # ceil((K+1)/2), floor((K-1)/2)
-                T1, T2 = C2(K - 1) + u - K + 1, C2(a) + b * (u - a)
-                need(T1 <= Fr(K * K, 2) + u, 'T1')
-                need(T2 <= Fr(K * u, 2) - Fr(K * K, 8) + Fr(K, 4), 'T2')
-                T = max(T1, T2)
-                if FAULT == 'kopylov':
-                    T = Fr(K * u, 2)           # only Erdos-Gallai, not enough
-                need(C2(u) > T + Fr(K * u, 2) + Fr(u * n, 1000), 'count at n=%d K=%d' % (n, K))
-                cnt += 1
-    u, K = Fr(396, 100), Fr(202, 100)
-    need(u * u / 2 - K * u + K * K / 8 > Fr(35, 100), '0.35')
-    need(u * u / 2 - K * u / 2 - K * K / 2 > Fr(18, 10), '1.8')
-    return '%d triples (n,K,u)' % cnt
-
-
 # ---------------------------------------------------------------- Section 6
-def constants():
-    """order and size of the constants; zeta(r,eta) is not known, so samples"""
-    cnt = 0
-    for r in range(1, 13):
-        for e in range(0, 60, 3):
-            eta = Fr(1, 400 * 2 ** r)                                        # 1
-            zeta = min(Fr(1, 2 ** e), eta)                                   # 2
-            gam = min(Fr(1, 200), zeta / (r * 4 ** (r + 2)))                 # 3
-            if FAULT == 'gamma':
-                gam *= 4
-            rho = min(Fr(1, 250), zeta / ((4 * r + 5) * 2 ** (3 * r + 4)),
-                      eta ** 2 / ((4 * r + 5) * 2 ** (2 * r + 1)))           # 4
-            C0 = 3 * 2 ** (r - 1)                                            # 6 (part)
-            n = max(100, math.ceil(400 * 2 ** (3 * r + 4) / zeta))           # 7
-            g = zeta * n / 2 ** (r + 4)
-            beta = (4 * r + 5) * rho * 4 ** r + gam * r * 2 ** r + Fr(2 ** r, 2 * n)
-            need(2 ** (r + 1) * (beta + Fr(1, 2 * n) + g / n) <= zeta / 2, '(C1) r=%d' % r)
-            need(gam <= Fr(1, 200) and 2 * (1 + gam) * n + 1 <= Fr(202, 100) * n, 'K')
-            dele = (2 * r + Fr(5, 2)) * rho * 4 ** (r + 1)
-            need(dele <= eta ** 2 <= Fr(1, 10 ** 5), '(C2)')
-            need(2 ** (r + 1) * g <= zeta * n / 8 <= Fr(5, 1000) * n and g <= eta * n
-                 and 4 ** r <= eta * n and r * 2 ** (r + 9) <= n, '(C3)')
-            need((2 ** r + 1) * beta <= zeta and 2 ** r * beta <= zeta / 4 <= eta, 'profile')
-            # Section 7
-            need(2 * (1 + 2 * eta) * (1 + eta) <= 3 and 2 - 7 * eta >= Fr(199, 100), 'cores')
-            need(n + 2 * eta * n < (2 - 6 * eta) * n, '(E1)')
-            need(7 * 2 ** r * eta <= Fr(1, 50), 'Z')
-            need(Fr(199, 100) * (Fr(199, 100) - eta) >= 3, 'good pairs')
-            need(2 ** (r + 1) + 1 < Fr(n, r), 'used points')
-            need((1 + gam + 2 * eta) * n + 3 * 2 ** r + 2 < Fr(11, 10) * n, '(E3) greedy')
-            need(3 * 2 ** (r - 1) <= C0, 'C0')
-            f = n // 50                                                      # (E4)
-            P1 = 2 * n - 4 * f + 1
-            need(4 * f <= n and P1 >= Fr(19, 10) * n and P1 - 1 - eta * n >= Fr(P1, 2)
-                 and P1 > 2 * eta * n + 2, '(E4)')
-            cnt += 1
-            # Theorem 2
-            eps = Fr(1, 2 ** e)
-            rho = eps / ((4 * r + 5) * 4 ** (r + 3))
-            n = 2 ** (r + 4) / eps
-            beta = (4 * r + 5) * rho * 4 ** (r + 1) + Fr(2 ** (r + 1)) / (2 * n)
-            need(rho <= Fr(1, 250) and beta <= eps / 8, 'Theorem 2')
-            need((1 + eps / 8) * (1 + eps / 4) <= 1 + eps / 2 and eps * 2 ** r * n >= 1,
-                 'Theorem 2, end')
-    return '%d choices of (r, zeta)' % cnt
-
-
 def lengths():
     """length of the odd cycle in (E3)"""
     cnt = 0
@@ -344,8 +233,8 @@ def small():
     return 'R(C_4,C_3) = 7'
 
 
-CHECKS = [('compression', compression), ('random', random_vectors), ('separation', separation),
-          ('growth', growth), ('two_colours', two_colours), ('constants', constants),
+CHECKS = [('compression', compression), ('random', random_vectors),
+          ('growth', growth), 
           ('lengths', lengths), ('lower', lower), ('small', small)]
 
 

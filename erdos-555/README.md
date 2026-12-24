@@ -82,8 +82,8 @@ Jenssen and Skokan proved this for all sufficiently large l, without saying how 
   small l when k is large
 - **different odd lengths**: for loops of lengths 2l₁ + 1, …, 2l_k + 1, one per colour, the value is 2ᵏ·l + 1 with l = max lᵢ, as soon
   as l ≥ 2^(12k + 182) and every lᵢ ≥ 2^(4k + 45). Jenssen and Skokan state this for all sufficiently large lengths; the explicit range is ours
-- **one even length and r odd lengths**: R(C₂ₙ, C₂ₗ₁₊₁, …, C₂ₗᵣ₊₁) = 2ʳ·(2n − 1) + 1 for large n, when every lᵢ is between a constant
-  C₀(r) and (1 + γ(r))·n. The constants are not explicit. For r = 1 and 2 the value was known (Figaj and Łuczak, Ferguson); for r ≥ 3
+- **one even length and r odd lengths**: R(C₂ₙ, C₂ₗ₁₊₁, …, C₂ₗᵣ₊₁) = 2ʳ·(2n − 1) + 1 for n ≥ 2^(12r + 136), when every lᵢ is between
+  r²·2^(3r + 36) and 1.05·n. For r = 1 and 2 the value was known (Figaj and Łuczak, Ferguson); for r ≥ 3
   we found no earlier result
 - for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
   R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
@@ -121,8 +121,8 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   [code/cycles_odd_exact.py](code/cycles_odd_exact.py)
 - [proof-cycles-odd-mixed.md](proof-cycles-odd-mixed.md): different odd lengths, by hand; constants and small cases tested by
   [code/cycles_odd_mixed.py](code/cycles_odd_mixed.py)
-- [proof-cycles-one-even.md](proof-cycles-one-even.md): one even length and several odd ones, by hand; steps and small cases tested by
-  [code/cycles_one_even.py](code/cycles_one_even.py)
+- [proof-cycles-one-even.md](proof-cycles-one-even.md): one even length and several odd ones, by hand; steps, constants and small
+  cases tested by [code/cycles_one_even.py](code/cycles_one_even.py) and [code/cycles_one_even_explicit.py](code/cycles_one_even_explicit.py)
 - [proof-cycles-odd.md](proof-cycles-odd.md): the bounds for shorter odd loops, by hand; small cases tested by
   [code/cycles_odd.py](code/cycles_odd.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
@@ -161,6 +161,7 @@ takes about a minute, the others a few seconds each:
     python3 code/cycles_odd.py              # ALL CHECKS PASSED
     python3 code/cycles_odd_mixed.py        # exit code 0
     python3 code/cycles_one_even.py         # exit code 0
+    python3 code/cycles_one_even_explicit.py  # exit code 0
 
 The rest of this section is about the small cases.
 
