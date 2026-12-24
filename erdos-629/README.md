@@ -53,6 +53,8 @@ of b up to 60 and for an infinite family of b.
   exact for every b ≤ 26 except possibly 17, 18 and 19. The note also shows which examples give equality in M · log₂N ≥ b². `python3 check.py` there takes about two minutes (Python 3 and g++), and `python3 check10.py` a few seconds.
 - [lists-2-b/five-lists/](lists-2-b/five-lists/five-lists.md): with five vertices on the side with lists of b colours, a bad choice of lists exists exactly when M ≥ b²/2, for every b.
   A fifth vertex does not help: four already give the same number. The proof ends in a finite search, checked in exact integers (C++, about a minute).
+- [lists-2-b/six-lists/](lists-2-b/six-lists/six-lists.md): with six vertices on that side, M ≥ 3b²/7 for every b, and this is the exact answer after rounding up unless b is 2 or 5 mod 7, where it may be one more.
+  `python3 verify6.py cert6.json` checks the certificate in about 10 seconds.
 
 ## Upper bounds for larger k
 

@@ -101,7 +101,7 @@ The run for $`N=5`$ without Lemma 5 has about 340000 states. The exact number de
 
 ## 6. Status
 
-Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. For $`N\ge6`$ the least number of edges is not determined here, except for the cases covered by [proof.md](../proof.md).
+Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. For $`N=6`$ see [six-lists.md](../six-lists/six-lists.md).
 
 ## References
 
