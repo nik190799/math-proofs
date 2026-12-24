@@ -83,8 +83,17 @@ Jenssen and Skokan proved this for all sufficiently large l, without saying how 
 - **different odd lengths**: for loops of lengths 2l₁ + 1, …, 2l_k + 1, one per colour, the value is 2ᵏ·l + 1 with l = max lᵢ, as soon
   as l ≥ 2^(12k + 182) and every lᵢ ≥ 2^(4k + 45). Jenssen and Skokan state this for all sufficiently large lengths; the explicit range is ours
 - **one even length and r odd lengths**: R(C₂ₙ, C₂ₗ₁₊₁, …, C₂ₗᵣ₊₁) = 2ʳ·(2n − 1) + 1 for n ≥ 2^(12r + 136), when every lᵢ is between
-  r²·2^(3r + 36) and 1.05·n. For r = 1 and 2 the value was known (Figaj and Łuczak, Ferguson); for r ≥ 3
-  we found no earlier result
+  r²·2^(3r + 36) and 1.05·n. For r = 1 and 2 the value was known (Figaj and Łuczak, Ferguson), and for
+  every r also when the odd lengths are fixed and n is sufficiently large (Allen, Brightwell and Skokan, 2013). For r ≥ 3 and odd
+  lengths that grow with n we found no earlier result
+- **one even length and longer odd ones**: the same exact value for large n when every lᵢ is at least a constant and at most
+  (3/2 − δ)·n; it fails for max lᵢ ≥ 3n/2. For odd lengths up to any fixed multiple of n the value is
+  2^(r − 1)·max(4n, 2l + n) + o(n) with l = max lᵢ. The constants are not explicit
+- **two even lengths 2n ≥ 2m and r odd lengths**: 2ʳ·(2n + m) + o(n), when every lᵢ is at least a constant and at most n, and m is at
+  least a fixed part of n. For r = 0 and 1 this was known; for r ≥ 2 we found no earlier result
+- **s even loops of the same length 2n and r odd lengths**, every lᵢ at least a constant and at most n: 4·2ʳ·n + o(n) for s = 3, and at
+  most 2ʳ·(2s − 1)·n + o(n) for every s ≥ 2. The value for s = 3 rests on a computer check in exact arithmetic. For r = 0 these were
+  known; for r ≥ 1 and s ≥ 3 we found no earlier result
 - for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
   R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
 
@@ -123,6 +132,13 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   [code/cycles_odd_mixed.py](code/cycles_odd_mixed.py)
 - [proof-cycles-one-even.md](proof-cycles-one-even.md): one even length and several odd ones, by hand; steps, constants and small
   cases tested by [code/cycles_one_even.py](code/cycles_one_even.py) and [code/cycles_one_even_explicit.py](code/cycles_one_even_explicit.py)
+- [proof-cycles-one-even-long.md](proof-cycles-one-even-long.md): one even length and longer odd ones, by hand; steps tested by
+  [code/cycles_one_even_long.py](code/cycles_one_even_long.py)
+- [proof-cycles-two-even.md](proof-cycles-two-even.md): two even lengths and several odd ones, by hand; steps tested by
+  [code/cycles_two_even.py](code/cycles_two_even.py)
+- [proof-cycles-several-even.md](proof-cycles-several-even.md): three or more even loops of one length and several odd ones. The value
+  for three even loops uses the certificate [data/cycles-several-even-certificate.json](data/cycles-several-even-certificate.json), checked by
+  [code/cycles_several_even_certificate.py](code/cycles_several_even_certificate.py); other steps tested by [code/cycles_several_even.py](code/cycles_several_even.py)
 - [proof-cycles-odd.md](proof-cycles-odd.md): the bounds for shorter odd loops, by hand; small cases tested by
   [code/cycles_odd.py](code/cycles_odd.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
@@ -151,7 +167,8 @@ The proofs for loops of length 6 and 10 do not depend on a program. These check 
     python3 code/cycles_10_limsup.py        # prints PASS
     python3 code/cycles_two_groups.py       # prints PASS
 
-The proofs for long loops do not depend on a program either. These test their steps on small cases, with Python only; the first
+The proofs for long loops do not depend on a program either, except the value for three even loops, which uses the certificate
+checked by code/cycles_several_even_certificate.py. The other programs test their steps on small cases, with Python only; the first
 takes about a minute, the others a few seconds each:
 
     python3 code/cycles_long.py             # last line starts with ALL OK
@@ -162,6 +179,10 @@ takes about a minute, the others a few seconds each:
     python3 code/cycles_odd_mixed.py        # exit code 0
     python3 code/cycles_one_even.py         # exit code 0
     python3 code/cycles_one_even_explicit.py  # exit code 0
+    python3 code/cycles_one_even_long.py    # exit code 0
+    python3 code/cycles_two_even.py         # exit code 0
+    python3 code/cycles_several_even.py     # exit code 0
+    python3 code/cycles_several_even_certificate.py  # exit code 0
 
 The rest of this section is about the small cases.
 

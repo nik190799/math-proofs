@@ -2,8 +2,8 @@
 """Checks for Sections 4 (Theorem 2), 5 and 6 of proof-cycles-one-even.md (standard library only).
 
     python3 cycles_one_even_explicit.py            run all checks (exit 0 if all pass)
-    python3 cycles_one_even_explicit.py--fault X   plant fault X; the run must fail (exit 1)
-    python3 cycles_one_even_explicit.py--faults    every fault must be caught by its own check
+    python3 cycles_one_even_explicit.py --fault X   plant fault X; the run must fail (exit 1)
+    python3 cycles_one_even_explicit.py --faults    every fault must be caught by its own check
 
 The program tests numbers and small cases. It is not part of the proof.
 """
