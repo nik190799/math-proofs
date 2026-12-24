@@ -158,7 +158,15 @@ The discriminant is negative, because $`\tau-\frac14-c<\tau-0.59`$ and $`2\sqrt 
 
 ## 5. Status
 
-The proofs of Theorems 1, 4 and 5 are by hand. The proofs use the computer only for the table; `check.py` also tests Theorem 5 for $`k\le8`$ and Theorem 4 numerically on random examples. Not peer reviewed; no human expert has read the proof yet. Not formalised in Lean.
+The proofs of Theorems 1, 4 and 5 are by hand. The proofs use the computer only for the table; `check.py` also tests Theorem 5 for $`k\le8`$ and Theorem 4 numerically on random examples. Not peer reviewed; no human expert has read the proof yet.
+
+**Lean.** Theorem 1 with its sharpness, and Theorem 4, are proved in Lean 4 (version 4.36.0, with Mathlib) in [lean/TwoLists.lean](lean/TwoLists.lean), without `sorry` and with the three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
+
+- `weighted_jam` is Theorem 4;
+- `two_lists_bound` is the inequality of Theorem 1, for lists $`A_1,\dots,A_M`$ of 2 natural numbers and $`B_1,\dots,B_N`$ of $`b`$ natural numbers for which there is no choice of $`f_i\in A_i`$, $`g_j\in B_j`$ with all $`f_i\ne g_j`$;
+- `two_lists_sharp` gives such lists with $`M=kt^2`$, $`N=2^k`$, $`b=kt`$.
+
+[lean/Check.lean](lean/Check.lean) states the three theorems again and prints the axioms. The Lean proof differs from Section 3 in small steps: the box is $`[0,2]^V`$, and Step 1 compares $`F`$ at two points in place of a second derivative. Corollary 2, the table and Theorem 5 are not formalised.
 
 ## References
 

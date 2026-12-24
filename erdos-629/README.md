@@ -47,7 +47,7 @@ form a complete bipartite graph that cannot always be coloured, then M · log₂
 D. G. Zhu ([Annals of Combinatorics 27, 2023](https://doi.org/10.1007/s00026-022-00633-z)), where the bound is shown with about 0.79 b². It gives the least number of vertices exactly for 17 values
 of b up to 60 and for an infinite family of b.
 
-- [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
+- [lists-2-b/proof.md](lists-2-b/proof.md) ([PDF](lists-2-b/proof.pdf)): the proof, by hand. The inequality and its sharpness are also proved in Lean 4 ([lists-2-b/lean/](lists-2-b/lean/TwoLists.lean)). `python3 lists-2-b/check.py` recomputes the table (last line: ALL CHECKS PASSED).
 - [lists-2-b/exact-values/](lists-2-b/exact-values/exact-values.md): the least number of vertices n(2,b) is within a factor 1 − 1/(6 log₂ b) of the simple formula
   min over k of 2^k + b₁² + … + b_k² (b split into k near-equal parts), for every b ≥ 2, and equals it for 13 more values of b, among them 5, 10, 11, 21, 22, 23, 26, 37, 40, 43 and 64. So the formula is
   exact for every b ≤ 26 except possibly 17, 18 and 19. The note also shows which examples give equality in M · log₂N ≥ b². `python3 check.py` there takes about two minutes (Python 3 and g++), and `python3 check10.py` a few seconds.
