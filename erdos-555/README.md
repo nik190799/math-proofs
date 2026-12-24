@@ -75,6 +75,12 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
 - with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
   better leading factors; the page lists them
 
+**Long loops of even length, a fixed number of colours.** For every fixed k ≥ 4, as n grows:
+
+- **R_k(C₂ₙ) ≤ (2k − 1 − δ_k)·n + o(n) with an explicit δ_k > 0**, for example δ₄ = 9/27050 and δ_k ≥ 1/(4k⁵) for every k. The
+  best bound we found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The gain is very small, and the conjectured value is
+  2(k − 1)·n. The same bound holds for paths with 2n points
+
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
 
@@ -92,7 +98,7 @@ Jenssen and Skokan proved this for all sufficiently large l, without saying how 
 - **two even lengths 2n ≥ 2m and r odd lengths**: 2ʳ·(2n + m) + o(n), when every lᵢ is at least a constant and at most n, and m is at
   least a fixed part of n. For r = 0 and 1 this was known; for r ≥ 2 we found no earlier result
 - **s even loops of the same length 2n and r odd lengths**, every lᵢ at least a constant and at most n: 4·2ʳ·n + o(n) for s = 3, and at
-  most 2ʳ·(2s − 1)·n + o(n) for every s ≥ 2. The value for s = 3 rests on a computer check in exact arithmetic. For r = 0 these were
+  most 2ʳ·(2s − 1)·n + o(n) for every s ≥ 2 (for r = 0 and s ≥ 4 see the smaller bound above). The value for s = 3 rests on a computer check in exact arithmetic. For r = 0 these were
   known; for r ≥ 1 and s ≥ 3 we found no earlier result
 - for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
   R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
@@ -126,6 +132,8 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
 - [proof-cycles-hosts.md](proof-cycles-hosts.md) (groups of points), [proof-cycles-several.md](proof-cycles-several.md) (several
   loops) and [proof-cycles-explicit.md](proof-cycles-explicit.md) (small constants), by hand; tested by
   [code/cycles_hosts.py](code/cycles_hosts.py) and [code/cycles_side.py](code/cycles_side.py)
+- [proof-cycles-even-colours.md](proof-cycles-even-colours.md): long even loops with a fixed number of colours, by hand; steps tested
+  by [code/cycles_even_colours.py](code/cycles_even_colours.py)
 - [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md): the exact value for long odd loops, by hand; small cases tested by
   [code/cycles_odd_exact.py](code/cycles_odd_exact.py)
 - [proof-cycles-odd-mixed.md](proof-cycles-odd-mixed.md): different odd lengths, by hand; constants and small cases tested by
@@ -174,6 +182,7 @@ takes about a minute, the others a few seconds each:
     python3 code/cycles_long.py             # last line starts with ALL OK
     python3 code/cycles_hosts.py            # last line starts with ALL OK
     python3 code/cycles_side.py             # last line starts with ALL OK
+    python3 code/cycles_even_colours.py     # ALL CHECKS PASSED
     python3 code/cycles_odd_exact.py        # all checks passed
     python3 code/cycles_odd.py              # ALL CHECKS PASSED
     python3 code/cycles_odd_mixed.py        # exit code 0
