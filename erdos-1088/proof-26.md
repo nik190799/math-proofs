@@ -1,5 +1,7 @@
 # Any 26 points of the plane contain four with six different distances: a computer-assisted proof with one randomised step
 
+**Correction (2026-12-24).** The run of Claim C9 in Section 8.5 does not cover a few shapes on the edges of its charts. They have since been checked separately and the bound stands; see [README.md](README.md#correction-2026-12-24).
+
 ## Abstract
 
 Let f₂(4) be the least m such that any m distinct points of the plane contain four points whose six pairwise distances are all different. We give a computer-assisted proof that f₂(4) ≤ 26. One step is randomised: certain stored orders of vanishing are verified by evaluation at random points modulo random primes, and we prove that this verification accepts a wrong order with probability at most 2⁻⁸⁰ (Appendix A). So the result is a proof up to an error probability of at most 2⁻⁸⁰, and up to the correct running of the programs. Arguments by hand reduce the statement to finitely many claims, each checked by programs that accompany the paper. Several claims rest on a single program; Section 11 lists them, and it says which programs use exact arithmetic, which use interval arithmetic with directed rounding, and which use ordinary floating-point arithmetic with padded comparisons. The proof has not been read by a human expert. The regular 11-gon with its centre gives f₂(4) ≥ 13.

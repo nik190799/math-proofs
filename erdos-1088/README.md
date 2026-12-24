@@ -17,6 +17,15 @@ f₂(4) ≤ 280, by Yitzchak Shmalo ([repository](https://github.com/yspennstate
 The proof here uses the same covering idea and adds strong bounds on how many points one line, one short arc or one circle can carry,
 and a search relative to a longest edge.
 
+## Correction (2026-12-24)
+
+Section 8.5 of the proof has a gap. The program for Claim C9 divides by powers of U near the edge U = 0 of a chart, which is right only
+for U > 0, and a few four-point shapes of the claim lie on such an edge: the symmetric shape with arc 150° and t = 1/5, and the two curves
+L(1+t)/2 = 2π/3 (symmetric) and L(1−t) = 2π/3 (the second asymmetric shape). For these shapes the published run proves nothing.
+Separate programs have since checked all of them (the single shape exactly, the curves by interval arithmetic), and they give fewer than 26 points,
+so the bound 26 stands. These programs are not in `verify/` yet; they will come with the next version, together with the corrected text.
+Also, `fdeg.h` cuts off multiplicities at 250 without a warning. This affects one chart; the maxima quoted in Appendix A are unchanged without the cut-off.
+
 ## What it rests on
 
 - **One step is randomised.** Certain stored orders of vanishing are checked at random points modulo random primes. The proof shows
