@@ -9,7 +9,7 @@ Proofs, partial results and computed data on open problems of Paul Erdős. The p
 - **Erdős 336, the exact value for every r:** h(r) = ⌊r(r+4)/3⌋. Computer-assisted; the cases r = 4 to 11 are also checked in Lean 4. [Folder](erdos-336/all-r/) · [Paper](erdos-336/all-r/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25250460)
 - **Erdős 629, lists of 2 colours against lists of b:** M · log₂N ≥ b² for every b, with the best possible constant. This proves a 2023 conjecture of D. G. Zhu, by hand. [Folder](erdos-629/lists-2-b/) · [Paper](erdos-629/lists-2-b/proof.pdf) · [DOI](https://doi.org/10.5281/zenodo.25574161)
 - **Erdős 1088, four points in the plane:** any 30 points contain four whose six distances are all different, so 13 ≤ f₂(4) ≤ 30. The best earlier bound I know of is 280. Computer-assisted, with one randomised step. [Folder](erdos-1088/) · [Paper](erdos-1088/proof-30.pdf) · [DOI](https://doi.org/10.5281/zenodo.25573765)
-- **Erdős 555, loops of length 4 in k colours:** R_k(C₄) ≤ k² + k + 1 − ⌊c·k^(2/3)⌋ for even k (c up to 9/10 for large k), and R_k(C₄) ≤ k² + k − 2 for every odd k ≥ 33. [Folder](erdos-555/) · [Even k](erdos-555/proof-quadrilaterals-even-two-thirds.md) · [Odd k](erdos-555/proof-quadrilaterals-odd-33.md)
+- **Erdős 555, loops of length 4 in k colours:** R_k(C₄) ≤ k² + k + 1 − ⌊c·k^(2/3)⌋ for even k (c up to 9/10 for large k), k² + k + 1 − ⌊c·k^(3/5)⌋ for every k ≥ 6,700,000 (c from 0.0694 up to 1/5), and k² + k − 2 for every odd k ≥ 33. [Folder](erdos-555/) · [Even k](erdos-555/proof-quadrilaterals-even-two-thirds.md) · [Every k](erdos-555/proof-quadrilaterals-every-k.md) · [Odd k](erdos-555/proof-quadrilaterals-odd-33.md)
 
 ## All problems
 

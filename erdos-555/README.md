@@ -21,6 +21,8 @@ to us.
 
 - **For even k, R_k(C₄) ≤ k² + k + 1 − ⌊c·k^(2/3)⌋** with c = 1/8 for every even k, c = 1/2 for k ≥ 404, c = 7/10 for
   k ≥ 1068, c = 4/5 for k ≥ 5362 and c = 9/10 for k ≥ 10⁸
+- **For every k, odd or even, R_k(C₄) ≤ k² + k + 1 − ⌊c·k^(3/5)⌋** with c = 0.0694 for k ≥ 6,700,000, c = 1/11 for k ≥ 10¹⁰,
+  c = 1/10 for k ≥ 10¹¹, c = 3/20 for k ≥ 10¹⁶ and c = 1/5 for k ≥ 10⁴⁰. For even k the bound above is stronger
 - **R_k(C₄) ≤ k² + k + 1 − ⌊√k/4⌋ for every k ≥ 25**, odd or even. More precisely, R_k(C₄) ≤ k² + k + 1 − t for t ≥ 2 and
   k ≥ 16t²; for small t this starts earlier:
 
@@ -47,13 +49,17 @@ R_k(C₄) ≤ k² + k + 1 − ⌊√k/3⌋ for every k ≥ 9. This is earlier th
 - k² + k − 1 for odd k from 37 up, and k² + k − 2 for odd k from 81 up.
 
 We do not claim those as new; the proofs here are different ones. What does not follow from it in this way: k² + k − 1 for odd
-k from 7 to 35, k² + k − 2 for odd k from 33 to 79, and the bound with k^(2/3) for even k ≥ 404.
+k from 7 to 35, k² + k − 2 for odd k from 33 to 79, the bound with k^(2/3) for even k ≥ 404, and the bound with k^(3/5) for
+k ≥ 6,700,000. We found no earlier claim of these, but one restricted Zenodo record on the same topic,
+[25448850](https://zenodo.org/records/25448850) (December 2026), could not be read.
 
 The numbers above are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general bounds are upper bounds
 only. None of this solves problem 555.
 
 - [proof-quadrilaterals-even-two-thirds.md](proof-quadrilaterals-even-two-thirds.md): the bound with k^(2/3) for even k, by
   hand, with explicit inequalities for k ≤ 10⁶ checked by [code/quadrilaterals_even.py](code/quadrilaterals_even.py)
+- [proof-quadrilaterals-every-k.md](proof-quadrilaterals-every-k.md): the bound with k^(3/5) for every k, by hand, with numeric
+  conditions checked exactly by [code/quadrilaterals_every_k.py](code/quadrilaterals_every_k.py)
 - [proof-quadrilaterals-all-k.md](proof-quadrilaterals-all-k.md): the bound with √k/4 for every k ≥ 25, by hand, with numeric
   conditions checked exactly by [code/quadrilaterals.py](code/quadrilaterals.py)
 - [proof-quadrilaterals-odd-33.md](proof-quadrilaterals-odd-33.md): k² + k − 2 for odd k ≥ 33, by hand, with a finite list of
@@ -72,12 +78,13 @@ only. None of this solves problem 555.
 
 ## Check it yourself
 
-Three of the general bounds use a program to check their numeric conditions. The first needs Python and sympy, the others only
-Python. The last takes about two minutes, the others under a minute:
+Four of the general bounds use a program to check their numeric conditions. The first needs Python and sympy, the others only
+Python. The one for even k takes about two minutes, the others under a minute:
 
     python3 code/quadrilaterals.py          # the bound with √k/4
     python3 code/quadrilaterals_odd_33.py   # k² + k − 2 for odd k ≥ 33, prints PASS
     python3 code/quadrilaterals_even.py     # the bound with k^(2/3) for even k, prints PASS
+    python3 code/quadrilaterals_every_k.py  # the bound with k^(3/5) for every k, prints PASS
 
 The rest of this section is about the small cases.
 
