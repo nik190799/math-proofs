@@ -2,7 +2,6 @@
 """Exact check of the certificates used in note.md.
 
     python3 check.py                     k = 5 (about 75 seconds)
-    python3 check.py cert_k6.json        k = 6 (about three minutes)
     python3 check.py cert_k5.json 23     some palettes only (no conclusion is printed)
 
 A file for (k, N) shows that no jam of k-lists has at most N lists, so n(k) >= N+1.

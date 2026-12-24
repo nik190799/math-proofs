@@ -33,11 +33,11 @@ palette by palette: at most 11 colours, or exactly 22, need total 40; 12 colours
 
 ## Lower bounds for larger k
 
-**n(5) ≥ 65, n(6) ≥ 127, n(7) ≥ 243 and n(8) ≥ 503.** For example, every bipartite graph with at most 64 vertices is 5-choosable. The best earlier lower bounds found are 53, 113 and 237, by
+**n(5) ≥ 65, n(6) ≥ 135, n(7) ≥ 280 and n(8) ≥ 581.** For example, every bipartite graph with at most 64 vertices is 5-choosable. The best earlier lower bounds found are 53, 113 and 237, by
 [Plasma AI](https://github.com/plasma-ai/erdos) (November 2026, by hand, not peer reviewed), and 320, by [Ivaj1](https://github.com/Ivaj1/erdos-629-lower-bounds) (December 2026, Lean 4). For k = 5 the best upper bound is 102.
 
 - [larger-lists/note.md](larger-lists/note.md): the proof. The colours are put in random order, as in work on Property B; new is a bound for each colour from the numbers of lists that contain it.
-  `python3 check.py cert_k5.json` there takes about a minute (Python 3 with numpy), `cert_k6.json` about 4 minutes, and `python3 short/check.py` about 15 seconds (gcc).
+  The programs are listed at the end of the note; together they take about 10 minutes on 4 cores (Python 3 with numpy, and gcc).
 
 ## Lists of 3 colours on one side, 4 on the other
 

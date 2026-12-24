@@ -6,20 +6,20 @@ Worked out with the help of an AI assistant.
 
 Let $`n(k)`$ be the least number of vertices of a bipartite graph that is not $`k`$-choosable ([Erdős problem 629](https://www.erdosproblems.com/629)).
 
-**Theorem.** $`n(5)\ge65`$, $`n(6)\ge127`$, $`n(7)\ge243`$ and $`n(8)\ge503`$.
+**Theorem.** $`n(5)\ge65`$, $`n(6)\ge135`$, $`n(7)\ge280`$ and $`n(8)\ge581`$.
 
 For example, every bipartite graph on at most 64 vertices can be coloured from any lists of 5 colours. The proof is by hand up to a finite computation, which the programs in this folder carry out in exact integers.
 
 | $`k`$ | here | best earlier lower bound found | by |
 |---|---|---|---|
 | 5 | **65** | 53 | Plasma AI [P] |
-| 6 | **127** | 113 | [P] |
-| 7 | **243** | 237 | [P] |
-| 8 | **503** | 320 | Ivaj1 [I] |
+| 6 | **135** | 113 | [P] |
+| 7 | **280** | 237 | [P] |
+| 8 | **581** | 320 | Ivaj1 [I] |
 
 The bounds of [P] are by hand and not peer reviewed; those of [I] are proved in Lean 4 (for $`k=5,6,7`$ they are 48, 89 and 168). For an upper bound, $`n(5)\le102`$ [HMT].
 
-**What is known and what is new.** That a colour must be last in one list and first in another is Pluhár's idea for Property B [Pl]. Cherkashin and Kozik [CK] place the points at independent uniform times and integrate over the time of that point. Grill and Linzmayer [GL] take, at that point, the least of three bounds, for the whole family at once. Radhakrishnan and Srinivasan [RS] use the correlation inequality for a different event. What I have not found elsewhere is the use of the correlation inequality for the lists through one colour, which gives a sum over the colours of a function of their degrees (Sections 2 and 3), and the inequality on pairs in Section 4. Two remarks for a fair comparison. The criterion of [P] is stated there for $`k\le7`$; evaluated for $`k=8`$ it gives about 495. And by my own unchecked estimate, joining the criterion of [P] with the correlation step of [RS] would give about 54, 114, 239 and 501 for $`k=5,6,7,8`$, and for $`k=9`$ to 12 more than the method of Section 3.
+**What is known and what is new.** That a colour must be last in one list and first in another is Pluhár's idea for Property B [Pl]. Cherkashin and Kozik [CK] place the points at independent uniform times and integrate over the time of that point. Grill and Linzmayer [GL] take, at that point, the least of three bounds, for the whole family at once. Radhakrishnan and Srinivasan [RS] use the correlation inequality for a different event. What I have not found elsewhere is the use of the correlation inequality for the lists through one colour, which gives a sum over the colours of a function of their degrees (Sections 2 and 3), and the inequality on pairs in Section 4. Two remarks for comparison. The criterion of [P] is stated there for $`k\le7`$; evaluated for $`k=8`$ it gives about 495. And by my own unchecked estimate, joining the criterion of [P] with the correlation step of [RS] would give about 54, 114, 239 and 501 for $`k=5,6,7,8`$.
 
 ## 1. Jams
 
@@ -28,7 +28,7 @@ A *list* is a $`k`$-set of colours. A pair $`(L,R)`$ of finite sets of lists is 
 Suppose there is a jam with $`|L|+|R|\le N`$. Take one with the fewest colours, say $`v`$. Each colour lies in some list, for otherwise it could be dropped. Let $`l_c`$ and $`r_c`$ be the numbers of lists of $`L`$ and of $`R`$ that contain the colour $`c`$.
 
 - (a) *Any two colours lie in a common list.* Otherwise identify them. Every list keeps $`k`$ colours, the numbers of lists do not grow, and the result is a jam with fewer colours. So $`(k-1)(l_c+r_c)\ge v-1`$.
-- (b) $`\sum_cl_c=k|L|`$ and $`\sum_cr_c=k|R|`$. Counting pairs of colours, $`v(v-1)\le k(k-1)N`$ by (a).
+- (b) $`\sum_cl_c=k|L|`$ and $`\sum_cr_c=k|R|`$. Counting pairs of colours, $`v(v-1)\le k(k-1)N`$ by (a). Since each $`l_c+r_c`$ is an integer, also $`v\lceil(v-1)/(k-1)\rceil\le kN`$.
 - (c) *First moment.* If $`s`$ colours chosen at random are painted red, a list of $`L`$ fails with probability $`\binom{v-k}{s}/\binom vs`$ and a list of $`R`$ with probability $`\binom{v-k}{s-k}/\binom vs`$. For a jam the sum over all lists is at least 1. Replacing $`(L,R)`$ by $`(R,L)`$ if necessary, $`|L|\le|R|`$, so this sum is at most the larger of $`N\binom{v-k}{s-k}/\binom vs`$ and $`\tfrac N2\bigl(\binom{v-k}{s}+\binom{v-k}{s-k}\bigr)/\binom vs`$.
 - (d) $`v\ge2k-1`$, since for $`v\le2k-2`$ one can paint at most $`k-1`$ colours red and at most $`k-1`$ blue.
 
@@ -54,9 +54,9 @@ Let $`s_c`$ be the number of pairs $`(e,f)\in L\times R`$ with $`e\cap f=\{c\}`$
 \Pr[B_c\mid t]\le s_c\,\bigl(t(1-t)\bigr)^{k-1},\qquad \Pr[B_c]\le s_cW,\quad W=\frac{((k-1)!)^2}{(2k-1)!}. \tag{3}
 ```
 
-Each pair $`(e,f)`$ is counted for at most one $`c`$, so $`\sum_cs_c\le|L||R|`$. With (1) and (3) this gives $`|L||R|\ge1/W`$, which is 630 for $`k=5`$ and 2772 for $`k=6`$.
+Each pair $`(e,f)`$ is counted for at most one $`c`$, so $`\sum_cs_c\le|L||R|`$. With (1) and (3) this gives $`|L||R|\ge1/W`$, which is 630 for $`k=5`$.
 
-## 3. The bounds for k = 7 and 8
+## 3. A short proof of weaker bounds
 
 Let $`\mu\ge0`$. For integers $`l,r\ge0`$ let $`\varphi(l,r)`$ be the maximum over $`0\le s\le lr`$ of $`\int_0^1\min\bigl(H_{l,r}(t),s(t(1-t))^{k-1}\bigr)dt-\mu s`$, and let $`\psi(d)`$ be the maximum of $`\varphi(l,r)`$ over $`l+r=d`$. Then
 
@@ -70,15 +70,15 @@ For any $`\alpha\ge0`$ let $`\gamma`$ be the maximum of $`\psi(d)-\alpha d`$ ove
 \mu\Bigl\lfloor\frac{N^2}4\Bigr\rfloor+\alpha kN+v\gamma\lt1. \tag{4}
 ```
 
-The program [short/check.py](short/check.py) goes through all $`v\ge2k-1`$ allowed by (b) and by $`v\lceil(v-1)/(k-1)\rceil\le kN`$, which follows from (a) and (b). It uses (c) or (4) for each, with upper bounds for $`\psi(d)`$ from [short/psi.c](short/psi.c). These are computed in integers, on 4000 intervals of $`[0,1]`$, with all roundings upwards. For $`N=242`$, $`k=7`$ the largest value is 0.99667, and for $`N=502`$, $`k=8`$ it is 0.99666. This proves $`n(7)\ge243`$ and $`n(8)\ge503`$. For $`k=6`$ the same method gives $`n(6)\ge118`$, and for $`k=5`$ it gives 58 (not in the program). The rest of the note improves these two.
+The program [short/check.py](short/check.py) goes through all $`v\ge2k-1`$ allowed by (b). It uses (c) or (4) for each, with upper bounds for $`\psi(d)`$ from [short/psi.c](short/psi.c). These are computed in integers, on 4000 intervals of $`[0,1]`$, with all roundings upwards. For $`N=242`$, $`k=7`$ the largest value is 0.99667, and for $`N=502`$, $`k=8`$ it is 0.99666. This proves $`n(7)\ge243`$ and $`n(8)\ge503`$. For $`k=6`$ the same method gives $`n(6)\ge118`$, and for $`k=5`$ it gives 58 (not in the program). The rest of the note improves all four. It does not use this section.
 
 ## 4. The inequality on pairs, and the linear test
 
-From here on $`k=5`$, $`N=64`$ or $`k=6`$, $`N=126`$, and $`m=k-1`$.
+From here on $`m=k-1`$. The lemmas hold for every $`k`$. The numbers in Sections 4 to 7 are for $`k=5`$ and $`N=64`$; Section 8 treats $`k=6,7,8`$. In Sections 4 to 7 *the program* is [check.py](check.py).
 
-*Palettes.* By (c) with $`s=\lfloor v/2\rfloor`$ there is no jam with $`v=18`$ colours for $`k=5`$ (the sum is at most 0.942), and none with $`v=26`$ for $`k=6`$ (at most 0.940). The same follows for fewer colours, as unused colours may be added in (c). By (b) and the same inequality, $`v\le35`$ for $`k=5`$ and $`v\le61`$ for $`k=6`$. So $`19\le v\le35`$ and $`27\le v\le61`$.
+*Palettes.* By (c) with $`s=9`$ there is no jam with $`v=18`$ colours (the sum is at most 0.942). The same follows for fewer colours, as unused colours may be added in (c). By (b), $`v\le35`$. So $`19\le v\le35`$.
 
-*Exactly $`N`$ lists.* Adding further $`k`$-subsets of the $`v`$ colours to $`L`$ or $`R`$ keeps a jam and keeps (a). So we may assume $`|L|+|R|=N`$, and $`|L|\le|R|`$. By the end of Section 2, $`|L|\ge13`$ for $`k=5`$ and $`|L|\ge29`$ for $`k=6`$.
+*Exactly $`N`$ lists.* Adding further $`k`$-subsets of the $`v`$ colours to $`L`$ or $`R`$ keeps a jam and keeps (a). So we may assume $`|L|+|R|=N`$, and $`|L|\le|R|`$. By the end of Section 2, $`|L|\ge13`$.
 
 **Lemma 1.** $`\sum_c\bigl((k-2)s_c+l_cr_c\bigr)\le(k-1)|L||R|+|L\cap R|\le(k-1)|L||R|+\min(|L|,|R|)`$.
 
@@ -192,21 +192,75 @@ Let $`u_j`$ be the least of the bounds for $`h_j`$, and $`\overline H(t)`$ the l
 
 The program uses $`t=i/32`$. The weights are in the certificate files, and $`\mathrm{cost}(l,r,s)`$ is the least value of (6) over them. Reversing the order shows that $`\mathrm{cost}(l,r,s)`$ is also a bound for $`(r,l,s)`$. If $`l`$ or $`r`$ is large, the program uses only bounds 1, 2 and $`h_j\le lP_mU(r)`$ with its mirror image. This gives a bound $`g(l,r)`$ that does not depend on $`s`$. Together with $`\Pr[B_c]\le sW`$ it is then enough in the test of Section 4 to take $`s=\lfloor g/W\rfloor`$ with the value $`g`$, provided $`\mu(k-2)\le W`$, which the program checks.
 
-**Result.** For $`k=5`$, $`N=64`$ the right side of (5) is less than 1 in all cases $`19\le v\le35`$, $`13\le|L|\le32`$; the largest value is 0.99990, at $`v=24`$. For $`k=6`$, $`N=126`$ it is less than 1 in all cases $`27\le v\le61`$, $`29\le|L|\le63`$; the largest value is 0.99850, at $`v=34`$. So $`n(5)\ge65`$ and $`n(6)\ge127`$. ∎
+**Result.** For $`k=5`$, $`N=64`$ the right side of (5) is less than 1 in all cases $`19\le v\le35`$, $`13\le|L|\le32`$; the largest value is 0.99990, at $`v=24`$. So $`n(5)\ge65`$. ∎
 
-## 8. The programs
+## 8. The bounds for k = 6, 7 and 8
+
+Let $`N=134,\ 279,\ 580`$ for $`k=6,7,8`$, and again $`m=k-1`$ and $`n=v-1`$. Here we use times only, and a simpler test.
+
+*One price.* Take $`p=q\ge0`$ in (5). As $`p,\mu\ge0`$, the right side does not decrease in $`|L|+|R|`$, and for a given sum it is largest for $`|L|=\lfloor(|L|+|R|)/2\rfloor`$. So our jam, with $`|L|+|R|\le N`$, cannot have $`v`$ colours if
+
+```math
+v\rho+pkN+\mu\Bigl((k-1)\Bigl\lfloor\frac{N^2}4\Bigr\rfloor+\Bigl\lfloor\frac N2\Bigr\rfloor\Bigr)\lt1, \tag{7}
+```
+
+where $`\rho`$ is at least $`\mathrm{cost}(l,r,s)-p(l+r)-\mu((k-2)s+lr)`$ for all $`l+r\le N`$ with $`m(l+r)\ge v-1`$ and all $`0\le s\le lr`$. Reversing the order shows that a bound for $`(l,r,s)`$ is also one for $`(r,l,s)`$, so $`l\le r`$ is enough. For $`l=0`$ or $`r=0`$ the cost is 0.
+
+*Nodes.* We use (6) with $`u_j=1`$. The times $`t`$ are rational numbers near the nodes of a Gauss rule with $`\lceil v/2\rceil`$ or $`\lceil v/2\rceil+1`$ nodes, so the last sum in (6) is almost 0; the program computes it exactly. If there are two such rules, the smaller result counts.
+
+**Lemma 6.** Let $`a=t^m`$. Let $`U`$ be a nondecreasing concave function on $`0,1,2,\dots`$ with $`U(0)=0`$ such that, at time $`t`$, one of $`x`$ right tails among $`n-m`$ colours misses $`E`$ with probability at most $`U(x)`$. For $`l,r\ge1`$ put
+
+```math
+\Phi(x)=a\,U(x)-\frac{l-1}l\,a^2\bigl(U(x)-U(r-x)\bigr)\qquad(x=0,\dots,r),
+```
+
+and let $`\Phi`$ be linear in between. Then $`\Pr[B_c\mid t]\le l\,\Phi(s/l)`$.
+
+*Proof.* For $`l=1`$ this is $`\Pr[B_c\mid t]\le a\,U(s)`$. For $`l\ge2`$ use Lemma 5 with $`\beta=2/l`$ and $`\kappa=0`$. The condition on the slope is $`\frac{l-1}la\le1`$. This gives $`\Pr[B_c\mid t]\le\sum_e\Phi(s_e)`$. In $`\Phi(x)=\bigl(a-\frac{l-1}la^2\bigr)U(x)+\frac{l-1}la^2U(r-x)`$ both coefficients are at least 0, so $`\Phi`$ is concave, and the sum is at most $`l\,\Phi(s/l)`$. ∎
+
+**Lemma 7.** Let $`P_u=t^u`$ and $`2\le g\le4`$. Let
+
+```math
+b_g=1-gP_m+\tbinom g2P_{2m}-\tbinom g3P_{3m},
+```
+
+and let $`\lambda_g\ge0`$ be such that for any three different $`m`$-sets that are not pairwise disjoint, with pairwise intersections of sizes $`q_1,q_2,q_3`$ and a union of size $`u`$,
+
+```math
+\sum_{i=1}^3\bigl(P_{2m-q_i}-P_{2m}\bigr)-(g-2)\bigl(P_u-P_{3m}\bigr)\ge\lambda_g(q_1+q_2+q_3);
+```
+
+for $`g=2`$ let $`\lambda_2=P_{2m-1}-P_{2m}`$ instead. If the sizes of the pairwise intersections of $`g`$ different tails add up to $`\tau`$, then none of them lies in $`E`$ with probability at least $`b_g+\lambda_g\tau`$.
+
+*Proof.* The probability is at least $`1-S_1+S_2-S_3`$, where $`S_i`$ is the sum of the probabilities that $`i`$ given tails lie in $`E`$. Compare $`S_2`$ and $`S_3`$ with their values for disjoint tails. For $`g=2`$ the gain $`P_{2m-i}-P_{2m}`$ is convex in $`i`$ and so at least $`i\lambda_2`$. For $`g\ge3`$ divide the gain of each pair equally among the $`g-2`$ triples that contain it, and add up the inequality over the triples. Each pair is counted $`g-2`$ times on both sides. ∎
+
+*Many tails.* Let there be $`q`$ tails, and let $`T`$ be the lower bound of Section 5 for the sum of all $`|a\cap b|`$. Divide the tails at random into $`\lfloor q/g\rfloor`$ blocks of $`g`$ and one block of $`e=q-g\lfloor q/g\rfloor`$. In some division the intersections within the blocks add up to at least
+
+```math
+K=\Bigl\lceil T\,\frac{\lfloor q/g\rfloor\binom g2+\binom e2}{\binom q2}\Bigr\rceil .
+```
+
+By Harris' inequality the probability that no tail lies in $`E`$ is at least the product over the blocks. If all $`b_i\gt0`$ and $`\lambda_i\ge0`$ for the block sizes used, this is at least $`(1+K\min\lambda_i/b_i)\prod b_i`$, where the minimum is over the block sizes at least 2, and $`b_1=1-P_m`$. The program takes the best $`g`$, and $`(1-P_m)^q`$ if that is better. It lowers the values so that they do not increase in $`q`$, and replaces them by the greatest convex function below them. One minus the result is the function $`U`$ in Lemma 6 (with $`1-t`$ in place of $`t`$), among $`n-m`$ colours. For the two factors in Harris' product the same is done among $`n`$ colours.
+
+*The test.* The cost is the lesser of $`sW`$, by (3), and the value of (6), where $`\overline H(t)`$ is the least of Harris' product, $`s\,(t(1-t))^m`$, the bound of Lemma 6, and the same with the two sides exchanged. Before that the bound of Lemma 6 is raised so that it does not decrease in $`s`$. The program requires $`\mu(k-2)\le W`$, and searches $`s`$ in blocks, which the monotonicity allows.
+
+**Result.** By (c) and (b) the open cases are $`27\le v\le61`$ for $`k=6`$, $`33\le v\le108`$ for $`k=7`$ and $`43\le v\le178`$ for $`k=8`$. In all of them the left side of (7) is less than 1. The largest values are 0.99940 at $`v=32`$, 0.99582 at $`v=43`$ and 0.99918 at $`v=60`$. So $`n(6)\ge135`$, $`n(7)\ge280`$ and $`n(8)\ge581`$. ∎
+
+## 9. The programs
 
 | command | proves | time |
 |---|---|---|
 | `python3 check.py cert_k5.json` | $`n(5)\ge65`$ | about 1 minute |
-| `python3 check.py cert_k6.json` | $`n(6)\ge127`$ | about 4 minutes |
-| `python3 short/check.py` | $`n(7)\ge243`$, $`n(8)\ge503`$ (and $`n(6)\ge118`$) | about 15 seconds |
+| `python3 k678/check.py k678/cert_k6.json 4` | $`n(6)\ge135`$ | a few seconds |
+| `python3 k678/check.py k678/cert_k7.json 4` | $`n(7)\ge280`$ | about 1 minute |
+| `python3 k678/check.py k678/cert_k8.json 4` | $`n(8)\ge581`$ | about 6 minutes |
+| `python3 short/check.py` | the weaker bounds of Section 3 | about 15 seconds |
 
-The first two need Python 3.9 or later with numpy, the third gcc instead of numpy. The last line must be `PROVED: n(5) >= 65`, `PROVED: n(6) >= 127` and `ALL OK`. `check.py` finds the cases itself and recomputes every bound ([bounds.py](bounds.py): Sections 5 to 7, [cells.py](cells.py): the test of Section 4). From the certificate files it takes only the weights, the numbers $`p,q,\mu`$, the values of $`\beta`$ to try and the range of $`(l,r)`$ for which all bounds are used. Probabilities are integers on the scale $`10^9`$, and every rounding goes in the safe direction.
+The first four need Python 3.9 or later with numpy, the last gcc instead of numpy. The 4 is the number of processes. The last line must be `PROVED: n(5) >= 65` and so on, and `ALL OK` for the last program. The programs find the cases themselves and recompute every bound, in integers, with every rounding in the safe direction. [bounds.py](bounds.py) belongs to Sections 5 to 7, [cells.py](cells.py) to the test of Section 4, and [k678/check.py](k678/check.py) to Section 8. From the certificate files they take only nodes, weights, the block sizes $`g`$ to try, the numbers $`p,q,\mu`$, the values of $`\beta`$ to try, the range of $`(l,r)`$ for which all bounds are used, and a starting value for $`\rho`$, which cannot make the result too small.
 
-## 9. Status
+## 10. Status
 
-Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. For $`k=5`$ and $`6`$ a second program (not included here), written separately in C++ from the text, reproduced the largest value for every $`v`$ to within 0.000002. For $`k=7`$ a second program confirmed the bound in exact integers. For $`k=8`$ the second computation was in floating point only. The bounds for $`\Pr[B_c]`$ were also compared with exact enumeration for 100 jams, known and random, with lists of 2 to 5 colours.
+Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. For each $`k`$ a second program (not included here), written separately in C++ from the text, reproduced the largest value for every $`v`$, to within 0.000002 (in integers for $`k=5`$, in floating point for $`k=6,7,8`$). The bounds for $`\Pr[B_c]`$ were also compared with exact enumeration in several thousand small cases.
 
 ## References
 
