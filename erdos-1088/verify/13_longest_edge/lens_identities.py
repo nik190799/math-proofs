@@ -1,4 +1,4 @@
-# Checks the formulas for g in the proof of Lemma 31: every line must be 0.
+# Checks the formulas for g in the proof of Lemma 36: every line must be 0.
 from sympy import *
 t,u=symbols('t u',real=True);s=1/sqrt(3)
 Pb=Matrix([1-s*cos(t),-s*sin(t)]);Qa=Matrix([s*cos(u),s*sin(u)]);Qb=Matrix([1-s*cos(u),-s*sin(u)])

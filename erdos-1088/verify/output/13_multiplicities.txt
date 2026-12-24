@@ -1,8 +1,0 @@
-k 0 active max 12 (need 22)  no active max 0 (need 21)
-k 1 active max 18 (need 22)  no active max 6 (need 21)
-k 2 active max 20 (need 22)  no active max 12 (need 21)
-k 3 active max 24 (need 22)  no active max 18 (need 21)
-k 4 active max 21 (need 22)  no active max 19 (need 21)
-k 5 active max 9 (need 22)  no active max 9 (need 21)
-k 6 active max None (need 22)  no active max None (need 21)
-k 7 active max None (need 22)  no active max None (need 21)

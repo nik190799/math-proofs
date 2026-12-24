@@ -7,7 +7,7 @@
 import sys,json
 from fractions import Fraction as F
 J=json.load(open(sys.argv[1]))
-q=lambda x: F(1,3) if x=='1/3' else F(1,5) if x=='1/5' else F(str(x))
+q=lambda x: F(1,3) if x=='1/3' else F(1,5) if x=='1/5' else F(2,5) if x=='2/5' else F(str(x))
 PL,PH=F(314159265358979,10**14),F(314159265358980,10**14); LMIN=F(1,4)
 TOP={0:F(1),1:F(1,2),2:F(1,2)}; RIG={0:[F(1,3)],1:[F(1,4)],2:[F(1,4),F(1,3)]}
 def gridcover(R,x0,x1,y0,y1):
@@ -52,4 +52,14 @@ for f in range(3):
 for l in log: print('  ',l)
 red=[k for k in range(len(J)) if J[k][7].get('LCV') is None and not gridcover(rects(J[:k]+J[k+1:],J[k][1],[]),LMIN,PH,F(0),TOP[J[k][1]])]
 print('omitting one chart -> gap found for %d of %d (spot charts excluded); not needed:'%(sum(1 for j in J if 'LCV' not in j[7])-len(red),sum(1 for j in J if 'LCV' not in j[7])),[(k,J[k][0],J[k][1]) for k in red])
+# every spot square used by driver.py (list SP there) must be covered by its charts: x=+-U,d=UT (|T|<=1) and x=UT,d=+-U; at (pi/3,1): x=dU (|U|<=4.09), x=+-U,d=UT (T<=.3)
+def sq(f,te,lcv):
+    c={(j[7]['EP'],j[7]['LS'],j[3]) for j in J if j[1]==f and j[2]==te and j[7].get('LCV')==lcv and 'LA' not in j[7] and j[4]==[0,.001] and j[5]==[-1,1]}
+    return ('1,0,1,1',1,1) in c and ('1,0,1,1',-1,1) in c and ('1,1,1,0',1,1) in c and ('1,1,1,0',1,-1) in c
+for a in [(0,'1/5',300),(2,'1/3',180),(0,'1/3',180),(2,'2/5',300)]: s_=sq(*a); ok&=s_; print('spot square',a,'covered' if s_ else 'NOT COVERED')
+for a in [(0,1,-1),(2,0,1)]:
+    c=[(j[7]['EP'],j[7]['LS'],j[4],j[5]) for j in J if j[7].get('LCV')==120 and (j[1],j[2],j[3])==a]
+    s_=all(x in c for x in [('1,1,0,1',1,[-4.1,4.1],[0,.001]),('1,0,1,1',1,[0,.001],[0,.3]),('1,0,1,1',-1,[0,.001],[0,.3])]); ok&=s_; print('spot square L=pi/3',a,'covered' if s_ else 'NOT COVERED')
+c=[(j[2],j[7]['LA'],j[7]['EP'],j[7]['LS'],j[4],j[5]) for j in J if j[7].get('LA') in (4,5) and j[1]==0 and j[3]==1]
+s_=all(x in c for x in [('1/3',4,'1,0,2,1',1,[0,.001],[-4.1,4.1]),('1/3',4,'1,1,2,1',1,[0,.001],[0,.3]),('1/3',4,'1,1,2,1',-1,[0,.001],[0,.3]),('1/5',5,'2,0,2,1',1,[0,.03],[-.01,.01])]); ok&=s_; print('curve spots','present (inclusion of the bad boxes: driver.py)' if s_ else 'NOT COVERED')
 print('COVERED' if ok else 'NOT COVERED')

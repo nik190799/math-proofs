@@ -1,10 +1,10 @@
 mix equations 92 excluded 24 clauses [13, 13, 13, 13, 13, 13, 14, 14, 13, 13, 13, 13, 13, 13, 13]
 rank 0 flats 1 terminal 0 next 13 dead 0 0 s
 rank 1 flats 13 terminal 0 next 135 dead 8 0 s
-rank 2 flats 135 terminal 0 next 1127 dead 190 0 s
-rank 3 flats 1127 terminal 76 next 7330 dead 1526 4 s
-rank 4 flats 7330 terminal 1479 next 182 dead 43354 39 s
-rank 5 flats 182 terminal 127 next 0 dead 442 40 s
-rank 6 flats 0 terminal 0 next 0 dead 0 40 s
-rank 7 flats 0 terminal 0 next 0 dead 0 40 s
-terminal flats 1682 ; families [] ; real solutions kept 97 , certified excluded 368 42 s
+rank 2 flats 135 terminal 0 next 1127 dead 190 1 s
+rank 3 flats 1127 terminal 76 next 7330 dead 1526 6 s
+rank 4 flats 7330 terminal 1479 next 182 dead 43354 54 s
+rank 5 flats 182 terminal 127 next 0 dead 442 55 s
+rank 6 flats 0 terminal 0 next 0 dead 0 55 s
+rank 7 flats 0 terminal 0 next 0 dead 0 55 s
+terminal flats 1682 ; families [] ; real solutions kept 97 , certified excluded 368 58 s

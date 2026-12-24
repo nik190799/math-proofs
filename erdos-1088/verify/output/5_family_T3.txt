@@ -1,9 +1,9 @@
 T3 scalene 6 systems 792 {'isolated': 772, 'two': 12, 'identical on circle/axis': 8}
 special factors from >=3 conditions: 131 points per factor [(0, 15), (2, 95), (4, 16), (6, 5)]
-two-condition points, distinct, off circle and axis: 18 (real or not) radicals 3 0 s
+two-condition points, distinct, off circle and axis: 18 (real or not) radicals 3 1 s
 real sampling
-  0 18 0 16 1 s
-  10 18 0 57 2 s
+  0 18 0 16 2 s
+  10 18 0 57 3 s
 generic clique (no reality test): 1
 special factors 167 MAX (clique + further, clique, further, t):
    (15, 11, 4, [20.0, 140.0, 100.0], 'x^6 + (-1)*x^3 + 1')
@@ -31,4 +31,4 @@ special factors 167 MAX (clique + further, clique, further, t):
    (5, 1, 4, [52.70061], 'x^8 + x^7 + 2*x^6 + 3*x^5 + x^4 + 3*x^3 + 2*x^2 + x + 1')
    (5, 1, 4, [41.38037, 136.62119, 63.31137, 97.04451], 'x^16 + 3*x^15 + 7*x^14 + 13*x^13 + 19*x^12 + 24*x^11 + 29*x^10 + 32*x^')
    (5, 1, 4, [24.37943, 138.08184, 64.97052], 'x^8 + x^7 + (-1)*x^6 + x^4 + (-1)*x^2 + x + 1')
-2 s
+3 s

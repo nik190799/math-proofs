@@ -1,2 +1,0 @@
-boxes 249, closed although the points exist 0, limit reached 0, most further points 8
-followed: 737 times, 4142 points, 10732 pairs, LOST 0

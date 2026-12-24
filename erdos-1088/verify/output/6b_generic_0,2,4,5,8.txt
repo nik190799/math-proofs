@@ -1,1 +1,2 @@
 0,2,4,5,8 generic names 0 rational 0 pencil pairs 0
+generic with line cap 0 0 {}

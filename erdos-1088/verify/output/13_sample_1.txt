@@ -1,0 +1,1 @@
+chart 1 slab 40: closed 2601 open 0 seconds 8.8

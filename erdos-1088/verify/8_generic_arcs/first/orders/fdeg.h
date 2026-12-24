@@ -16,9 +16,9 @@ static const int PR8[8]={2,3,5,7,11,13,17,19}; static const double LP8[8]={1,1.5
 static vector<int> Fdg; static vector<double> Fln; static vector<int> Sdg; static vector<double> Sln; static long NFAIL=0,NBAD=0;
 static double DGMAX=0,LNMAX=0; static int NSMAX=0;
 static const int NFM=40;
-struct I{ u6 a,b; D h=1; int dg; double ln; short ex[8]; unsigned short fid[NFM]; unsigned char fm[NFM]; unsigned char nf; unsigned short sg[3]; unsigned char ns; bool zero,bad,exact; long long cn;
+struct I{ u6 a,b; D h=1; int dg; double ln; short ex[8]; unsigned short fid[NFM]; unsigned short fm[NFM]; unsigned char nf; unsigned short sg[3]; unsigned char ns; bool zero,bad,exact; long long cn;
  void clr(){dg=0;ln=0;memset(ex,0,sizeof ex);nf=0;ns=0;zero=false;bad=false;exact=false;cn=0;}
- I(D v=0){ clr(); b=0; if(!(fabs(v)<1e300)){bad=true;a=0;return;} if(v==1./3){a=pw(3,Pm-2);exact=true;cn=1;ex[1]=1;return;} if(v==1./5){a=pw(5,Pm-2);exact=true;cn=1;ex[2]=1;return;}
+ I(D v=0){ clr(); b=0; if(!(fabs(v)<1e300)){bad=true;a=0;return;} if(v==1./3){a=pw(3,Pm-2);exact=true;cn=1;ex[1]=1;return;} if(v==1./5){a=pw(5,Pm-2);exact=true;cn=1;ex[2]=1;return;} if(v==2./5){a=mm(2,pw(5,Pm-2));exact=true;cn=2;ex[2]=1;ln=1;return;}
   if(v==0){a=0;zero=true;exact=true;cn=0;return;}
   bool s=v<0; v=fabs(v); int e; D m=frexp(v,&e); u6 k=(u6)ldexp(m,53); e-=53; a=k%Pm; a=mm(a,e>=0?pw(2,e):pw(pw(2,Pm-2),-e)); if(s&&a)a=Pm-a;
   while(k%2==0&&e<0){k/=2;e++;} if(e>0){ if(e<9){k<<=e;e=0;} else {bad=true;return;} } exact=true; cn=s?-(long long)k:(long long)k; ex[0]=-e; ln=log2((double)k); }
@@ -36,9 +36,9 @@ static I addI(const I&x,const I&y,u6 fa,u6 fb){ if(x.zero){I r=y;r.a=fa;r.b=fb;r
    c=sx+sy; if(ok&&c<((__int128)1<<62)&&c>-((__int128)1<<62)){ r.exact=true; r.cn=(long long)c; memcpy(r.ex,e,sizeof e); if(c==0){r.zero=true;r.ln=0;return r;} r.ln=log2(fabs((double)c)); return r;} }
  // general: lcm of denominators
  double sx=0,sy=0; int dx=0,dy=0; for(int q=0;q<8;q++){r.ex[q]=max(x.ex[q],y.ex[q]); sx+=(r.ex[q]-x.ex[q])*LP8[q]; sy+=(r.ex[q]-y.ex[q])*LP8[q];}
- r.nf=0; for(int i=0;i<x.nf;i++){ int m=max((int)x.fm[i],mult(y,x.fid[i])); if(r.nf>=NFM){r.bad=true;break;} r.fid[r.nf]=x.fid[i]; r.fm[r.nf++]=m; }
- for(int i=0;i<y.nf;i++) if(!mult(x,y.fid[i])){ if(r.nf>=NFM){r.bad=true;break;} r.fid[r.nf]=y.fid[i]; r.fm[r.nf++]=y.fm[i]; }
- for(int i=0;i<r.nf;i++){ int id=r.fid[i],m=r.fm[i]; int ex_=m-mult(x,id),ey=m-mult(y,id); dx+=ex_*Fdg[id]; dy+=ey*Fdg[id]; sx+=ex_*Fln[id]; sy+=ey*Fln[id]; }
+ // factor lists are kept sorted by id: linear merge (the result does not depend on the order)
+ r.nf=0; { int p=0,q=0; while(p<x.nf||q<y.nf){ int ix=p<x.nf?x.fid[p]:1<<30,iy=q<y.nf?y.fid[q]:1<<30,id=min(ix,iy),mx=0,my=0; if(ix==id)mx=x.fm[p++]; if(iy==id)my=y.fm[q++]; int m=max(mx,my);
+   if(r.nf>=NFM){r.bad=true;break;} r.fid[r.nf]=id; r.fm[r.nf++]=m; int ex_=m-mx,ey=m-my; dx+=ex_*Fdg[id]; dy+=ey*Fdg[id]; sx+=ex_*Fln[id]; sy+=ey*Fln[id]; } }
  r.dg=max(x.dg+dx,y.dg+dy); r.ln=l2add(x.ln+sx,y.ln+sy); addS(r,x); addS(r,y); return r; }
 static inline I operator+(I x,I y){return addI(x,y,(x.a+y.a)%Pm,(x.b+y.b)%Pm);}
 static inline I operator-(I x){I r=x; r.a=x.a?Pm-x.a:0; r.b=x.b?Pm-x.b:0; if(r.exact)r.cn=-r.cn; return r;}
@@ -48,8 +48,8 @@ static inline I operator*(I x,I y){ u6 fa,fb; if(!x.b&&!y.b){fa=mm(x.a,y.a);fb=0
  I r=mk(fa,fb); r.bad=x.bad||y.bad;
  if(x.exact&&y.exact){ __int128 c=(__int128)x.cn*y.cn; if(c<((__int128)1<<62)&&c>-((__int128)1<<62)){ r.exact=true; r.cn=(long long)c; for(int q=0;q<8;q++)r.ex[q]=x.ex[q]+y.ex[q]; r.ln=c?log2(fabs((double)c)):0; return r;} }
  for(int q=0;q<8;q++)r.ex[q]=x.ex[q]+y.ex[q]; r.dg=x.dg+y.dg; r.ln=x.ln+y.ln; r.nf=0;
- for(int i=0;i<x.nf;i++){ if(r.nf>=NFM){r.bad=true;break;} r.fid[r.nf]=x.fid[i]; r.fm[r.nf++]=min(250,x.fm[i]+mult(y,x.fid[i])); }
- for(int i=0;i<y.nf;i++) if(!mult(x,y.fid[i])){ if(r.nf>=NFM){r.bad=true;break;} r.fid[r.nf]=y.fid[i]; r.fm[r.nf++]=y.fm[i]; }
+ { int p=0,q=0; while(p<x.nf||q<y.nf){ int ix=p<x.nf?x.fid[p]:1<<30,iy=q<y.nf?y.fid[q]:1<<30,id=min(ix,iy),m=0; if(ix==id)m+=x.fm[p++]; if(iy==id)m+=y.fm[q++];
+   if(r.nf>=NFM){r.bad=true;break;} if(m>60000){fprintf(stderr,"MULTIPLICITY\n");exit(3);} r.fid[r.nf]=id; r.fm[r.nf++]=m; } }
  addS(r,x); addS(r,y); return r; }
 
 // --- Non-residue witnesses that no radicand, and no product of two radicands of a
@@ -100,6 +100,7 @@ static I GW[2]; static u6 GE[2]; static bool GEV[2]={false,false}; static map<u6
 static void setang(I L,I LC,int kind){
  u6 i24=pw(24,Pm-2); auto rnd=[&](u6 l){auto it=cache.find(l); if(it!=cache.end())return it->second; u6 v; if(getenv("RANDE")){do v=urnd()%Pm; while(v==0);} else {mt19937_64 g(l*7+3); v=g()%(Pm-2)+1;} return cache[l]=v;};
  GEV[0]=GEV[1]=false;
+ if(kind==3&&atoi(getenv("LCV"))==120){ GW[0]=mk(mm(LC.a,i24)); GE[0]=Z144; I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; GEV[1]=d.a!=0; if(EFID<0)EFID=newF(2,0); return; } // L0=pi/3, structure of kind 1
  if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); GW[1]=mk(0);GE[1]=1; if((L-LC).a){puts("LCV: L not at the spot");exit(1);} return; }
  if(kind){ GW[0]=mk(mm(LC.a,i24)); GE[0]=kind==1?pw(Z144,2):pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; GEV[1]=d.a!=0; } else { GW[0]=mk(mm(L.a,i24)); GE[0]=L.a?rnd(L.a):1; GEV[0]=L.a!=0; GW[1]=mk(0);GE[1]=1; }
  if(EFID<0)EFID=newF(2,0); }

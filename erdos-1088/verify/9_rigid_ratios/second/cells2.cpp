@@ -110,7 +110,7 @@ int capg(const vector<N>&v,const vector<int>&g){ if(MUT==2)return 2; if(MUT==9)r
   if(far)return 3;}
  return 4;}
 // Place lemma: points of S in a small disc from which the far base points need >=4 different lines through the disc:
-// three bisectors meet <=3 of them, so every triple is isosceles => <=7 points (Lemma 16). Otherwise add up the arcs.
+// three bisectors meet <=3 of them, so every triple is isosceles => <=7 points (Lemma 17). Otherwise add up the arcs.
 int capp(const vector<N>&v,const vector<int>&g){map<int,vector<int>>by;for(int j:g)by[v[j].c].push_back(j);int s=0;for(auto&x:by)s+=capg(v,x.second);
  if(s<=7||t0-ht<.1||MUT==9||MUT==2)return s;double cx=0,cy=0,R=0;for(int j:g)cx+=v[j].x.c/g.size(),cy+=v[j].y.c/g.size();
  for(int j:g)R=max(R,hypot(v[j].x.c-cx,v[j].y.c-cy)+v[j].x.r()+v[j].y.r());R+=PAD;
@@ -181,7 +181,7 @@ int main(int c,char**a){string sh=a[1];int K=atoi(a[2]);double A=atof(a[3]),B=at
  int ns=128;clock_t t=clock();
  for(int i=0;i<nt;i++){vector<pair<int,pair<double,double>>>L;double h=M_PI/ns;for(int q=0;q<(int)CI.size();q++)for(int j=0;j<ns;j++)L.push_back({q,{-1.3+(2*j+1)*h,h*(1+1e-12)}});
   long f0=failc,c0=cells;double lo=A+(B-A)*i/nt,hi=A+(B-A)*(i+1)/nt;rec(lo,hi,L,K,0);if(getenv("V"))printf("t %.4f cells %ld fail %ld  %.0fs\n",lo,cells-c0,failc-f0,double(clock()-t)/CLOCKS_PER_SEC),fflush(stdout);}
- printf("%s K=%d t[%.6f,%.6f] mut%d: cells %ld depth %d FAILED %ld in [%.6f,%.6f] nearO %.2f  %.0fs\n",sh.c_str(),K,A,B,MUT,cells,maxd,failc,fl,fh,NO,double(clock()-t)/CLOCKS_PER_SEC);}
+ printf("%s K=%d t[%.6f,%.6f] mut%d: cells %ld depth %d FAILED %ld in [%.6f,%.6f] nearO %.2f  %.0fs\n",sh.c_str(),K,A,B,MUT,cells,maxd,failc,fl,fh,NO,double(clock()-t)/CLOCKS_PER_SEC);return failc?1:0;}
 
 #ifdef TEST
 #undef main

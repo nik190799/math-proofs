@@ -1,2 +1,0 @@
-59.99994 44
-singles 828 rejected 0, pairs 678 rejected 0

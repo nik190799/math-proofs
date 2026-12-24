@@ -1,0 +1,3 @@
+sym 150 1/5 circles 16 points 52 edges 84 largest clique 6 no ambiguous comparison
+out 150 2/5 circles 19 points 79 edges 98 largest clique 6 no ambiguous comparison
+RESULT largest cliques 6 (sym) and 6 (out)

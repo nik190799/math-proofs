@@ -23,7 +23,7 @@ s=s[:i]+r'''
  auto go=[&](Tab&t,Tab&o,bool el,D lo,D hi){ if(!t.n)return;
   struct P{D a,b;int s;}; vector<vector<P>> R(n); long ev=0; vector<int> bp;
   function<void(D,D,vector<int>,int)> rec2=[&](D a,D b,vector<int> S,int dep){ ev++; if(ev%50==0){fprintf(stderr,"ev %ld [%.8g,%.8g] el %d:",ev,a,b,(int)el);for(int k:S)fprintf(stderr," %d(%d,q%d)",k,t.v.disc[k][0]+t.v.disc[k][1],bp.empty()?-1:bp[k]);fprintf(stderr,"\n");}static Ev<2,2> dummy; vector<int> left;
-    bool cor=a<=0&&b>=0; const int NQ=el?NT:NU; Val cv=t.v; curV=&cv; SKIP=true; static Ev<NU,NT> mid; D mm_=(a+b)/2; if(!cor){if(el)base(mid,I(0.),I(mm_)); else base(mid,I(mm_),I(0.));}
+    bool cor=o.n&&a<=0&&b>=0; /* a corner only if the other edge U=0 or T=0 belongs to the chart; otherwise the point is an ordinary one */ const int NQ=el?NT:NU; Val cv=t.v; curV=&cv; SKIP=true; static Ev<NU,NT> mid; D mm_=(a+b)/2; if(!cor){if(el)base(mid,I(0.),I(mm_)); else base(mid,I(mm_),I(0.));}
     if(cor&&bp.empty()){ static Ev<NU,NT> e; base(e,I(0.),I(0.)); bp.assign(n,0); for(int k:S){int S0=40+20*k; if(cv.disc[k][0]>NU||cv.disc[k][1]>NT)continue; auto&x=(cv.disc[k][0]||cv.disc[k][1])?e.sv[S0+2]:e.sv[S0+1]; int q=0; while(q<NQ&&!(el?(NT>=q&&!x.c[0][q].z()):(!x.c[q][0].z())))q++; if(q>0&&!(o.n&&q<=(el?o.v.disc[k][1]:o.v.disc[k][0])))q=99; /* lower coefficients are 0 only if the order on the other edge says so */ bp[k]=q;} }
     auto proc=[&](auto&e){ if(el)base(e,I(0.),I(a,b)); else base(e,I(a,b),I(0.)); for(int k:S){ if(cv.disc[k][0]>NU||cv.disc[k][1]>NT){left.push_back(k);continue;} int S0=40+20*k; auto&x=(cv.disc[k][0]||cv.disc[k][1])?e.sv[S0+2]:e.sv[S0+1]; int q=cor?bp[k]:0; if(q>=NQ){left.push_back(k);continue;} I c=el?x.c[0][q]:x.c[q][0],d=q?I(-1,1):(el?x.c[0][1]:x.c[1][0]);
        

@@ -1,3 +1,7 @@
 fam 0 scalene triples 4 circles 16 pairs own 72 file 72 IDENTICAL two-cover 40 rational 20 comps with own gap (vacuous, harmless) 32
+fam 0 free bisector pairs [(0, 3), (1, 2)] bisector names own 48 file 48 IDENTICAL rat 0 single circle 24
 fam 1 scalene triples 3 circles 19 pairs own 108 file 108 IDENTICAL two-cover 45 rational 24 comps with own gap (vacuous, harmless) 37
+fam 1 free bisector pairs [] bisector names own 69 file 69 IDENTICAL rat 2 single circle 39
 fam 2 scalene triples 3 circles 19 pairs own 108 file 108 IDENTICAL two-cover 45 rational 24 comps with own gap (vacuous, harmless) 37
+fam 2 free bisector pairs [] bisector names own 69 file 69 IDENTICAL rat 2 single circle 39
+RESULT all lists identical

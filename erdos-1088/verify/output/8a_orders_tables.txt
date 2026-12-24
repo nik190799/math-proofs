@@ -1,0 +1,103 @@
+0 OK middle tables: U False T False | 
+1 OK middle tables: U False T False | 
+2 OK rigid-strip tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+3 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+4 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+5 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+6 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+7 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+8 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+9 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 632, third repl 0
+10 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 632, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+11 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 8, pair repl 3552, third repl 8
+12 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 8, pair repl 3552, third repl 8; T: own-pair repl 0, pair repl 0, third repl 0
+13 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 8, pair repl 3424, third repl 8; T: own-pair repl 0, pair repl 0, third repl 0
+14 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 144, third repl 0
+15 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 256, third repl 0
+16 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 56, pair repl 13748, third repl 0
+17 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 48, pair repl 13296, third repl 0; T: own-pair repl 0, pair repl 256, third repl 0
+18 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 4216, third repl 0
+19 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 136, pair repl 20480, third repl 8
+20 OK 2pi/3 x=dU,d=T^2 strip T>=.09 tables: U False T True | T: own-pair repl 136, pair repl 20480, third repl 8
+21 OK fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 136, pair repl 20480, third repl 8
+22 OK fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 4216, third repl 0
+23 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 136, pair repl 20480, third repl 8; T: own-pair repl 0, pair repl 256, third repl 0
+24 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 4216, third repl 0; T: own-pair repl 0, pair repl 144, third repl 0
+25 OK middle tables: U False T False | 
+26 OK middle tables: U False T False | 
+27 OK rigid-strip tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+28 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+29 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+30 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+31 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+32 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 56, third repl 0
+33 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 56, third repl 0
+34 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 8, pair repl 3408, third repl 0
+35 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 8, pair repl 3408, third repl 0; T: own-pair repl 0, pair repl 56, third repl 0
+36 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 4, pair repl 3784, third repl 4
+37 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 4, pair repl 3808, third repl 4; T: own-pair repl 0, pair repl 56, third repl 0
+38 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 4, pair repl 3760, third repl 4; T: own-pair repl 0, pair repl 56, third repl 0
+39 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 16, third repl 0
+40 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 16, third repl 0
+41 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 4, pair repl 2004, third repl 0
+42 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 4, pair repl 2004, third repl 0; T: own-pair repl 0, pair repl 16, third repl 0
+43 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 12, pair repl 7172, third repl 8
+44 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 12, pair repl 7220, third repl 8; T: own-pair repl 0, pair repl 16, third repl 0
+45 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 12, pair repl 7108, third repl 8; T: own-pair repl 0, pair repl 16, third repl 0
+46 OK middle tables: U False T False | 
+47 OK middle tables: U False T False | 
+48 OK middle tables: U False T False | 
+49 OK rigid-strip tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+50 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+51 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+52 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+53 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+54 OK rigid-strip tables: U False T True | T: own-pair repl 0, pair repl 0, third repl 0
+55 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 8, third repl 0
+56 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 8, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+57 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 0, pair repl 4, third repl 0
+58 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 0, pair repl 4, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+59 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 192, third repl 0
+60 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 272, third repl 0
+61 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 239, pair repl 68376, third repl 48
+62 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 239, pair repl 67696, third repl 48; T: own-pair repl 0, pair repl 272, third repl 0
+63 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 177, pair repl 38788, third repl 20
+64 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 345, pair repl 64056, third repl 36
+65 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 345, pair repl 64056, third repl 36; T: own-pair repl 0, pair repl 272, third repl 0
+66 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 177, pair repl 38788, third repl 20; T: own-pair repl 0, pair repl 192, third repl 0
+67 OK 2pi/3 x=dU,d=T^2 (strip, T>=.09) tables: U False T True | T: own-pair repl 345, pair repl 64056, third repl 36
+68 OK fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 345, pair repl 64056, third repl 36
+69 OK fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 177, pair repl 38788, third repl 20
+70 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 56, third repl 0
+71 OK merge-edge tables: U False T True | T: own-pair repl 0, pair repl 56, third repl 0
+72 OK pi x=dU,d=T^2 tables: U False T True | T: own-pair repl 8, pair repl 3408, third repl 0
+73 OK pi x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 8, pair repl 3408, third repl 0; T: own-pair repl 0, pair repl 56, third repl 0
+74 OK 2pi/3 x=dU,d=T^2 tables: U False T True | T: own-pair repl 4, pair repl 3784, third repl 4
+75 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 4, pair repl 3808, third repl 4; T: own-pair repl 0, pair repl 56, third repl 0
+76 OK 2pi/3 x=+-U^2,d=U^2T tables: U True T True | U: own-pair repl 4, pair repl 3784, third repl 4; T: own-pair repl 0, pair repl 56, third repl 0
+77 OK spot x=+-U,d=UT tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+78 OK spot x=UT,d=+-U tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+79 OK spot x=+-U,d=UT tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+80 OK spot x=UT,d=+-U tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+81 OK spot x=+-U,d=UT tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+82 OK spot x=UT,d=+-U tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+83 OK spot x=+-U,d=UT tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+84 OK spot x=UT,d=+-U tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+85 OK pi/3 x=dU,d=T tables: U False T True | T: own-pair repl 0, pair repl 144, third repl 0
+86 OK pi/3 x=+U,d=UT tables: U True T True | U: own-pair repl 0, pair repl 144, third repl 0; T: own-pair repl 0, pair repl 144, third repl 0
+87 OK pi/3 x=-U,d=UT tables: U True T True | U: own-pair repl 0, pair repl 144, third repl 0; T: own-pair repl 0, pair repl 144, third repl 0
+88 OK spot x=+-U,d=UT sym30 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+89 OK spot x=UT,d=+-U sym30 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+90 OK spot x=+-U,d=UT sym30 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+91 OK spot x=UT,d=+-U sym30 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+92 OK spot x=+-U,d=UT out150 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+93 OK spot x=UT,d=+-U out150 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+94 OK spot x=+-U,d=UT out150 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+95 OK spot x=UT,d=+-U out150 tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+96 OK pi curve x=U,a=U^2T tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+97 OK pi curve x=UT,a=+1U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+98 OK pi curve x=UT,a=-1U^2T tables: U True T True | U: own-pair repl 0, pair repl 0, third repl 0; T: own-pair repl 0, pair repl 0, third repl 0
+99 OK 150 curve x=U^2,a=U^2T tables: U True T False | U: own-pair repl 0, pair repl 0, third repl 0
+100 OK pi/3 x=dU,d=T out tables: U False T True | T: own-pair repl 0, pair repl 192, third repl 0
+101 OK pi/3 x=+U,d=UT out tables: U True T True | U: own-pair repl 0, pair repl 192, third repl 0; T: own-pair repl 0, pair repl 192, third repl 0
+102 OK pi/3 x=-U,d=UT out tables: U True T True | U: own-pair repl 0, pair repl 192, third repl 0; T: own-pair repl 0, pair repl 192, third repl 0

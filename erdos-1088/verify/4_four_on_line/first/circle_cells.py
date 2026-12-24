@@ -87,8 +87,18 @@ def graph(P,N):
             o=o|((zl<=A(dh[k]))&(A(dl[k])<=zh))|((zl<=B(dh[k]))&(B(dl[k])<=zh))
         o=o|((zl<=C)&(C<=zh)); ok&=o
     return ok
-def main(base,n):
-    P,circ,ax,F=setup(base); N=cells(P,circ,F,n); t=time.time(); ok=graph(P,N); assert (ok==ok.T).all()
+def far(N):
+    # base 0,1,2,3 only: leave out the cells all of whose points are at distance <= 1/7 from the point e where the circle meets the segment [0,3].
+    # On a circle of radius R through e: |z-e|^2 = 2R|u-e| (exact).
+    o=[]
+    for x in N:
+        if x[0]>=0:
+            c,R=x[2],x[3]; e=c+R if c==0 else c-R
+            if max(2*R*abs(x[4]-e),2*R*abs(x[5]-e))<=Fr(1,49): continue
+        o.append(x)
+    return o
+def main(base,n,onlyfar=False):
+    P,circ,ax,F=setup(base); N=cells(P,circ,F,n); N=far(N) if onlyfar else N; t=time.time(); ok=graph(P,N); assert (ok==ok.T).all()
     selfc=[N[a] for a in range(len(N)) if ok[a,a] and N[a][0]>=0]
     print('base',P,'circles',circ,'axis',ax,'isolated u,s',len(F),'nodes',len(N),'density',round(ok.mean(),4),'self-compatible cells',len(selfc))
     for x in selfc[:12]: print('   self',circ[x[0]],'side',x[1],float(x[4]),float(x[5]))

@@ -1,0 +1,15 @@
+free axis 0 3
+curve (0,1) kind 0
+curve (0,2) kind 0
+curve (0,3) kind 0
+curve (3,1) kind 0
+curve (3,2) kind 0
+curve (3,3) kind 0
+curve (1,1) kind 1
+curve (1,2) kind 1
+curve (1,3) kind 1
+curve (2,2) kind 2
+curve (2,1) kind 2
+curve (2,3) kind 2
+slab [0.32990,0.36860] nodes 17 fails 0 maxdepth 4 0.1s
+K=10 covered 0.03870000 of 0.03870000 fails 0

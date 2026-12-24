@@ -1,4 +1,5 @@
-# usage: names.py DIR
+# usage: names.py DIR.  Writes DIR/names0.txt, names1.txt, names2.txt (families sym, in, out): first the names of points on no bisector
+# (pairs of circles), then the names of points on a bisector that is not free (the line through O and one circle).
 import os,sys
 # name systems for four points; angles = integer forms (p,q) meaning p*x+q*y.  shapes:
 #  sym : -a,-b,b,a  (x=a,y=b)      ap: 0,u,2u,v (x=u,y=v), v in (0,u) ("in") or v>2u ("out")
@@ -51,3 +52,36 @@ for n,(sh,conv,off) in enumerate(FAM):
     with open(os.path.join(sys.argv[1],'names%d.txt'%n),'w') as h:
         h.write('\n'.join(fl(pos[k]) for k in srt)+'\n%d\n'%len(allg)+'\n'.join(fl(x) for x in allg)+'\n%d\n'%len(out)+'\n'.join(out)+'\n')
     print(n,[tuple(map(str,pos[k])) for k in srt],len(allg),len(out))
+# ---------- names of points on a bisector of p_i p_j that is not free: (line ij through O, circle (k,g)).  The axis of (sym) bisects two pairs
+# and is free (its points are counted separately).  A point z != O on the bisector of p_i p_j is on no other bisector, so its circles serve
+# all scalene triples that do not contain both p_i and p_j; (i,g) and (j,g) are the same condition.  The name is the first such circle that
+# serves all these triples alone or together with one more circle (different centre, different gap).  rat = 2: the line passes through
+# p_q and the circle about p_k has radius |p_k p_q|, so p_q is one of the two common points and only the other one is meant.
+for n in range(3):
+    fn=os.path.join(sys.argv[1],'names%d.txt'%n); raw=open(fn).read().split('\n')
+    pos=[tuple(map(float,raw[k].split())) for k in range(4)]; m=int(raw[4]); G=[tuple(map(float,raw[5+k].split())) for k in range(m)]
+    M=int(raw[5+m]); old=raw[6+m:6+m+M]
+    def gi(i,j):
+        i,j=min(i,j),max(i,j); g=(pos[j][0]-pos[i][0],pos[j][1]-pos[i][1]); return [k for k in range(m) if abs(G[k][0]-g[0])+abs(G[k][1]-g[1])<1e-12][0]
+    tr=[t for t in itertools.combinations(range(4),3) if len({gi(*p) for p in itertools.combinations(t,2)})==3]
+    gt={t:{gi(*p) for p in itertools.combinations(t,2)} for t in tr}
+    lines={}
+    for i,j in itertools.combinations(range(4),2): lines.setdefault((round(pos[i][0]+pos[j][0],9),round(pos[i][1]+pos[j][1],9)),[]).append((i,j))
+    out=[]
+    for (sa,sb),prs in lines.items():
+        if len(prs)>1: assert n==0; continue                 # the axis of (sym)
+        i,j=prs[0]; R=[t for t in tr if not(i in t and j in t)]; at={}
+        for t in R:
+            for k in t:
+                for g in gt[t]:
+                    kk=i if k==j else k; at.setdefault((kk,g),set()).add(t)
+        at=dict(sorted(at.items(),key=lambda x:(-len(x[1]),x[0])))
+        for (k,g),cv in at.items():
+            two=len(cv)==len(R); comp=[] if two else [c for c,v in at.items() if c[0]!=k and c[1]!=g and len(cv|v)==len(R)]
+            if not two and not comp: continue
+            onp=[q for q in range(4) if abs(pos[q][0]*2-sa)+abs(pos[q][1]*2-sb)<1e-9]
+            rat=2 if onp and k!=onp[0] and gi(onp[0],k)==g else 0
+            pj=j if k==i else k
+            out.append(f"{k} {g} {pj} {g} {rat} 0 0 {int(two)} {len(comp)} "+' '.join(f"1 {c[0]} {c[1]}" for c in comp)+f" {i} {j}")
+    o=['%s -1 -1'%x for x in old]+out
+    open(fn,'w').write('\n'.join(raw[:5+m])+'\n%d\n'%len(o)+'\n'.join(o)+'\n'); print('family',n,'pairs of circles',len(old),'bisector names',len(out),'total',len(o))

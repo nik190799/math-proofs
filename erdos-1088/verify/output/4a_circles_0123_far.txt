@@ -1,0 +1,20 @@
+base [0, 1, 2, 3] circles [(0, 1), (0, 2), (0, 3), (3, 1), (3, 2), (3, 3)] axis [Fraction(3, 2)] isolated u,s 10 nodes 2828 density 0.0053 self-compatible cells 0
+   n 240 ALL cliques 20225 max size 8 with cap 8 sec 2
+       (0,) R 1.0 side 1 -0.5225 -0.51129
+       (0,) R 1.0 side 1 0.48862 0.5
+       (3,) R 1.0 side 1 2.5 2.51138
+       (3,) R 2.0 side 1 1.97741 2.0
+       (0,) R 1.0 side -1 0.48862 0.5
+       (3,) R 1.0 side -1 2.5 2.51138
+       (3,) R 2.0 side -1 2.0 2.02276
+       (0,) R 2.0 side -1 0.97724 1.0
+base [0, 1, 2, 3] circles [(0, 1), (0, 2), (0, 3), (3, 1), (3, 2), (3, 3)] axis [Fraction(3, 2)] isolated u,s 10 nodes 5860 density 0.0017 self-compatible cells 0
+   n 500 ALL cliques 25689 max size 8 with cap 8 sec 11
+       (0,) R 1.0 side 1 -0.50904 -0.50362
+       (3,) R 2.0 side 1 1.99275 2.00363
+       (3,) R 1.0 side 1 2.49638 2.50181
+       (0,) R 1.0 side 1 0.49273 0.49819
+       (3,) R 1.0 side -1 2.49638 2.50181
+       (0,) R 1.0 side -1 0.49273 0.49819
+       (3,) R 2.0 side -1 1.99275 2.00363
+       (0,) R 1.0 side -1 -0.50904 -0.50362

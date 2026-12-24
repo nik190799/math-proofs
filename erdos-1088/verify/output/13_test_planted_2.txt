@@ -1,0 +1,3 @@
+wrong: chart 1 set 96 points 6 box 0.000581288
+wrong: chart 1 set 151 points 5 box 0.0122549
+rule 2 boxes 95 (P 19, P2 60, P2 near 16) sets 71, at most 7 further points; levels 574 points 1444 lost 0, pairs 1605 lost 534, boxes wrongly closed 2

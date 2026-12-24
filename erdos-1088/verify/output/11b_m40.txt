@@ -1,0 +1,3 @@
+M40 special 0(0 open) boxes 1 worst 13 open 0
+five-cluster lemma used 0 times
+TOTAL boxes 1 worst 13 open 0 : CLOSED

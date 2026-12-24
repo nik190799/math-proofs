@@ -7,4 +7,4 @@ rank 4 flats 40 terminal 40 next 0 dead 0 9 s
 rank 5 flats 0 terminal 0 next 0 dead 0 9 s
 rank 6 flats 0 terminal 0 next 0 dead 0 9 s
 rank 7 flats 0 terminal 0 next 0 dead 0 9 s
-terminal flats 454 ; families [] ; real solutions kept 0 , certified excluded 68 9 s
+terminal flats 454 ; families [] ; real solutions kept 0 , certified excluded 68 10 s

@@ -1,4 +1,4 @@
-# Check of Lemma 31 by subdivision in floating point with padding 1e-12: g = p.q-|q|^2/2 > 0 on W x W outside a small neighbourhood of the two tip pairs. radius^2 = R2.
+# Check of Lemma 36 by subdivision in floating point with padding 1e-12: g = p.q-|q|^2/2 > 0 on W x W outside a small neighbourhood of the two tip pairs. radius^2 = R2.
 # The run with radius^2 = 0.36 is a control and must fail.
 import sys
 from flint import arb,ctx

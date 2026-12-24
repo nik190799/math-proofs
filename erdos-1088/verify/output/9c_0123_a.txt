@@ -1,0 +1,2 @@
+base points off the circle not subtracted: 168
+0123 |S|<=5+14 on [0.08330000001,1]: boxes 634 worst 14 open 0 CLOSED

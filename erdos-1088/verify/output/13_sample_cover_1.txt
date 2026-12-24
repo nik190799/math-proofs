@@ -1,0 +1,3 @@
+s1.txt boxes 2601 closed 990 outside the region 1611 open 0 overlaps 0 reasons not proved 0 target 18 OK
+chart 1 slabs 1 boxes 2601 {'D': 1611, 'C': 990} problems 0
+PART

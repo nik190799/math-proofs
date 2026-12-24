@@ -1,13 +1,13 @@
 # Certificate for four points on a short arc, shapes without a rigid ratio.  usage: driver.py WORKDIR [chart numbers]
-# WORKDIR holds the compiled programs cert (intervals) and cert_fp (finite field); names?.txt and charts.json are read from this folder.
+# WORKDIR holds the compiled programs cert (intervals) and cert_fp (finite field); names?.txt (copied there) and charts.json are read from the folder of this program.
 # For every chart: (1) orders of vanishing on the edges: interval run (certified nonzero coefficient => true order <= v) and the same formulas in
-# F_{p^2} at a random point, for two primes; the final table is made separately with each prime and the two must agree; (2) the box certificate.
+# F_{p^2} at a point, for one fixed prime (this only produces the tables; they are checked by orders/run_orders.py, Appendix A); (2) the box certificate.
 import sys,os,subprocess,shutil,numpy as np,time,copy,json
 from fractions import Fraction as Fr
 from concurrent.futures import ThreadPoolExecutor
-W=os.path.abspath(sys.argv[1]); OUT=W; ONLY=[int(x) for x in sys.argv[2:]]; KS,KA=10,8; TO='600'; NP=int(os.environ.get('NP','1'))
+W=os.path.abspath(sys.argv[1]); OUT=W; ONLY=[int(x) for x in sys.argv[2:]]; KS,KA=int(os.environ.get('KS','14')),int(os.environ.get('KA','16')); TO=os.environ.get('CTO','600'); NP=int(os.environ.get('NP','1'))
 HERE=os.path.dirname(os.path.abspath(__file__))
-for f in range(3): shutil.copy(os.path.join(HERE,'names%d.txt'%f),W)
+for f in range(3): shutil.copy(os.path.join(HERE,'names%d.txt'%f),W)   # the programs read the name lists from the work folder
 J=json.load(open(os.path.join(HERE,'charts.json')))   # name, family, t0, sign, range of U, range of T, first subdivision, chart options
 def load(fn):
     b=np.fromfile(fn,np.int8); p=0; R=[]
@@ -50,17 +50,18 @@ def final(A,B):
     return A,'; '.join(msg)
 def env_of(e,**x): return {**os.environ,**{a:str(v) for a,v in e.items()},**{a:str(v) for a,v in x.items()}}
 def orders(k):
+    if os.environ.get('HAVE') and os.path.exists('%s/tab_%d'%(W,k)): return k,True,'table from an earlier run'
     name,f,te,sg,L,T,n,e=J[k]; arg=lambda b:[str(v) for v in [W+'/'+b,f,te,sg,1,L[0],L[1],T[0],T[1],14,1e-5,1,1]]
     try:
         r=subprocess.run(arg('cert'),cwd=W,env=env_of(e,DUMP='%s/d%d_i'%(W,k),IDS='%s/ids%d_i'%(W,k)),capture_output=True,text=True,timeout=600)
         if r.returncode: return k,False,'interval table run failed '+r.stderr[-100:]
         A=load('%s/d%d_i'%(W,k)); Ii=open('%s/ids%d_i'%(W,k)).read().split('\n')
         res=[]
-        for ps,seed in ((0,5),(5,77)):
+        for ps,seed in ((0,5),):
             r=subprocess.run(arg('cert_fp'),cwd=W,env=env_of(e,DUMP='%s/d%d_p%d'%(W,k,ps),FPRUN=1,PS=ps,RSEED=seed),capture_output=True,text=True,timeout=600)
             if r.returncode: return k,False,'mod p run failed %s %s'%(r.stdout[-60:],r.stderr[-60:])
             B=load('%s/d%d_p%d'%(W,k,ps)); res.append(final(A,B))
-        T1,T2=res[0][0],res[1][0]
+        T1,T2=res[0][0],res[0][0]
         for x,y in zip(T1,T2):
             if (x is None)!=(y is None) or (x is not None and any(not np.array_equal(p,q) for p,q in zip(x,y))): return k,False,'MISMATCH between the two primes'
         with open('%s/tab_%d'%(W,k),'wb') as h:
@@ -77,13 +78,24 @@ def cert(k):
     ok=bool(o) and o[0].endswith('bad 0') and r.returncode==0
     if o and not ok and r.returncode==0 and e['CH']==7:
         # bad boxes inside a spot square |L-Ls|,|t-ts|<=.001 (covered by the spot charts 77-84) are allowed; checked in exact rationals
-        SP=[(0,Fr(1,5),5,6),(2,Fr(1,3),1,2)]; PL,PH=Fr(314159265358979,10**14),Fr(314159265358980,10**14); tq=Fr(1,3) if te=='1/3' else Fr(str(te))
+        SP=[(0,Fr(1,5),5,6),(2,Fr(1,3),1,2),(0,Fr(1,3),1,2),(2,Fr(2,5),5,6),(0,Fr(1),1,3),(2,Fr(0),1,3)]; PL,PH=Fr(314159265358979,10**14),Fr(314159265358980,10**14); tq=Fr(1,3) if te=='1/3' else Fr(str(te))
         allb=[l for l in r.stdout.split('\n') if l.startswith(' bad')]; inside=0
         for l in allb:
             v=[Fr(x) for x in l.replace(' bad L[','').replace('] T[',',').split(']')[0].split(',')]
             ts=sorted([tq+sg*v[2],tq+sg*v[3]])
             if any(ff==f and v[0]>=a*PH/b-Fr(1,1000) and v[1]<=a*PL/b+Fr(1,1000) and ts[0]>=t0-Fr(1,1000) and ts[1]<=t0+Fr(1,1000) for ff,t0,a,b in SP): inside+=1
         if inside==len(allb) and o[0].endswith('bad %d'%len(allb)): ok=True; b=['%d bad boxes, all inside spot squares'%inside]
+    if o and not ok and r.returncode==0 and k in (6,77):
+        # boxes on the curve L(1-t)/2 = pi/3 (chord p1p2 = radius) are covered by charts 96-98 (at L=pi, t=1/3) and 99 (at L=5pi/6, t=1/5); exact rationals.
+        # a = L(1-t)/2 - pi/3.  Chart 6 (x=pi-L=U^2, t=1/3-xT): a/x = pi T/2 - 1/3 - xT/2; chart 77 (x=L-5pi/6=U, t=1/5+xT): a/x = 2/5 - 5 pi T/12 - xT/2.
+        # 96: x<=.001, |a|<=4.09 x^2; 97, 98: x=UT, a=+-U^2T, U<=.001, T<=.3, i.e. y=|a|/x<=.001, x<=.3y. So x<=.001, y<=.001 suffices.  99: x=U^2<=9e-4, |a/x|<=.0099.
+        PL,PH=Fr(314159265358979,10**14),Fr(314159265358980,10**14); allb=[l for l in r.stdout.split('\n') if l.startswith(' bad')]; inside=0; mx=0
+        for l in allb:
+            u0,u1,v0,v1=[Fr(x) for x in l.replace(' bad L[','').replace('] T[',',').split(']')[0].split(',')]; assert u0>=0 and v0>0
+            if k==6: x1=u1*u1; lo,hi=PL*v0/2-Fr(1,3)-x1*v1/2,PH*v1/2-Fr(1,3); lim=(Fr(1,1000),Fr(1,1000))
+            else: x1=u1; lo,hi=Fr(2,5)-5*PH*v1/12-x1*v1/2,Fr(2,5)-5*PL*v0/12; lim=(Fr(9,10000),Fr(99,10000))
+            m=max(abs(lo),abs(hi)); mx=max(mx,m); inside+=(x1<=lim[0] and m<=lim[1])
+        if inside==len(allb) and o[0].endswith('bad %d'%len(allb)): ok=True; b=['%d bad boxes, all inside curve spot squares (max |a/x| %.2e)'%(inside,float(mx))]
     return k,ok,'%s %.0fs %s'%(o[0] if o else 'NOT FINISHED (timeout/crash rc=%d) %s'%(r.returncode,r.stderr[-80:]),time.time()-t0,' | '.join(b))
 idx=ONLY or list(range(len(J)))
 t0=time.time(); OK={}

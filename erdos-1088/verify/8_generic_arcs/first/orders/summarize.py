@@ -5,8 +5,8 @@
 # P_chart <= positive * ((10 + NANG)*eps1)^R,  P_total = sum over charts.  The mixed cases (some of the R runs spoiled
 # by an angle, the rest by the entry) are the reason for the sum 10 + NANG; the sharper bound
 # sum_t C(R,t) (NANG*eps1)^t * min(1, positive*(10*eps1)^(R-t)) is printed as well.
-# Last lines: both sums at N_pr - 2 = 2^49.87 (Appendix A.7), alone and multiplied by C(RUNMAX,4) (Appendix A.5: every chart
-# was run at most RUNMAX = 100 times, and any four of these runs could be the recorded ones).
+# Last lines: both sums at N_pr - 2 = 2^49.87 (Appendix A.7), alone and multiplied by C(RUNMAX,R) (Appendix A.5: every chart
+# was run at most RUNMAX = 100 times, and any R of these runs could be the recorded ones).
 import re,glob,math,sys,os
 from math import comb
 LOG=sys.argv[1]; del sys.argv[1]
@@ -23,7 +23,7 @@ for f in sorted(glob.glob(LOG+'/run_s*.txt')):
         if m:
             d=R.setdefault(int(m[1]),{'D':0,'L':0,'runs':0,'pos':0,'rej':0,'rc':0,'bad':0,'ns':0,'chk':-1})
             d['chk']=int(m[2]); d['pos']=int(m[4]); d['rej']=int(m[5]); d['runs']=int(m[3])
-NANG=160   # at most this many distinct angles per run per chart (Appendix A.6, event 3; lattice_claim.py: <= 147 taus)
+NANG=160   # at most this many distinct angles per run per chart (Appendix A.6, event 3; lattice_claim.py: at most 35 different angles per edge)
 def total(npr,rows,sharp=False):
     t=0
     for k,d in rows.items():
@@ -57,6 +57,6 @@ if __name__=='__main__':
         if total(mid,R)<=2**-80: hi=mid
         else: lo=mid
     print('  N_pr >= 2^%.1f'%math.log2(hi))
-    RUNMAX=100; NP=2**49.87-2; t=total(NP,R); u=total(NP,R,True); f=math.log2(comb(RUNMAX,4))
-    print('\nwith N_pr - 2 = 2^49.87: four given runs per chart P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(math.log2(t),math.log2(u)))
-    print('times C(%d,4) = %d = 2^%.3f: P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(RUNMAX,comb(RUNMAX,4),f,math.log2(t)+f,math.log2(u)+f))
+    RUNMAX=100; RR=min(d['runs'] for d in R.values()); NP=2**49.87-2; t=total(NP,R); u=total(NP,R,True); f=math.log2(comb(RUNMAX,RR))
+    print('\nwith N_pr - 2 = 2^49.87: %d given runs per chart P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(RR,math.log2(t),math.log2(u)))
+    print('times C(%d,%d) = %d = 2^%.3f: P(fail) <= 2^%.3f (sharper form 2^%.3f)'%(RUNMAX,RR,comb(RUNMAX,RR),f,math.log2(t)+f,math.log2(u)+f))

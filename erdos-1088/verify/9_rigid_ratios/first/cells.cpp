@@ -89,7 +89,7 @@ int compat(const V&v,const V&w,const Glob&G){ // 0 no; 1 yes; for one cell with 
    A h1=v.h[q],h2=sw(w.h[q]);if(!z0(h1+h2))continue; // mirror images: h=-h'
    if(!eq(dz,4*(h1*h1)))continue; return 1;}
  return lines==0?0:lines==1?2:4;}
-// hand cap (proof of Lemma 25, Step 3 (iii)): cell on circle (a,2) containing p_j, |j-a|=2, with p_{j-1},p_{j+1} in the base: at most 2 further points
+// hand cap (Section 8.3, method for Claim C14, (iii)): cell on circle (a,2) containing p_j, |j-a|=2, with p_{j-1},p_{j+1} in the base: at most 2 further points
 int capw(const V&v,const Glob&G){Cur C=cur[v.c];if(C.n!=2||G.t0<0.3||v.s1-v.s0>0.05||G.t1-G.t0>0.05)return 4;
  for(int e=-1;e<=1;e+=2){int j=C.a+2*e;if(idx(j)<0||idx(j-1)<0||idx(j+1)<0)continue;double off=e<0?PI:0;
   double x=e*G.t0,y=e*G.t1;if(x>y)swap(x,y);if(has2(v.s0-y-off,v.s1-x-off,0))return 2;}return 4;}
@@ -156,4 +156,4 @@ int MAIN(int c,char**v){setup(v[1]);for(auto&x:cur)printf("curve (%d,%d) kind %d
  for(int k=0;k<N0;k++){vector<V> vs;for(size_t q=0;q<cur.size();q++)for(int i=0;i<M0;i++){V x;x.c=q;x.i=i;x.s0=OF+OFF+2*PI*i/M0;x.s1=OF+OFF+2*PI*(i+1)/M0;vs.push_back(x);}
   double ta=a+(b-a)*k/N0,tb=a+(b-a)*(k+1)/N0;long n0=nnode;clock_t c0=clock();int f0=fails;run(ta,tb,vs,0,0,0);
   printf("slab [%.5f,%.5f] nodes %ld fails %d maxdepth %d %.1fs\n",ta,tb,nnode-n0,fails-f0,maxd,(clock()-c0)/1e6);fflush(stdout);}
- printf("K=%d covered %.8f of %.8f fails %d\n",KK,done,b-a,fails);}
+ printf("K=%d covered %.8f of %.8f fails %d\n",KK,done,b-a,fails);return fails?1:0;}

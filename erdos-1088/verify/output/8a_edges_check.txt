@@ -1,86 +1,104 @@
 0 middle OK | no tables
 1 middle OK | no tables
-2 rigid-strip OK | T edge [0.25,3.09001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-3 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-4 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-5 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-6 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-7 merge-edge OK | T edge [0.25,2.04101]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-8 merge-edge OK | T edge [2.14901,3.09001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-9 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-10 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-11 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7
-12 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-13 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-14 merge-edge OK | T edge [0.25,2.04101]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-15 merge-edge OK | T edge [2.14901,3.09001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-16 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 11
-17 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 13
-18 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,1]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 13
-19 2pi/3 x=dU,d=T^2 OK | T edge [1.10001,4.10001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-20 2pi/3 x=dU,d=T^2 strip T>=.09 OK | T edge [0.999001,1.10101]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-21 fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 29 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-22 fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 29 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-23 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
-24 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5 | T edge [0,0.25]: names 52 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
+2 rigid-strip OK | T edge [0.25,3.09001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+3 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+4 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+5 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+6 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+7 merge-edge OK | T edge [0.25,2.04101]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+8 merge-edge OK | T edge [2.14901,3.09001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+9 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+10 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+11 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+12 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+13 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+14 merge-edge OK | T edge [0.25,2.04101]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+15 merge-edge OK | T edge [2.14901,3.09001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+16 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+17 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 13
+18 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,1]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+19 2pi/3 x=dU,d=T^2 OK | T edge [1.10001,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+20 2pi/3 x=dU,d=T^2 strip T>=.09 OK | T edge [0.999001,1.10101]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+21 fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 29 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+22 fold L=(2pi/3)/(1-d/2)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 29 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+23 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
+24 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5 | T edge [0,0.25]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
 25 middle OK | no tables
 26 middle OK | no tables
-27 rigid-strip OK | T edge [0.25,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-28 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-29 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-30 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-31 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-32 merge-edge OK | T edge [0.25,2.04101]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-33 merge-edge OK | T edge [2.14901,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-34 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7
-35 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-36 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 11
-37 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-38 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-39 merge-edge OK | T edge [0.25,2.04101]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-40 merge-edge OK | T edge [2.14901,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-41 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-42 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-43 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7
-44 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-45 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+27 rigid-strip OK | T edge [0.25,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+28 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+29 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+30 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+31 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+32 merge-edge OK | T edge [0.25,2.04101]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+33 merge-edge OK | T edge [2.14901,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+34 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+35 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+36 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+37 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+38 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+39 merge-edge OK | T edge [0.25,2.04101]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+40 merge-edge OK | T edge [2.14901,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+41 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+42 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+43 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+44 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+45 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
 46 middle OK | no tables
 47 middle OK | no tables
 48 middle OK | no tables
-49 rigid-strip OK | T edge [0.25,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-50 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-51 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-52 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-53 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-54 rigid-strip OK | T edge [0.25,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-55 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-56 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-57 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-58 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-59 merge-edge OK | T edge [0.25,2.04101]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-60 merge-edge OK | T edge [2.14901,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-61 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-62 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 13
-63 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,2.05501]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 11
-64 2pi/3 x=dU,d=T^2 OK | T edge [2.15501,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-65 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
-66 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
-67 2pi/3 x=dU,d=T^2 (strip, T>=.09) OK | T edge [2.05401,2.15601]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-68 fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 37 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-69 fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 37 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-70 merge-edge OK | T edge [0.25,2.04101]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
-71 merge-edge OK | T edge [2.14901,3.09001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-72 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
-73 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-74 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-75 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-76 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
-77 spot x=+-U,d=UT OK | U edge [-1,1]: names 52 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-78 spot x=UT,d=+-U OK | U edge [-1,1]: names 52 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-79 spot x=+-U,d=UT OK | U edge [-1,1]: names 52 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-80 spot x=UT,d=+-U OK | U edge [-1,1]: names 52 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-81 spot x=+-U,d=UT OK | U edge [-1,1]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-82 spot x=UT,d=+-U OK | U edge [-1,1]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-83 spot x=+-U,d=UT OK | U edge [-1,1]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-84 spot x=UT,d=+-U OK | U edge [-1,1]: names 84 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
-TOTAL 78 charts with tables, 108 edges, PROBLEMS 0
+49 rigid-strip OK | T edge [0.25,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+50 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+51 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+52 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+53 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+54 rigid-strip OK | T edge [0.25,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+55 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+56 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+57 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+58 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+59 merge-edge OK | T edge [0.25,2.04101]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+60 merge-edge OK | T edge [2.14901,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 5
+61 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+62 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 13
+63 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,2.05501]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+64 2pi/3 x=dU,d=T^2 OK | T edge [2.15501,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+65 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
+66 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 7 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 21
+67 2pi/3 x=dU,d=T^2 (strip, T>=.09) OK | T edge [2.05401,2.15601]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+68 fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 37 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+69 fold L=(2pi/3)/(1-d)+-d U^2,d=T^2 OK | U edge [0,0.320001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 37 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+70 merge-edge OK | T edge [0.25,2.04101]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 3
+71 merge-edge OK | T edge [2.14901,3.09001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+72 pi x=dU,d=T^2 OK | T edge [0,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+73 pi x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+74 2pi/3 x=dU,d=T^2 OK | T edge [-4.09999,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+75 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+76 2pi/3 x=+-U^2,d=U^2T OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.25]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 9
+77 spot x=+-U,d=UT OK | U edge [-1,1]: names 100 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+78 spot x=UT,d=+-U OK | U edge [-1,1]: names 100 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+79 spot x=+-U,d=UT OK | U edge [-1,1]: names 100 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+80 spot x=UT,d=+-U OK | U edge [-1,1]: names 100 odd 8; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+81 spot x=+-U,d=UT OK | U edge [-1,1]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+82 spot x=UT,d=+-U OK | U edge [-1,1]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+83 spot x=+-U,d=UT OK | U edge [-1,1]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+84 spot x=UT,d=+-U OK | U edge [-1,1]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+85 pi/3 x=dU,d=T OK | T edge [-4.09999,4.10001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+86 pi/3 x=+U,d=UT OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+87 pi/3 x=-U,d=UT OK | U edge [0,0.300001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+88 spot x=+-U,d=UT sym30 OK | U edge [-1,1]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+89 spot x=UT,d=+-U sym30 OK | U edge [-1,1]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+90 spot x=+-U,d=UT sym30 OK | U edge [-1,1]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+91 spot x=UT,d=+-U sym30 OK | U edge [-1,1]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+92 spot x=+-U,d=UT out150 OK | U edge [-1,1]: names 151 odd 9; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+93 spot x=UT,d=+-U out150 OK | U edge [-1,1]: names 151 odd 9; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+94 spot x=+-U,d=UT out150 OK | U edge [-1,1]: names 151 odd 9; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+95 spot x=UT,d=+-U out150 OK | U edge [-1,1]: names 151 odd 9; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+96 pi curve x=U,a=U^2T OK | U edge [-4.09999,4.10001]: names 100 odd 12; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+97 pi curve x=UT,a=+1U^2T OK | U edge [0,0.300001]: names 100 odd 12; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 100 odd 18; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+98 pi curve x=UT,a=-1U^2T OK | U edge [0,0.300001]: names 100 odd 12; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 100 odd 18; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+99 150 curve x=U^2,a=U^2T OK | U edge [-0.00999999,0.0100001]: names 100 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+100 pi/3 x=dU,d=T out OK | T edge [-4.09999,4.10001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+101 pi/3 x=+U,d=UT out OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+102 pi/3 x=-U,d=UT out OK | U edge [0,0.300001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1 | T edge [0,0.00100001]: names 151 odd 0; max comps 1 (names>1: 0) undecided names 0 zeros at an inner corner 0 evals 1
+TOTAL 96 charts with tables, 132 edges, PROBLEMS 0

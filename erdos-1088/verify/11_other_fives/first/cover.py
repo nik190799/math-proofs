@@ -31,7 +31,7 @@ print('families',len(fam),'with a parameter value where all arcs are <= 1/2:',le
 out=run(['1e-7','0',str(T),'60000'],inp); print(out,end='')
 pts={n:set() for n in used}; sides=[]; seen=set(); cur=None; bad=0; ncl=0
 # 'free' = points counted on curves that serve every scalene triple (a curve serving all triples). The text (Method for
-# Claim C13(ii), Candidates) needs that no such curve occurs: assert free 0 for the main intervals, the sides and the points.
+# Claim C12(ii), Candidates) needs that no such curve occurs: assert free 0 for the main intervals, the sides and the points.
 FREE=[int(x) for x in re.findall(r'^M\d+ boxes .* free (\d+) ',out,re.M)]; assert len(FREE)==len([1 for f in used.values() if f[3]<f[4]])
 assert max(FREE)==0,'a curve serves all scalene triples on a main interval'
 E=eqs(list(CH))                                    # all coincidences of two chords

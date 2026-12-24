@@ -8,7 +8,7 @@ static bool ini_=initp();
 // NANMARK: a coefficient whose interval was (-inf, inf), i.e. beyond the truncation, is not a number; it is given the explicit
 // nonzero value NANMARK, so that the order found stops there (it can only be lowered).
 static const u6 NANMARK=1;
-struct I{ u6 a,b; D h=1; I(D v=0){ b=0; if(v!=v){a=NANMARK;return;} if(v==1./3){a=pw(3,Pm-2);return;} if(v==1./5){a=pw(5,Pm-2);return;} bool s=v<0; v=fabs(v); int e; D m=frexp(v,&e); u6 k=(u6)ldexp(m,53); e-=53; a=k%Pm; a=mm(a,e>=0?pw(2,e):pw(pw(2,Pm-2),-e)); if(s&&a)a=Pm-a; } I(D l,D hh){*this=I(0.5*(l+hh));}
+struct I{ u6 a,b; D h=1; I(D v=0){ b=0; if(v!=v){a=NANMARK;return;} if(v==1./3){a=pw(3,Pm-2);return;} if(v==1./5){a=pw(5,Pm-2);return;} if(v==2./5){a=mm(2,pw(5,Pm-2));return;} bool s=v<0; v=fabs(v); int e; D m=frexp(v,&e); u6 k=(u6)ldexp(m,53); e-=53; a=k%Pm; a=mm(a,e>=0?pw(2,e):pw(pw(2,Pm-2),-e)); if(s&&a)a=Pm-a; } I(D l,D hh){*this=I(0.5*(l+hh));}
  D lo()const{return 1;} bool z()const{return a==0&&b==0;} };
 static I mk(u6 a,u6 b=0){I r;r.a=a;r.b=b;return r;}
 static inline I operator+(I x,I y){return mk((x.a+y.a)%Pm,(x.b+y.b)%Pm);} static inline I operator-(I x){return mk(x.a?Pm-x.a:0,x.b?Pm-x.b:0);} static inline I operator-(I x,I y){return x+(-y);}
@@ -21,5 +21,6 @@ static inline I clampI(I r){return r;} static inline bool nanI(I){return false;}
 static I GW[2]; static u6 GE[2]; static map<u6,u6> cache; 
 static void setang(I L,I LC,int kind){ // kind 0: L generic; 1: LC=2pi/3 ; 2: LC=pi
  u6 i24=pw(24,Pm-2); auto rnd=[&](u6 l){auto it=cache.find(l); if(it!=cache.end())return it->second; mt19937_64 g(l*7+3); return cache[l]=g()%(Pm-2)+1;};
+ if(kind==3&&atoi(getenv("LCV"))==120){ GW[0]=mk(mm(LC.a,i24)); GE[0]=Z144; I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; return; } // L0=pi/3, structure of kind 1
  if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); GW[1]=mk(0);GE[1]=1; if((L-LC).a){puts("LCV: L not at the spot");exit(1);} return; }
  if(kind){ GW[0]=mk(mm(LC.a,i24)); GE[0]=kind==1?pw(Z144,2):pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; } else { GW[0]=mk(mm(L.a,i24)); GE[0]=L.a?rnd(L.a):1; GW[1]=mk(0);GE[1]=1; } }

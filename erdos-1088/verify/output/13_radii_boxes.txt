@@ -1,1 +1,0 @@
-nodes 457 dead 182 left 0 minw 0.14433759450912476 sec 7 CLOSED

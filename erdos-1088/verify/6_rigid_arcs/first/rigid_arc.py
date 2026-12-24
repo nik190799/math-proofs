@@ -111,7 +111,23 @@ def real_num(pts,fl,q,zero):
         v=(p(q)/q**e).real
         if not v<0: n+=1 if on else 2
     return n
-best=[]; ang=0; sharp=[]
+def capped(pts,fl,q=None,zero=None):
+    # upper bound for |S - P - {O}| if no line contains four points of S: the bisector of sum s passes through O, and through
+    # p_T if 2T = s; so it holds at most 2, respectively 1, of the points z. Different sums are different lines through O.
+    cnt={}; free=0
+    for A,M in pts.items():
+        if q is not None and real_num({A:M},[],q,zero)==0: continue
+        x=[at[c][1] for c in A if at[c][0]=='x']; assert len(x)<=1
+        if x: cnt[x[0]]=cnt.get(x[0],0)+1
+        else: free+=1
+    for F,on in fl:
+        k=(1 if on else 2) if q is None else real_num({},[(F,on)],q,zero)
+        x=[at[c][1] for c in F if at[c][0]=='x']; assert len(x)<=1
+        if x: cnt[x[0]]=cnt.get(x[0],0)+k
+        else: free+=k
+    return free+sum(min(k,1 if s%2==0 and s//2 in T else 2) for s,k in cnt.items()), free, cnt
+GC=capped(gp,gf); say("generic t, no four on a line:",GC)
+best=[]; ang=0; sharp=[]; cap=[]
 for f in special.values():
     rs=[]
     for r,_ in f.complex_roots():
@@ -132,9 +148,11 @@ for f in special.values():
         M=minors(*[rows[i] for i in k])
         if zero(M[1]*M[2]-(M[0]-M[3])*M[3]): tr.append((k,M))
     st=structure(zero,tr); sharp+=[(real_num(*st,r,zero),round(float((r.log().imag*180/pi).mid()),4)) for r in rs]
+    cap+=[(capped(*st,r,zero),round(float((r.log().imag*180/pi).mid()),4)) for r in rs]
     best.append((num(*st),[round(float((r.log().imag*180/pi).mid()),4) for r in rs]))
 best.sort(reverse=True)
 say("special t:",ang,"angles; largest counts (points, degrees):",best[:4])
 sharp.sort(reverse=True); print("REAL points at special t: largest counts (points, degrees):",sharp[:4])
+cap.sort(key=lambda c:-c[0][0]); print("no four on a line, special t:",cap[:3]); mc=max(GC[0],cap[0][0][0]); print("RESULT if no line contains four points of S:",mc,"further points, |S| <=",6+mc)
 m=max(G,sharp[0][0])
 print("RESULT",T,"at most",m,"further points for every t (",max(G,best[0][0]),"without the reality test ), so |S| <=",6+m,flush=True)

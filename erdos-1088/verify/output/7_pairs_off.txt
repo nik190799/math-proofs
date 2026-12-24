@@ -1,10 +1,10 @@
 off equations 91 excluded 25 clauses [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
 rank 0 flats 1 terminal 0 next 5 dead 0 0 s
 rank 1 flats 5 terminal 0 next 34 dead 4 0 s
-rank 2 flats 34 terminal 0 next 231 dead 48 1 s
-rank 3 flats 231 terminal 0 next 1856 dead 512 2 s
-rank 4 flats 1856 terminal 7 next 13270 dead 4516 9 s
-rank 5 flats 13270 terminal 2065 next 423 dead 94214 79 s
-rank 6 flats 423 terminal 300 next 0 dead 943 81 s
-rank 7 flats 0 terminal 0 next 0 dead 0 81 s
-terminal flats 2372 ; families [(3, (-1, 1)), (3, (-1, 2)), (3, (-1, 4)), (3, (-1, 3)), (3, (1, 2)), (3, (-1, 1)), (3, (1, 1))] ; real solutions kept 259 , certified excluded 633 84 s
+rank 2 flats 34 terminal 0 next 231 dead 48 2 s
+rank 3 flats 231 terminal 0 next 1856 dead 512 3 s
+rank 4 flats 1856 terminal 7 next 13270 dead 4516 13 s
+rank 5 flats 13270 terminal 2065 next 423 dead 94214 114 s
+rank 6 flats 423 terminal 300 next 0 dead 943 116 s
+rank 7 flats 0 terminal 0 next 0 dead 0 116 s
+terminal flats 2372 ; families [(3, (-1, 1)), (3, (-1, 2)), (3, (-1, 4)), (3, (-1, 3)), (3, (1, 2)), (3, (-1, 1)), (3, (1, 1))] ; real solutions kept 259 , certified excluded 633 121 s

@@ -1,1 +1,2 @@
 0,1,2,3,5 generic names 19 rational 1 pencil pairs 9
+generic with line cap 9 6 {5: 12, 8: 1}

@@ -1,9 +1,0 @@
-level 0 h=0.0156 in 1536 single 1011 survive 887 self 8 edges 43099 rounds 7
-level 1 h=0.00781 in 1774 single 1568 survive 982 self 8 edges 30503 rounds 5
-level 2 h=0.00391 in 1964 single 1821 survive 1123 self 7 edges 29202 rounds 6
-level 3 h=0.00195 in 2246 single 2088 survive 1332 self 6 edges 32102 rounds 6
-level 4 h=0.000977 in 2664 single 2478 survive 1520 self 6 edges 35949 rounds 5
-level 5 h=0.000488 in 3040 single 2813 survive 1725 self 6 edges 39244 rounds 5
-level 6 h=0.000244 in 3450 single 3214 survive 2112 self 6 edges 47851 rounds 4
-level 7 h=0.000122 in 4224 single 3952 survive 2794 self 7 edges 66637 rounds 4
-level 8 h=6.1e-05 in 5588 single 5270 survive 4478 self 8 edges 110036 rounds 4

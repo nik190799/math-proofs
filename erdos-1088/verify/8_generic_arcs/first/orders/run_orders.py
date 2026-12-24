@@ -2,7 +2,7 @@
 # Randomised check of the stored orders of vanishing of Section 8.5.  For every chart given:
 #  (0) the stored table TABDIR/tab_K (made by driver.py, part 8long) must have the sha256 listed in stored_tables.sha256;
 #  (1) the interval run gives the certified table A_K (v >= true order);
-#  (2) RUNS (default 4) independent runs of cert_deg, each with its own random prime p = 1 mod 144 in [2^61, 2^62),
+#  (2) RUNS (default 5) independent runs of cert_deg, each with its own random prime p = 1 mod 144 in [2^61, 2^62),
 #      its own random point of the edge, its own E and its own y (all from /dev/urandom);
 #  (3) check.py accepts or rejects every stored order 0 < k <= 8 by the rules (r1), (r2) of Appendix A; it is called with
 #      MINRUNS = RUNS and fails (exit 2) if it is given fewer run dumps, so that a chart whose runs stopped is never
@@ -11,8 +11,8 @@
 # Output: LOGDIR/run_s0.txt (one line per run, with the DEGREPORT line: degree and length bounds) and LOGDIR/sq_K.txt.
 import json,subprocess,os,sys,time,hashlib
 HERE=os.path.dirname(os.path.abspath(__file__)); UP=os.path.join(HERE,'..')
-W,TABS,LOG=[os.path.abspath(x) for x in sys.argv[1:4]]; CH=[int(x) for x in sys.argv[4:]] or list(range(85))
-RUNS=int(os.environ.get('RUNS','4')); SQX=os.environ.get('SQX','0')
+W,TABS,LOG=[os.path.abspath(x) for x in sys.argv[1:4]]; CH=[int(x) for x in sys.argv[4:]] or list(range(len(json.load(open(os.path.join(UP,'charts.json'))))))
+RUNS=int(os.environ.get('RUNS','5')); SQX=os.environ.get('SQX','0')
 J=json.load(open(os.path.join(UP,'charts.json')))
 for f in range(3): subprocess.run(['cp',os.path.join(UP,'names%d.txt'%f),W],check=True)
 SHA=dict(reversed(l.split()) for l in open(os.path.join(HERE,'stored_tables.sha256')))

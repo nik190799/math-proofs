@@ -31,23 +31,25 @@ def names(fam):
         i,g,j,hh,rat=[int(nx()) for _ in range(5)]; qa,qb=F(nx()),F(nx()); two=int(nx()); c=int(nx())
         for _ in range(c):
             q=int(nx()); [nx() for _ in range(2*q)]
-        nm.append((i,j,rat,qa,qb))
+        li,lj=int(nx()),int(nx()); nm.append((i,j,rat,qa,qb,li,lj))
     return pa,pb,G,nm
 NMC={f:names(f) for f in range(3)}
 def taus(fam):
     pa,pb,G,nm=NMC[fam]
     T=[(F(1),a,b) for a,b in zip(pa,pb)]+[(F(1,2),a,b) for a,b in G]
     T+=[(F(1,2),pa[j]-pa[i],pb[j]-pb[i]) for i in range(4) for j in range(i+1,4)]
-    for (i,j,rat,qa,qb) in nm:
-        if rat: T+=[(F(1),qa,qb),(F(1),pa[i]+pa[j],pb[i]+pb[j])]
+    for (i,j,rat,qa,qb,li,lj) in nm:
+        if li>=0:   # point on the bisector of p_li, p_lj: base() uses rot/pnt at the middle and pnt at p_i minus the middle
+            ma,mb=(pa[li]+pa[lj])/2,(pb[li]+pb[lj])/2; T+=[(F(1),ma,mb),(F(1),pa[i]-ma,pb[i]-mb)]
+        elif rat: T+=[(F(1),qa,qb),(F(1),pa[i]+pa[j],pb[i]+pb[j])]
         else:   T+=[(F(1),(pa[i]+pa[j])/2,(pb[i]+pb[j])/2)]
     return T
-CH=[k for k in range(85) if k not in (0,1,25,26,46,47,48)]
+CH=[k for k in range(len(J)) if k not in (0,1,25,26,46,47,48)]
 bad=0; rows=[]
 for k in CH:
     name,fam,te,sg,L,T,n,e=J[k]; te=F(te); sg=F(sg); ch=e.get('CH',0)
     EP=[int(x) for x in e['EP'].split(',')] if 'EP' in e else [1,0,0,1]
-    LA=e.get('LA',0); LCV=e.get('LCV',0); kind=3 if LCV else (1 if ch==9 else 0)
+    LA=e.get('LA',0); LCV=e.get('LCV',0); kind=1 if LCV==120 else 3 if LCV else (1 if ch==9 else 0)
     edges=[]
     if ch and not e.get('NOU') and ch!=3 and ((L[0]<=0<=L[1]) or e.get('FU')): edges.append('u=0')
     if not e.get('NTT') and ((T[0]<=0<=T[1]) or e.get('FT')): edges.append('t=0')
@@ -65,6 +67,7 @@ for k in CH:
             # the identity of case (c) needs tpar2 = t^2 (so EP3 = 2) and a non-constant part of L that vanishes at u = 0
             assert EP[3]==2, 'chart %d: case (c) needs EP3 = 2, got EP %s'%(k,EP)
             assert EP[0]>0, 'chart %d: case (c) needs EP0 > 0, got EP %s'%(k,EP)
+        elif LA in (4,5): case='b' if e2>0 and EP[vz]>0 else 'FAIL'   # t-te = (c x - 2 a)/L with x=u^EP0 t^EP1, a=u^EP2 t^EP3: both 0 on the edge
         elif e2>0: case='b'
         else: case='FAIL(tpar2 not constant and not a fold edge)'
         mx1=mx2=0; ok=True
@@ -81,5 +84,6 @@ for k in CH:
         if not ok: bad+=1
         rows.append('chart %2d %-4s case %s kind %d max|n1| %3s max|n2| %3s %s'%(k,ed,case,kind,mx1,mx2,'OK' if ok else 'FAIL'))
 print('\n'.join(rows))
+print('different angles per family',[len(set(taus(f))) for f in range(3)])
 print('charts',len(CH),'edges',len(rows),'failures',bad)
 sys.exit(1 if bad else 0)

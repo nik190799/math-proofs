@@ -42,7 +42,8 @@ template<int N,int M> J<N,M> jsqrt(const J<N,M>&u){ vector<I> g(N+M+1); I s=isqr
 #ifdef FP
 void sc(I x,int K,vector<I>&s,vector<I>&c){ assert(x.b==0); s.assign(K+1,I());c=s; vector<I> f(K+3); f[0]=I(1); for(int i=1;i<K+3;i++)f[i]=f[i-1]*inv(I(i));
  if(x.z()){ for(int k=0;k<=K;k++){ if(k%2==0)s[k]=(k/2)%2?-f[k+1]:f[k+1]; else c[k]=((k-1)/2)%2?-f[k+1]:f[k+1]; } return; }
- bool ok=false; u6 E=1; for(int n1=-60;n1<=60&&!ok;n1++)for(int n2=-120;n2<=120&&!ok;n2++){ if((I(n1)*GW[0]+I(n2)*GW[1]-x).z()){ok=true; u6 e1=n1<0?pw(GE[0],Pm-2):GE[0],e2=n2<0?pw(GE[1],Pm-2):GE[1]; E=mm(pw(e1,abs(n1)),pw(e2,abs(n2)));}} if(!ok){puts("ANGLE NOT IN LATTICE");exit(1);}
+ u6 A_[121],B_[241]; for(int i=0;i<121;i++)A_[i]=mm((i+(Pm-60))%Pm,GW[0].a); for(int i=0;i<241;i++)B_[i]=mm((i+(Pm-120))%Pm,GW[1].a); assert(GW[0].b==0&&GW[1].b==0&&x.b==0); auto lat=[&](int n1,int n2){u6 v=A_[n1+60]+B_[n2+120]; if(v>=Pm)v-=Pm; return v==x.a;}; /* table of the lattice values */
+ bool ok=false; u6 E=1; for(int n1=-60;n1<=60&&!ok;n1++)for(int n2=-120;n2<=120&&!ok;n2++){ if(lat(n1,n2)){ok=true; u6 e1=n1<0?pw(GE[0],Pm-2):GE[0],e2=n2<0?pw(GE[1],Pm-2):GE[1]; E=mm(pw(e1,abs(n1)),pw(e2,abs(n2)));}} if(!ok){puts("ANGLE NOT IN LATTICE");exit(1);}
  u6 Ei=pw(E,Pm-2),h2=pw(2,Pm-2); I co=mk(mm((E+Ei)%Pm,h2)),si=mk(mm(mm((E+Pm-Ei)%Pm,h2),pw(IU,Pm-2))); I d[4]={si,co,-si,-co},ix=inv(x); // sin^(k)
  // x*s(x)=sin x, x*c(x)=1-cos x : coefficients at x0: x0*s_k + s_{k-1} = sin^(k)/k!
  I ps(0),pc_(0); for(int k=0;k<=K;k++){ I a=d[k%4]*f[k],b=-(d[(k+1)%4]*f[k]); if(k==0)b=b+I(1); s[k]=(a-ps)*ix; c[k]=(b-pc_)*ix; ps=s[k];pc_=c[k]; } }
@@ -54,7 +55,7 @@ void sc(I x,int K,vector<I>&s,vector<I>&c){ // long double sums (error < 1e-17*6
  LD kf=1; for(int k=0;k<=K;k++){ if(k)kf*=k; LD S=0,C=0,pw=1; for(int n=k;n<60;n++){ LD t=cf[k][n]*pw; pw*=m; if(n%2==0)S+=((n/2)%2?-t:t); else C+=(((n-1)/2)%2?-t:t); if(n>24+k&&fabsl(pw)*cf[k][n]<1e-45L&&fabs(m)<4)break;}
   D e=(D)((1e-15L+(LD)w/(k+2))/kf*1.000001L); s[k]=pad((D)S,e+4e-16*fabs((D)S));c[k]=pad((D)C,e+4e-16*fabs((D)C));} }
 #endif
-struct Name{int i,g,j,h;int rat;D qa,qb;int two;vector<vector<pair<int,int>>> comp;};
+struct Name{int li,lj;int i,g,j,h;int rat;D qa,qb;int two;vector<vector<pair<int,int>>> comp;};
 D pa[4],pb[4]; vector<pair<D,D>> G; vector<Name> nm; 
 D te,sg;int ex; // chart
 int CH=0,Q=1; D LS=1; I LC0; D ES=.2,EU=.3; 
@@ -76,13 +77,13 @@ struct Val{ vector<array<signed char,2>> disc,num; array<signed char,2> D4[4][4]
 Val*curV=0,*recV=0; int Ea=0,Eb=0;
 template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M> X; e.L=L;e.T=T; fill(e.sf.begin(),e.sf.end(),0); X uj(L);if(N>0)uj.c[1][0]=I(1); X tj(T); if(M>0)tj.c[0][1]=I(1); X t=(ex==2)?tj*tj:tj; X Lj=uj; X uq=Q==2?uj*uj:uj;
  if(CH==1)t=uj*uj*t; if(CH==2){Lj=uj*tj;t=uj*uj;} if(CH==3)Lj=X(LC0)+(Q==2?tj*tj:tj)*uj; if(CH==4){Lj=X(LC0)+X(I(LS))*uq; t=uj*tj; if(ex==2)t=t*t;}
- if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t);} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
+ if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t); if(LA==5){X xx=mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=X(I(2))*(X(I(2)*inv(I(5)))*xx-X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);} if(LA==4){Lj=X(LC0)-mono(uj,EP[0])*mono(tj,EP[1]); t=X(I(-2))*(mono(uj,EP[0])*mono(tj,EP[1])*X(inv(I(3)))+X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);}} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
  if(CH)L=Lj.c[0][0];
 #ifdef FP
  setang(L,LC0,getenv("LCV")?3:(CH==9||CH==3||CH==4)?(getenv("PI")?2:1):0);
 #endif
  
- X tt=J<N,M>(I(te))+J<N,M>(I(sg))*t; if(te==1./3||te==1./5){tt.c[0][0]=tt.c[0][0]+I(-1e-16,1e-16);} e.Lj=Lj;e.L2=Lj*Lj;e.one=X(I(1));
+ X tt=J<N,M>(I(te))+J<N,M>(I(sg))*t; if(te==1./3||te==1./5||te==2./5){tt.c[0][0]=tt.c[0][0]+I(-1e-16,1e-16);} e.Lj=Lj;e.L2=Lj*Lj;e.one=X(I(1));
  auto pos=[&](D a,D b){return X(I(a))+X(I(b))*tt;};
  auto pnt=[&](X tau){ X th=Lj*tau; vector<I> s,c; sc(th.c[0][0],N+M,s,c); typename Ev<N,M>::C r; r.x=tau*compose(th,s); r.y=tau*compose(th,c); return r;};
  auto chord=[&](X tau){ X th=Lj*tau*X(I(.5)); vector<I> s,c; sc(th.c[0][0],N+M,s,c); return tau*compose(th,s);};
@@ -92,15 +93,16 @@ template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M>
  int n=nm.size(); e.st.assign(2*n,0); e.z.resize(2*n); e.d.resize(2*n); e.V.resize(2*n);e.LV.resize(2*n);e.Ld.resize(2*n);
  auto rot=[&](X tau){ auto q=pnt(tau); typename Ev<N,M>::C u; u.x=X(I(1))-Lj*q.y; u.y=Lj*q.x; return u;}; // e^{i L tau}
  for(int k=0;k<n;k++){ Name&w=nm[k]; auto &P=e.p[w.i];
-  if(w.rat){ auto q=pnt(pos(w.qa,w.qb)); auto u=rot(pos(pa[w.i]+pa[w.j],pb[w.i]+pb[w.j])); X a=q.x-P.x,b=P.y-q.y; e.z[2*k].x=P.x+u.x*a-u.y*b; e.z[2*k].y=P.y+u.x*b+u.y*a; e.st[2*k]=1; }
-  else { X&DD=D1[w.i][w.j]; X r2=e.r2[w.g],s2=e.r2[w.h]; X Nn=e.pc[w.i][w.j]+r2-s2; int S0=40+20*k; e.tg(Nn,S0); X disc=X(I(4))*e.pc[w.i][w.j]*r2-Nn*Nn; 
+  if(w.rat==2){ D ma=.5*(pa[w.li]+pa[w.lj]),mb=.5*(pb[w.li]+pb[w.lj]); auto q=pnt(pos(ma,mb)); auto u=rot(pos(ma,mb)); X sn=pnt(pos(pa[w.i]-ma,pb[w.i]-mb)).x*X(I(2)); e.z[2*k].x=X(I(2))*P.x-u.x*sn-q.x; e.z[2*k].y=X(I(2))*P.y-u.y*sn-q.y; e.st[2*k]=1; }
+  else if(w.rat){ auto q=pnt(pos(w.qa,w.qb)); auto u=rot(pos(pa[w.i]+pa[w.j],pb[w.i]+pb[w.j])); X a=q.x-P.x,b=P.y-q.y; e.z[2*k].x=P.x+u.x*a-u.y*b; e.z[2*k].y=P.y+u.x*b+u.y*a; e.st[2*k]=1; }
+  else { bool ln=w.li>=0; X DD=ln?X(I(1)):D1[w.i][w.j]; X r2=e.r2[w.g],s2=e.r2[w.h]; D ma=0,mb=0; X Nn; if(ln){ma=.5*(pa[w.li]+pa[w.lj]);mb=.5*(pb[w.li]+pb[w.lj]); Nn=X(I(-2))*pnt(pos(pa[w.i]-ma,pb[w.i]-mb)).x;} else Nn=e.pc[w.i][w.j]+r2-s2; int S0=40+20*k; e.tg(Nn,S0); X disc=X(I(4))*(ln?r2:e.pc[w.i][w.j]*r2)-Nn*Nn; 
    auto ord=[&](const X&f){array<signed char,2> v={0,0}; // on edge: first nonvanishing order
      if(Ea){int a=0;while(a<=N&&f.c[a][0].z())a++;v[0]=a;} else if(Eb){int b=0;while(b<=M&&f.c[0][b].z())b++;v[1]=b;} return v;};
    array<signed char,2> vd={0,0},vn={0,0},vD={0,0};
    if(recV){ vd=ord(disc);vn=ord(Nn);vD=ord(DD);
       auto mrg=[&](array<signed char,2>&a,array<signed char,2> v){ if(!recV->set)a=v; else {a[0]=min(a[0],v[0]);a[1]=min(a[1],v[1]);}};
-      recV->disc.resize(n);recV->num.resize(n); mrg(recV->disc[k],vd);mrg(recV->num[k],vn);mrg(recV->D4[w.i][w.j],vD);}
-   else if(curV){vd=curV->disc[k];vn=curV->num[k];vD=curV->D4[w.i][w.j];}
+      recV->disc.resize(n);recV->num.resize(n); mrg(recV->disc[k],vd);mrg(recV->num[k],vn);if(!ln)mrg(recV->D4[w.i][w.j],vD); else vD={0,0};}
+   else if(curV){vd=curV->disc[k];vn=curV->num[k];vD=curV->D4[w.i][w.j]; if(ln)vD={0,0};}
    if(vd[0]>N||vd[1]>M){e.st[2*k]=e.st[2*k+1]=3;continue;}
    e.tg(disc,S0+1); X dh=disc.sh(vd[0],vd[1]); if(vd[0]||vd[1])e.tg(dh,S0+2); if(dh.c[0][0].h<0&&!nanI(dh.c[0][0])){continue;}
    bool odd=(vd[0]&1)||(vd[1]&1); int xa=vd[0]/2-vD[0],xb=vd[1]/2-vD[1]; bool nb=vn[0]<vD[0]||vn[1]<vD[1]||xa<0||xb<0;
@@ -110,10 +112,10 @@ template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M>
       for(int a=0;a<=N;a++)for(int b=0;b<=M;b++)hh.c[a][b]=I(-INFINITY,INFINITY); hh.c[0][0]=hv; }
    else {hh=jsqrt(dh); e.tg(hh,S0+4);} 
    if(st==1){hh=up(hh*iD,xa,xb,U0,T);} else {hh.c[0][0]=hh.c[0][0]*iD.c[0][0]; for(int q=0;q<xa;q++)hh.c[0][0]=hh.c[0][0]*U0; for(int q=0;q<xb;q++)hh.c[0][0]=hh.c[0][0]*T;}
-   auto u=rot((pos(pa[w.i],pb[w.i])+pos(pa[w.j],pb[w.j]))*X(I(.5)));
+   auto u=ln?rot(pos(ma,mb)):rot((pos(pa[w.i],pb[w.i])+pos(pa[w.j],pb[w.j]))*X(I(.5)));
    for(int b=0;b<2;b++){ X h=b?X(I(-1))*hh:hh; e.z[2*k+b].x=P.x+u.x*kk-u.y*h; e.z[2*k+b].y=P.y+u.y*kk+u.x*h; e.st[2*k+b]=st; if(st==1){e.tg(e.z[2*k+b].x,S0+5+b);e.tg(e.z[2*k+b].y,S0+7+b);} }
   }
-  for(int b=0;b<2;b++)if(e.st[2*k+b]==1||e.st[2*k+b]==2){ int q=2*k+b; auto&z=e.z[q]; for(int m=0;m<4;m++){ if(m==w.i)e.d[q][m]=e.r2[w.g]; else if(m==w.j)e.d[q][m]=e.r2[w.h]; else {X a=z.x-e.p[m].x,c=z.y-e.p[m].y; e.d[q][m]=a*a+c*c; if(e.st[q]==1)e.tg(e.d[q][m],40+20*k+10+4*b+m);}} e.V[q]=Lj*(z.x*z.x+z.y*z.y)-X(I(2))*z.y; e.LV[q]=e.one+Lj*e.V[q]; for(int m=0;m<4;m++)e.Ld[q][m]=e.L2*e.d[q][m]; }
+  for(int b=0;b<2;b++)if(e.st[2*k+b]==1||e.st[2*k+b]==2){ int q=2*k+b; auto&z=e.z[q]; for(int m=0;m<4;m++){ if(m==w.i)e.d[q][m]=e.r2[w.g]; else if(m==w.j)e.d[q][m]=e.r2[w.h]; else {X a=z.x-e.p[m].x,c=z.y-e.p[m].y; e.d[q][m]=a*a+c*c; if(e.st[q]==1)e.tg(e.d[q][m],40+20*k+10+4*b+m);}} if(w.li>=0&&w.i!=w.li&&w.i!=w.lj)e.d[q][w.lj]=e.d[q][w.li]; e.V[q]=Lj*(z.x*z.x+z.y*z.y)-X(I(2))*z.y; e.LV[q]=e.one+Lj*e.V[q]; for(int m=0;m<4;m++)e.Ld[q][m]=e.L2*e.d[q][m]; }
  }
 }
 
@@ -146,6 +148,7 @@ template<class X> void nslope(const X&f){ // lower Newton polygon of f(U,T): slo
  vector<pair<int,int>> p; for(int j=0;j<=10;j++)for(int i=0;i<=18;i++)if(!f.c[i][j].z()){p.push_back({i,j});break;}
  if(p.empty()){nund++;return;} // staircase: decreasing i with j
  size_t c=0; bool any=false; while(true){ int bi=-1; for(size_t q=c+1;q<p.size();q++)if(p[q].first<p[c].first){ if(bi<0||(p[c].first-p[q].first)*(p[bi].second-p[c].second)>=(p[c].first-p[bi].first)*(p[q].second-p[c].second))bi=q;} if(bi<0)break; int a=p[c].first-p[bi].first,b=p[bi].second-p[c].second,g=__gcd(a,b); SL[{a/g,b/g}]++; any=true; c=bi;} if(!any)nunit++; }
+int lineOf(int a){Name&w=nm[a/2]; if(w.li<0)return -1; int i=w.li,j=w.lj; return i==0?j-1:i==1?j+1:5;}
 long evals=0; bool dbg=false,AND=false; vector<char> PR; int trace=0; 
 template<int N,int M> int clique(D L0,D L1,D T0,D T1,bool eL,bool eT){ evals++; static Ev<N,M> B,C; int n=nm.size(),NN=2*n;
  Val cv; cv.disc.assign(n,{0,0});cv.num=cv.disc; for(auto&r:cv.D4)for(auto&x:r)x={0,0};
@@ -174,9 +177,11 @@ template<int N,int M> int clique(D L0,D L1,D T0,D T1,bool eL,bool eT){ evals++; 
  for(size_t u=0;u<R.size();u++)for(size_t v=u+1;v<R.size();v++){ int a=R[u],b=R[v]; if(sameI[a*NN+b])continue; if(AND&&!adj[a][b])continue; bool ok=true; if(B.st[a]!=3&&B.st[b]!=3){ bool wild=B.st[a]==2||B.st[b]==2;
    auto p=B.z[a].x-B.z[b].x,q=B.z[a].y-B.z[b].y; X zz=p*p+q*q,sd=B.L2*zz,z2,s2; if(!wild){p=C.z[a].x-C.z[b].x;q=C.z[a].y-C.z[b].y;z2=p*p+q*q;s2=C.L2*z2;}
    const X*L[13][2],*LC[13][2]; size_t base0=((size_t)a*NN+b)*EQ;
-   for(int g=0;g<10&&ok;g++){ quad(B,a,b,g,zz,sd,L); if(!wild)quad(C,a,b,g,z2,s2,LC); else memcpy(LC,L,sizeof L); bool r=false; for(int k=0;k<13&&!r;k++){size_t id=base0+g*13+k; int al=allow(a,b,g,k); if(al==0)continue; if(al==2){r=true;break;} if(newt&&al==1&&!wild)nslope(*L[k][0]-*L[k][1]);r=poss(*L[k][0],*L[k][1],*LC[k][0],*LC[k][1],eL?TL.f[id]:0,eT?TT.f[id]:0,wild);} ok=r; }}
+   for(int g=0;g<10&&ok;g++){ if(g<6&&(lineOf(a)==g||lineOf(b)==g))continue; quad(B,a,b,g,zz,sd,L); if(!wild)quad(C,a,b,g,z2,s2,LC); else memcpy(LC,L,sizeof L); bool r=false; for(int k=0;k<13&&!r;k++){size_t id=base0+g*13+k; int al=allow(a,b,g,k); if(al==0)continue; if(al==2){r=true;break;} if(newt&&al==1&&!wild)nslope(*L[k][0]-*L[k][1]);r=poss(*L[k][0],*L[k][1],*LC[k][0],*LC[k][1],eL?TL.f[id]:0,eT?TT.f[id]:0,wild);} ok=r; }}
    adj[a][b]=adj[b][a]=ok; ne+=ok; }
  best=0; int nw=0;for(int a:R)nw+=B.st[a]==2; vector<int> R1=R; if(dbg)K=1000; expand(R1,0);
+ if(best>K&&!dbg){ // points of S in the disc of radius .05 about O: at most 4 besides O (hand, needs cos(L/2)>.05)
+   I LL=B.Lj.c[0][0]; if(LL.h<3.04){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b0=best; best=0; int K0=K; K=K0-4; expand(R3,0); K=K0; best=min(b0,best+4); } } }
  if(dbg){printf("nodes %zu wild %d uni %d edges %ld clique %d\n",R.size(),nw,uni,ne,best);}
  return best; }
 int worst=0; D LMX=3,LMN=0; long leaves=0; vector<array<D,5>> bad; D minw,TM0,TM1,LM; int NLo=4; 
@@ -201,20 +206,20 @@ void rec(D l0,D l1,D t0,D t1,int dep){ int c=disp(l0,l1,t0,t1); if(c<=K){leaves+
  else {D m=(t0+t1)/2; if(t0<0&&t1>0&&TT.n&&t1-t0>2*minw){ // keep the edge line inside, not on a border
      rec(l0,l1,t0,t0/2,dep+1);rec(l0,l1,t0/2,t1/2,dep+1);rec(l0,l1,t1/2,t1,dep+1);return;} rec(l0,l1,t0,m,dep+1);rec(l0,l1,m,t1,dep+1);} }
 int main(int ac,char**av){ fesetround(FE_UPWARD); // fam te sg ex  L0 L1 T0 T1 K minw nL nT [dbg]
- int fam=atoi(av[1]); te=atof(av[2]); if(string(av[2])=="1/3")te=1./3;if(string(av[2])=="1/5")te=1./5; sg=atof(av[3]);ex=atoi(av[4]); D L0=atof(av[5]),L1=atof(av[6]);TM0=atof(av[7]);TM1=atof(av[8]);K=atoi(av[9]);minw=atof(av[10]);int nL=atoi(av[11]),nT=atoi(av[12]); dbg=ac>13; newt=getenv("NEWT")!=0;
+ int fam=atoi(av[1]); te=atof(av[2]); if(string(av[2])=="1/3")te=1./3;if(string(av[2])=="1/5")te=1./5;if(string(av[2])=="2/5")te=2./5; sg=atof(av[3]);ex=atoi(av[4]); D L0=atof(av[5]),L1=atof(av[6]);TM0=atof(av[7]);TM1=atof(av[8]);K=atoi(av[9]);minw=atof(av[10]);int nL=atoi(av[11]),nT=atoi(av[12]); dbg=ac>13; newt=getenv("NEWT")!=0;
 if(getenv("CH")){CH=atoi(getenv("CH"));} if(getenv("Q"))Q=atoi(getenv("Q")); if(getenv("EP")){assert(sscanf(getenv("EP"),"%d,%d,%d,%d",EP,EP+1,EP+2,EP+3)==4);} NOU=getenv("NOU")!=0; if(getenv("LS"))LS=atof(getenv("LS")); if(getenv("ES"))ES=atof(getenv("ES")); if(getenv("EU"))EU=atof(getenv("EU")); LC0=I(2.0943951023931953,2.0943951023931957); if((!CH||CH==7||CH==5)&&L1>3.1415)L1=nextafter(M_PI,4); LMX=L1;LMN=L0; LA=getenv("LA")?atoi(getenv("LA")):0; if(getenv("PI"))LC0=I(M_PI,nextafter(M_PI,4));
  if(getenv("LCV")){D q=atof(getenv("LCV"))*M_PI/360;LC0=I(nextafter(nextafter(q,0),0),nextafter(nextafter(q,9),9));} if(0&&L1>3.1415)L1=nextafter(M_PI,4);
- ifstream f("names"+to_string(fam)+".txt"); for(int k=0;k<4;k++)f>>pa[k]>>pb[k]; int m;f>>m;G.resize(m);for(auto&g:G)f>>g.first>>g.second; f>>m;nm.resize(m); for(auto&w:nm){int c;f>>w.i>>w.g>>w.j>>w.h>>w.rat>>w.qa>>w.qb>>w.two>>c; w.comp.resize(c);for(auto&o:w.comp){int q;f>>q;o.resize(q);for(auto&x:o)f>>x.first>>x.second;}} assert(f);
+ ifstream f("names"+to_string(fam)+".txt"); for(int k=0;k<4;k++)f>>pa[k]>>pb[k]; int m;f>>m;G.resize(m);for(auto&g:G)f>>g.first>>g.second; f>>m;nm.resize(m); for(auto&w:nm){int c;f>>w.i>>w.g>>w.j>>w.h>>w.rat>>w.qa>>w.qb>>w.two>>c; w.comp.resize(c);for(auto&o:w.comp){int q;f>>q;o.resize(q);for(auto&x:o)f>>x.first>>x.second;} f>>w.li>>w.lj;} assert(f);
  stable_sort(nm.begin(),nm.end(),[](const Name&a,const Name&b){return 2*a.two+a.rat>2*b.two+b.rat;});
  for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){int q=-1;for(size_t k=0;k<G.size();k++)if(fabs(pa[j]-pa[i]-G[k].first)<1e-12&&fabs(pb[j]-pb[i]-G[k].second)<1e-12)q=k; assert(q>=0);gapOf[i][j]=gapOf[j][i]=q;}
- forb.assign(64*m,0);own.assign(8*m,-1); { map<array<int,4>,int> ix; for(int k=0;k<m;k++){auto&w=nm[k];ix[{w.i,w.g,w.j,w.h}]=k;ix[{w.j,w.h,w.i,w.g}]=k;}
+ forb.assign(64*m,0);own.assign(8*m,-1); { map<array<int,4>,int> ix; for(int k=0;k<m;k++){auto&w=nm[k];if(w.li<0){ix[{w.i,w.g,w.j,w.h}]=k;ix[{w.j,w.h,w.i,w.g}]=k;}}
   for(int k=0;k<m;k++){auto&w=nm[k]; for(int b=0;b<2;b++){own[(2*k+b)*4+w.i]=w.g;own[(2*k+b)*4+w.j]=w.h; for(int c=0;c<4;c++)if(c!=w.i&&c!=w.j)for(size_t g=0;g<G.size();g++){ 
      // z on (c,g): if g equals an own gap then z is on a bisector -> impossible. else if a pair in {w,(c,g)} precedes w -> not canonical
-     bool bad=((int)g==w.g||(int)g==w.h); for(auto p:{make_pair(w.i,w.g),make_pair(w.j,w.h)}){auto it=ix.find({p.first,p.second,c,(int)g}); if(it!=ix.end()&&it->second<k)bad=true;} forb[(2*k+b)*32+c*8+g]=bad; }}}}
+     bool bad=((int)g==w.g||(int)g==w.h); for(auto p:{make_pair(w.i,w.g),make_pair(w.j,w.h)}){auto it=ix.find({p.first,p.second,c,(int)g}); if(w.li<0&&it!=ix.end()&&it->second<k)bad=true;} if(w.li>=0){ for(int k2=0;k2<k;k2++){auto&v=nm[k2]; if(v.li==w.li&&v.lj==w.lj&&v.g==(int)g&&(v.i==c||v.j==c))bad=true;} } forb[(2*k+b)*32+c*8+g]=bad; }}}}
  int NN=2*m; dropN.assign(NN,0);sameI.assign(NN*NN,0);
  // identities at random interior points
  mt19937 rg(getenv("RSEED")?atoi(getenv("RSEED")):5); auto U=[&](D a,D b){return a+(b-a)*(rg()/4294967296.0);}; vector<int> seen(NN,0),un(NN,1); vector<int> s2(NN*NN,0),i2(NN*NN,1); vector<array<int,6>> bi(NN,{1,1,1,1,1,1});
- { D ste=te,ssg=sg;int sex=ex,sch=CH; CH=0; te=0;sg=1;ex=1; D tm=fam==0?1:.5; static Ev<0,0> e; for(int r=0;r<(getenv("FPRUN")?(getenv("IDCHK")?3:0):200);r++){ base(e,I(U(.05,3.1)),I(U(0.01*tm,.99*tm))); for(int a=0;a<NN;a++)if(e.st[a]==1){seen[a]++; un[a]&=e.V[a].c[0][0].z(); int g=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)bi[a][g++]&=(e.d[a][i]-e.d[a][j]).c[0][0].z();
+ { D ste=te,ssg=sg;int sex=ex,sch=CH; CH=0; te=0;sg=1;ex=1; D tm=fam==0?1:.5; static Ev<0,0> e; for(int r=0;r<(getenv("FPRUN")?(getenv("IDCHK")?3:0):200);r++){ base(e,I(U(.05,3.1)),I(U(0.01*tm,.99*tm))); for(int a=0;a<NN;a++)if(e.st[a]==1){seen[a]++; un[a]&=e.V[a].c[0][0].z(); int g=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){bi[a][g]&=(e.d[a][i]-e.d[a][j]).c[0][0].z(); if(lineOf(a)==g)bi[a][g]=0; g++;}
     for(int b=a+1;b<NN;b++)if(e.st[b]==1){auto p=e.z[a].x-e.z[b].x,q=e.z[a].y-e.z[b].y; s2[a*NN+b]++; i2[a*NN+b]&=p.c[0][0].z()&&q.c[0][0].z();}}} te=ste;sg=ssg;ex=sex;CH=sch;}
  int nd=0,ns=0; for(int a=0;a<NN;a++){ if(seen[a]>=3){dropN[a]=un[a]; for(int g=0;g<6;g++)dropN[a]|=bi[a][g]; nd+=dropN[a];} for(int b=a+1;b<NN;b++)if(s2[a*NN+b]>=3&&i2[a*NN+b]){sameI[a*NN+b]=1;ns++;} }
  fprintf(stderr,"dropped %d identical pairs %d\n",nd,ns); assert(nd==0&&ns==0); // no name is dropped and no two names are identified: dropN and sameI are zero throughout

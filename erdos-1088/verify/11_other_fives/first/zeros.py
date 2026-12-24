@@ -1,9 +1,10 @@
-# Zero test for the claims written by bound.cpp (file claims.txt, sides of Claim C13(ii)): evaluate every claimed zero at ALL
+# Zero test for the claims written by bound.cpp (file claims.txt, sides of Claim C12(ii)): evaluate every claimed zero at ALL
 # Galois conjugates (zeta->zeta^k, all signs of the square roots), pi replaced by a formal unit; see Section 7, "The vanishing at t0".
 # Records: K (incidence), V (equal coordinate), S (sign of a radicand), E (equal distances), Q (a radicand assumed to vanish at t0).
 # The program also asserts that the orders found at k = 1 (order of vanishing of a radicand, shift of a divisor) are the same at
 # every conjugate. The bound for the common denominator is checked separately by zeros_den.py, which uses this file.
-# usage: zeros.py PART PARTS EVERY   (run_all.sh: 0 1 1, every claim)
+# usage: zeros.py PART PARTS EVERY [SIDE ...]   (run_all.sh: 0 1 1, every claim). The bound for the sides named after EVERY is not used in the proof;
+# the exit status is 0 iff no claim on any other side fails.
 import re,sys,math,time
 from fractions import Fraction as F
 from math import lcm,gcd
@@ -70,7 +71,7 @@ class Emb:
         S.c[key]=R; return R
     def pos(S,z,m,sg): B,H=S.node(z,m); return (B[0]+H[0]*sg,B[1]+H[1]*sg)
     def one(S): return SER([1])
-cnt=Counter(); fail=Counter(); ex={}
+cnt=Counter(); fail=Counter(); ex={}; FS=set()
 def zeros(vals,od):
     if getattr(vals[0],'symbolic',False): return [v[j] for v in vals for j in range(od)]   # used by zeros_den.py
     for v in vals:
@@ -85,11 +86,11 @@ def run(f,kind,line,nroots,signs):
         Z=[f(e,sg) for sg in al]; n=len(Z[0]); c=[sum(z[j] for z in Z) for j in range(n)]
         if one is None:
             one=c
-            if not all(Z[al.index(tuple(signs))]): fail['ACTUAL '+kind]+=1; ok=False
+            if not all(Z[al.index(tuple(signs))]): fail['ACTUAL '+kind]+=1; FS.add(nm); ok=False
         elif any(x<y for x,y in zip(c,one)): ok=False
     if HOOK: HOOK.claim(f,signs,nroots)
     if ok: return
-    fail[kind]+=1; ex.setdefault(kind,[])
+    fail[kind]+=1; FS.add(nm); ex.setdefault(kind,[])
     if len(ex[kind])<4: ex[kind].append((nm,line.strip()))
 def main():
   global nm,EM,th,dr
@@ -151,4 +152,5 @@ def main():
   print('part',part,'checked',dict(cnt),'not zero at every conjugate/sign',dict(fail),'max|l0| %g max|E0| %g'%(mxl,mxE),'time %.0f'%(time.time()-st))
   for k in ex: print(k,ex[k][:3])
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main(); print('sides with a failed claim:',sorted(FS)); bad=FS-set(sys.argv[4:]); print('RESULT','OK' if not bad else 'FAILED','sides left to the second program:',sorted(FS)); sys.exit(1 if bad else 0)

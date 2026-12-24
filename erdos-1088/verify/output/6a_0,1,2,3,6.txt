@@ -1,5 +1,8 @@
 [    1] shape (0, 1, 2, 3, 6) atoms 38 triples 8436 identities 309 distinct Q 5233 factors 964
 [    1] generic t: at most 0 points
-[   30] special t: 365 angles; largest counts (points, degrees): [(4, [25.7143]), (3, [26.5574]), (3, [24.3794]), (3, [12.0])]
+[    1] generic t, no four on a line: (0, 0, {})
+[   41] special t: 365 angles; largest counts (points, degrees): [(4, [25.7143]), (3, [26.5574]), (3, [24.3794]), (3, [12.0])]
 REAL points at special t: largest counts (points, degrees): [(4, 25.7143), (3, 26.5574), (3, 24.3794), (3, 12.0)]
+no four on a line, special t: [((4, 2, {8: 1, 6: 1}), 25.7143), ((3, 0, {6: 1, 8: 1, 7: 1}), 12.0), ((3, 3, {}), 24.3794)]
+RESULT if no line contains four points of S: 4 further points, |S| <= 10
 RESULT (0, 1, 2, 3, 6) at most 4 further points for every t ( 4 without the reality test ), so |S| <= 10

@@ -126,3 +126,4 @@ def rec(cur,wc,cand):
 rec([],0,V)
 print('max weight',best,'nodes',cnt)
 for v in sorted(sol): print(v,wt(v),['%.4f'%z for z in P[v[0]]],'|z|=%.4f ang %.2f'%(math.hypot(*P[v[0]][:2]),math.degrees(math.atan2(P[v[0]][1],P[v[0]][0]))))
+sys.exit(0 if T0!=30 or best<=13 else 1)

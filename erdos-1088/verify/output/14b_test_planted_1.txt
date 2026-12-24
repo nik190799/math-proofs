@@ -1,2 +1,0 @@
-wrong rule 1: boxes 53, closed although the points exist 18, most further points 8
-followed: 290 times, 1470 points, 5778 ordered pairs, LOST 1828

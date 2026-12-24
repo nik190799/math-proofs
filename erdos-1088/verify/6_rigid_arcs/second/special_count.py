@@ -76,4 +76,14 @@ if __name__=='__main__':
         Z,near=points(t);nr=min(nr,near);raw[len(Z)]=raw.get(len(Z),0)+1;info.append((len(Z),s,round(float(mp.degrees(t)),4)))
     assert len(ts)==len(sp)
     print(key,'special angles',len(ts),'histogram of point counts',dict(sorted(raw.items())),'smallest rejected residual %.1e'%float(nr))
+    # line cap: z on bis (2T0=s) lies on a line through O (and p_{s/2} if s/2 in T)
+    best=[]
+    for t,nm in ts:
+        Z,_=points(t); g=geo(mp,t,m); c={}; fr=0
+        for W in Z:
+            h=[a[1] for a in atoms if a[0]=='A' and abs(resid(a,W,t,g,m,mp))<mp.mpf(10)**-18]; assert len(h)<=1
+            if h: c[h[0]]=c.get(h[0],0)+1
+            else: fr+=1
+        best.append((fr+sum(min(k,1 if s%2==0 and s//2 in T else 2) for s,k in c.items()),len(Z),nm,c))
+    print('  LINE CAP: at most',max(best,key=lambda b:b[0]))
     print('  MAX',max(info),'%.0fs'%(time.time()-t0),flush=True)

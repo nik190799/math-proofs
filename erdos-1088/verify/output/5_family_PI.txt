@@ -3,7 +3,7 @@ special factors from >=3 conditions: 52 points per factor [(0, 9), (2, 26), (4, 
 two-condition points, distinct, off circle and axis: 18 (real or not) radicals 6 0 s
 real sampling
   0 18 1 9 0 s
-  10 18 8 41 0 s
+  10 18 8 41 1 s
 generic clique (no reality test): 2
 special factors 87 MAX (clique + further, clique, further, t):
    (8, 2, 6, [141.33172], 'x^4 + (-1)*x^3 + (-2)*x^2 + (-1)*x + 1')

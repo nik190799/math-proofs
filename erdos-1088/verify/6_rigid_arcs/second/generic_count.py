@@ -45,3 +45,10 @@ def famkey(o):
 f1=famkey(names(math.pi/L*0.6180339));f2=famkey(names(math.pi/L*0.3819123));assert f1==f2,(len(f1),len(f2))
 for A,c in f1.items(): assert c<=2
 NAMES=[(A,s) for A,c in f1.items() for s in range(c)];print(key,'generic names',len(NAMES),'rational',sum(c==1 for c in f1.values()),'pencil pairs',sum(c==2 for c in f1.values()),flush=True)
+
+c={};fr=0
+for A,k in f1.items():
+    h=[atoms[x][1] for x in A if atoms[x][0]=='A']
+    if h: c[h[0]]=c.get(h[0],0)+k
+    else: fr+=k
+print('generic with line cap',fr+sum(min(k,1 if s%2==0 and s//2 in T else 2) for s,k in c.items()),fr,c)
