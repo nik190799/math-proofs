@@ -38,6 +38,6 @@ Python 3 with python-flint, sympy, numpy, scipy, networkx, mpmath and python-sat
 Each line printed should say `exit 0`, except the tests with a wrong rule planted on purpose (`planted` in the name), which should say `exit 1`.
 The [guide](verify/README.md) lists what to look for in each output file.
 
-Archived on Zenodo: [doi:10.5281/zenodo.25573765](https://doi.org/10.5281/zenodo.25573765) (all versions).
+Archived on Zenodo: [doi:10.5281/zenodo.25573765](https://doi.org/10.5281/zenodo.25573765) (all versions; version 2, this one, is [doi:10.5281/zenodo.25592784](https://doi.org/10.5281/zenodo.25592784)).
 
 Worked out with the help of an AI assistant.
