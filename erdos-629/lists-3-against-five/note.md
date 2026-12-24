@@ -18,13 +18,13 @@ where $`r\in\{0,1,-1\}`$ and $`b\equiv r`$ modulo 3. The lower bound is attained
 
 The upper bound is by hand. The lower bound is by hand up to 14 polynomial inequalities, for which a program checks exact certificates; the statement on equality also uses a rank computed by the program. As $`m_3(5,b)`$ is an integer, the theorem also gives $`m_3(5,b)=1,4,13,61`$ for $`b=1,2,3,5`$.
 
-**Relation to earlier results.** N. Alon, S. Cambie and R. J. Kang [ACK, Section 7] study the numbers $`m_a(N,b)`$ for lists of $`a`$ colours against $`N`$ lists of $`b`$ colours and settle $`N=a+1`$ for $`a\le3`$ and all $`b\ge2`$, and for $`a\ge4`$ when $`b`$ is much larger than $`a`$. For equal list sizes the value $`m_3(5,3)=13`$ is in *Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs* [T], which treats $`N=a+2`$ and more when $`a=b`$. I found no earlier statement for $`N=a+2`$ with $`3\le a\ne b`$.
+**Relation to earlier results.** N. Alon, S. Cambie and R. J. Kang [ACK, Section 7] study the numbers $`m_a(N,b)`$ for lists of $`a`$ colours against $`N`$ lists of $`b`$ colours and settle $`N=a+1`$ for $`a\le3`$ and all $`b\ge2`$, and for $`a\ge4`$ when $`b`$ is much larger than $`a`$. For equal list sizes the value $`m_3(5,3)=13`$ is in *Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs* [T], which treats $`N=a+2`$ and more when $`a=b`$. The construction in Section 2 below, with its count $`b(x^2+y^2+z^2)+4xyz`$ and the constant $`13/27`$, is that of [T, Corollary 4.4], stated there for $`a=b`$; the lower bound over all families of lists is what is new here. I found no earlier statement for $`N=a+2`$ with $`3\le a\ne b`$.
 
 ## 2. Translation and upper bound
 
 If five lists $`S_1,\dots,S_5`$ of $`b`$ colours (the *members*) and a family $`E`$ of 3-sets of colours (the *edges*) are given, a colouring exists if and only if some set of colours that meets every member contains no edge. (Such a set $`H`$ colours the five vertices from $`H`$ and the others from outside $`H`$. Conversely take for $`H`$ the colours used on the five vertices.) Call a set that meets every member a *hitting set*. So $`m_3(5,b)`$ is the least $`|E|`$ for which every hitting set contains an edge.
 
-**Upper bound.** Let $`b=x+y+z`$ with $`x,y,z\ge0`$. Take disjoint sets $`P_{ij}`$ for $`1\le i\lt j\le4`$ with $`|P_{12}|=|P_{34}|=x`$, $`|P_{13}|=|P_{24}|=y`$, $`|P_{14}|=|P_{23}|=z`$. For $`i\le4`$ let $`S_i`$ be the union of the three sets $`P_{ij}`$, and let $`S_5`$ consist of $`b`$ new colours. The edges are
+**Upper bound** (the construction of [T, Corollary 4.4]). Let $`b=x+y+z`$ with $`x,y,z\ge0`$. Take disjoint sets $`P_{ij}`$ for $`1\le i\lt j\le4`$ with $`|P_{12}|=|P_{34}|=x`$, $`|P_{13}|=|P_{24}|=y`$, $`|P_{14}|=|P_{23}|=z`$. For $`i\le4`$ let $`S_i`$ be the union of the three sets $`P_{ij}`$, and let $`S_5`$ consist of $`b`$ new colours. The edges are
 
 - one colour from each of $`P_{12},P_{34}`$, or $`P_{13},P_{24}`$, or $`P_{14},P_{23}`$, and one from $`S_5`$: $`b(x^2+y^2+z^2)`$ edges;
 - one colour from each of the three sets $`P_{ij}`$ at $`i`$, for $`i=1,2,3,4`$: $`4xyz`$ edges.
