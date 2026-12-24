@@ -53,8 +53,18 @@ k from 7 to 35, k² + k − 2 for odd k from 33 to 79, the bound with k^(2/3) fo
 k ≥ 6,700,000. We found no earlier claim of these, but one restricted Zenodo record on the same topic,
 [25448850](https://zenodo.org/records/25448850) (December 2026), could not be read.
 
-The numbers above are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general bounds are upper bounds
-only. None of this solves problem 555.
+**Lower bounds for hexagons and decagons, many colours.** For loops of length 6 and 10, as k grows:
+
+- **R_k(C₆) ≥ (8/9 − o(1))·k^(3/2)** for all k, and R_k(C₆) ≥ (1.1033 − o(1))·k^(3/2) for infinitely many k
+- **R_k(C₁₀) ≥ (1.2033 − o(1))·k^(5/4)** for all k
+
+The orders k^(3/2) and k^(5/4) were known: Li and Lih, *Multi-color Ramsey numbers of even cycles* (2009), whose colourings
+give about 0.450 and 0.688 in front by our own calculation. We found no published constant. The graphs are known ones, and the
+proof uses a known theorem of Kahn on nearly perfect packings; see Section 7 of the proof for the sources. One recent survey
+section on this topic could not be read.
+
+The exact values and the bounds for R₄(C₆) are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general
+bounds go in one direction only: upper bounds for length 4, lower bounds for lengths 6 and 10. None of this solves problem 555.
 
 - [proof-quadrilaterals-even-two-thirds.md](proof-quadrilaterals-even-two-thirds.md): the bound with k^(2/3) for even k, by
   hand, with explicit inequalities for k ≤ 10⁶ checked by [code/quadrilaterals_even.py](code/quadrilaterals_even.py)
@@ -68,6 +78,8 @@ only. None of this solves problem 555.
 - [proof-quadrilaterals-odd-7.md](proof-quadrilaterals-odd-7.md): k² + k − 1 for odd k ≥ 7, by hand
 - [proof-quadrilaterals-even.md](proof-quadrilaterals-even.md), [proof-quadrilaterals-odd.md](proof-quadrilaterals-odd.md),
   [proof-quadrilaterals-large.md](proof-quadrilaterals-large.md): the other three general bounds, by hand
+- [proof-cycles-6-10.md](proof-cycles-6-10.md): the lower bounds for loops of length 6 and 10, by hand; small cases of the
+  constructions are checked by [code/cycles_6_10.py](code/cycles_6_10.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
@@ -86,6 +98,11 @@ Python. The one for even k takes about two minutes, the others under a minute:
     python3 code/quadrilaterals_odd_33.py   # k² + k − 2 for odd k ≥ 33, prints PASS
     python3 code/quadrilaterals_even.py     # the bound with k^(2/3) for even k, prints PASS
     python3 code/quadrilaterals_every_k.py  # the bound with k^(3/5) for every k, prints PASS
+
+The proof for loops of length 6 and 10 does not depend on a program. This one checks its constructions in small cases, in about
+15 seconds, with Python only:
+
+    python3 code/cycles_6_10.py             # prints PASS
 
 The rest of this section is about the small cases.
 
