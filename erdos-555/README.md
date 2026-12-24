@@ -56,12 +56,15 @@ k ≥ 6,700,000. We found no earlier claim of these, but one restricted Zenodo r
 **Lower bounds for hexagons and decagons, many colours.** For loops of length 6 and 10, as k grows:
 
 - **R_k(C₆) ≥ (8/9 − o(1))·k^(3/2)** for all k, and R_k(C₆) ≥ (1.1033 − o(1))·k^(3/2) for infinitely many k
-- **R_k(C₁₀) ≥ (1.2033 − o(1))·k^(5/4)** for all k
+- **R_k(C₁₀) ≥ (1.2033 − o(1))·k^(5/4)** for all k, and R_k(C₁₀) ≥ (1.2349 − o(1))·k^(5/4) for infinitely many k
 
 The orders k^(3/2) and k^(5/4) were known: Li and Lih, *Multi-color Ramsey numbers of even cycles* (2009), whose colourings
-give about 0.450 and 0.688 in front by our own calculation. We found no published constant. The graphs are known ones, and the
-proof uses a known theorem of Kahn on nearly perfect packings; see Section 7 of the proof for the sources. One recent survey
-section on this topic could not be read.
+give about 0.450 and 0.688 in front by our own calculation. We found no published constant. The graphs are known ones (for 1.2349 we expect
+this but did not prove it), and the proofs use a known theorem of Kahn on nearly perfect packings; see Section 7 of the first proof for the sources.
+
+**Two groups of points.** Colour only the lines between a group of N points and a group of 2N points. Then the least N that
+forces a one-colour hexagon is **(1 + o(1))·k^(3/2)**. For two groups of N points it is at least (1.1033 − o(1))·k^(3/2) and at
+most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it.
 
 The exact values and the bounds for R₄(C₆) are small cases, and all but R₄(C₆) are mixed relatives of the problem. The general
 bounds go in one direction only: upper bounds for length 4, lower bounds for lengths 6 and 10. None of this solves problem 555.
@@ -80,6 +83,10 @@ bounds go in one direction only: upper bounds for length 4, lower bounds for len
   [proof-quadrilaterals-large.md](proof-quadrilaterals-large.md): the other three general bounds, by hand
 - [proof-cycles-6-10.md](proof-cycles-6-10.md): the lower bounds for loops of length 6 and 10, by hand; small cases of the
   constructions are checked by [code/cycles_6_10.py](code/cycles_6_10.py)
+- [proof-cycles-10-limsup.md](proof-cycles-10-limsup.md): the bound with 1.2349 for loops of length 10, by hand; small cases
+  checked by [code/cycles_10_limsup.py](code/cycles_10_limsup.py)
+- [proof-cycles-two-groups.md](proof-cycles-two-groups.md): two groups of points, loops of length 6 and 10, by hand; small
+  cases checked by [code/cycles_two_groups.py](code/cycles_two_groups.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
 - [proof-hexagons-4-colours.md](proof-hexagons-4-colours.md): statement and computer-assisted proof
 - [proof-hexagons-and-quadrilaterals.md](proof-hexagons-and-quadrilaterals.md): the two mixed cases
@@ -99,10 +106,12 @@ Python. The one for even k takes about two minutes, the others under a minute:
     python3 code/quadrilaterals_even.py     # the bound with k^(2/3) for even k, prints PASS
     python3 code/quadrilaterals_every_k.py  # the bound with k^(3/5) for every k, prints PASS
 
-The proof for loops of length 6 and 10 does not depend on a program. This one checks its constructions in small cases, in about
-15 seconds, with Python only:
+The proofs for loops of length 6 and 10 do not depend on a program. These check their constructions in small cases, in about
+15 seconds each, with Python only:
 
     python3 code/cycles_6_10.py             # prints PASS
+    python3 code/cycles_10_limsup.py        # prints PASS
+    python3 code/cycles_two_groups.py       # prints PASS
 
 The rest of this section is about the small cases.
 
