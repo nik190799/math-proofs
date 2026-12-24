@@ -71,7 +71,7 @@ Letters that are used in more than one section have one meaning, given in the ta
 | **Lemma B** | q, d: an integer and the minimum degree; F', v', Π_1, Π_2: a smallest nonempty dense subgraph, its number of points, its parts; y_0...y_ω: longest path; I, I', α, β: neighbours of its ends; α', β', E_i, l_i, r_i, ν, Seg_i: ears, their ends, number of jumps, segments |
 | **Lemma C** | Γ: a cycle with a chord, of length m; dep: depth; h: depth of (one side of) F; z, ht: lowest common ancestor and height |
 | **Section 7.4** | Φ^good: number of points that may enter A'; Thick: set of thick points; Φ_0: number of counted thin points; ζ_1: its expectation; ζ_0: lower bound for ζ_1; Fail_s: 1 if attempt s fails, 0 otherwise (Section 7.5) |
-| **Sections 10, 11** | k: number of colours; λ: a colour; Blk_i, Blk'_i: blocks of points; c: a constant; Bad_Γ: the event that the cycle Γ has one colour |
+| **Sections 10, 11** | k: number of colours; λ: a colour; Blk_i, Blk'\_i: blocks of points; c: a constant; Bad_Γ: the event that the cycle Γ has one colour |
 
 **The constants.** All of them depend on eps and N only.
 
@@ -612,9 +612,9 @@ So n ≥ C'' log N. Theorem 1 with eps/4, applied to the graph of the edges of t
 
 For k ≥ 2 the condition of Corollary 2 already forces n > 1.38·10^16, so n is large. There is no upper limit on n.
 
-**Proof of Proposition 3.** Take disjoint blocks Blk_1, Blk'_1, ..., Blk_{k-1}, Blk'_{k-1} of n-1 points each, 2(k-1)(n-1) points in all. Edges inside Blk_i ∪ Blk'_i get colour k. For i < i', the edges between Blk_i and Blk_{i'} and those between Blk'_i and Blk'_{i'} get colour i, and the edges between Blk_i and Blk'_{i'} and those between Blk'_i and Blk_{i'} get colour i'.
+**Proof of Proposition 3.** Take disjoint blocks Blk_1, Blk'\_1, ..., Blk_{k-1}, Blk'\_{k-1} of n-1 points each, 2(k-1)(n-1) points in all. Edges inside Blk_i ∪ Blk'\_i get colour k. For i < i', the edges between Blk_i and Blk_{i'} and those between Blk'\_i and Blk'\_{i'} get colour i, and the edges between Blk_i and Blk'\_{i'} and those between Blk'\_i and Blk_{i'} get colour i'.
 
-The edges of colour k form disjoint complete graphs on 2n-2 points, which contain no C_2n. Let λ < k. Every edge of colour λ has exactly one end in Blk_λ ∪ Blk'_λ. The neighbours of Blk_λ in colour λ form the union of Blk_i for i > λ and Blk'_i for i < λ. The neighbours of Blk'_λ in colour λ form the union of Blk'_i for i > λ and Blk_i for i < λ. These two sets are disjoint. So the edges of colour λ form two disjoint complete bipartite graphs, each with a side of n-1 points, and every cycle in them has at most 2(n-1) points. There is no C_2n of one colour, so R_k(C_2n) > 2(k-1)(n-1). ∎
+The edges of colour k form disjoint complete graphs on 2n-2 points, which contain no C_2n. Let λ < k. Every edge of colour λ has exactly one end in Blk_λ ∪ Blk'\_λ. The neighbours of Blk_λ in colour λ form the union of Blk_i for i > λ and Blk'\_i for i < λ. The neighbours of Blk'\_λ in colour λ form the union of Blk'\_i for i > λ and Blk_i for i < λ. These two sets are disjoint. So the edges of colour λ form two disjoint complete bipartite graphs, each with a side of n-1 points, and every cycle in them has at most 2(n-1) points. There is no C_2n of one colour, so R_k(C_2n) > 2(k-1)(n-1). ∎
 
 **Proof of Corollary 4.** Let k -> infinity and n/log k -> infinity. Then n -> infinity too. For every fixed eps with 0 < eps ≤ 1 the condition of Corollary 2 holds from some point on, and so the upper limit of R_k(C_2n)/(kn) is at most 2 + eps. By Proposition 3, R_k(C_2n)/(kn) ≥ 2(1-1/k)(1-1/n) -> 2. ∎
 
