@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact check of the certificates cert_k6.json, cert_k7.json, cert_k8.json (proof: Section 8 of ../note.md).
+"""Exact check of the certificates cert_k6.json, cert_k7.json, cert_k8.json (proof: ../note.md).
 
     python3 check.py cert_k7.json [processes]       last line: PROVED: n(7) >= ...
 
@@ -16,6 +16,8 @@ import numpy as np
 T = 10 ** 12          # scale of the nodes t and of the tables
 Y = 10 ** 9           # scale of the weights and of the costs per node
 Z = 10 ** 12          # scale of cost, p, mu, rho
+X = 10 ** 15          # scale of the lines of Lemma 8
+J = 8                 # number of steps in Lemma 8
 BIG = 1 << 220        # scale used while the tables are built
 
 
@@ -80,7 +82,7 @@ def least_overlap(n, places):
 
 
 def none_table(m, n, x, Q, groups):
-    """Lemma 7: lower bounds (scale BIG) for the probability that none of q tails among n colours lies in E, q = 0..Q,
+    """Lemmas 6 and 7: lower bounds (scale BIG) for the probability that none of q tails among n colours lies in E, q = 0..Q,
     where colours are in E independently with probability x/T; made nonincreasing and convex in q"""
     P = [(x ** u * BIG // T ** u, cdiv(x ** u * BIG, T ** u)) for u in range(3 * m + 1)]
     opts = {1: (BIG - P[m][1], BIG ** 2)}               # opts[g] = (base, lam/base): Pr[none of g tails] >= base + lam * overlap
@@ -94,16 +96,25 @@ def none_table(m, n, x, Q, groups):
                       for u, q in triple_types(m))
         if base > 0 and low >= 0:
             opts[g] = base, low * BIG // base
-    out = [BIG]
+    star = [BIG]                                       # star[h]: none of h tails with a common colour
+    for h in range(1, cdiv(m * Q, n) + 1):
+        star.append(((T - x) * BIG + x * out_pow(BIG - P[m - 1][1], h)) // T)
+    out, lines = [BIG], []
     for q in range(1, Q + 1):
         best = out_pow(opts[1][0], q)
+        row = [(best, 0)] * max([1] + groups)                        # row[g-1] = (c, d): Pr[none] >= c + d * (sum of all |a & b|)
         for g, (base, lam) in opts.items():
             e = q % g
             if 1 < g <= q and (e == 0 or e in opts):
                 rest, la = opts[e] if e else (BIG, lam)
                 K = cdiv(least_overlap(n, m * q) * (q // g * comb(g, 2) + comb(e, 2)), comb(q, 2))
-                best = max(best, out_pow(base, q // g) * rest // BIG * (BIG + min(lam, la) * K) // BIG)
+                prod = out_pow(base, q // g) * rest // BIG
+                best = max(best, prod * (BIG + min(lam, la) * K) // BIG)
+                row[g - 1] = prod, prod * min(lam, la) * (q // g * comb(g, 2) + comb(e, 2)) // (BIG * comb(q, 2))
+        for h in range(1, min(q, cdiv(m * q, n)) + 1):                                  # some colour lies in h of the tails
+            best = max(best, star[h] * out[q - h] // BIG)
         out.append(min(out[-1], best))
+        lines.append(row)
     h = []                                             # lower convex hull
     for q in range(Q + 1):
         while len(h) > 1 and (out[h[-1]] - out[h[-2]]) * (q - h[-1]) >= (out[q] - out[h[-1]]) * (h[-1] - h[-2]):
@@ -112,7 +123,7 @@ def none_table(m, n, x, Q, groups):
     for i, j in zip(h, h[1:]):
         for q in range(i + 1, j):
             out[q] = (out[i] * (j - q) + out[j] * (q - i)) // (j - i)
-    return out
+    return out, lines
 
 
 def out_pow(x, e):
@@ -130,27 +141,19 @@ class Side:
 
     def __init__(self, k, v, t, N, groups):
         m, n = k - 1, v - 1
-        up, lo = lambda x, s: np.array([cdiv(z * s, BIG) for z in x], dtype=np.int64), lambda x, s: np.array([z * s // BIG for z in x], dtype=np.int64)
-        au, al = [cdiv(x ** m * BIG, T ** m) for x in t], [x ** m * BIG // T ** m for x in t]
-        bu = [cdiv((T - x) ** m * BIG, T ** m) for x in t]
-        a2u, a2l = [cdiv(z * z, BIG) for z in au], [z * z // BIG for z in al]
-        self.ab = up([cdiv(x * y, BIG) for x, y in zip(au, bu)], T)
-        out = list(zip(*[none_table(m, n, T - x, N, groups) for x in t]))             # opposite tails among n colours
-        inn = list(zip(*[none_table(m, n - m, T - x, N, groups) for x in t]))         # among n - m colours
+        up = lambda x, s: np.array([cdiv(z * s, BIG) for z in x], dtype=np.int64)
+        full = [none_table(m, n, T - x, N, groups) for x in t]                         # opposite tails among n colours
+        out = list(zip(*[z[0] for z in full]))
+        inn = list(zip(*[none_table(m, n - m, T - x, N, groups)[0] for x in t]))      # among n - m colours
+        self.line = np.zeros((N + 1, len(t), max([1] + groups), 2), dtype=np.int64)     # [q, node, g]: (c, d), scale X, down
+        for i, z in enumerate(full):
+            for q in range(1, N + 1):
+                for g, (c, d) in enumerate(z[1][q - 1]):
+                    c, d = c * X // BIG, d * X // BIG
+                    self.line[q, i, g] = c, d if c + d * (m - 1) * comb(q, 2) < 4 * X else 0       # no overflow in harris2
         self.hit = np.array([up([BIG - z for z in r], Y) for r in out])                # scale Y
-        self.A = np.array([up([cdiv(a * (BIG - z), BIG) for a, z in zip(au, r)], T) for r in inn])     # a U(x), up
-        self.Eu = np.array([up([cdiv(a * z, BIG) for a, z in zip(a2u, r)], T) for r in inn])           # a^2 (1-U(x))
-        self.El = np.array([lo([a * z // BIG for a, z in zip(a2l, r)], T) for r in inn])
-
-    def bound(self, l, r, s):
-        """[s, node]: Lemma 6, summed over the l lists of this side; scale T"""
-        x = np.arange(r + 1)
-        A = self.A[x]
-        phi = l * A - (l - 1) * (self.El[r - x] - self.Eu[x])                          # l * phi(x)
-        phi = np.maximum.accumulate(phi, 0)                                            # so the bound does not decrease in s
-        x0, rem = np.divmod(s, l)
-        x1 = np.minimum(x0 + 1, r)
-        return cdiv((l - rem)[:, None] * phi[x0] + rem[:, None] * phi[x1], l)
+        d = np.array([up([x - z for x, z in zip(p, q)], Y) for p, q in zip(inn, inn[1:])])            # increments of U, up, scale Y
+        self.inc = np.maximum.accumulate(d[::-1], 0)[::-1]                             # made nonincreasing; inc[j-1] bounds U(j)-U(j-1)
 
 
 class Rule:
@@ -160,7 +163,8 @@ class Rule:
         need(type(t) is list and type(y) is list and 0 < len(t) == len(y) <= 200, "nodes")
         need(all(type(x) is int and 0 < x < T for x in t) and all(type(x) is int and 0 <= x <= Y for x in y), "nodes")
         need(sum(y) <= 2 * Y and k <= 8 and N <= 700, "sizes")
-        need(groups in ([], [2, 3, 4]), "groups")                 # [] : plain Harris product, no Lemma 7
+        need(groups in ([], [2, 3, 4]), "groups")                 # [] : plain Harris product, no Lemmas 6 and 7
+        self.m, self.n = k - 1, v - 1
         self.y = np.array(y, dtype=np.int64)
         self.left, self.right = Side(k, v, t, N, groups), Side(k, v, [T - x for x in t], N, groups)
         self.defect = defect(v - 1, t, y)
@@ -172,9 +176,36 @@ class Rule:
         """r may be an array"""
         return cdiv(self.right.hit[l] * self.left.hit[r], Y)
 
-    def cost(self, l, r, s):
-        b = np.minimum(s[:, None] * self.left.ab, np.minimum(self.left.bound(l, r, s), self.right.bound(r, l, s)))
-        return self.total(np.maximum(0, np.minimum(self.harris(l, r), cdiv(b, T // Y))))
+    def harris2(self, l, r, s):
+        """[s, node]: Harris' product when at least s of the pairs of tails are disjoint; Lemma 8; scale Y"""
+        m, n = self.m, self.n
+        out = np.repeat(self.harris(l, np.array([r])), len(s), 0)
+        x0, y0 = least_overlap(n, m * l), least_overlap(n, m * r)
+        S = least_overlap(n, m * (l + r)) - m * (l * r - s) - x0 - y0                  # to be shared by the two sides
+        i = np.nonzero(S > 0)[0]
+        if len(i):
+            f = S[i][:, None] * np.arange(J + 1) // J
+            a = np.minimum(x0 + f[:, :-1], (m - 1) * comb(l, 2))                       # the sums are at most this
+            b = np.minimum(y0 + S[i][:, None] - f[:, 1:], (m - 1) * comb(r, 2))
+            L, R = self.right.line[l], self.left.line[r]
+            p = np.max([L[:, g, 0] + L[:, g, 1] * a[:, :, None] for g in range(L.shape[1])], 0)
+            q = np.max([R[:, g, 0] + R[:, g, 1] * b[:, :, None] for g in range(L.shape[1])], 0)
+            p, q = np.clip(Y - p // (X // Y), 0, self.right.hit[l]), np.clip(Y - q // (X // Y), 0, self.left.hit[r])
+            out[i] = np.minimum(out[i], cdiv(p * q, Y).max(1))
+        return out
+
+    def witness(self, l, r, s):
+        """[s, node]: Lemma 3, the sum over i = 1..s of f(ceil(i/r)) g(ceil(i/l)), f, g the increments for left and right tails; scale T"""
+        g = np.union1d(l * np.arange(r + 1), r * np.arange(l + 1))                     # both factors are constant on g[i] < x <= g[i+1]
+        p = cdiv(self.right.inc[g[:-1] // r] * self.left.inc[g[:-1] // l], Y * Y // T)
+        c = np.vstack([np.zeros((1, p.shape[1]), dtype=np.int64), np.cumsum(p * np.diff(g)[:, None], 0)])
+        i = np.searchsorted(g, s, 'left')                                              # g[i-1] < s <= g[i]
+        j = np.maximum(i - 1, 0)
+        return c[j] + (s - g[j])[:, None] * p[j]
+
+    def cost(self, l, r, s, low):
+        """valid whenever low <= s_c <= s"""
+        return self.total(np.minimum(self.harris2(l, r, low), cdiv(self.witness(l, r, s), T // Y)))
 
 
 class Costs:
@@ -187,9 +218,9 @@ class Costs:
     def coarse(self, l, r):
         return np.min([R.total(R.harris(l, r)) for R in self.rules], 0)
 
-    def cost(self, l, r, s):
-        """bounds for Pr[B_c], scale Z, for an array s of values, l, r >= 1; nondecreasing in s"""
-        return np.min([R.cost(l, r, s) for R in self.rules], 0)
+    def cost(self, l, r, s, low=None):
+        """bounds for Pr[B_c], scale Z, valid whenever low <= s_c <= s; l, r >= 1"""
+        return np.min([R.cost(l, r, s, s if low is None else low) for R in self.rules], 0)
 
 
 def rho(k, v, N, C, p, mu, hint, log=None):
@@ -208,7 +239,7 @@ def rho(k, v, N, C, p, mu, hint, log=None):
         for R, G, B in zip(r[keep].tolist(), g[keep].tolist(), base[keep].tolist()):
             s0 = max(0, (best + B) // (W - mu * (k - 2)) if W > mu * (k - 2) else l * R)       # below s0: s W - ... <= best
             s1 = min(l * R, (G - B - best) // (mu * (k - 2)) + 1) if mu else l * R             # above s1: G - ... <= best
-            # cost is nondecreasing in s: a block a..b is hopeless if cost(b) - B - mu(k-2)a <= best
+            # a block a..b is hopeless if cost(b, low=a) - B - mu(k-2)a <= best
             if s0 > s1:
                 continue
             a, e = np.array([s0]), np.array([s1])
@@ -216,7 +247,7 @@ def rho(k, v, N, C, p, mu, hint, log=None):
                 n = (e - a) // h + 1
                 st = np.repeat(a - h * (np.cumsum(n) - n), n) + h * np.arange(n.sum()) if len(a) else a
                 en = np.minimum(st + h - 1, np.repeat(e, n))
-                f = C.cost(l, R, en) - B - mu * (k - 2) * st
+                f = C.cost(l, R, en, st) - B - mu * (k - 2) * st
                 cols += len(st)
                 a, e = st[f > best], en[f > best]
                 if not len(a):
