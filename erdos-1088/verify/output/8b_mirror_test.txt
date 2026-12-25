@@ -1,0 +1,2 @@
+shapes 251 largest clique 6 | clique number of certificate.cpp too small: true rule 0 , planted pair 10 , planted line 3
+RESULT mirror rule passed, both planted errors found

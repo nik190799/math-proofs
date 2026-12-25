@@ -1,1 +1,0 @@
-rule 3 boxes 88 (P 19, P2 54, P2 near 15) sets 67, at most 7 further points; levels 538 points 1396 lost 0, pairs 1651 lost 63, boxes wrongly closed 0

@@ -1,0 +1,5 @@
+theta 17.80 degrees
+S5 k 3 drop [] orientations 16 smallest gap 9.40 deg UNSAT 12 SAT 4
+P5 k 3 drop [] orientations 20 smallest gap 0.40 deg UNSAT 0 SAT 20
+P4 k 3 drop [] orientations 36 smallest gap 0.40 deg UNSAT 12 SAT 24
+satisfiable in 48 orientation classes

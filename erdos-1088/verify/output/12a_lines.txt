@@ -1,0 +1,22 @@
+L01235 Z=13 pair=3 full=3 total=8 sep=3.6e-01 gap=7.7e-02 free=0 tameP=1 off=12
+L01236 Z=0 pair=0 full=0 total=5 sep=3.2e+04 gap=2.0e-01 free=0 tameP=1 off=0
+L01245 Z=11 pair=3 full=3 total=8 sep=3.6e-01 gap=1.2e-01 free=0 tameP=1 off=10
+L01247 Z=2 pair=2 full=2 total=7 sep=6.0e+00 gap=2.9e-01 free=0 tameP=1 off=2
+L02458 Z=0 pair=0 full=0 total=5 sep=3.2e+04 gap=2.5e-01 free=0 tameP=1 off=0
+L01234 Z=46 pair=6 full=6 total=11 sep=1.7e-01 gap=4.8e-03 free=0 tameP=1 off=42
+Lr13 Z=14 pair=4 full=4 total=9 sep=1.7e-01 gap=3.7e-02 free=0 tameP=1 off=12
+L012345 Z=8 pair=2 full=2 total=8 sep=3.6e-01 gap=1.2e-01 free=0 tameP=1 off=8
+L0124 Z=69 pair=5 full=5 total=9 sep=1.1e-01 gap=5.9e-04 free=5 tameP=1 off=62
+L0123 Z=51 pair=10 full=6 total=10 sep=1.7e-01 gap=1.1e-02 free=7 tameP=1 off=46
+S.out special totals [(9, 73), (11, 1)] pair-only 11 | between [(9, 75)] pair-only 9 | sep 0.0024 gap 2.2e-05 nontame 0
+    S [(11, 'S:0.5', '6', '0'), (9, 'S:0.93060485910209959894', '4', '0'), (9, 'S:0.91017972112445468261', '4', '0')]
+    G [(9, 'G:0.96530242955104979947', '4', '0'), (9, 'G:0.92039229011327714077', '4', '0'), (9, 'G:0.90230345606218528059', '4', '0')]
+B.out special totals [(9, 4168), (10, 2), (11, 1)] pair-only 14 | between [(9, 4173)] pair-only 9 | sep 2.6e-06 gap 9.5e-11 nontame 0
+    S [(11, 'S:0.66666666666666666667', '8', '5'), (10, 'S:0.33333333333333333333', '10', '7'), (10, 'S:0.2', '6', '0')]
+    G [(9, 'G:0.99183384093178545284', '5', '0'), (9, 'G:0.98086402700435485675', '5', '0'), (9, 'G:0.97788325610030195393', '5', '0')]
+triples 320 generically tame 184 triple event factors 53 generic off-axis clique: pair 8 triple 4
+special t 631 min gap 5.15e-6 smallest 0.020199 largest 0.911779988969
+S special values 74 largest joint bound 11 | generic intervals 75 largest pair bound 9
+B special values 4171 largest joint bound 11 | generic intervals 4173 largest pair bound 9
+A_noaxis special values 631 largest joint bound 10 | generic intervals 632 largest pair bound 12
+RESULT OK lines

@@ -11,6 +11,10 @@ static bool isF(Pt p) {
   double u = ds(p, {0, 0}), v = ds(p, {1, 0});
   return u > .0625 && v > .0625 && !eqd(u, v) && !eqd(u, 1) && !eqd(v, 1);
 }
+// Version W: env WT = radius (in 2^-20) of W used when the sets are thinned, env WNUM = radius used by the program; WNUM < WT is a planted error.
+static double WT = 0;
+static int inW(Pt p) { return ds(p, {.5, .8660254037844386}) <= WT ? 1 : ds(p, {.5, -.8660254037844386}) <= WT ? -1 : 0; }
+long exempt = 0;
 static bool isU(Pt p) { return ds(p, {.5, 0}) <= .04; }
 static void follow(vector<Cell> &C) {
   double L[6];
@@ -78,6 +82,9 @@ int main(int argc, char **argv) {
   mt19937_64 rng(atoi(argv[1]));
   double T = atof(argv[2]);
   RULE = atoi(argv[4]);
+  if (getenv("WT")) WT = atof(getenv("WT")) / 1048576.;
+  if (getenv("WNUM")) WNUM = atoi(getenv("WNUM"));
+  OMG2 = (WNUM / 1048576.) * (WNUM / 1048576.);
   vector<vector<Pt>> sets;
   ifstream in(argv[3]);
   string line;
@@ -90,7 +97,7 @@ int main(int argc, char **argv) {
     sets.push_back(v);
   }
   auto U = [&]() { return rng() / 18446744073709551616.; };
-  long boxes = 0, wrong = 0, most = 0, bych[4] = {0, 0, 0, 0};
+  long boxes = 0, wrong = 0, most = 0, bych[6] = {0, 0, 0, 0, 0, 0};
   set<int> used;
   double t0 = now();
   NODES = 100000000;
@@ -135,11 +142,11 @@ int main(int argc, char **argv) {
       }
     shuffle(R.begin(), R.end(), rng);
     int c = -1, d = -1;
-    CHART = 1 + rng() % 3;
+    CHART = PAIRF ? 1 + rng() % 2 : 4 + rng() % 2;
     const Pt O{0, 0}, E{1, 0};
     for (size_t x = 0; x < R.size() && c < 0; x++)
       for (size_t y = 0; y < R.size() && c < 0; y++)
-        if (x != y && isF(R[x]) && isF(R[y]) && !(isU(R[x]) && isU(R[y])) && eqd(ds(R[x], O), ds(R[y], CHART == 1 ? O : E))) c = x, d = y;
+        if (x != y && isF(R[x]) && isF(R[y]) && !(isU(R[x]) && isU(R[y])) && (CHART < 4 ? eqd(ds(R[x], O), ds(R[y], CHART == 1 ? O : E)) : eqd(ds(R[x], R[y]), CHART == 4 ? ds(R[x], O) : 1))) c = x, d = y;
     if (c < 0) continue;
     TB = {O, E, R[c], R[d]};
     double r = ds(R[c], O), v[3];
@@ -149,6 +156,11 @@ int main(int argc, char **argv) {
       v[1] = (x + y) / 2;
       v[2] = (x - y) / 2;
       if (v[2] < 0 || v[1] < -1e-12) continue;
+    } else if (CHART >= 4) {
+      v[0] = r;
+      v[1] = atan2(R[c].y, R[c].x);
+      v[2] = atan2(R[d].y - R[c].y, R[d].x - R[c].x);
+      if (v[1] < -1e-12) continue;
     } else if (CHART == 2) {
       v[0] = r;
       v[1] = atan2(R[c].y, R[c].x);
@@ -161,11 +173,27 @@ int main(int argc, char **argv) {
     }
     // thin the set until it obeys the caps, the disc lemma excepted, and the bans
     auto banned0 = [&](Pt p, Pt q) {
-      if (!isF(p) || !isF(q) || (isU(p) && isU(q))) return false;
+      if (!isF(p) || !isF(q)) return false;
+      if (!ORD.empty() && CHART == 4) {
+        double e = ds(p, q), R[4] = {ds(p, O), ds(p, E), ds(q, O), ds(q, E)};
+        coin_set(r, r);
+        for (double x : R) if (eqd(x, e)) for (auto &z : COIN) if (e > z.first + 1e-7 && e < z.second - 1e-7) return true;
+        return false;
+      }
+      if (NOBAN && !PAIRF) return false;
+      if (PAIRF) {
+        double pa = ds(p, O), pb = ds(p, E), qa = ds(q, O), qb = ds(q, E), e = ds(p, q);
+        bool sh = eqd(pa, qa) || eqd(pa, qb) || eqd(pb, qa) || eqd(pb, qb), D1 = eqd(e, 1);
+        if (eqd(e, pa) || eqd(e, pb) || eqd(e, qa) || eqd(e, qb)) return true;
+        if (PAIRF & 4) return (!sh && !D1) || (PAIRF & 2 && e > ds(TB[2], TB[3]) + 1e-7 && (sh || !D1));
+        if (!sh) return true;
+        return D1 || (PAIRF & 2 && e > ds(TB[2], TB[3]) + 1e-7);
+      }
       for (int X = 0; X < 2; X++)
         for (int Y = 0; Y < 2; Y++) {
           double z = ds(p, TB[X]);
           if (eqd(z, ds(q, TB[Y]))) {
+            if (CHART > 1 && X != Y && z > r + 1e-7 && inW(p) && inW(p) == inW(q)) { exempt++; continue; }
             if (CHART == 1 ? X == Y && z > r + 1e-7 : X == Y || z > r + 1e-7) return true;
           }
         }
@@ -173,6 +201,7 @@ int main(int argc, char **argv) {
     };
     vector<Pt> G = TB;
     if (banned0(TB[2], TB[3])) continue;
+    if (PAIRF && ds(TB[2], TB[3]) < MINCD + 1e-6) continue;
     TP.clear();
     for (size_t k = 0; k < R.size(); k++)
       if ((int)k != c && (int)k != d) {
@@ -208,6 +237,7 @@ int main(int argc, char **argv) {
     if (CHART == 1) {
       q.a[2] = max(q.a[2], 0L);
       q.a[4] = max(q.a[4], 0L);
+      
       if (rng() % 2) {
         q.a[2] = max(0L, (long)(v[1] * ONE) - h);
         q.a[3] = q.a[2] + h + 1;
@@ -226,7 +256,7 @@ int main(int argc, char **argv) {
     }
   }
   printf("rule %d boxes %ld (P %ld, P2 %ld, P2 near %ld) sets %zu, at most %ld further points; levels %ld points %ld lost %ld, pairs %ld lost %ld, "
-         "boxes wrongly closed %ld\n",
-         RULE, boxes, bych[1], bych[2], bych[3], used.size(), most, levels, npoint, lostp, npair, lostq, wrong);
+         "boxes wrongly closed %ld; exempt pairs met %ld\n",
+         RULE, boxes, bych[1], bych[2], bych[3], used.size(), most, levels, npoint, lostp, npair, lostq, wrong, exempt);
   return lostp || lostq || wrong;
 }

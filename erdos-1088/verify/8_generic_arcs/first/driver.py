@@ -1,14 +1,19 @@
 # Certificate for four points on a short arc, shapes without a rigid ratio.  usage: driver.py WORKDIR [chart numbers]
+# Targets for the number of points of K: 9 in (sym), 11 in (in) and (out).
 # WORKDIR holds the compiled programs cert (intervals) and cert_fp (finite field); names?.txt (copied there) and charts.json are read from the folder of this program.
 # For every chart: (1) orders of vanishing on the edges: interval run (certified nonzero coefficient => true order <= v) and the same formulas in
 # F_{p^2} at a point, for one fixed prime (this only produces the tables; they are checked by orders/run_orders.py, Appendix A); (2) the box certificate.
-import sys,os,subprocess,shutil,numpy as np,time,copy,json
+# Every table must have the sha256 listed in orders/stored_tables.sha256, the list to which the randomised verification applies; otherwise the chart fails.
+# HAVE=1: tables that are already in WORKDIR are used (after the same comparison).  DROP=1: the table of a chart is deleted after its certificate,
+# except those of the charts 21, 22, 68, 69 (used by on_edges/curves.py); without DROP=1 all tables stay (about 1.7 GB), for edges_check.py and orders/run_orders.py.
+import sys,os,subprocess,shutil,numpy as np,time,copy,json,hashlib
 from fractions import Fraction as Fr
 from concurrent.futures import ThreadPoolExecutor
-W=os.path.abspath(sys.argv[1]); OUT=W; ONLY=[int(x) for x in sys.argv[2:]]; KS,KA=int(os.environ.get('KS','14')),int(os.environ.get('KA','16')); TO=os.environ.get('CTO','600'); NP=int(os.environ.get('NP','1'))
+W=os.path.abspath(sys.argv[1]); OUT=W; ONLY=[int(x) for x in sys.argv[2:]]; KS,KA=9,11; TO=os.environ.get('CTO','600'); NP=int(os.environ.get('NP','1'))
 HERE=os.path.dirname(os.path.abspath(__file__))
 for f in range(3): shutil.copy(os.path.join(HERE,'names%d.txt'%f),W)   # the programs read the name lists from the work folder
 J=json.load(open(os.path.join(HERE,'charts.json')))   # name, family, t0, sign, range of U, range of T, first subdivision, chart options
+SHA=dict(reversed(l.split()) for l in open(os.path.join(HERE,'orders','stored_tables.sha256')))
 def load(fn):
     b=np.fromfile(fn,np.int8); p=0; R=[]
     for _ in 'LT':
@@ -68,12 +73,14 @@ def orders(k):
             for a in T1:
                 h.write(np.int32(0 if a is None else 2*a[0].shape[0]).tobytes())
                 if a is not None: [h.write(x.astype(np.int8).tobytes()) for x in a]
+        for x in ('d%d_i','ids%d_i','d%d_p0'):
+            if os.path.exists('%s/%s'%(W,x%k)): os.remove('%s/%s'%(W,x%k))   # work files of this chart, no longer needed
         return k,True,'tables: U %s T %s | %s'%(A[0] is not None,A[1] is not None,res[0][1])
     except Exception as ex: return k,False,'EXC '+str(ex)[:100]
 def cert(k):
     name,f,te,sg,L,T,n,e=J[k]; t0=time.time()
     a=['timeout',TO,W+'/cert',f,te,sg,1,L[0],L[1],T[0],T[1],KS if f==0 else KA,1e-5,*n]
-    r=subprocess.run([str(v) for v in a],cwd=W,env=env_of(e,TAB='%s/tab_%d'%(W,k),ALLBAD=1),capture_output=True,text=True)
+    r=subprocess.run([str(v) for v in a],cwd=W,env=env_of(e,TAB='%s/tab_%d'%(W,k),ALLBAD=1,**({'EXC6':1} if k==6 else {})),capture_output=True,text=True)
     o=[l for l in r.stdout.split('\n') if l.startswith('SUM')]; b=[l for l in r.stdout.split('\n') if l.startswith(' bad')][:4]
     ok=bool(o) and o[0].endswith('bad 0') and r.returncode==0
     if o and not ok and r.returncode==0 and e['CH']==7:
@@ -97,18 +104,25 @@ def cert(k):
             m=max(abs(lo),abs(hi)); mx=max(mx,m); inside+=(x1<=lim[0] and m<=lim[1])
         if inside==len(allb) and o[0].endswith('bad %d'%len(allb)): ok=True; b=['%d bad boxes, all inside curve spot squares (max |a/x| %.2e)'%(inside,float(mx))]
     return k,ok,'%s %.0fs %s'%(o[0] if o else 'NOT FINISHED (timeout/crash rc=%d) %s'%(r.returncode,r.stderr[-80:]),time.time()-t0,' | '.join(b))
+def one(k):
+    k,ok,m=orders(k); r=(False,'not run (orders failed)'); tab='%s/tab_%d'%(W,k)
+    if ok and hashlib.sha256(open(tab,'rb').read()).hexdigest()!=SHA['tab_%d'%k]: ok,m=False,'TABLE DIFFERS from orders/stored_tables.sha256'
+    if ok: r=cert(k)[1:]
+    if os.environ.get('DROP') and k not in (21,22,68,69) and os.path.exists(tab): os.remove(tab)
+    return k,ok,m,r
 idx=ONLY or list(range(len(J)))
-t0=time.time(); OK={}
-with open(os.path.join(OUT,'orders.txt'),'w') as h, ThreadPoolExecutor(NP) as x:
-    for k,ok,m in x.map(orders,idx): OK[k]=ok; h.write('%d %s %s %s\n'%(k,'OK' if ok else 'FAIL',J[k][0],m)); h.flush()
-print('orders done %.0fs'%(time.time()-t0),flush=True)
-R={}
-with open(os.path.join(OUT,'cert_%d_%d.txt'%(KS,KA)),'w') as h, ThreadPoolExecutor(NP) as x:
-    for k,ok,m in x.map(cert,[k for k in idx if OK[k]]): R[k]=(ok,m); h.write('%d %s %s\n'%(k,'CLOSED' if ok else 'OPEN',m)); h.flush()
+t0=time.time(); OK={}; R={}; M={}; CF=os.path.join(OUT,'cert_%d_%d.txt'%(KS,KA))
+def line(k): return '%d %s %s\n'%(k,'CLOSED' if R[k][0] else 'OPEN',R[k][1])
+with open(CF,'w') as h, ThreadPoolExecutor(NP) as x:
+    for k,ok,m,r in x.map(one,idx): OK[k]=ok; M[k]=m; R[k]=r; h.write(line(k)); h.flush()
+idx=sorted(idx)
+open(CF,'w').write(''.join(line(k) for k in idx))
+open(os.path.join(OUT,'orders.txt'),'w').write(''.join('%d %s %s %s\n'%(k,'OK' if OK[k] else 'FAIL',J[k][0],M[k]) for k in idx))
+print('tables with the recorded sha256: %d of %d'%(sum(OK.values()),len(idx)))
 print('%-4s %-36s %-4s %-14s %-10s %s'%('#','chart','fam','te,sg','orders','certificate (K=%d sym, %d in/out)'%(KS,KA)))
 nb=0
 for k in idx:
-    name,f,te,sg,L,T,n,e=J[k]; ok,m=R.get(k,(False,'not run (orders failed)')); nb+=not(ok and OK[k])
-    print('%-4d %-36s %-4d %-14s %-10s %s'%(k,name[:36],f,'%s,%s'%(te,sg),'ok' if OK[k] else 'FAIL',('bad 0' if ok and 'spot' not in m else 'closed, bad boxes only in spot squares' if ok else 'NOT CLOSED: ')+('' if ok else m[:150])))
+    name,f,te,sg,L,T,n,e=J[k]; ok,m=R[k]; nb+=not ok
+    print('%-4d %-36s %-4d %-14s %-10s %s'%(k,name[:36],f,'%s,%s'%(te,sg),'ok' if OK[k] else 'FAIL',('bad 0' if ok and 'spot' not in m else 'closed, bad boxes only in the region of the charts 96 to 99' if ok and 'curve' in m else 'closed, bad boxes only in spot squares' if ok else 'NOT CLOSED: ')+('' if ok else m[:150])))
 print('TOTAL %d charts, NOT CLOSED %d, time %.0fs'%(len(idx),nb,time.time()-t0))
 sys.exit(1 if nb else 0)

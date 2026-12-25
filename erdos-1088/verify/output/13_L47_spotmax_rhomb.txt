@@ -1,0 +1,2 @@
+rhomb sum 17 symmetries 4 vectors 145 possible 0 31 s
+IMPOSSIBLE for all vectors

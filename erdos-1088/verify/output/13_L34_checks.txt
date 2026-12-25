@@ -1,0 +1,56 @@
+== second route (SAT, exact decision on demand)
+round 1 lemmas 3 (hull 0) und 0 sing 24 0s total 0s left 0 last ('eq', 5)
+round 2 lemmas 6 (hull 0) und 0 sing 45 0s total 0s left 0 last ('eq', 5)
+round 3 lemmas 9 (hull 0) und 0 sing 84 0s total 1s left 0 last ('eq', 5)
+round 4 lemmas 12 (hull 0) und 0 sing 108 0s total 1s left 0 last ('neq', 5)
+*** UNSAT: no survivor
+(3, 2, 2, 1) rounds 5 lemmas 14 hull 0 sing calls 135 0s total 2s
+round 1 lemmas 2 (hull 0) und 0 sing 23 0s total 0s left 0 last ('neq', 5)
+round 2 lemmas 5 (hull 0) und 0 sing 47 0s total 0s left 0 last ('eq', 5)
+round 3 lemmas 8 (hull 0) und 0 sing 75 0s total 1s left 0 last ('neq', 5)
+round 4 lemmas 9 (hull 0) und 0 sing 93 1s total 2s left 0 last ('eq', 6)
+*** UNSAT: no survivor
+(2, 2, 2, 2) rounds 5 lemmas 10 hull 0 sing calls 105 3s total 5s
+round 1 lemmas 2 (hull 0) und 0 sing 28 0s total 0s left 0 last ('neq', 5)
+round 2 lemmas 5 (hull 0) und 0 sing 54 0s total 0s left 0 last ('eq', 5)
+round 3 lemmas 8 (hull 0) und 0 sing 84 0s total 1s left 0 last ('neq', 5)
+round 4 lemmas 11 (hull 0) und 0 sing 122 0s total 1s left 0 last ('neq', 5)
+round 10 lemmas 19 (hull 0) und 0 sing 215 8s total 9s left 0 last ('neq', 5)
+*** UNSAT: no survivor
+(3, 3, 1, 1) rounds 17 lemmas 28 hull 0 sing calls 331 16s total 18s
+dropped 1259 clauses 541404 7s
+(3,3,2) finished: no more solutions. {'hull': 4} 18s
+== lists of the search against all solutions of the SAT rules
+(2, 2, 1) SAT 367 file 367 equal True only SAT 0 only file 0
+(2, 2, 1, 1) SAT 215 file 215 equal True only SAT 0 only file 0
+(2, 2, 2) SAT 1331 file 1331 equal True only SAT 0 only file 0
+(2, 2, 2, 1) SAT 38 file 38 equal True only SAT 0 only file 0
+(3, 2, 1, 1) SAT 799 file 799 equal True only SAT 0 only file 0
+== control of the second route on (3,2,2)
+ctl322 (SAT accepts, all 6-subsets survive): {(True, True): 48, (False, False): 1482} of which among the survivors {(True, True): 28, (False, False): 2}
+== five-point lemmas in a second formulation
+('neq', 5, [((0, 1), (0, 2)), ((0, 1), (0, 3)), ((0, 1), (0, 4)), ((1, 4), (2, 3))], [((1, 2), (3, 4)), ((1, 3), (2, 4))]) ('dim', 1)
+('eq', 5, [((0, 1), (0, 2)), ((0, 1), (0, 3)), ((1, 4), (2, 4)), ((1, 4), (3, 4))]) ('dim', 0)
+('neq', 5, [((0, 1), (0, 2)), ((0, 1), (1, 2)), ((0, 3), (0, 4)), ((1, 4), (2, 3))], [((0, 3), (3, 4)), ((1, 3), (2, 4))]) ('dim', 0)
+('eq', 5, [((0, 1), (0, 2)), ((0, 1), (1, 2)), ((0, 3), (0, 4)), ((1, 3), (1, 4)), ((2, 3), (2, 4))]) ('dim', 0)
+('eq', 5, [((0, 1), (0, 2)), ((0, 3), (1, 4)), ((0, 3), (2, 4)), ((0, 4), (1, 3)), ((0, 4), (2, 3))]) ('dim', 0)
+second formulation {('neq', 5, "('dim', 1)"): 1, ('eq', 5, "('dim', 0)"): 3, ('neq', 5, "('dim', 0)"): 1, ('neq', 5, 'True'): 41, ('eq', 5, 'True'): 10}
+LM realises lemma (no,yes) [56, 0] ; realises with one equality dropped (no,yes) [0, 56]
+== real tame sets with a far point
+{'00112': 367, '001122': 72, '0001122': 30, '001123': 215, '0011223': 38, '00112233': 1, '0001123': 799, '00123': 52}
+000 1308
+0001 3574
+00011 2424
+000111 803
+000112 196
+00012 1428
+001 3352
+0011 1406
+00112 1380
+0012 5615
+012 1309
+0123 1391
+('00112', 'in file') 1380
+('00112', 'planted found') 37
+('00112', 'planted missing') 820
+RESULT checks finished

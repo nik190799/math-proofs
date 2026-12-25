@@ -1,1 +1,0 @@
-rule 0 boxes 137 (P 29, P2 86, P2 near 22) sets 95, at most 7 further points; levels 864 points 2170 lost 0, pairs 2383 lost 0, boxes wrongly closed 0

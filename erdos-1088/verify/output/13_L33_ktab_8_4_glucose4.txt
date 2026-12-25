@@ -1,0 +1,2 @@
+n=8 k=4 drop=['none'] glucose4: tables 313 UNSAT 313 SAT 0 t=11.3 []
+UNSAT in all tables

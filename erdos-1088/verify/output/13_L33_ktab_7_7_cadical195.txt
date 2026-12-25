@@ -1,0 +1,2 @@
+n=7 k=7 drop=['none'] cadical195: tables 158 UNSAT 158 SAT 0 t=14.7 []
+UNSAT in all tables

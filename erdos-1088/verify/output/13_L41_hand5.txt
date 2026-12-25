@@ -1,0 +1,5 @@
+S5 bad axes [] max circumradius/d 0.5000
+P5 bad axes [] max circumradius/d 0.5257
+P4 bad axes [] max circumradius/d 0.8507
+planted 1
+floating point, tolerance 1e-9: OK

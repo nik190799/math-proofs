@@ -1,0 +1,2 @@
+chart 4 slab 63: closed 10408 open 0 seconds 80.7
+slab 4/63: DONE in computation 1

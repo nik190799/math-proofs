@@ -1,4 +1,4 @@
-# Common denominator for the zero test of zeros.py (Section 7, "The vanishing at t0"), computed instead of estimated.
+# Common denominator for the zero test of zeros.py (Section 6, "The vanishing at t0"), computed instead of estimated.
 # zeros.py shows for every claimed zero v that all values v(k, eps) at the conjugates are below 1e-1800 in absolute value.
 # The conclusion v = 0 needs an integer-making factor Den with Den^s * C(s, j) * 1e-1800 * max(1, M)^(s-1) < 1, where s = 2^nroots
 # is the number of sign choices (at most 4, so C(s, j) <= 6) and M the largest |v(k, eps)|.

@@ -1,0 +1,22 @@
+GENERIC t: max clique, sign-blind and reality-blind bound: 4
+special roots 32 max clique (4, '2*x^2 + 3*x + (-1)', 0.28077640640441515, 3) histogram {4: 32}
+triples of names never excluded generically [(0, 3, 13), (0, 3, 22), (0, 13, 22), (3, 13, 22), (1, 26, 12), (2, 9, 29), (7, 11, 23), (14, 21, 30)] factors with a root where a triple survives 15
+roots 16
+[(0.137459, '2*x^2 + 7*x + (-1)'), (0.167176, '5*x^3 + 17*x^2 + 3*x + (-1)'), (0.176279, '3*x^3 + 7*x^2 + (-7)*x + 1'), (0.191637, '3*x^3 + 11*x^2 + 3*x + (-1)'), (0.196387, '3*x^3 + 11*x^2 + 13*x + (-3)'), (0.197906, 'x^3 + (-1)*x^2 + (-15)*x + 3'), (0.2, '5*x + (-1)'), (0.236068, 'x^2 + 4*x + (-1)'), (0.289898, '5*x^2 + 2*x + (-1)'), (0.333333, '3*x + (-1)'), (0.374744, '5*x^3 + (-17)*x^2 + 3*x + 1'), (0.521234, '3*x^3 + (-11)*x^2 + 3*x + 1'), (0.535184, '3*x^2 + 4*x + (-3)'), (0.606774, '3*x^3 + 7*x^2 + (-7)*x + 1'), (0.645751, 'x^2 + 4*x + (-3)'), (0.689898, '5*x^2 + (-2)*x + (-1)')]
+[('(-1)*x^2 + 4*x + 1', '2*x^3 + (-4)*x^2 + 4*x + 2', '2*x + 2'), ('x^2 + 4*x + (-1)', '2*x^3 + 4*x^2 + (-4)*x + 2', '2*x + 2'), ('x + 1', '2*x^2 + 6*x + 2', '2')]
+60-degree set: generic 4 special t {'x^2 + (-4)*x + 1': 4, '3*x^2 + 6*x + (-1)': 4, 'x^2 + 6*x + (-3)': 4, 'x^2 + (-10)*x + 1': 4}
+special t 336 histogram {4: 334, 6: 1} smallest nonzero difference below 1e-8: 1.0
+   (6, 0.236068, 'x^2 + 4*x + (-1)', [(-0.618, 1.1756), (-0.618, -1.1756), (-0.382, 0.449), (-0.382, -0.449), (-1.2361, 0.7265), (-1.2361, -0.7265)])
+arcs that may hold two points: []
+largest set of pairwise joined arcs 2 => RESULT near points <= 2
+arcs that may hold two points: []
+largest set of pairwise joined arcs 4 => RESULT near points <= 4
+finite (u,s): 10
+RESULT at most 9 further points (calls 18411)
+finite (u,s): 10
+RESULT at most 9 further points (calls 18566)
+finite (u,s): 22
+RESULT at most 8 further points (calls 334)
+finite (u,s): 22
+RESULT at most 8 further points (calls 283)
+RESULT second program done; expected: 4 (generic r and special r), 4 and 6 (t = sqrt5-2) in family A, near points <= 2 and <= 4, at most 9 and 8 further points

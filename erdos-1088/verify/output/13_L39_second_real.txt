@@ -1,0 +1,5 @@
+real positions 300 th 17.8 L 0.46875 r 0.0625 0.08 plant None violating 0
+real positions 300 th 17.8 L 1 r 0.145 0.0625 plant None violating 0
+real positions 300 th 17.8 L 0.46875 r 0.0625 0.08 plant side violating 300
+real positions 300 th 17.8 L 0.46875 r 0.0625 0.08 plant cone violating 103
+RESULT ok

@@ -1,5 +1,5 @@
-21 edge U=0, K = 14 CLOSED zero discriminants 8 | SUM fam 0 te 1 sg -1 ex 1 L[0,0] T[0,0.320001] K 14 worst 14 leaves 5 evals 16 bad 0 
-22 edge U=0, K = 14 CLOSED zero discriminants 8 | SUM fam 0 te 1 sg -1 ex 1 L[0,0] T[0,0.320001] K 14 worst 14 leaves 5 evals 16 bad 0 
-68 edge U=0, K = 16 CLOSED zero discriminants 8 | SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 16 worst 15 leaves 9 evals 32 bad 0 
-69 edge U=0, K = 16 CLOSED zero discriminants 8 | SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 16 worst 16 leaves 8 evals 29 bad 0 
+21 edge U=0, K = 9 CLOSED zero discriminants 8 | SUM fam 0 te 1 sg -1 ex 1 L[0,0] T[0,0.320001] K 9 worst 8 leaves 5 evals 16 bad 0 
+22 edge U=0, K = 9 CLOSED zero discriminants 8 | SUM fam 0 te 1 sg -1 ex 1 L[0,0] T[0,0.320001] K 9 worst 9 leaves 5 evals 16 bad 0 
+68 edge U=0, K = 11 CLOSED zero discriminants 8 | SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 11 worst 11 leaves 9 evals 32 bad 0 
+69 edge U=0, K = 11 CLOSED zero discriminants 8 | SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 11 worst 11 leaves 9 evals 32 bad 0 
 RESULT all four edges closed

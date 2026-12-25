@@ -1,1 +1,0 @@
-compatible pairs x cells 15810 lost 0

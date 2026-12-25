@@ -1,4 +1,3 @@
-part 0 checked {'seen': 108905, 'K': 96951, 'Q': 6450, 'S': 1228, 'V': 541, 'E': 13186} not zero at every conjugate/sign {'ACTUAL S': 2, 'S': 2} max|l0| 16 max|E0| 1024 time 210
-S [('M37@1/18+|s', 'S 1 1 3 5 -4 2 2 1 -5'), ('M37@1/18+|s', 'S 1 -1 3 5 -4 2 2 1 -5')]
-sides with a failed claim: ['M37@1/18+|s']
-RESULT OK sides left to the second program: ['M37@1/18+|s']
+part 0 checked {'seen': 133969, 'K': 119190, 'Q': 7620, 'V': 582, 'S': 1942, 'E': 14084} not zero at every conjugate/sign {} max|l0| 16 max|E0| 1024 time 269
+sides with a failed claim: []
+RESULT OK sides left to the second program: []

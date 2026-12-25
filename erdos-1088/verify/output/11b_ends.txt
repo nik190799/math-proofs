@@ -1,6 +1,0 @@
-M13 special 0(0 open) boxes 1 worst 14 open 0
-M14 special 0(0 open) boxes 1 worst 14 open 0
-M20 special 0(0 open) boxes 1 worst 14 open 0
-M22 special 0(0 open) boxes 1 worst 14 open 0
-five-cluster lemma used 0 times
-TOTAL boxes 4 worst 14 open 0 : CLOSED

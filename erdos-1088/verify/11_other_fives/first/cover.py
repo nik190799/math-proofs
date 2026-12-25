@@ -4,7 +4,7 @@ import re,subprocess,sys,pickle,os
 from fractions import Fraction as F
 from math import lcm,gcd
 from enumerate_fives import verts,eqs,C as CH
-BIN=os.path.abspath(sys.argv[1]); T=int(sys.argv[2]); WIDTH=F(1,10000)
+BIN=os.path.abspath(sys.argv[1]); T=int(sys.argv[2]); WIDTH=F(1,1000)
 one=pickle.load(open('strata.pkl','rb'))['one']; assert len(one)==43
 fam={}
 for n,R in enumerate(one):                         # arcs(t) = v0 + s t, integer slopes s, 0 < t < top
@@ -31,7 +31,7 @@ print('families',len(fam),'with a parameter value where all arcs are <= 1/2:',le
 out=run(['1e-7','0',str(T),'60000'],inp); print(out,end='')
 pts={n:set() for n in used}; sides=[]; seen=set(); cur=None; bad=0; ncl=0
 # 'free' = points counted on curves that serve every scalene triple (a curve serving all triples). The text (Method for
-# Claim C12(ii), Candidates) needs that no such curve occurs: assert free 0 for the main intervals, the sides and the points.
+# Claim C10, Candidates) needs that no such curve occurs: assert free 0 for the main intervals, the sides and the points.
 FREE=[int(x) for x in re.findall(r'^M\d+ boxes .* free (\d+) ',out,re.M)]; assert len(FREE)==len([1 for f in used.values() if f[3]<f[4]])
 assert max(FREE)==0,'a curve serves all scalene triples on a main interval'
 E=eqs(list(CH))                                    # all coincidences of two chords

@@ -1,1 +1,0 @@
-possible 53434 violations 0 bonus true but impossible 0 | planted s<=1/2 would be violated 12106

@@ -1,0 +1,2 @@
+K 4 theta 17.8 dropped nothing | S5: 16 classes, smallest gap 9.40, UNSAT 16 SAT 0 ; P5: 20 classes, smallest gap 0.40, UNSAT 20 SAT 0 ; P4: 36 classes, smallest gap 0.40, UNSAT 36 SAT 0 | refutations verified 72 of 72
+Lemma 39: unsatisfiable in every orientation class, all refutations VERIFIED

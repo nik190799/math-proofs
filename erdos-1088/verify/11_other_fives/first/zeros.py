@@ -1,5 +1,5 @@
-# Zero test for the claims written by bound.cpp (file claims.txt, sides of Claim C12(ii)): evaluate every claimed zero at ALL
-# Galois conjugates (zeta->zeta^k, all signs of the square roots), pi replaced by a formal unit; see Section 7, "The vanishing at t0".
+# Zero test for the claims written by bound.cpp (file claims.txt, sides of Claim C10): evaluate every claimed zero at ALL
+# Galois conjugates (zeta->zeta^k, all signs of the square roots), pi replaced by a formal unit; see Section 6, "The vanishing at t0".
 # Records: K (incidence), V (equal coordinate), S (sign of a radicand), E (equal distances), Q (a radicand assumed to vanish at t0).
 # The program also asserts that the orders found at k = 1 (order of vanishing of a radicand, shift of a divisor) are the same at
 # every conjugate. The bound for the common denominator is checked separately by zeros_den.py, which uses this file.

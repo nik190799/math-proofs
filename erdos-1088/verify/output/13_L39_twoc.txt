@@ -1,0 +1,5 @@
+theta 17.80 degrees
+S5 k 4 drop [] orientations 16 smallest gap 9.40 deg UNSAT 16 SAT 0
+P5 k 4 drop [] orientations 20 smallest gap 0.40 deg UNSAT 20 SAT 0
+P4 k 4 drop [] orientations 36 smallest gap 0.40 deg UNSAT 36 SAT 0
+Lemma 39: unsatisfiable in every orientation class

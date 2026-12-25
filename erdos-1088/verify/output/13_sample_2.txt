@@ -1,1 +1,0 @@
-chart 2 slab 50: closed 2701 open 0 seconds 7.6

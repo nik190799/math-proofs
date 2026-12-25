@@ -1,0 +1,6 @@
+none boxes 18 | names 1650 wrong point 0 | triples refused 7200 wrongly 0 | quadruples refused 7200 wrongly 0 | caps tested 54000 rightly refused 22780 wrongly 0 | all wrong 0
+gap boxes 18 | names 1650 wrong point 0 | triples refused 7200 wrongly 0 | quadruples refused 7200 wrongly 0 | caps tested 54000 rightly refused 23387 wrongly 14962 | all wrong 14962
+cap boxes 18 | names 1650 wrong point 0 | triples refused 7200 wrongly 0 | quadruples refused 7200 wrongly 0 | caps tested 54000 rightly refused 23142 wrongly 8909 | all wrong 8909
+line boxes 18 | names 1650 wrong point 0 | triples refused 7200 wrongly 0 | quadruples refused 7200 wrongly 0 | caps tested 54000 rightly refused 23571 wrongly 6010 | all wrong 6010
+rep boxes 18 | names 1650 wrong point 0 | triples refused 7200 wrongly 27 | quadruples refused 7200 wrongly 49 | caps tested 54000 rightly refused 22780 wrongly 0 | all wrong 76
+RESULT no wrong refusal; every planted error noticed

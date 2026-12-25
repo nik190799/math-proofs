@@ -1,0 +1,8 @@
+3331 variables 990 clauses 66972 cadical UNSAT glucose UNSAT rup: VERIFIED after 133586 lemmas OK
+3322 variables 990 clauses 66862 cadical UNSAT glucose UNSAT rup: VERIFIED after 174133 lemmas OK
+32211 variables 630 clauses 31166 cadical UNSAT glucose UNSAT rup: VERIFIED after 13359 lemmas OK
+22221 variables 630 clauses 31126 cadical UNSAT glucose UNSAT rup: VERIFIED after 23317 lemmas OK
+333 variables 630 clauses 31482 cadical SAT glucose SAT rup: - OK
+3222 variables 630 clauses 31244 cadical SAT glucose SAT rup: - OK
+3321 variables 630 clauses 31304 cadical SAT glucose SAT rup: - OK
+far point lemma: class vectors 3331, 3322, 32211, 22221 impossible, |N| <= 9: CONFIRMED

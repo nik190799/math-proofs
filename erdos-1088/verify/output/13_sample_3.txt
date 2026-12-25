@@ -1,1 +1,0 @@
-chart 3 slab 1: closed 104 open 0 seconds 122.1

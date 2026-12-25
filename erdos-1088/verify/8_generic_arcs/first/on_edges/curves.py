@@ -4,7 +4,7 @@
 # at U = 0: the two circles touch, there is one common point (h = 0 exactly), and its order on T = 0 is the minimum of the orders of the two
 # names (the sum over the two signs of a difference is analytic in (U, T) and divisible by T^k; at U = 0 it is 2 or 4 times the difference).
 # usage: curves.py BIN TABDIR  (BIN: scratch folder for the compiled program; TABDIR: the work folder of driver.py with tab_21 ... tab_69)
-# exit 0 iff all four edges close at K = 14 (sym) and 16 (out).
+# exit 0 iff all four edges close at K = 9 (sym) and 11 (out).
 import json,sys,os,subprocess,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); UP=os.path.join(H,'..'); W=os.path.abspath(sys.argv[1]); TABS=os.path.abspath(sys.argv[2]); os.makedirs(W,exist_ok=True)
 s=open(os.path.join(UP,'certificate.cpp')).read()
@@ -35,7 +35,7 @@ for k in (21,22,68,69):
     b2=b[4+sz:]; assert np.frombuffer(b2[:4],np.int32)[0]==N and len(b2)==4+sz,(len(b2),sz,N)          # keep only the table of the edge T = 0
     open(os.path.join(W,'slice_%d'%k),'wb').write(np.int32(0).tobytes()+b2)
     open(os.path.join(W,'zd_%d'%k),'w').write(' '.join('1' if x>0 else '0' for x in np.frombuffer(b[4:4+N],np.int8)[0::2]))   # positive order of the discriminant on U = 0
-    env['ZDF']=os.path.join(W,'zd_%d'%k); env['TAB']=os.path.join(W,'slice_%d'%k); K=14 if f==0 else 16
+    env['ZDF']=os.path.join(W,'zd_%d'%k); env['TAB']=os.path.join(W,'slice_%d'%k); K=9 if f==0 else 11
     r=subprocess.run([str(x) for x in ['./slicecert',f,te,sg,1,0,0,T[0],T[1],K,1e-5,1,1]],cwd=W,env=env,capture_output=True,text=True)
     o=[l for l in r.stdout.split('\n') if l.startswith('SUM') or l.startswith('zero')]; ok=r.returncode==0 and any(l.startswith('SUM') and l.endswith('bad 0') for l in o)
     bad+=not ok; print(k,'edge U=0, K =',K,'CLOSED' if ok else 'NOT CLOSED',' | '.join(o),r.stderr[-200:] if r.returncode else '',flush=True)

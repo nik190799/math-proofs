@@ -1,0 +1,62 @@
+== five points
+patterns 1150 0s
+4 196 0 4 7s
+26 374 0 12 10s
+36 564 0 14 19s
+163 837 0 45 30s
+refuted 282 kept 868 undecided(time) 0 lemmas 56 32s
+numbered patterns 104533 impossible 22135 up to renumbering of the points 282
+== sizes (2,1,1,1,1): must end with out 0
+1: in 1 out 1
+2: in 1 out 2
+3: in 2 out 7
+4: in 7 out 3
+0: in 3 out 0
+== sizes (3,2,2,1): must end with out 0
+1: in 1 out 1
+2: in 1 out 2
+3: in 2 out 7
+0: in 7 out 52
+1: in 52 out 215
+2: in 215 out 38
+0: in 38 out 0
+== sizes (2,2,2,2)
+1: in 1 out 1
+2: in 1 out 2
+3: in 2 out 7
+0: in 7 out 52
+1: in 52 out 215
+2: in 215 out 38
+3: in 38 out 1
+p_01230123.7 {'N': 1} sing 1 0s of 0s
+== sizes (3,3,1,1)
+0: in 215 out 799
+1: in 799 out 12
+z7 {'N': 12} sing 12 0s of 0s
+== sizes (3,3,2)
+1: in 1 out 1
+2: in 1 out 2
+0: in 2 out 31
+1: in 31 out 367
+2: in 367 out 1331
+e6 {'N': 1084, 'N+x': 175, 'kept': 72} sing 1578 25s of 27s
+0: in 72 out 10283
+e7 {'hull': 116, 'N': 9973, 'N+x': 164, 'kept': 28, 'kept/time': 2} sing 10361 127s of 130s
+1: in 30 out 307
+e8 {'hull': 20, 'N': 287} sing 287 3s of 3s
+patterns on 8 points left: {'q2222': 0, 'q3311': 0, 'q332': 0}
+bad5.txt        22135 recorded 22135 IDENTICAL
+p_01201.4       367 recorded 367 IDENTICAL
+p_01230120.4    52 recorded 52 IDENTICAL
+p_01230120.5    215 recorded 215 IDENTICAL
+p_01230120.6    38 recorded 38 IDENTICAL
+p_01230123.7    1 recorded 1 IDENTICAL
+z6              799 recorded 799 IDENTICAL
+z7              12 recorded 12 IDENTICAL
+e6              1331 recorded 1331 IDENTICAL
+q6              72 recorded 72 IDENTICAL
+e7              10283 recorded 10283 IDENTICAL
+q7              30 recorded 30 IDENTICAL
+e8              307 recorded 307 IDENTICAL
+(e6, z7 and the lists before them do not depend on time limits; q6, e7, q7, e8 can be longer on a slow machine, since undecided patterns are kept)
+RESULT Lemma 34: no pattern on 8 points left, |N| <= 7

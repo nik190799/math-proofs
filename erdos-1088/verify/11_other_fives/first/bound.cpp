@@ -140,11 +140,15 @@ static bool nodeE(Nd&z,D&x,D&y); D LASTQ; bool LASTQOK=false;
 // Where a radicand D is ASSUMED to vanish at t0 (D(t0)=D'(t0)=0 in mode 0, D(t0)=0 in mode 1), the node is written to the claims
 // file as a record "Q" (sing 2 resp. 1 = number of vanishing Taylor coefficients assumed); zeros.py proves each of them.
 static void logQ(Nd&z);
-static bool nodeD(Nd&z,D&x,D&y,int m){ mode(0); SING=false; if(m==0){ if(nodeE(z,x,y))return true; if(!LASTQOK||!z0(LASTQ.d))return false; D H; if(!tsqrt(shl(LASTQ),H))return false; {D dl=cst(0); dl.v=DIR>0?mk(0,WD):mk(-WD,0); dl.d=mk(1,1); HS=dl*H; if(DIR<0)HS=cst(0)-HS; HS.v=mk(0,WD)*H.v;} SING=true; bool o=nodeE(z,x,y); SING=false; z.sing=2; if(o)logQ(z); return o; }
+static bool low(D g,int od);
+struct AtT0{I sp;double w,q;AtT0(){sp=par[0];w=WD;q=SQW;double t=DIR>0?-sp.n:sp.h;par[0]=mk(t,t);WD=SQW=0;}~AtT0(){par[0]=sp;WD=w;SQW=q;}}; // evaluate at the end t0 only (value is t0 up to one ulp)
+// radT0: 1 = the radicand of z plausibly vanishes to order od at t0 (then a claim is written, certified by zeros.py), 2 = it is certainly negative at t0, 0 = neither
+static int radT0(Nd&z,int od){ bool so=SING; int cm=CM; I sl=SLF; SING=false; int r=0; {AtT0 g; mode(0); D a,b; nodeE(z,a,b); if(LASTQOK){ if(LASTQ.v.h<-1e-9)r=2; else if(low(LASTQ,od))r=1; }} SING=so; CM=cm; SLF=sl; return r;}
+static bool nodeD(Nd&z,D&x,D&y,int m){ mode(0); SING=false; if(m==0){ if(nodeE(z,x,y))return true; if(!LASTQOK||!z0(LASTQ.d))return false; {D sv=LASTQ; if(radT0(z,2)!=1)return false; LASTQ=sv; LASTQOK=true;} D H; if(!tsqrt(shl(LASTQ),H))return false; {D dl=cst(0); dl.v=DIR>0?mk(0,WD):mk(-WD,0); dl.d=mk(1,1); HS=dl*H; if(DIR<0)HS=cst(0)-HS; HS.v=mk(0,WD)*H.v;} SING=true; bool o=nodeE(z,x,y); SING=false; z.sing=2; if(o)logQ(z); return o; }
  bool ok=nodeE(z,x,y); if(ok){mode(1);ok=nodeE(z,x,y);mode(0);return ok;}
  // square root of D with D(t0)=0 : D = sigma^2 * D'(xi)
  if(z.typ==2&&!LASTQOK)return false; I e=LASTQ.d; if(DIR<0)e=-e;
- if(-e.n<=0)return false; I r=isqrt(e); if(-r.n<=0)return false; HS=cst(0);HS.v=mk(0,SQW)*r;HS.d=e*inv(r); SING=true; mode(1); ok=nodeE(z,x,y); SING=false; mode(0); z.sing=1; if(ok)logQ(z); return ok;}
+ if(-e.n<=0)return false; I r=isqrt(e); if(-r.n<=0)return false; if(radT0(z,1)!=1)return false; HS=cst(0);HS.v=mk(0,SQW)*r;HS.d=e*inv(r); SING=true; mode(1); ok=nodeE(z,x,y); SING=false; mode(0); z.sing=1; if(ok)logQ(z); return ok;}
 static bool nodeE(Nd&z,D&x,D&y){ LASTQOK=false;
  if(z.typ==1){int i=cv[z.i].line?z.i:z.j,j=cv[z.i].line?z.j:z.i;int a=cv[j].a; Fm f=add(add(th[a],th[a],1),cv[i].f,-1); D c=dcos(f,2),s=dsin(f,2),r=dsin(lf[j],2); r=r+r; D h=cst(0); if(!z.tn){D q=(r-s)*(r+s); LASTQ=q;LASTQOK=true; if(!dsqrt(q,h))return false;} D ro=z.sg>0?c+h:c-h; x=ro*dcos(cv[i].f,2);y=ro*dsin(cv[i].f,2);return true;}
  int a=z.pa; D l=dsin(z.g,2),r1=dsin(lf[z.ci],2),r2=dsin(lf[z.cj],2); l=l+l;r1=r1+r1;r2=r2+r2; D s=r1+r2,co=dcos(z.v,4); co=co+co; D q;
@@ -156,7 +160,6 @@ static bool nodeE(Nd&z,D&x,D&y){ LASTQOK=false;
  Fm am=add(add(th[a],th[a],1),z.g,1); D nx=cst(0)-dsin(am,2),ny=dcos(am,2); D bx=dcos(th[a],1)+xi*nx,by=dsin(th[a],1)+xi*ny; if(z.sg>0){x=bx-Y*ny;y=by+Y*nx;}else{x=bx+Y*ny;y=by-Y*nx;} return true;}
 int CM=0; // current mode of duals passed to ordk
 static int ordk(D&f){ if(!z0(f.v))return 0; int K=CM?1:4; for(int k=1;k<=K;k++)if(!z0(f.c(k)))return k; return -1;}
-struct AtT0{I sp;double w,q;AtT0(){sp=par[0];w=WD;q=SQW;double t=DIR>0?-sp.n:sp.h;par[0]=mk(t,t);WD=SQW=0;}~AtT0(){par[0]=sp;WD=w;SQW=q;}}; // evaluate at the end t0 only (value is t0 up to one ulp)
 static bool low(D g,int od){for(int k=0;k<od;k++)if(!(fabs(g.c(k).n)<1e-6&&fabs(g.c(k).h)<1e-6))return false;return true;} // plausible zeros; certified later by the claims checker
 static void pf(Fm f){fprintf(CL," %lld %lld",f.c[0],f.c[1]);}
 static void pnode(Nd&z){ if(z.typ==1){int i=cv[z.i].line?z.i:z.j,j=cv[z.i].line?z.j:z.i; fprintf(CL,"1 %d %d",z.sg,z.tn?9:z.sing);pf(cv[i].f);pf(th[cv[j].a]);pf(lf[j]);} else{fprintf(CL,"2 %d %d",z.sg,z.tn?9:z.sing);pf(th[z.pa]);pf(z.g);pf(z.u);pf(z.v);pf(lf[z.ci]);pf(lf[z.cj]);}}
@@ -178,7 +181,7 @@ static bool wide(Nd&z){return z.x.n+z.x.h>0.7||z.y.n+z.y.h>0.7;}
 static bool isPt(Nd&z){for(int p=0;p<5;p++)if(onP[z.i][p]&&onP[z.j][p]&&(z.tn||dj(z.ox,z.oy,Px[p],Py[p])||sepD(z,-1,nullptr,1,p)))return true; return false;}
 static bool thru(Nd&z,int k){ if(z.on>>k&1)return true; if(excl(z.i,k)||excl(z.j,k))return false; int c=cc(z.i,z.j,k); if(c==2)return true; if(c==1&&z.tn)return true; if(c==1&&!near(k,z.ox,z.oy))return true; if(c==1&&SIDE){Nd o=z;o.sg=-o.sg;o.sing=0; D x,y; for(int m=0;m<2;m++)if(nodeD(o,x,y,m)){mode(m);bool r=offD(o,x,y,k);mode(0);if(r)return true;}mode(0);} return false;}
 static bool keep(Nd&z){ D dx,dy; int md=0; bool hd=SIDE&&nodeD(z,dx,dy,0); if(SIDE&&!hd){hd=nodeD(z,dx,dy,1);md=1;
-  if(!hd){ D t1,t2; mode(0); SING=false; nodeE(z,t1,t2); if(LASTQOK){ I e=LASTQ.d; if(DIR<0)e=-e; int k=0; if(e.h<0)k=3; else if(LASTQ.c2.h<0)k=4; if(k){ if(CL){z.sing=k;nclaim++;fprintf(CL,"S ");pnode(z);fputc('\n',CL);} return false;} } } } mode(md); for(auto&t:T){ bool ok=false; for(int k:t)if(z.on>>k&1){ok=true;break;} if(ok)continue;
+  if(!hd){ D t1,t2; mode(0); SING=false; nodeE(z,t1,t2); if(LASTQOK){ I e=LASTQ.d; if(DIR<0)e=-e; int k=0; if(e.h<0)k=3; else if(LASTQ.c2.h<0)k=4; int r0=k?radT0(z,k==3?1:2):0; if(k==3&&r0==2){mode(0);return false;} /* D(t0)<0 and D moves down: D<0 on the side, no claim */ if(k&&r0==1){ if(CL){z.sing=k;nclaim++;fprintf(CL,"S ");pnode(z);fputc('\n',CL);} return false;} } } } mode(md); for(auto&t:T){ bool ok=false; for(int k:t)if(z.on>>k&1){ok=true;break;} if(ok)continue;
   for(int k:t){ if(excl(z.i,k)||excl(z.j,k))continue; if(near(k,z.x,z.y)&&!(hd&&offD(z,dx,dy,k))){ok=true;break;}} if(!ok){if(SIDE)mode(0);return false;}} if(SIDE)mode(0); return true;}
 static bool same(Nd&a,Nd&b){ // certified equal on the box
  if(dj(a.x,a.y,b.x,b.y))return false; return thru(a,b.i)&&thru(a,b.j)&&(b.tn||dj(a.x,a.y,b.ox,b.oy)||sepD(a,1,&b,-1,0));}
@@ -186,7 +189,7 @@ long clqn;
 static bool clq(vector<bitset<256>>&G,bitset<256> P,int need){ // exists clique of size need
  if(need<=0)return true; if((int)P.count()<need)return false; vector<int> od,co; bitset<256> U=P; int c=0; while(U.any()){c++;bitset<256> Q=U; for(int v=Q._Find_first();v<256;v=Q._Find_next(v)){Q&=~G[v];Q[v]=0;U[v]=0;od.push_back(v);co.push_back(c);} }
  if(c<need)return false; if(++clqn>200000)return true; for(int k=od.size()-1;k>=0;k--){if(co[k]<need)return false; int v=od[k]; if(clq(G,P&G[v],need-1))return true; P[v]=0;} return false;}
-int TARGET=22, KCAP=10; int lastn,lastfree,lastq; vector<Nd> LN; int bestT1=0;
+int TARGET=8 /* third argument; cover.py gives it */, KCAP=10; int lastn,lastfree,lastq; vector<Nd> LN; int bestT1=0;
 static bool collect(int t1,u64 freeC,vector<Nd>&V){ V.clear(); for(int i:T[t1]){ if(freeC>>i&1)continue; vector<Nd> best; bool have=false;
   for(auto&t:T){ if(binary_search(t.begin(),t.end(),i))continue; vector<Nd> C; bool ok=true; for(int j:t){ if(excl(i,j))continue; Nd A,B; int r=meet(i,j,A,B); if(r==0)continue; if(r<0){ok=false;break;} 
      for(Nd*z:{&A,&B}){ if(wide(*z)){ok=false;break;} if(isPt(*z))continue; if(!keep(*z))continue; C.push_back(*z);} if(!ok)break;}

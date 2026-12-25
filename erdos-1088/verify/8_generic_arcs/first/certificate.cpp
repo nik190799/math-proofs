@@ -1,6 +1,8 @@
+#include <unordered_map>
+#include <functional>
 // Certified upper bound for w over boxes (L,tau): L = angular span, t = te + sg*tau^ex.  
-// Nodes: pairs of circles about two of the four points, with a branch.  Two nodes are joined unless some 4-set {z,z',x,y}, x,y in {O,p1..p4},
-// has certainly six different distances.  Every closed box has clique number <= K.  I = interval (stored as -lo, hi, rounded upwards),
+// Nodes: pairs of circles about two of the four points, with a branch.  Two nodes are joined unless the mirror rule (Lemma 21 of the text; block
+// MIRROR RULE) shows that some 4-set {z,z',x,y}, x,y in {O,p1..p4}, has six different distances.  Points near O: Lemma 20 (4 points; block NINE RULE: 9).  Every closed box has clique number <= K.  I = interval (stored as -lo, hi, rounded upwards),
 // J<N,M> = Taylor coefficients in the chart variables (U,T).  Charts (environment variable CH and others): see README.md, part 8.
 // Compiled with -DFP the same formulas are evaluated in a finite field (field.h); this is used only to find orders of vanishing on edges.
 #include <bits/stdc++.h>
@@ -68,7 +70,7 @@ int CH=0,Q=1; D LS=1; I LC0; D ES=.2,EU=.3;
 int EP[4]={0,0,0,0},NOU=0,LA=0; // charts: see README.md, part 8
 template<class X> X mono(const X&x,int k){X r(I(1));while(k-->0)r=r*x;return r;}
 template<int N,int M> struct Ev{ typedef J<N,M> X; struct C{X x,y;};
- I L,T; vector<int> st; vector<C> z; vector<array<X,4>> d; vector<X> V,LV; vector<array<X,4>> Ld; X r2[8]; X pc[4][4]; X one,Lj,L2; C p[4]; vector<X> sv; vector<char> sf; Ev*cen=0; I hL,hT; // centre evaluation for mean-value tightening
+ I L,T; vector<int> st; vector<C> z; vector<array<X,4>> d; vector<X> V,LV; vector<array<X,4>> Ld; X r2[8]; X pc[4][4]; X one,Lj,L2; C p[4]; vector<X> sv; vector<char> sf; Ev*cen=0; I mS[4][4],mC[4][4],hC[4][4]; /* sine, cosine of the middle angle, cosine of half the difference */ I hL,hT; // centre evaluation for mean-value tightening
  void tg(X&x,int s){ if((int)sv.size()<=s){sv.resize(s+64);sf.resize(s+64,0);} if(cen){ if(s<(int)cen->sf.size()&&cen->sf[s]){X&y=cen->sv[s]; for(int i=N;i>=0;i--)for(int j=M;j>=0;j--)if(i<N&&j<M)x.c[i][j]=cap(x.c[i][j],clampI(y.c[i][j]+I(i+1)*hL*x.c[i+1][j]+I(j+1)*hT*x.c[i][j+1]));} } else {sv[s]=x;sf[s]=1;} }
  vector<X> dd; // node 2*k+b ; st 0 absent 1 ok 2 wild
 };
@@ -88,6 +90,7 @@ template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M>
  auto pnt=[&](X tau){ X th=Lj*tau; vector<I> s,c; sc(th.c[0][0],N+M,s,c); typename Ev<N,M>::C r; r.x=tau*compose(th,s); r.y=tau*compose(th,c); return r;};
  auto chord=[&](X tau){ X th=Lj*tau*X(I(.5)); vector<I> s,c; sc(th.c[0][0],N+M,s,c); return tau*compose(th,s);};
  for(int k=0;k<4;k++)e.p[k]=pnt(pos(pa[k],pb[k]));
+ for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){auto q=pnt(X(I(.5))*(pos(pa[i],pb[i])+pos(pa[j],pb[j]))),h=pnt(X(I(.5))*(pos(pa[j]-pa[i],pb[j]-pb[i]))); I l=Lj.c[0][0]; e.mS[i][j]=l*q.x.c[0][0]; e.mC[i][j]=I(1)-l*q.y.c[0][0]; e.hC[i][j]=I(1)-l*h.y.c[0][0];}
  vector<X> r(G.size()); for(size_t k=0;k<G.size();k++){r[k]=chord(pos(G[k].first,G[k].second)); e.tg(r[k],k); e.r2[k]=r[k]*r[k]; e.tg(e.r2[k],10+k);}
  X D1[4][4]; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){D1[i][j]=chord(pos(pa[j]-pa[i],pb[j]-pb[i])); e.tg(D1[i][j],20+4*i+j); e.pc[i][j]=e.pc[j][i]=D1[i][j]*D1[i][j];}
  int n=nm.size(); e.st.assign(2*n,0); e.z.resize(2*n); e.d.resize(2*n); e.V.resize(2*n);e.LV.resize(2*n);e.Ld.resize(2*n);
@@ -124,6 +127,16 @@ void expand(vector<int>&R,int sz){ if(R.empty()){best=max(best,sz);return;}
  vector<vector<int>> cls; for(int a:R){size_t c=0;for(;c<cls.size();c++){bool ok=true;for(int v:cls[c])if(adj[a][v]){ok=false;break;} if(ok)break;} if(c==cls.size())cls.push_back({}); cls[c].push_back(a);}
  vector<int> ord,cc; for(size_t c=0;c<cls.size();c++)for(int v:cls[c]){ord.push_back(v);cc.push_back(c+1);}
  for(int k=ord.size()-1;k>=0;k--){ if(sz+cc[k]<=best)return; int v=ord[k]; vector<int> R2; for(int q=0;q<k;q++)if(adj[v][ord[q]])R2.push_back(ord[q]); expand(R2,sz+1); if(best>K)return;}}
+// Second search, made only if the clique bound is above the target: the same graph, and of the chosen points also: every set of three of them and a point of B,
+// and every set of four of them, repeats a distance; at most 2 on a line through O; at most 4 points of S on a circle about p_i. More than NOD2 nodes: failure.
+std::function<bool(int,int,int)> T3; std::function<bool(int,int,int,int)> T4; vector<int> CH2; long nod2=0,NOD2=getenv("NOD2")?atol(getenv("NOD2")):3000; int capL[8],capC[4][8]; int lineOf(int a);
+void expand2(vector<int>&R,int sz){ if(R.empty()){best=max(best,sz);return;} if(++nod2>NOD2){best=999;return;}
+ vector<int> ord,cc; vector<vector<int>> cl; for(int v:R){size_t k=0;for(;k<cl.size();k++){bool ok=true;for(int u:cl[k])if(adj[v][u]){ok=false;break;}if(ok)break;} if(k==cl.size())cl.push_back({});cl[k].push_back(v);} for(size_t k=0;k<cl.size();k++)for(int v:cl[k]){ord.push_back(v);cc.push_back(k+1);}
+ for(int k=ord.size()-1;k>=0;k--){ if(sz+cc[k]<=best)return; int v=ord[k]; int l=lineOf(v); CH2.push_back(v);
+  // caps: line through O: at most 2 further points; circle (p_i,g): at most 4 points of S, those among the p_j included
+  auto full=[&](int q){ int lq=lineOf(q); if(lq>=0){int c=0; for(int u:CH2)c+=lineOf(u)==lq; if(c>=2)return true;} for(int i=0;i<4;i++){int g=own[q*4+i]; if(g<0)continue; int c=0; for(int u:CH2)c+=own[u*4+i]==g; if(c>=capC[i][g])return true;} return false;};
+  vector<int> R2; for(int q=0;q<k;q++){int w=ord[q]; if(!adj[v][w]||full(w))continue; bool ok=true; for(size_t x=0;x+1<CH2.size()&&ok;x++){ok=T3(CH2[x],v,w); for(size_t y=x+1;y+1<CH2.size()&&ok;y++)ok=T4(CH2[x],CH2[y],v,w);} if(ok)R2.push_back(w);}
+  expand2(R2,sz+1); CH2.pop_back(); if(best>K)return;}}
 // the 13 equalities of quad g for the pair (a,b); zz=|z-z'|^2, sd=L^2 zz
 template<class E,class X> void quad(const E&e,int a,int b,int g,const X&zz,const X&sd,const X*(*L)[2]){
  static const int I0[6]={0,0,0,1,1,2},J0[6]={1,2,3,2,3,3};
@@ -150,6 +163,11 @@ template<class X> void nslope(const X&f){ // lower Newton polygon of f(U,T): slo
  size_t c=0; bool any=false; while(true){ int bi=-1; for(size_t q=c+1;q<p.size();q++)if(p[q].first<p[c].first){ if(bi<0||(p[c].first-p[q].first)*(p[bi].second-p[c].second)>=(p[c].first-p[bi].first)*(p[q].second-p[c].second))bi=q;} if(bi<0)break; int a=p[c].first-p[bi].first,b=p[bi].second-p[c].second,g=__gcd(a,b); SL[{a/g,b/g}]++; any=true; c=bi;} if(!any)nunit++; }
 int lineOf(int a){Name&w=nm[a/2]; if(w.li<0)return -1; int i=w.li,j=w.lj; return i==0?j-1:i==1?j+1:5;}
 long evals=0; bool dbg=false,AND=false; vector<char> PR; int trace=0; 
+
+static inline D absl(I a){ if(a.z())return 0; return a.lo()>0?a.lo():-a.h; }  // lower bound of |a|
+template<class E> bool mirror(const E&e,int a,int b,int m){ // may z_b be the mirror image of z_a in the line through the two points of m (bits 0..3: p_i, bit 4: O)?
+ int i=__builtin_ctz(m),j=31-__builtin_clz(m); I l=e.Lj.c[0][0],nx,ny,c; if(j==4){nx=I(1)-l*e.p[i].y.c[0][0];ny=l*e.p[i].x.c[0][0];c=I(0);} else {nx=e.mS[i][j];ny=-e.mC[i][j];c=e.hC[i][j];}
+ I x=l*e.z[a].x.c[0][0],y=l*e.z[a].y.c[0][0]-I(1),u=l*e.z[b].x.c[0][0],v=l*e.z[b].y.c[0][0]-I(1); I s=I(2)*(x*nx+y*ny-c); I dx=x-s*nx-u,dy=y-s*ny-v; return (dx.z()||nanI(dx))&&(dy.z()||nanI(dy));}
 template<int N,int M> int clique(D L0,D L1,D T0,D T1,bool eL,bool eT){ evals++; static Ev<N,M> B,C; int n=nm.size(),NN=2*n;
  Val cv; cv.disc.assign(n,{0,0});cv.num=cv.disc; for(auto&r:cv.D4)for(auto&x:r)x={0,0};
  auto addv=[&](Val&s,int w){ for(int k=0;k<n;k++){cv.disc[k][w]=s.disc[k][w];cv.num[k][w]=s.num[k][w];} for(int i=0;i<4;i++)for(int j=0;j<4;j++)cv.D4[i][j][w]=s.D4[i][j][w];};
@@ -177,11 +195,37 @@ template<int N,int M> int clique(D L0,D L1,D T0,D T1,bool eL,bool eT){ evals++; 
  for(size_t u=0;u<R.size();u++)for(size_t v=u+1;v<R.size();v++){ int a=R[u],b=R[v]; if(sameI[a*NN+b])continue; if(AND&&!adj[a][b])continue; bool ok=true; if(B.st[a]!=3&&B.st[b]!=3){ bool wild=B.st[a]==2||B.st[b]==2;
    auto p=B.z[a].x-B.z[b].x,q=B.z[a].y-B.z[b].y; X zz=p*p+q*q,sd=B.L2*zz,z2,s2; if(!wild){p=C.z[a].x-C.z[b].x;q=C.z[a].y-C.z[b].y;z2=p*p+q*q;s2=C.L2*z2;}
    const X*L[13][2],*LC[13][2]; size_t base0=((size_t)a*NN+b)*EQ;
-   for(int g=0;g<10&&ok;g++){ if(g<6&&(lineOf(a)==g||lineOf(b)==g))continue; quad(B,a,b,g,zz,sd,L); if(!wild)quad(C,a,b,g,z2,s2,LC); else memcpy(LC,L,sizeof L); bool r=false; for(int k=0;k<13&&!r;k++){size_t id=base0+g*13+k; int al=allow(a,b,g,k); if(al==0)continue; if(al==2){r=true;break;} if(newt&&al==1&&!wild)nslope(*L[k][0]-*L[k][1]);r=poss(*L[k][0],*L[k][1],*LC[k][0],*LC[k][1],eL?TL.f[id]:0,eT?TT.f[id]:0,wild);} ok=r; }}
+   // MIRROR RULE. Let A be the set of points x of {O,p1..p4} with |xz|=|xz'|. No three of these points are collinear, so |A|<=2, and if A={x,x'} then z' is
+   // the mirror image of z in the line xx'. Each 4-set {z,z',x,y} needs an equality of another kind or x in A or y in A (one set A for all ten 4-sets).
+   static const int I0[6]={0,0,0,1,1,2},J0[6]={1,2,3,2,3,3}; int cert=0; for(int i=0;i<4;i++)if(own[a*4+i]>=0&&own[a*4+i]==own[b*4+i])cert|=1<<i;
+   int ms[16],nms=0; for(int m=0;m<32;m++)if(__builtin_popcount(m)<=2&&(m&cert)==cert)ms[nms++]=m;
+   for(int g=0;g<10&&ok;g++){ if(g<6&&(lineOf(a)==g||lineOf(b)==g))continue; quad(B,a,b,g,zz,sd,L); if(!wild)quad(C,a,b,g,z2,s2,LC); else memcpy(LC,L,sizeof L); bool r=false;
+     int e1=g<6?4:0,e2=g<6?5:3,q1=g<6?I0[g]:4,q2=g<6?J0[g]:g-6;
+     auto tst=[&](int k)->int{size_t id=base0+g*13+k; int al=allow(a,b,g,k); if(al!=1)return al; return poss(*L[k][0],*L[k][1],*LC[k][0],*LC[k][1],eL?TL.f[id]:0,eT?TT.f[id]:0,wild);};
+     for(int k=0;k<13&&!r;k++)if(k!=e1&&k!=e2)r=tst(k); if(r)continue;
+     int hit=(tst(e1)?1<<q1:0)|(tst(e2)?1<<q2:0),no=((1<<q1)|(1<<q2))&~hit; int c=0; for(int i=0;i<nms;i++)if((ms[i]&hit)&&!(ms[i]&no))ms[c++]=ms[i]; nms=c; ok=c>0; }
+   if(ok){ ok=false; for(int i=0;i<nms&&!ok;i++)ok=__builtin_popcount(ms[i])<2||mirror(B,a,b,ms[i]); } }
    adj[a][b]=adj[b][a]=ok; ne+=ok; }
  best=0; int nw=0;for(int a:R)nw+=B.st[a]==2; vector<int> R1=R; if(dbg)K=1000; expand(R1,0);
  if(best>K&&!dbg){ // points of S in the disc of radius .05 about O: at most 4 besides O (hand, needs cos(L/2)>.05)
    I LL=B.Lj.c[0][0]; if(LL.h<3.04){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b0=best; best=0; int K0=K; K=K0-4; expand(R3,0); K=K0; best=min(b0,best+4); } } }
+ if(best>K&&!dbg){ // NINE RULE: if the lines p_ip_j other than p1p4 have distance > .05 from O, at most 9 points of S other than O are within .05 of O
+   bool far=true; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(j-i<3&&!(absl(B.hC[i][j])>.0501))far=false;
+   if(far){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R.size()>=R3.size()+10&&K>=9){ int b0=best; best=0; int K0=K; K=K0-9; expand(R3,0); K=K0; best=min(b0,best+9); } } }
+ if(best>K&&!dbg){
+   for(int i=0;i<4;i++)for(int g=0;g<8;g++){capC[i][g]=4; for(int j=0;j<4;j++)if(j!=i&&gapOf[i][j]==g)capC[i][g]--;}
+   std::unordered_map<long long,char> m3; std::unordered_map<int,pair<X,X>> zc; std::unordered_map<int,pair<X,X>> sc;
+   auto sq=[&](int a,int b){ if(a>b)swap(a,b); int id=a*NN+b; auto it=zc.find(id); if(it!=zc.end())return id; auto p=B.z[a].x-B.z[b].x,q=B.z[a].y-B.z[b].y; X z1=p*p+q*q,z2=z1; if(C.st[a]==1&&C.st[b]==1){p=C.z[a].x-C.z[b].x;q=C.z[a].y-C.z[b].y;z2=p*p+q*q;} zc[id]={z1,z2}; sc[id]={B.L2*z1,C.L2*z2}; return id;};
+   auto rep=[&](const X*const*x,const X*const*y){ for(int i=0;i<6;i++)for(int j=0;j<i;j++)if(poss(*x[i],*x[j],*y[i],*y[j],0,0,false))return true; return false;};
+   auto fine=[&](int a){return B.st[a]==1&&C.st[a]==1;};
+   T3=[&](int a,int b,int c){ if(!fine(a)||!fine(b)||!fine(c))return true; int t[3]={a,b,c}; sort(t,t+3); long long id=((long long)t[0]*NN+t[1])*NN+t[2]; auto it=m3.find(id); if(it!=m3.end())return (bool)it->second; int e[3]={sq(a,b),sq(a,c),sq(b,c)}; bool ok=true;
+     for(int x=0;x<5&&ok;x++){ const X*u[6],*v[6]; for(int k=0;k<3;k++){ if(x<4){u[k]=&B.d[t[k]][x];v[k]=&C.d[t[k]][x];u[k+3]=&zc[e[k]].first;v[k+3]=&zc[e[k]].second;} else {u[k]=&B.LV[t[k]];v[k]=&C.LV[t[k]];u[k+3]=&sc[e[k]].first;v[k+3]=&sc[e[k]].second;} } ok=rep(u,v);} m3[id]=ok; return ok; };
+   T4=[&](int a,int b,int c,int d){ if(!fine(a)||!fine(b)||!fine(c)||!fine(d))return true; int e[6]={sq(a,b),sq(a,c),sq(a,d),sq(b,c),sq(b,d),sq(c,d)}; const X*u[6],*v[6]; for(int k=0;k<6;k++){u[k]=&zc[e[k]].first;v[k]=&zc[e[k]].second;} return rep(u,v); };
+   int b0=best; best=0; nod2=0; CH2.clear(); vector<int> R4=R; expand2(R4,0); 
+   if(best>K){ I LL=B.Lj.c[0][0]; if(LL.h<3.04){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-4; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+4); } } }
+   if(best>K&&K>=9){ bool far=true; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(j-i<3&&!(absl(B.hC[i][j])>.0501))far=false;
+     if(far){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-9; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+9); } } }
+   best=min(best,b0); }
  if(dbg){printf("nodes %zu wild %d uni %d edges %ld clique %d\n",R.size(),nw,uni,ne,best);}
  return best; }
 int worst=0; D LMX=3,LMN=0; long leaves=0; vector<array<D,5>> bad; D minw,TM0,TM1,LM; int NLo=4; 
@@ -200,7 +244,7 @@ int disp(D l0,D l1,D t0,D t1){ if(CH)return disp2(l0,l1,t0,t1); bool tT=TT.n&&te
  if(max(l1-l0,(t1-t0)/(TM1-TM0)*3)>.4)return 999;
  if(eL&&!toT){c=min(c,clique<5,2>(l0,l1,t0,t1,1,0)); if(c<=K)return c; AND=true;} if(eT&&!toL){c=min(c,ex==2?clique<2,8>(l0,l1,t0,t1,0,1):clique<2,5>(l0,l1,t0,t1,0,1));if(c<=K)return c;AND=true;}
  if(eL&&eT){c=min(c,ex==2?clique<5,8>(l0,l1,t0,t1,1,1):clique<5,5>(l0,l1,t0,t1,1,1));} return c;}
-void rec(D l0,D l1,D t0,D t1,int dep){ int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
+void rec(D l0,D l1,D t0,D t1,int dep){ static bool X6=getenv("EXC6")!=0; if(X6&&l1<=.0316&&t0>=.2122066-5e-4&&t1<=.2122066+5e-4){bad.push_back({l0,l1,t0,t1,-1.});return;} /* left to the charts 96 to 98; driver.py checks the box in rationals */ int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
  if(l1-l0<minw&&t1-t0<minw){bad.push_back({l0,l1,t0,t1,(D)c});if(bad.size()%50==1)fprintf(stderr,"bad %zu L[%.6f,%.6f] T[%.6f,%.6f] c%d evals %ld\n",bad.size(),l0,l1,t0,t1,c,evals);return;}
  bool sp=(CH?(l1-l0)/(LMX-LMN):(l1-l0)/3)>(t1-t0)/(TM1-TM0)*1.0; if(sp){D m=(l0+l1)/2;rec(l0,m,t0,t1,dep+1);rec(m,l1,t0,t1,dep+1);} 
  else {D m=(t0+t1)/2; if(t0<0&&t1>0&&TT.n&&t1-t0>2*minw){ // keep the edge line inside, not on a border

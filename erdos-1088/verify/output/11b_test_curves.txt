@@ -1,1 +1,0 @@
-pairs: rel0 262029 rel1 1193505 rel2 81798; true common points 2075584 lost 0; merging formula pairs 65778 points 121912

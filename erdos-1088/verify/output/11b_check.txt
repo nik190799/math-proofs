@@ -1,7 +1,0 @@
-special parameters open [('1/10', 'M38'), ('1/5', 'M35'), ('1/8', 'M40')]
-M13 open 7 boxes in 0.071428037 0.071428572 inside the range of the second run: True
-M14 open 7 boxes in 0.099999624 0.100000001 inside the range of the second run: True
-M20 open 7 boxes in 0.099999624 0.100000001 inside the range of the second run: True
-M22 open 7 boxes in 0.249999526 0.250000001 inside the range of the second run: True
-M40 open 3 boxes in 0.083333254 0.083333431 inside the range of the second run: True
-RESULT OK: at most 12 further points off the circle, 13 for M40 near 1/12, 14 next to the four ends

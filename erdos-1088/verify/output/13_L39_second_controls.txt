@@ -1,0 +1,5 @@
+K 3 theta 17.8 dropped nothing | S5: 16 classes, smallest gap 9.40, UNSAT 12 SAT 4 ; P5: 20 classes, smallest gap 0.40, UNSAT 0 SAT 20 ; P4: 36 classes, smallest gap 0.40, UNSAT 4 SAT 32 
+K 4 theta 17.8 dropped mono | S5: 16 classes, smallest gap 9.40, UNSAT 0 SAT 16 ; P5: 20 classes, smallest gap 0.40, UNSAT 0 SAT 20 ; P4: 36 classes, smallest gap 0.40, UNSAT 0 SAT 36 
+K 4 theta 17.8 dropped chain | S5: 16 classes, smallest gap 9.40, UNSAT 12 SAT 4 ; P5: 20 classes, smallest gap 0.40, UNSAT 20 SAT 0 ; P4: 36 classes, smallest gap 0.40, UNSAT 28 SAT 8 
+K 4 theta 17.8 dropped cent | S5: 16 classes, smallest gap 9.40, UNSAT 16 SAT 0 ; P5: 20 classes, smallest gap 0.40, UNSAT 10 SAT 10 ; P4: 36 classes, smallest gap 0.40, UNSAT 36 SAT 0 
+RESULT controls satisfiable
