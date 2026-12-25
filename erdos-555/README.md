@@ -139,7 +139,7 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   loops) and [proof-cycles-explicit.md](proof-cycles-explicit.md) (small constants), by hand; tested by
   [code/cycles_hosts.py](code/cycles_hosts.py) and [code/cycles_side.py](code/cycles_side.py)
 - [proof-cycles-four-colours.md](proof-cycles-four-colours.md): long even loops with four colours, by hand and by computer
-  ([the same text as a PDF](paper-four-colours.pdf)). The certificates in
+  ([the same text as a PDF](paper-four-colours.pdf), [DOI](https://doi.org/10.5281/zenodo.25619528)). The certificates in
   [data/four-colours/](data/four-colours/) are checked by two programs, [code/cycles_four_colours_check.py](code/cycles_four_colours_check.py) and
   [code/cycles_four_colours_check.cpp](code/cycles_four_colours_check.cpp); [code/cycles_four_colours_search.cpp](code/cycles_four_colours_search.cpp) found them
 - [proof-cycles-even-colours.md](proof-cycles-even-colours.md): long even loops with a fixed number of colours, by hand; steps tested
