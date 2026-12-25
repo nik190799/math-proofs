@@ -81,6 +81,15 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   before is 7n + o(n) (Knierim and Su, 2019). For three colours the value 4n has been known since 2007 (Figaj and Łuczak). The proof is
   partly by computer, in exact arithmetic. It gives no explicit n and not the exact value
 
+**Long loops of even length, four colours, one loop of another length.** Three colours have to avoid a loop of length 2n and the fourth
+one a loop of length 2m. The least number of points is
+
+- **about 4n + 2m for m ≤ n**, up to an error εn for large n
+- **about 5n + m for n ≤ m ≤ 2n, and about 3n + 2m for m ≥ 2n**, up to an error εm for large m
+
+We found no earlier value for four different lengths that grow together. For three colours the formula is known (Figaj and Łuczak, 2007).
+The proof is partly by computer, in exact arithmetic. It gives no explicit n or m
+
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 4, as n grows:
 
 - **R_k(C₂ₙ) ≤ (2k − 1 − δ_k)·n + o(n) with an explicit δ_k > 0**, for example δ₄ = 9/27050 and δ_k ≥ 1/(4k⁵) for every k. The
@@ -142,6 +151,10 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   ([the same text as a PDF](paper-four-colours.pdf), [DOI](https://doi.org/10.5281/zenodo.25619528)). The certificates in
   [data/four-colours/](data/four-colours/) are checked by two programs, [code/cycles_four_colours_check.py](code/cycles_four_colours_check.py) and
   [code/cycles_four_colours_check.cpp](code/cycles_four_colours_check.cpp); [code/cycles_four_colours_search.cpp](code/cycles_four_colours_search.cpp) found them
+- [proof-cycles-four-lengths.md](proof-cycles-four-lengths.md): four colours, one loop of another length, by hand and by computer.
+  [make-four-lengths.sh](make-four-lengths.sh) makes the certificates with
+  [code/cycles_four_lengths_search.cpp](code/cycles_four_lengths_search.cpp), and
+  [code/cycles_four_lengths_check.cpp](code/cycles_four_lengths_check.cpp) checks them
 - [proof-cycles-even-colours.md](proof-cycles-even-colours.md): long even loops with a fixed number of colours, by hand; steps tested
   by [code/cycles_even_colours.py](code/cycles_even_colours.py)
 - [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md): the exact value for long odd loops, by hand; small cases tested by
@@ -190,6 +203,12 @@ numpy); the last line is ALL CHECKS PASSED:
 
     g++ -O2 -std=c++17 -o check code/cycles_four_colours_check.cpp && ./check data/four-colours/*.gz
     python3 code/cycles_four_colours_check.py data/four-colours/*.gz
+
+The values with one loop of another length depend on a program too. The certificates have to be made first; the times are in Section 6 of
+the page. The last line is ALL CHECKS PASSED:
+
+    sh make-four-lengths.sh certificates
+    g++ -O3 -std=c++17 -o check4 code/cycles_four_lengths_check.cpp && ./check4 data/four-lengths/*.gz certificates/*.gz
 
 The other proofs for long loops do not depend on a program, except the value for three even loops, which uses the certificate
 checked by code/cycles_several_even_certificate.py. The other programs test their steps on small cases, with Python only; the first
