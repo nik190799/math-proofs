@@ -75,11 +75,17 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
 - with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
   better leading factors; the page lists them
 
+**Long loops of even length, four colours.** As n grows:
+
+- **R₄(C₂ₙ) = 6n + o(n)**, and R₄(P_m) = 3m + o(m) for paths with m points. The lower bound was known (2006); the best upper bound we found
+  before is 7n + o(n) (Knierim and Su, 2019). For three colours the value 4n has been known since 2007 (Figaj and Łuczak). The proof is
+  partly by computer, in exact arithmetic. It gives no explicit n and not the exact value
+
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 4, as n grows:
 
 - **R_k(C₂ₙ) ≤ (2k − 1 − δ_k)·n + o(n) with an explicit δ_k > 0**, for example δ₄ = 9/27050 and δ_k ≥ 1/(4k⁵) for every k. The
   best bound we found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The gain is very small, and the conjectured value is
-  2(k − 1)·n. The same bound holds for paths with 2n points
+  2(k − 1)·n. For k = 4 the result above is stronger. The same bound holds for paths with 2n points
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
@@ -132,6 +138,9 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
 - [proof-cycles-hosts.md](proof-cycles-hosts.md) (groups of points), [proof-cycles-several.md](proof-cycles-several.md) (several
   loops) and [proof-cycles-explicit.md](proof-cycles-explicit.md) (small constants), by hand; tested by
   [code/cycles_hosts.py](code/cycles_hosts.py) and [code/cycles_side.py](code/cycles_side.py)
+- [proof-cycles-four-colours.md](proof-cycles-four-colours.md): long even loops with four colours, by hand and by computer. The certificates in
+  [data/four-colours/](data/four-colours/) are checked by two programs, [code/cycles_four_colours_check.py](code/cycles_four_colours_check.py) and
+  [code/cycles_four_colours_check.cpp](code/cycles_four_colours_check.cpp); [code/cycles_four_colours_search.cpp](code/cycles_four_colours_search.cpp) found them
 - [proof-cycles-even-colours.md](proof-cycles-even-colours.md): long even loops with a fixed number of colours, by hand; steps tested
   by [code/cycles_even_colours.py](code/cycles_even_colours.py)
 - [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md): the exact value for long odd loops, by hand; small cases tested by
@@ -175,7 +184,13 @@ The proofs for loops of length 6 and 10 do not depend on a program. These check 
     python3 code/cycles_10_limsup.py        # prints PASS
     python3 code/cycles_two_groups.py       # prints PASS
 
-The proofs for long loops do not depend on a program either, except the value for three even loops, which uses the certificate
+The value for long even loops in four colours depends on a program. Either of these checks it (about 3 minutes, or about 6 minutes with
+numpy); the last line is ALL CHECKS PASSED:
+
+    g++ -O2 -std=c++17 -o check code/cycles_four_colours_check.cpp && ./check data/four-colours/*.gz
+    python3 code/cycles_four_colours_check.py data/four-colours/*.gz
+
+The other proofs for long loops do not depend on a program, except the value for three even loops, which uses the certificate
 checked by code/cycles_several_even_certificate.py. The other programs test their steps on small cases, with Python only; the first
 takes about a minute, the others a few seconds each:
 
