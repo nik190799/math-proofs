@@ -6,20 +6,20 @@ Worked out with the help of an AI assistant.
 
 Let $`n(k)`$ be the least number of vertices of a bipartite graph that is not $`k`$-choosable ([Erdős problem 629](https://www.erdosproblems.com/629)).
 
-**Theorem.** $`n(5)\ge68`$, $`n(6)\ge138`$, $`n(7)\ge287`$ and $`n(8)\ge596`$.
+**Theorem.** $`n(5)\ge68`$, $`n(6)\ge141`$, $`n(7)\ge294`$ and $`n(8)\ge611`$.
 
 For example, every bipartite graph on at most 67 vertices can be coloured from any lists of 5 colours. The proof is by hand up to a finite computation, which the programs in this folder carry out in exact integers.
 
 | $`k`$ | here | best lower bound by others found | by |
 |---|---|---|---|
 | 5 | **68** | 53 | Plasma AI [P] |
-| 6 | **138** | 113 | [P] |
-| 7 | **287** | 237 | [P] |
-| 8 | **596** | 320 | Ivaj1 [I] |
+| 6 | **141** | 113 | [P] |
+| 7 | **294** | 237 | [P] |
+| 8 | **611** | 320 | Ivaj1 [I] |
 
-The bounds of [P] are by hand and not peer reviewed; those of [I] are proved in Lean 4 (for $`k=5,6,7`$ they are 48, 89 and 168). For an upper bound, $`n(5)\le102`$ [HMT]. Versions 1 and 2 of this note (24 December 2026) had 65, 135, 280 and 581.
+The bounds of [P] are by hand and not peer reviewed; those of [I] are proved in Lean 4 (for $`k=5,6,7`$ they are 48, 89 and 168). For an upper bound, $`n(5)\le102`$ [HMT]. Earlier versions of this note had 65, 135, 280 and 581 (24 December 2026) and 68, 138, 287 and 596 (25 December 2026).
 
-**What is known and what is new.** The method is known for Property B, that is, for one family of $`k`$-sets in place of two. That a point must be last in one set and first in another is Pluhár's idea [Pl]. Cherkashin and Kozik [CK] place the points at independent uniform times and integrate over the time of that point. Grill and Linzmayer [GL] take the least of several bounds at that point. Most of the tools used here are those of A. Ledesma Márquez [L] (18 December 2026), there for one family: the correlation inequality for the sets through one point, with a sum over the points and an inequality on pairs of sets that corresponds to Lemma 1; the choice of a random witness (Lemma 3); the splitting of a colour and the recursion that exposes one colour at a time (Section 5); and the stars and the pairs of intersecting sets in Section 6 (Lemma 7, and Lemma 6 for $`g=2`$). The results of [L] are lower bounds for the least number $`m(k)`$ of sets in a $`k`$-uniform family without Property B, among them $`m(5)\ge37`$ and $`m(8)\ge300`$. As $`n(k)\ge m(k)`$, they are also bounds for $`n(k)`$, but smaller than those in the table. What I have not found elsewhere is the version of these tools for two families, with a degree on each side, and the resulting values for $`n(k)`$. The criterion of [P] is stated there for $`k\le7`$; evaluated for $`k=8`$ it gives about 495.
+**What is known and what is new.** The method is known for Property B, that is, for one family of $`k`$-sets in place of two. That a point must be last in one set and first in another is Pluhár's idea [Pl]. Cherkashin and Kozik [CK] place the points at independent uniform times and integrate over the time of that point. Grill and Linzmayer [GL] take the least of several bounds at that point. Most of the tools used here are those of A. Ledesma Márquez [L] (18 December 2026), there for one family: the correlation inequality for the sets through one point, with a sum over the points and an inequality on pairs of sets that corresponds to Lemma 1; the choice of a random witness (Lemma 3); the splitting of a colour and the recursion that exposes one colour at a time (Sections 5 and 7); and the stars and the pairs of intersecting sets in Section 6 (Lemma 7, and Lemma 6 for $`g=2`$). The results of [L] are lower bounds for the least number $`m(k)`$ of sets in a $`k`$-uniform family without Property B, among them $`m(5)\ge37`$ and $`m(8)\ge300`$. As $`n(k)\ge m(k)`$, they are also bounds for $`n(k)`$, but smaller than those in the table. What I have not found elsewhere is the version of these tools for two families, with a degree on each side, and the resulting values for $`n(k)`$. The criterion of [P] is stated there for $`k\le7`$; evaluated for $`k=8`$ it gives about 495.
 
 *Correction (24 December 2026).* Version 1 of this note did not mention [L], and wrongly said that two of the steps had not been found elsewhere.
 
@@ -147,9 +147,9 @@ A link on fewer colours also realises the state. So a table for $`n`$ colours se
 
 *The bound at time $`t`$ for $`k=5`$* is the least of the product (2), the recursion for both sides together, and Lemma 3 with $`s=s_c`$. In (2) and Lemma 3 the one-sided bounds come from the recursion with one side left out, for up to 55 tails. For pairs $`(l,r)`$ without a table of their own, the two-sided bound comes from Lemma 2.
 
-## 6. The bounds for one side, k = 6, 7 and 8
+## 6. Bounds for one side by hand, k = 6, 7 and 8
 
-Here the recursion would be too long. Let $`P_u=t^u`$. We bound the probability that none of $`q`$ left tails among $`n`$ colours is hit from below; for right tails put $`1-t`$ in place of $`t`$. In Lemma 3 the same is done with $`n-m`$ colours. All bounds use that the events that a tail is not hit are decreasing, so that the probability that they all happen is, by Harris' inequality, at least the product over groups of tails. The simplest bound is $`(1-P_m)^q`$.
+Let $`P_u=t^u`$. We bound the probability that none of $`q`$ left tails among $`n`$ colours is hit from below; for right tails put $`1-t`$ in place of $`t`$. In Lemma 3 the same is done with $`n-m`$ colours. All bounds use that the events that a tail is not hit are decreasing, so that the probability that they all happen is, by Harris' inequality, at least the product over groups of tails. The simplest bound is $`(1-P_m)^q`$.
 
 *Overlaps.* The $`q`$ tails fill $`qm`$ places. So the sum of $`|a\cap a'|`$ over the pairs of tails is at least $`Q(qm)`$, where $`Q(x)`$ is the least value of $`\sum_i\binom{d_i}2`$ over integers $`d_1,\dots,d_n\ge0`$ with sum $`x`$. It is attained when the $`d_i`$ are as equal as possible.
 
@@ -181,7 +181,7 @@ If all $`b_i\gt0`$ and $`\lambda_i\ge0`$ for the block sizes used, none of the t
 
 *Proof.* Some colour lies in at least $`h`$ of the tails. For $`h`$ of these, none is hit if this colour is not in $`E`$; if it is, none is hit with probability at least $`(1-t^{m-1})^h`$ by Harris' inequality. Use Harris' inequality again for these $`h`$ tails and the others. ∎
 
-The program takes the best of these bounds, lowers the values so that they do not increase in $`q`$, and replaces them by the greatest convex function below them.
+The program takes the best of these bounds and those of Section 7, lowers the values so that they do not increase in $`q`$, and replaces them by the greatest convex function below them.
 
 **Lemma 8 (the product for large s).** Let $`T_L,T_R`$ be the sums of $`|a\cap a'|`$ over the pairs of left tails and over the pairs of right tails at $`c`$. Then $`T_L\ge Q(lm)`$, $`T_R\ge Q(rm)`$ and
 
@@ -199,37 +199,117 @@ Let $`s_c\ge s'`$, and let $`M_L(T)`$ and $`M_R(T)`$ be nonincreasing upper boun
 
 Indeed, if $`T_L\ge x+D`$, the term for $`j=J-1`$ is a bound. Otherwise $`x+d_j\le T_L\le x+d_{j+1}`$ for some $`j`$, and then $`T_R\ge y+D-d_{j+1}`$.
 
-*The bound at time $`t`$ for $`k=6,7,8`$* is the lesser of the product (2), improved by Lemma 8, and Lemma 3. The bound of Lemma 3 does not decrease in $`s`$, and the one of Lemma 8 does not increase. For a block $`s'\le s\le s''`$ the program uses Lemma 3 at $`s''`$ and Lemma 8 at $`s'`$, which is valid in the whole block. The blocks have length 64, 8 and at last 1. For $`k=5`$ the same blocks are used, with Lemma 3 at $`s''`$.
+## 7. The recursion for one side, k = 6, 7 and 8
 
-## 7. Result
+*States.* The recursion of Section 5 is used for the left tails alone; for the right tails put $`1-t`$ in place of $`t`$. A state consists of the numbers $`c_1,\dots,c_m`$ of rows with $`1,\dots,m`$ colours, a number $`q`$ of colours and a cap $`g\in\{2,\dots,G\}`$, where $`G\le7`$ is fixed and $`g=G`$ means no cap. Steps (i) to (iv) are the same with $`G`$ in place of 4, with the left side as the only one that needs a hit row, and with more sets in (iv): for every set $`D`$ of row lengths, whose rows have $`T`$ places in all, only the patterns count that meet at most $`T/y`$ rows with a length in $`D`$, and the least of the results is taken. (The program for $`k=7,8`$ uses only the sets $`D`$ of consecutive lengths, and also that a row has at most $`q`$ colours and that a colour lies in at most as many rows as there are.) The proof of Lemma 5 does not change. So $`V`$ gives an upper bound for the probability that one of $`q`$ tails on at most $`n`$ colours is hit. Below, $`N_w(x)`$ is a lower bound for the probability that none of any $`x`$ left tails on at most $`w`$ colours is hit, and $`N'_w(x)`$ the same for right tails.
+
+The bounds of this section are combined with those of Section 6: the best one is taken, and Harris' inequality is used for two groups of tails if their number is beyond the table. In Lemma 3 at most $`l`$ of the $`u_{AC}`$ have the same $`C`$ and at most $`r`$ of the $`w_{AC}`$ have the same $`A`$. So $`F`$ has to be concave only on $`0,\dots,l`$ and $`G`$ only on $`0,\dots,r`$.
+
+**Lemma 9 (nearly separate sides).** Let at most $`z`$ pairs of a left and a right tail meet, that is, $`lr-s_c\le z`$. Let $`a+b=z`$ with $`0\le a\lt l`$ and $`0\le b\lt r`$. Then
+
+```math
+\Pr[B_c\mid t]\le\max_{m\le w\le n-m}\bigl(1-N_w(l-a)N_n(a)\bigr)\bigl(1-N'_{n-w}(r-b)N'_n(b)\bigr).
+```
+
+*Proof.* Number the pairs that meet. Mark the left tail of each of the first $`a`$ pairs and the right tail of each of the others. Mark further tails until exactly $`a`$ left and $`b`$ right tails are marked. Every unmarked left tail is disjoint from every unmarked right tail. Let $`w`$ be the number of colours in the unmarked left tails. Then the unmarked right tails have at most $`n-w`$ colours, and $`m\le w\le n-m`$ since both kinds exist. By Harris' inequality no left tail is hit with probability at least $`N_w(l-a)N_n(a)`$, and the same on the right. Use (2). ∎
+
+**Lemma 10 (Lemma 3 for nearly separate sides).** Let $`z,a,b`$ be as in Lemma 9 and let $`s_c\le s`$. For $`m\le w\le n-m`$ let $`F_w`$ be nondecreasing and concave on $`0,\dots,l`$ with $`F_w(0)=0`$ and
+
+```math
+F_w(x)\ge\min\Bigl(1-N_{n-m}(x),\ \max_{0\le e\le\min(a,x)}\bigl(1-N_{\min(w,n-m)}(x-e)\,N_{n-m}(e)\bigr)\Bigr),
+```
+
+and let $`G_w`$ on $`0,\dots,r`$ be the same for the right tails, with $`b`$ and $`n-w`$ in place of $`a`$ and $`w`$. Let $`f_{w,j}`$ and $`g_{w,j}`$ be their increments. Then
+
+```math
+\Pr[B_c\mid t]\le\max_{m\le w\le n-m}\ \sum_{i=1}^sf_{w,\lceil i/r\rceil}\,g_{w,\lceil i/l\rceil}.
+```
+
+*Proof.* Mark tails as in Lemma 9, and let $`w`$ be the number of colours of the unmarked left tails. Fix a right tail $`C`$. Among any $`x`$ left tails disjoint from $`C`$, some number $`e\le\min(a,x)`$ are marked. The other $`x-e`$ lie on at most $`w`$ colours, and all $`x`$ lie on the $`n-m`$ colours outside $`C`$. So, given that $`C`$ is hit, one of the $`x`$ is hit with probability at most $`F_w(x)`$. The same holds with the sides exchanged, and the rest of the proof of Lemma 3 applies. ∎
+
+For $`k=7`$ and $`8`$ the tables are kept small as follows. Give a row with $`i`$ colours the weight $`2^{m-i}`$, and keep only the states with at most $`A`$ rows and total weight at most $`B`$, for fixed $`A\le B`$.
+
+**Lemma 11 (fewer states).** Whenever the recursion needs the value of a state that is not kept, take away rows, the shortest first, until a state is reached that is kept. Let $`V'`$ be its value and $`i_1,i_2,\dots`$ the lengths of the rows taken away. Then the recursion with $`1-(1-V')\prod_j(1-t^{i_j})`$ in place of the missing value still gives upper bounds.
+
+*Proof.* Take a system of rows that realises the state. Without the rows taken away it realises the state that is kept, since the number of colours and the cap still hold. By Harris' inequality none of the rows is hit with probability at least $`(1-V')\prod_j(1-t^{i_j})`$. The state that is kept is no larger, so the induction on $`S`$ goes through. ∎
+
+*A gain for each splitting.* The remaining two lemmas are used only for $`k=6`$, so $`m=5`$, for $`q`$ from 8 to 18 tails on 22 to 41 colours. Let $`q`$ different $`m`$-sets be given on at most $`n`$ colours. Let $`d_x`$ be the number of them that contain the colour $`x`$, and let
+
+```math
+\kappa=\sum_x\max(0,d_x-1)\ge mq-n,\qquad e=\sum_x\max(0,d_x-2).
+```
+
+Splitting one of the sets off a colour $`w`$ with $`d_w\ge2`$, as in Lemma 4, lowers $`\kappa`$ by 1. It lowers $`e`$ by 1 if $`d_w\ge3`$, and otherwise leaves it. The sets stay different. After $`\kappa`$ splittings they are disjoint, and then one of them is hit with probability $`1-(1-t^m)^q`$.
+
+**Lemma 12 (gain).** Let $`j\ne h`$ be two of the sets, both through $`w`$, and let $`i=|j\cap h|`$. If $`j`$ is split off $`w`$, the probability that one of the sets is hit rises by at least
+
+```math
+t(1-t)\,t^{2m-1-i}\prod_{g}\bigl(1-t^{m-i_g}\bigr),\qquad i_g=|g\cap(j\cup h)|,
+```
+
+where $`g`$ runs over the sets that do not contain $`w`$. Moreover $`\sum_gi_g\le2m-2i+e`$, even if $`g`$ runs over all the sets other than $`j,h`$.
+
+*Proof.* Consider the colours other than $`w`$ and the new one. If no set without $`w`$ is hit and $`(j\cup h)\setminus w`$ lies in $`E`$, the probability rises from $`t`$ to $`1-(1-t)^2`$, that is, by $`t(1-t)`$. In all other cases it does not fall (Lemma 4). The set $`(j\cup h)\setminus w`$ has $`2m-1-i`$ colours. Given that it lies in $`E`$, a set $`g`$ without $`w`$ is hit with probability $`t^{m-i_g}`$, and Harris' inequality gives the product. For the last claim, a colour $`x`$ in exactly one of $`j,h`$ lies in $`d_x-1\le1+\max(0,d_x-2)`$ other sets, and a colour in both lies in $`d_x-2`$ others. ∎
+
+Let $`i^*`$ be the size of the largest intersection of two of the sets at some moment. As the sets are different, $`i^*\le4`$. As long as $`\kappa\ge1`$, also $`i^*\ge1`$, and there are two ways to choose the next splitting.
+
+- *First way.* Take $`j,h`$ with $`|j\cap h|=i^*`$. Then $`i_g\le2i^*`$ for all $`g`$, since $`g`$ meets each of $`j,h`$ in at most $`i^*`$ colours.
+  - Let $`i^*\ge3`$. If $`e\ge2i^*`$, count the gain as 0. If $`e\lt2i^*`$, then $`\sum i_g\lt10`$, so at most one $`g`$ has $`i_g=5`$. As at most $`4`$ colours lie in exactly one of $`j,h`$, this $`g`$ contains a colour of $`j\cap h`$. Take that colour as $`w`$, so that $`g`$ is not in the product. So $`i_g\le4`$ may be used.
+  - Let $`i^*=1`$ and $`e=0`$. Then the sets are the vertices of a simple graph whose edges are the $`\kappa`$ colours with $`d_x=2`$, with degrees at most 5. Take for $`j,h`$ an edge with the least sum $`\sigma`$ of the two degrees. Then $`\sum i_g\le\sigma-2`$. Let $`a`$ be the greatest degree, so $`2a\ge\sigma`$. If $`a\lt\sigma`$, the $`a`$ neighbours of a vertex of degree $`a`$ have degrees at least $`\sigma-a`$, so $`2\kappa\ge a+a(\sigma-a)`$. If $`a\ge\sigma`$, then $`\kappa\ge a`$, and the inequality holds with $`\sigma-1`$ in place of $`a`$. So $`2\kappa`$ is at least the least value of $`a+a(\sigma-a)`$ over $`\sigma/2\le a\lt\sigma`$, $`a\le5`$, which bounds $`\sigma`$.
+  - In the other cases use $`i_g\le2i^*`$ and $`\sum i_g\le2m-2i^*+e`$.
+- *Second way*, if $`e\ge1`$. Take $`w`$ with $`d_w\ge3`$ and two sets $`j,h`$ through $`w`$, so that $`e`$ falls for certain. If $`i^*\le2`$, then $`1\le|j\cap h|\le i^*`$ and $`i_g\le2i^*`$; the least gain over the possible values of $`|j\cap h|`$ is counted. If $`i^*\ge3`$, count the gain as 0.
+
+In each case let the product in Lemma 12 be replaced by its least value under these conditions on the $`i_g`$; it has at most $`q-2`$ factors. Let $`\Gamma(0,e)=0`$, and let $`\Gamma(\kappa,e)`$ be the minimum over $`i^*=1,\dots,4`$ of the larger of two numbers: the gain of the first way plus $`\min(\Gamma(\kappa-1,e),\Gamma(\kappa-1,e-1))`$, and the gain of the second way plus $`\Gamma(\kappa-1,e-1)`$. (Without the terms with $`e-1`$ if $`e=0`$.) By induction on $`\kappa`$ one of the sets is hit with probability at most $`1-(1-t^m)^q-\Gamma(\kappa,e)`$.
+
+If $`e`$ is large, the sets overlap a lot. As $`\binom d2\ge\max(0,d-1)+\max(0,d-2)`$, we have $`\sum_x\binom{d_x}2\ge\kappa+e\ge mq-n+e`$. Let $`R(\tau)`$ be an upper bound for the probability that one of the sets is hit if $`\sum_x\binom{d_x}2\ge\tau`$. Then this probability is at most the larger of $`R(mq-n+24)`$ and
+
+```math
+\max_{0\le e\lt24}\ \min\Bigl(1-(1-t^m)^q-\min_{mq-n\le\kappa\le mq}\Gamma(\kappa,e),\ \ R\bigl(mq-n+3\lfloor e/3\rfloor\bigr)\Bigr).
+```
+
+This also serves for fewer than $`q`$ tails, since more tails can be added: there are $`\binom n5\ge24`$ sets to choose from, and the program uses at most 24 tails here.
+
+**Lemma 13 (recursion with a demand).** $`R(\tau)`$ can be computed by the recursion of this section, if a state also has a number $`\tau`$, a system realises it only if $`\sum_x\binom{d_x}2\ge\tau`$, and the following changes are made. Let $`\varrho`$ be the number of rows.
+
+- If the greatest possible degree is $`g'`$ (the lesser of the cap $`g`$ and $`\varrho`$, or $`\varrho`$ without a cap), no system realises a state with $`\tau\gt\lfloor S/g'\rfloor\binom{g'}2+\binom{S\bmod g'}2`$.
+- Let the colour met have degree $`j\lt G`$, the greatest degree. If it is put into $`E`$, $`\tau`$ falls by $`\binom j2`$. If not, $`\tau`$ falls by $`\binom j2`$ and by $`(i-1)(j-1)`$ more for each row met with $`i`$ colours.
+- For $`j=G`$ put $`\binom G2+G(\varrho-G)`$ in place of $`\binom j2`$ and $`\varrho-1`$ in place of $`j-1`$.
+- In (ii), $`S\le q`$ gives the product only if $`\tau\le0`$. Otherwise go on with (iii); some colour then has degree at least 2.
+- In (iv) also $`y\ge(2\tau-S(j-2))/j`$.
+
+*Proof.* The first bound is the largest value of the convex sum for degrees at most $`g'`$ with sum $`S`$. If the colour is put into $`E`$, the other degrees do not change. If not, the rows met disappear, and each of their other places lowers a degree $`d\le j`$ by 1 and so $`\binom d2`$ by at most $`j-1`$. For $`j=G`$ a colour of degree $`d`$ keeps $`d-G`$ places, and $`\binom d2-\binom{d-G}2=\binom G2+G(d-G)`$ with $`d\le\varrho`$. For the last claim, let $`y'`$ colours have degree $`j`$. The others have degree at most $`j-1`$, so $`\binom d2\le d(j-2)/2`$ for them, and $`\tau\le y'\binom j2+(S-jy')(j-2)/2=(jy'+S(j-2))/2`$. ∎
+
+*The bound at time $`t`$ for $`k=6,7,8`$* is the least of the product (2), improved by Lemma 8, and Lemmas 3, 9 and 10. Lemmas 3 and 10 assume only $`s_c\le s`$, and Lemmas 8, 9 and 10 only a lower bound for $`s_c`$. For a block $`s'\le s\le s''`$ the program uses $`s''`$ in Lemma 3, $`s'`$ in Lemma 8, $`z=lr-s'`$ in Lemma 9, and $`z=lr-s'`$ with $`s''`$ in Lemma 10. This is valid in the whole block. The blocks have length 64, 8 and at last 1. For $`k=5`$ the same blocks are used, with Lemma 3 at $`s''`$.
+
+## 8. Result
 
 In all cases left open by (b), (c) and (d) the right side of (4) is less than 1.
 
 | $`k`$ | $`N`$ | open cases | largest value | at $`v`$ |
 |---|---|---|---|---|
 | 5 | 67 | $`19\le v\le37`$ | 0.99942 | 25 |
-| 6 | 137 | $`25\le v\le63`$ | 0.99374 | 35 |
-| 7 | 286 | $`33\le v\le109`$ | 0.99614 | 48 |
-| 8 | 595 | $`41\le v\le183`$ | 0.99915 | 118 |
+| 6 | 140 | $`25\le v\le64`$ | 0.99621 | 36 |
+| 7 | 293 | $`33\le v\le109`$ | 0.99869 | 58 |
+| 8 | 610 | $`41\le v\le183`$ | 0.99918 | 77 |
 
-So $`n(5)\ge68`$, $`n(6)\ge138`$, $`n(7)\ge287`$ and $`n(8)\ge596`$. ∎
+So $`n(5)\ge68`$, $`n(6)\ge141`$, $`n(7)\ge294`$ and $`n(8)\ge611`$. ∎
 
-## 8. The programs
+## 9. The programs
 
 | command | proves | time |
 |---|---|---|
 | `python3 k5/check.py k5/cert67.json 2` | $`n(5)\ge68`$ | about 26 minutes |
-| `python3 k678/check.py k678/cert_k6.json 4` | $`n(6)\ge138`$ | under 1 minute |
-| `python3 k678/check.py k678/cert_k7.json 4` | $`n(7)\ge287`$ | about 1 minute |
-| `python3 k678/check.py k678/cert_k8.json 4` | $`n(8)\ge596`$ | about 10 minutes |
+| `python3 k6/check.py k6/cert_k6.json 4` | $`n(6)\ge141`$ | about 6 minutes |
+| `python3 k78/check.py k78/cert_k7.json 4` | $`n(7)\ge294`$ | about 11 minutes |
+| `python3 k78/check.py k78/cert_k8.json 4` | $`n(8)\ge611`$ | about 20 minutes |
 
-They need Python 3.9 or later with numpy; the first also needs gcc and about 5 GB of memory. The last number is the number of processes. The last line must be `PROVED: n(5) >= 68` and so on. The programs find the cases themselves and recompute every bound, in integers, with every rounding in the safe direction. From the certificate files they take only times, weights, the numbers $`p,\mu`$, a starting value for $`\rho`$ that cannot make the result too small, the block sizes $`g`$ to try, and for $`k=5`$ the pairs $`(l,r)`$ for which the two-sided recursion is run. The recursion is [k5/linkrec.c](k5/linkrec.c). `python3 k5/test.py` compares the bounds for $`k=5`$ with exact enumeration for random small systems of tails.
+They need Python 3.9 or later with numpy, gcc, and for $`k=5`$ about 5 GB of memory. The last number is the number of processes. The last line must be `PROVED: n(5) >= 68` and so on. The programs find the cases themselves and recompute every bound, in integers, with every rounding in the safe direction. From the certificate files they take only times, weights, the numbers $`p,\mu`$, a starting value for $`\rho`$ that cannot make the result too small, the block sizes $`g`$ to try, the times and sizes of the tables for the recursion, for $`k=6`$ the numbers of colours for which Lemma 12 is used, and for $`k=5`$ the pairs $`(l,r)`$ for which the two-sided recursion is run. The recursions are [k5/linkrec.c](k5/linkrec.c), [k6/onerec.c](k6/onerec.c), [k6/ovrec.c](k6/ovrec.c) (Lemma 13) and [k78/dom.c](k78/dom.c). `python3 k5/test.py` compares the bounds for $`k=5`$ with exact enumeration for random small systems of tails.
 
 They skip pairs $`(l,r)`$ and values of $`s`$ for which (3), the product (2) or, for $`k=5`$, the two-sided recursion already shows that the difference in Section 3 is at most $`\rho`$.
 
-## 9. Status
+## 10. Status
 
-Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. Second programs (not included here), written separately but using the times, weights and numbers $`p,\mu`$ of the certificate files, reproduced in floating point the value for every open $`v`$ and every $`k`$, to within 0.000002. The bounds for $`\Pr[B_c]`$ were also compared with exact enumeration in more than a thousand small cases.
+Computer-assisted. Not peer reviewed, and no human expert has read it yet. Not formalised in Lean. Second programs (not included here), written separately but using the times, weights and numbers $`p,\mu`$ of the certificate files, reproduced the values in floating point to within 0.000002: for $`k=5`$ and $`7`$ for every open $`v`$, for $`k=6`$ and $`8`$ for 14 values of $`v`$ each, among them the largest. For $`k=7`$ and $`8`$ they took the tables of the recursion from the programs here and recomputed samples of these separately. The bounds for $`\Pr[B_c]`$ were also compared with exact enumeration in more than a thousand small cases.
 
 ## References
 

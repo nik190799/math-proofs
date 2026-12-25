@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Exact check of the certificates cert_k6.json, cert_k7.json, cert_k8.json (proof: ../note.md).
+"""Exact check of the certificate cert_k6.json (proof: ../note.md).
 
-    python3 check.py cert_k7.json [processes]       last line: PROVED: n(7) >= ...
+    python3 check.py cert_k6.json [processes]       last line: PROVED: n(6) >= ...
 
-Integers only.  A file for (k, N) shows that no jam of k-lists has at most N lists.
-From the file come only: nodes and weights in t, the prices p, mu, and a hint rho (used to skip hopeless columns).
+Integers only; needs numpy, gcc, and onerec.c and ovrec.c next to it.  A file for (k, N) shows that no jam of k-lists has at most N lists.
+From the file come only: nodes and weights in t, the times and sizes of the tables for the recursion, the numbers of colours for which
+Lemma 12 is used, the block sizes, the prices p, mu, and a hint rho (used to skip hopeless columns; the result is never less than it).
 """
-import json, sys, time
+import json, os, subprocess, sys, tempfile, time
 from itertools import product
 from math import comb, factorial
-from multiprocessing import Pool
+import multiprocessing
 
 import numpy as np
+
+Pool = multiprocessing.get_context('fork').Pool
 
 T = 10 ** 12          # scale of the nodes t and of the tables
 Y = 10 ** 9           # scale of the weights and of the costs per node
@@ -81,6 +84,101 @@ def least_overlap(n, places):
     return (n - b) * comb(a, 2) + b * comb(a + 1, 2)
 
 
+REC = {}               # REC[n][x][q] / 2^30: upper bound for the probability that one of q tails among n colours lies in E, q <= QR
+QR, GR, KM = 24, 6, 24 # the recursion is run for at most QR tails, with cap GR and KM times at once
+ZR = 14                # largest number of pairs of tails that meet for which Lemmas 9 and 10 are used
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def compile_rec(m, name='onerec'):
+    exe = tempfile.mkdtemp() + '/' + name
+    subprocess.run(['gcc', '-O3', '-march=native', f'-DM={m}', f'-DKM={KM}', '-o', exe, HERE + '/' + name + '.c'], check=True)
+    return exe
+
+
+def recursion(a):
+    """run onerec.c for one n"""
+    exe, n, xs = a
+    need(0 < len(xs) <= KM, "times")
+    z = subprocess.run([exe, str(n), str(GR), str(QR)] + [str(x) for x in xs], check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout
+    return n, parse(z, xs)
+
+
+QO, EO, STEP, GO = range(8, 19), 24, 3, 5       # Lemma 12 is used for these q and for excess e < EO; ovrec.c is run with cap GO
+FINE = 1 << 60         # scale of the gains in Lemma 12
+
+
+def worst_product(P, m, rows, L, cap):
+    """[x], x = 0..L: least product over the rows of 1 - P[m - i_g], 0 <= i_g <= cap, sum of the i_g <= x; scale FINE, down"""
+    a = [FINE] * (L + 1)
+    for _ in range(rows):
+        a = [min(a[x - i] * (FINE - P[m - i][1]) // FINE for i in range(min(cap, x) + 1)) for x in range(L + 1)]
+    return a
+
+
+def edge_load(m, k):
+    """a simple graph with k edges and degrees <= m has an edge whose two degrees add up to at most this + 2"""
+    return max(s for s in range(2, 2 * m + 1) if min(cdiv(a + a * (s - a), 2) for a in range(cdiv(s, 2), m + 1) if s - a >= 1) <= k) - 2
+
+
+def gains(m, q, x, kmax):
+    """Lemma 12: G[k][e], scale FINE, down, for time x/T"""
+    P = [(x ** i * FINE // T ** i, cdiv(x ** i * FINE, T ** i)) for i in range(2 * m + 1)]
+    c, top = x * (T - x) * FINE // T ** 2, 2 * m + EO
+    W = {i: worst_product(P, m, q - 2, top, min(2 * i, m - 1)) for i in range(1, m)}
+    val = lambda i, h, L: c * P[2 * m - 1 - h][0] // FINE * W[i][L] // FINE
+    G = [[0] * (EO + 1)]
+    for k in range(1, kmax + 1):
+        row = []
+        for e in range(EO + 1):
+            stay, low = G[k - 1][e], G[k - 1][max(e - 1, 0)]
+            r = []
+            for i in range(1, m):
+                L = edge_load(m, k) if i == 1 and e == 0 else 2 * m - 2 * i + e
+                y = 0 if 2 * i >= m and L >= 2 * m else val(i, i, L)
+                v = y + min(stay, low)
+                if e:
+                    v = max(v, low + (y if i == 1 else min(val(2, h, 2 * m - 2 * h + e) for h in (1, 2)) if i == 2 else 0))
+                r.append(v)
+            row.append(min(r))
+        G.append(row)
+    return G
+
+
+def improve(a):
+    """Lemma 12 for all tables with n colours; returns the new REC[n]"""
+    exe, m, n, tab = a
+    need(m >= 5 and comb(n, m) >= QR, "Lemma 12")                                       # so that a tail can always be added
+    xs = sorted(tab)
+    want = [(q, m * q - n + e) for q in QO if m * q > n for e in range(0, EO + 1, STEP)]
+    if not want:
+        return n, tab
+    z = subprocess.run([exe, str(n), str(GO)] + [str(x) for x in xs], input=''.join(f'{q} {t}\n' for q, t in want), check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout
+    rows = [[int(a) for a in r.split()] for r in z.split('\n') if r]
+    need([(r[0], r[1]) for r in rows] == want and all(len(r) == len(xs) + 2 and 0 <= min(r) for r in rows), "recursion")
+    ov = {(r[0], r[1], x): r[j + 2] for r in rows for j, x in enumerate(xs)}
+    new = {x: list(tab[x]) for x in xs}
+    for x in xs:
+        for q in QO:
+            K = m * q - n
+            if K <= 0:
+                continue
+            G = gains(m, q, x, m * q)
+            none = ((T ** m - x ** m) * FINE // T ** m) ** q // FINE ** (q - 1)          # product, scale FINE, down
+            u = [min(tab[x][q], ov[q, K + e // STEP * STEP, x]) for e in range(EO + 1)]
+            b = [min(u[e], cdiv((FINE - none - min(G[k][e] for k in range(K, m * q + 1))) * 2 ** 30, FINE)) for e in range(EO)] + [u[EO]]
+            new[x][q] = min(tab[x][q], max(b))
+        for q in range(QR, 0, -1):                                                       # fewer tails: also bounded by more tails
+            new[x][q - 1] = min(new[x][q - 1], new[x][q])
+    return n, new
+
+
+def parse(z, xs):
+    rows = [[int(a) for a in r.split()] for r in z.split('\n') if r]
+    need([r[0] for r in rows] == list(range(QR + 1)) and all(len(r) == len(xs) + 1 and 0 <= min(r) for r in rows), "recursion")
+    return {x: [r[j + 1] for r in rows] for j, x in enumerate(xs)}
+
+
 def none_table(m, n, x, Q, groups):
     """Lemmas 6 and 7: lower bounds (scale BIG) for the probability that none of q tails among n colours lies in E, q = 0..Q,
     where colours are in E independently with probability x/T; made nonincreasing and convex in q"""
@@ -99,7 +197,7 @@ def none_table(m, n, x, Q, groups):
     star = [BIG]                                       # star[h]: none of h tails with a common colour
     for h in range(1, cdiv(m * Q, n) + 1):
         star.append(((T - x) * BIG + x * out_pow(BIG - P[m - 1][1], h)) // T)
-    out, lines = [BIG], []
+    out, lines, rec = [BIG], [], REC.get(n, {}).get(x, [0])
     for q in range(1, Q + 1):
         best = out_pow(opts[1][0], q)
         row = [(best, 0)] * max([1] + groups)                        # row[g-1] = (c, d): Pr[none] >= c + d * (sum of all |a & b|)
@@ -113,8 +211,13 @@ def none_table(m, n, x, Q, groups):
                 row[g - 1] = prod, prod * min(lam, la) * (q // g * comb(g, 2) + comb(e, 2)) // (BIG * comb(q, 2))
         for h in range(1, min(q, cdiv(m * q, n)) + 1):                                  # some colour lies in h of the tails
             best = max(best, star[h] * out[q - h] // BIG)
+        if q < len(rec):
+            best = max(best, BIG - (rec[q] * BIG >> 30))
+        elif len(rec) > 1:                                                              # Harris for two groups of tails
+            best = max(best, *(out[a] * out[q - a] // BIG for a in range(1, QR + 1)))
         out.append(min(out[-1], best))
         lines.append(row)
+    raw = out[:]
     h = []                                             # lower convex hull
     for q in range(Q + 1):
         while len(h) > 1 and (out[h[-1]] - out[h[-2]]) * (q - h[-1]) >= (out[q] - out[h[-1]]) * (h[-1] - h[-2]):
@@ -123,7 +226,7 @@ def none_table(m, n, x, Q, groups):
     for i, j in zip(h, h[1:]):
         for q in range(i + 1, j):
             out[q] = (out[i] * (j - q) + out[j] * (q - i)) // (j - i)
-    return out, lines
+    return out, lines, raw
 
 
 def out_pow(x, e):
@@ -136,6 +239,18 @@ def out_pow(x, e):
     return r
 
 
+def concave_steps(F, ax):
+    """increments, rounded up and nonincreasing, of a concave function above F (axis ax: x = 0..q)"""
+    F = np.moveaxis(F, ax, 0)
+    H, q = F.copy(), len(F) - 1
+    for i in range(q):
+        for j in range(i + 2, q + 1):
+            x = np.arange(i + 1, j).reshape((-1,) + (1,) * (F.ndim - 1))
+            H[i + 1:j] = np.maximum(H[i + 1:j], cdiv(F[i] * (j - x) + F[j] * (x - i), j - i))
+    d = np.maximum(0, np.diff(H, axis=0))
+    return np.moveaxis(np.maximum.accumulate(d[::-1], 0)[::-1], 0, ax)
+
+
 class Side:
     """tables for one side: tails lie in E with probability a = t^m, the opposite ones miss E with probability b"""
 
@@ -144,7 +259,9 @@ class Side:
         up = lambda x, s: np.array([cdiv(z * s, BIG) for z in x], dtype=np.int64)
         full = [none_table(m, n, T - x, N, groups) for x in t]                         # opposite tails among n colours
         out = list(zip(*[z[0] for z in full]))
-        inn = list(zip(*[none_table(m, n - m, T - x, N, groups)[0] for x in t]))      # among n - m colours
+        inner = [none_table(m, n - m, T - x, N, groups) for x in t]                    # among n - m colours
+        inn = list(zip(*[z[0] for z in inner]))
+        self.raw = np.array([up([BIG - z for z in r[:QR + 1]], Y) for r in [i[2] for i in inner]]).T        # [q <= QR, node], before the hull
         self.line = np.zeros((N + 1, len(t), max([1] + groups), 2), dtype=np.int64)     # [q, node, g]: (c, d), scale X, down
         for i, z in enumerate(full):
             for q in range(1, N + 1):
@@ -168,6 +285,24 @@ class Rule:
         self.y = np.array(y, dtype=np.int64)
         self.left, self.right = Side(k, v, t, N, groups), Side(k, v, [T - x for x in t], N, groups)
         self.defect = defect(v - 1, t, y)
+        self.sep, self.wit, self.cuts, self.steps, self.near = {}, {}, {}, None, all(x in REC.get(n, {}) and T - x in REC[n] for n in range(self.m, self.n + 1) for x in t)
+        if self.near:                                             # [colours, tails, node]: Pr[none hit], down, scale 2^30
+            self.nl = np.array([[[2 ** 30 - min(2 ** 30, REC[max(n, self.m)][x][q]) for x in t] for q in range(QR + 1)] for n in range(self.n + 1)], dtype=np.int64)
+            self.nr = np.array([[[2 ** 30 - min(2 ** 30, REC[max(n, self.m)][T - x][q]) for x in t] for q in range(QR + 1)] for n in range(self.n + 1)], dtype=np.int64)
+
+    def separate(self, l, r):
+        """[z, node], z = 0..ZR: Lemma 9, when at most z of the pairs of tails meet; scale Y"""
+        if (l, r) not in self.sep:
+            n, m, one = self.n, self.m, 2 ** 30
+            f = lambda tab, q, e, w: one - (tab[w, q - e] * tab[n, e] >> 30)              # e tails among all colours, q - e among w
+            w, out = np.arange(m, n - m + 1), []
+            for z in range(ZR + 1):
+                b = np.full(self.nl.shape[2], Y, dtype=np.int64)
+                for e in range(max(0, z - r + 1), min(z, l - 1) + 1):
+                    b = np.minimum(b, cdiv(cdiv(f(self.nl, l, e, w) * f(self.nr, r, z - e, n - w), one) * Y, one).max(0))
+                out.append(b)
+            self.sep[l, r] = np.array(out)
+        return self.sep[l, r]
 
     def total(self, per_node):                     # entries <= Y, weights sum to <= 2Y: at most 2*10^18
         return cdiv(per_node @ self.y, Y * Y // Z) + self.defect
@@ -175,6 +310,49 @@ class Rule:
     def harris(self, l, r):
         """r may be an array"""
         return cdiv(self.right.hit[l] * self.left.hit[r], Y)
+
+    def short(self, side, q):
+        """increments for Lemma 3 made from at most q tails only (concavity is needed only there)"""
+        if (side, q, 0) not in self.cuts:
+            self.cuts[side, q, 0] = concave_steps((self.left if side else self.right).raw[:q + 1], 0)
+        return self.cuts[side, q, 0]
+
+    def nearly(self):
+        """[side][marked e, colours w, x, node]: Lemma 10: x left (right) tails of which at most e are marked and the others lie on
+        w colours, all outside one m-set: a tail is hit with probability at most this; scale Y, up"""
+        if self.steps is None:
+            n, m, one, res = self.n, self.m, 2 ** 30, []
+            for tab, raw in ((self.nl, self.right.raw), (self.nr, self.left.raw)):
+                F = np.zeros((ZR + 1, n + 1, QR + 1, tab.shape[2]), dtype=np.int64)
+                w = np.minimum(np.arange(n + 1), n - m)
+                for x in range(1, QR + 1):
+                    for e in range(ZR + 1):
+                        F[e, :, x] = F[e - 1, :, x] if e else 0
+                        if e <= x:
+                            F[e, :, x] = np.maximum(F[e, :, x], cdiv((one - (tab[w, x - e] * tab[n - m, e] >> 30)) * Y, one))
+                res.append(np.minimum(F, raw))
+            self.steps = res
+        return self.steps
+
+    def cut(self, side, q):
+        """increments of a concave function on 0..q above nearly(): [marked e, colours w, x, node]"""
+        if (side, q) not in self.cuts:
+            self.cuts[side, q] = concave_steps(self.nearly()[side][:, :, :q + 1], 2)
+        return self.cuts[side, q]
+
+    def witness2(self, l, r, z, s):
+        """[node]: Lemma 10, when at most z of the pairs of tails meet and s_c <= s; scale T"""
+        if (l, r, z, s) not in self.wit:
+            fl, fr = self.cut(0, l), self.cut(1, r)
+            n, m = self.n, self.m
+            g = np.union1d(l * np.arange(r + 1), r * np.arange(l + 1))
+            g = np.append(g[g < s], s)
+            w, best = np.arange(m, n - m + 1), np.full(fl.shape[3], 4 * T, dtype=np.int64)
+            for e in range(max(0, z - r + 1), min(z, l - 1) + 1):
+                p = cdiv(fl[e][w][:, g[:-1] // r] * fr[z - e][n - w][:, g[:-1] // l], Y * Y // T)       # [w, step, node]
+                best = np.minimum(best, (p * np.diff(g)[None, :, None]).sum(1).max(0))
+            self.wit[l, r, z, s] = best
+        return self.wit[l, r, z, s]
 
     def harris2(self, l, r, s):
         """[s, node]: Harris' product when at least s of the pairs of tails are disjoint; Lemma 8; scale Y"""
@@ -192,12 +370,17 @@ class Rule:
             q = np.max([R[:, g, 0] + R[:, g, 1] * b[:, :, None] for g in range(L.shape[1])], 0)
             p, q = np.clip(Y - p // (X // Y), 0, self.right.hit[l]), np.clip(Y - q // (X // Y), 0, self.left.hit[r])
             out[i] = np.minimum(out[i], cdiv(p * q, Y).max(1))
+        i = np.nonzero(l * r - s <= ZR)[0]
+        if self.near and max(l, r) <= QR and len(i) and n >= 2 * m:
+            out[i] = np.minimum(out[i], self.separate(l, r)[l * r - s[i]])
         return out
 
     def witness(self, l, r, s):
         """[s, node]: Lemma 3, the sum over i = 1..s of f(ceil(i/r)) g(ceil(i/l)), f, g the increments for left and right tails; scale T"""
         g = np.union1d(l * np.arange(r + 1), r * np.arange(l + 1))                     # both factors are constant on g[i] < x <= g[i+1]
-        p = cdiv(self.right.inc[g[:-1] // r] * self.left.inc[g[:-1] // l], Y * Y // T)
+        fl = self.right.inc if l > QR else self.short(0, l)
+        fr = self.left.inc if r > QR else self.short(1, r)
+        p = cdiv(fl[g[:-1] // r] * fr[g[:-1] // l], Y * Y // T)
         c = np.vstack([np.zeros((1, p.shape[1]), dtype=np.int64), np.cumsum(p * np.diff(g)[:, None], 0)])
         i = np.searchsorted(g, s, 'left')                                              # g[i-1] < s <= g[i]
         j = np.maximum(i - 1, 0)
@@ -205,7 +388,11 @@ class Rule:
 
     def cost(self, l, r, s, low):
         """valid whenever low <= s_c <= s"""
-        return self.total(np.minimum(self.harris2(l, r, low), cdiv(self.witness(l, r, s), T // Y)))
+        h = np.minimum(self.harris2(l, r, low), cdiv(self.witness(l, r, s), T // Y))
+        if self.near and max(l, r) <= QR and self.n >= 2 * self.m:
+            for i in np.nonzero((l * r - low <= ZR) & (s > 0))[0]:
+                h[i] = np.minimum(h[i], cdiv(self.witness2(l, r, l * r - int(low[i]), int(s[i])), T // Y))
+        return self.total(h)
 
 
 class Costs:
@@ -282,10 +469,19 @@ def check_file(name, procs=1):
     vs, certs, worst, t0 = open_palettes(k, N), {c['v']: c for c in d['palettes']}, (0, 0), time.time()
     need(all(v in certs for v in vs), "missing palette")
     print(f'k = {k}, N = {N}: open palettes {vs[0]}..{vs[-1]} ({len(vs)} of them)')
+    xs, ns = d['times'], range(k - 1, d['n_max'] + 1)                                    # tables of the recursion
+    need(type(xs) is list and all(type(x) is int and 0 < x < T for x in xs) and d['n_max'] <= 63, "times")
+    exe, exo = compile_rec(k - 1), compile_rec(k - 1, 'ovrec')
     with Pool(procs) as P:
+        for n, tab in P.imap_unordered(recursion, [(exe, n, xs) for n in reversed(ns)], chunksize=1):
+            REC[n] = tab
+        for n, tab in P.imap_unordered(improve, [(exo, k - 1, n, REC[n]) for n in ns if n in d['improve']], chunksize=1):
+            REC[n] = tab
+    print(f'recursion for {ns[0]}..{ns[-1]} colours done ({time.time() - t0:.0f} s)', flush=True)
+    with Pool(procs) as P:                                                              # forked now, so it sees REC
         for v, w, cols, t in P.imap(job, [(k, N, certs[v], d['groups']) for v in vs]):
             need(w < Z, "palette not closed", v, w / Z)
-            worst = max(worst, (w, v))
+            worst = max(worst, (w, v)); print(f"  v = {v}: {w / Z:.6f} ({t:.0f} s)", flush=True)
     print(f'worst value < {cdiv(worst[0] * 10 ** 6, Z) / 10 ** 6:.6f} at v = {worst[1]}   ({time.time() - t0:.0f} s, {procs} processes)')
     print(f'PROVED: n({k}) >= {N + 1}', flush=True)
 
