@@ -82,6 +82,12 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   partly by computer, in exact arithmetic. It gives no explicit n and not the exact value
   The same value was claimed earlier, on 6 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/the-asymptotic-four-colour-ramsey-number-of-even-cycles); the proof here is independent of theirs.
 
+**Long loops of even length, four colours, any four lengths.** For lengths 2a ≤ 2b ≤ 2c ≤ 2d and S = a + b + c + d, as d grows:
+
+- **R(C₂ₐ, C₂ᵦ, C₂꜀, C₂ₔ) = S + max(d, a + b, min(a + c, 2a + b, 2d − b)) + o(d)**, and the same for paths with 2a, 2b, 2c and 2d points.
+  Proof by hand and by computer: [proof-cycles-four-any-lengths.md](proof-cycles-four-any-lengths.md). The certificates are made and checked by
+  [make-four-any-lengths.sh](make-four-any-lengths.sh) (about 3 hours of processor time)
+
 **Long loops of even length, four colours, one loop of another length.** Three colours have to avoid a loop of length 2n and the fourth
 one a loop of length 2m. The least number of points is
 
