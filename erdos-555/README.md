@@ -80,6 +80,7 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
 - **R₄(C₂ₙ) = 6n + o(n)**, and R₄(P_m) = 3m + o(m) for paths with m points. The lower bound was known (2006); the best upper bound we found
   before is 7n + o(n) (Knierim and Su, 2019). For three colours the value 4n has been known since 2007 (Figaj and Łuczak). The proof is
   partly by computer, in exact arithmetic. It gives no explicit n and not the exact value
+  The same value was claimed earlier, on 6 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/the-asymptotic-four-colour-ramsey-number-of-even-cycles); the proof here is independent of theirs.
 
 **Long loops of even length, four colours, one loop of another length.** Three colours have to avoid a loop of length 2n and the fourth
 one a loop of length 2m. The least number of points is
@@ -148,7 +149,7 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   loops) and [proof-cycles-explicit.md](proof-cycles-explicit.md) (small constants), by hand; tested by
   [code/cycles_hosts.py](code/cycles_hosts.py) and [code/cycles_side.py](code/cycles_side.py)
 - [proof-cycles-four-colours.md](proof-cycles-four-colours.md): long even loops with four colours, by hand and by computer
-  ([the same text as a PDF](paper-four-colours.pdf), [DOI](https://doi.org/10.5281/zenodo.25619528)). The certificates in
+  ([the first version as a PDF](paper-four-colours.pdf), without the note on the earlier claim, [DOI](https://doi.org/10.5281/zenodo.25619528)). The certificates in
   [data/four-colours/](data/four-colours/) are checked by two programs, [code/cycles_four_colours_check.py](code/cycles_four_colours_check.py) and
   [code/cycles_four_colours_check.cpp](code/cycles_four_colours_check.cpp); [code/cycles_four_colours_search.cpp](code/cycles_four_colours_search.cpp) found them
 - [proof-cycles-four-lengths.md](proof-cycles-four-lengths.md): four colours, one loop of another length, by hand and by computer.
