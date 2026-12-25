@@ -122,6 +122,10 @@ Jenssen and Skokan proved this for all sufficiently large l, without saying how 
 - **s even loops of the same length 2n and r odd lengths**, every lᵢ at least a constant and at most n: 4·2ʳ·n + o(n) for s = 3, and at
   most 2ʳ·(2s − 1)·n + o(n) for every s ≥ 2 (for r = 0 and s ≥ 4 see the smaller bound above). The value for s = 3 rests on a computer check in exact arithmetic. For r = 0 these were
   known; for r ≥ 1 and s ≥ 3 we found no earlier result
+- **three even lengths of any size and one odd length**: for 2a ≤ 2b ≤ 2c and 2l + 1 with l at least a constant and l ≤ c, the value is
+  2·(a + b + 2c) + o(c), so it does not depend on l. Partly by computer, in exact arithmetic; the certificates are made and checked by
+  [make-three-even-one-odd.sh](make-three-even-one-odd.sh). We found no earlier result with three even lengths and one odd length that grow
+  together. Proof: [proof-cycles-three-even-one-odd.md](proof-cycles-three-even-one-odd.md)
 - for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
   R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
 
