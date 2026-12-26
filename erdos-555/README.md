@@ -97,11 +97,15 @@ one a loop of length 2m. The least number of points is
 We found no earlier value for four different lengths that grow together. For three colours the formula is known (Figaj and Łuczak, 2007).
 The proof is partly by computer, in exact arithmetic. It gives no explicit n or m
 
-**Long loops of even length, a fixed number of colours.** For every fixed k ≥ 4, as n grows:
+**Long loops of even length, a fixed number of colours.** For every fixed k ≥ 5, as n grows:
 
-- **R_k(C₂ₙ) ≤ (2k − 1 − δ_k)·n + o(n) with an explicit δ_k > 0**, for example δ₄ = 9/27050 and δ_k ≥ 1/(4k⁵) for every k. The
-  best bound we found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The gain is very small, and the conjectured value is
-  2(k − 1)·n. For k = 4 the result above is stronger. The same bound holds for paths with 2n points
+- **R_k(C₂ₙ) ≤ (2k − 33/25)·n + o(n)**, and for 5 ≤ k ≤ 18 the smaller bound **(k − 1 + √(k² − k + 1))·n + o(n)**. The best bound we
+  found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n, so the exact factor stays open
+- **for five colours R₅(C₂ₙ) < 8.3354·n for all large n.** The conjectured factor is 8. This proof uses the four-colour value above, which
+  rests on a computer check
+
+The same bounds hold for paths with 2n points. The proofs are by hand, with some exact arithmetic by computer. They give no explicit n.
+No human expert has read them yet, and our search for earlier results was short.
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
@@ -166,8 +170,12 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   [make-four-lengths.sh](make-four-lengths.sh) makes the certificates with
   [code/cycles_four_lengths_search.cpp](code/cycles_four_lengths_search.cpp), and
   [code/cycles_four_lengths_check.cpp](code/cycles_four_lengths_check.cpp) checks them
-- [proof-cycles-even-colours.md](proof-cycles-even-colours.md): long even loops with a fixed number of colours, by hand; steps tested
-  by [code/cycles_even_colours.py](code/cycles_even_colours.py)
+- [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md): long even loops with five or more colours, by hand, with
+  exact arithmetic for k ≤ 37 by [code/cycles_five_or_more_colours.py](code/cycles_five_or_more_colours.py)
+- [proof-cycles-five-colours.md](proof-cycles-five-colours.md): a smaller factor for five colours, by hand and with the four-colour value;
+  numbers checked by [code/cycles_five_colours.py](code/cycles_five_colours.py)
+- [proof-cycles-even-colours.md](proof-cycles-even-colours.md): an older and weaker bound for a fixed number of colours, by hand; steps
+  tested by [code/cycles_even_colours.py](code/cycles_even_colours.py)
 - [proof-cycles-odd-exact.md](proof-cycles-odd-exact.md): the exact value for long odd loops, by hand; small cases tested by
   [code/cycles_odd_exact.py](code/cycles_odd_exact.py)
 - [proof-cycles-odd-mixed.md](proof-cycles-odd-mixed.md): different odd lengths, by hand; constants and small cases tested by

@@ -1,5 +1,7 @@
 # Long even cycles in k colours: an upper bound below (2k-1)n
 
+*The bound on this page has been replaced by better ones. For k ≥ 5 see [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md), with the factor 2k-33/25, and for k = 5 also [proof-cycles-five-colours.md](proof-cycles-five-colours.md), with a factor below 8.3354. For k = 4 the asymptotic value 6n+o(n) is on the page [proof-cycles-four-colours.md](proof-cycles-four-colours.md). The proof below is correct as far as we know, and we keep it because it is a different one.*
+
 ## 1. Results
 
 R_k(C_{2n}) is the least N such that every colouring of the edges of the complete graph K_N with k colours contains a cycle C_{2n} with 2n edges, all of one colour. Here k is fixed and n is large.
@@ -10,7 +12,7 @@ A_k = k²(k-1)³(2k-3)/(2(k-2)) and δ_k = (k-1)²/(2(k+1)²(A_k+1)).
 
 Then R_k(C_{2n}) ≤ (2k-1-δ_k)·n + o(n) as n → ∞.
 
-We have δ_4 = 9/27050 > 1/3006 and δ_5 = 2/16809, and δ_k ≥ 1/(4k⁵) for every k ≥ 3. The gain is small. The point is that it is positive for every k.
+We have δ_4 = 9/27050 > 1/3006 and δ_5 = 2/16809, and δ_k ≥ 1/(4k⁵) for every k ≥ 3. The gain is small, and it tends to 0 as k grows. The pages named at the top have better bounds for every k ≥ 4.
 
 The same bound holds for the path P_{2n} with 2n points, because C_{2n} contains it.
 
@@ -20,7 +22,7 @@ The same bound holds for the path P_{2n} with 2n points, because C_{2n} contains
 - *Lower bound.* R_k(C_{2n}) ≥ 2(k-1)(n-1)+2 (Sun Yongqi, Yang Yuansheng, Xu Feng and Li Bingxi, 2006). It is conjectured that this bound is asymptotically right, that is, R_k(C_{2n}) = 2(k-1)n+o(n) (stated for paths in arXiv 2611.15376, Section 5).
 - *Two and three colours.* The values are 3n-1 for n ≥ 3 and 4n for large n. For k = 3 Theorem 1 gives only 5-1/872 as the factor, so it is of interest only for k ≥ 4.
 - For k = 4 the page [proof-cycles-four-colours.md](proof-cycles-four-colours.md) gives the asymptotic value, 6n+o(n).
-- Apart from these two pages, we have not found a bound below (2k-1)n for any k ≥ 4. The 2026 revision of S. Radziszowski's survey *Small Ramsey Numbers* lists 2k-1 as the best factor, in Sections 6.3.2 and 6.4.2, and so does the paper arXiv 2611.15376 of November 2026. That paper compares, in its Section 5, the partitions into components of different colours for the related problem of set-colourings.
+- Apart from this page and the three pages named at the top, we have not found a bound below (2k-1)n for any k ≥ 4. The 2026 revision of S. Radziszowski's survey *Small Ramsey Numbers* lists 2k-1 as the best factor, in Sections 6.3.2 and 6.4.2, and so does the paper arXiv 2611.15376 of November 2026. That paper compares, in its Section 5, the partitions into components of different colours for the related problem of set-colourings.
 
 Theorem 1 follows from a statement about finite coloured graphs.
 
@@ -156,7 +158,7 @@ For k = 3 the left side is less than 48.5, and the right side is 54. Let k ≥ 4
 ## 6. Remarks
 
 - *Where k ≥ 3 is used.* A small point is nonzero in k-1 colours, and Lemma 2 needs two of them. For k = 2 take 2ν-1 points with all pairs of colour 1 and about ν further points such that all pairs that meet them have colour 2. This system has about 3ν points. The points of the first kind are small and have only one nonzero colour.
-- *The gap.* The conjectured factor is 2(k-1), so δ_k = 1 would be best possible. The proof loses much when it counts classes, and we did not try to find the best δ_k that it can give. But δ_k → 0 as k → ∞ in this proof, and a gain that does not depend on k would need a further idea.
+- *The gap.* The conjectured factor is 2(k-1), so δ_k = 1 would be best possible. The proof loses much when it counts classes, and we did not try to find the best δ_k that it can give. But δ_k → 0 as k → ∞ in this proof, while the page [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md) has a gain of at least 8/25 for every k ≥ 5, by another method.
 - *What was checked.* The program [code/cycles_even_colours.py](code/cycles_even_colours.py) checks Lemma 1, Lemma 2 and Lemma 5 in exact arithmetic on 3000 random coloured complete graphs with 3 or 4 colours and on some special ones, among them systems with 2(k-1)ν points, and the values of δ_k for k ≤ 12. This is a test and not a part of the proof.
 
 This text has not been peer reviewed, and no human expert has read it.
