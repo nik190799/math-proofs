@@ -1,10 +1,10 @@
 uoff-off equations 92 excluded 24 clauses [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14]
 rank 0 flats 1 terminal 0 next 7 dead 0 0 s
 rank 1 flats 7 terminal 0 next 52 dead 7 0 s
-rank 2 flats 52 terminal 0 next 315 dead 93 2 s
-rank 3 flats 315 terminal 0 next 2116 dead 937 4 s
-rank 4 flats 2116 terminal 716 next 682 dead 10146 16 s
-rank 5 flats 682 terminal 512 next 0 dead 940 18 s
-rank 6 flats 0 terminal 0 next 0 dead 0 18 s
-rank 7 flats 0 terminal 0 next 0 dead 0 18 s
-terminal flats 1228 ; families [] ; real solutions kept 0 , certified excluded 915 20 s
+rank 2 flats 52 terminal 0 next 315 dead 93 3 s
+rank 3 flats 315 terminal 0 next 2116 dead 937 6 s
+rank 4 flats 2116 terminal 716 next 682 dead 10146 24 s
+rank 5 flats 682 terminal 512 next 0 dead 940 27 s
+rank 6 flats 0 terminal 0 next 0 dead 0 27 s
+rank 7 flats 0 terminal 0 next 0 dead 0 27 s
+terminal flats 1228 ; families [] ; real solutions kept 0 , certified excluded 915 31 s

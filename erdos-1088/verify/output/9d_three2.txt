@@ -1,0 +1,16 @@
+S5 o=0 boxes 575 open 0 
+S5 o=1 boxes 869 open 0 
+S5 o=2 boxes 1269 open 0 
+S5 o=3 boxes 585 open 0 
+S5 o=4 boxes 2047 open 0 
+P5 o=0 boxes 1339 open 0 
+P5 o=1 boxes 1061 open 0 
+P5 o=2 boxes 865 open 0 
+P5 o=3 boxes 869 open 0 
+P5 o=4 boxes 1071 open 0 
+P4 o=0 boxes 639 open 0 
+P4 o=1 boxes 953 open 0 
+P4 o=2 boxes 1111 open 0 
+P4 o=3 boxes 1509 open 0 
+P4 o=4 boxes 2335 open 0 
+CLOSED

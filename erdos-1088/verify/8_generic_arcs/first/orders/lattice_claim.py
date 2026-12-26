@@ -77,7 +77,7 @@ for k in CH:
             elif case=='b':
                 if kind==3: n1=F(LCV)*h*A/15; n2=F(0)
                 else: n1=24*h*A; n2=n1 if kind else F(0)
-            elif case=='c': n1=24*h*A; n2=24*h*(A+2*B) if LA==3 else 24*h*(A+B)
+            elif case=='c': n1=24*h*A; n2=24*h*(A+2*B) if LA==3 else 24*h*(A-B) if LA==6 else 24*h*(A+B)   # LA=6: L = L0/(1+t), so h L (A+Bt) = h A L0 + h (A-B)(L-L0)
             else: ok=False; break
             if n1.denominator!=1 or n2.denominator!=1 or abs(n1)>60 or abs(n2)>120: ok=False; print('FAIL',k,ed,h,al,be,n1,n2)
             mx1=max(mx1,abs(n1)); mx2=max(mx2,abs(n2))

@@ -1,6 +1,6 @@
 {'tables': 150, 'verified': 1, 'sat': 0, 'trivial': 0, 'bad': 0} 1s
-{'tables': 150, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 15s
-{'tables': 150, 'verified': 81, 'sat': 0, 'trivial': 0, 'bad': 0} 37s
-{'tables': 150, 'verified': 121, 'sat': 0, 'trivial': 0, 'bad': 0} 47s
-n 7 k 7 {'tables': 150, 'verified': 150, 'sat': 0, 'trivial': 0, 'bad': 0} 59s []
+{'tables': 150, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 20s
+{'tables': 150, 'verified': 81, 'sat': 0, 'trivial': 0, 'bad': 0} 49s
+{'tables': 150, 'verified': 121, 'sat': 0, 'trivial': 0, 'bad': 0} 65s
+n 7 k 7 {'tables': 150, 'verified': 150, 'sat': 0, 'trivial': 0, 'bad': 0} 81s []
 Lemma 33 (7,7): VERIFIED

@@ -1,0 +1,1 @@
+H radius 0.01 N 13 PROVED (all UNSAT) | spots 10 levels [0.0, 0.2679, 0.5176, 0.7321, 0.8966, 1.0, 1.2393, 1.4142] classes 8 tol 0.080 vectors 49412 solver calls 2909 unknown 0 minimal 230 sat [] 261 s

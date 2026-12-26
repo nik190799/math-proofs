@@ -1,0 +1,9 @@
+S5 o=0 boxes 358 open 0 closed
+S5 o=4 boxes 398 open 0 closed
+P5 o=0 boxes 410 open 0 closed
+P4 o=0 boxes 384 open 0 closed
+P4 o=1 boxes 372 open 0 closed
+P4 o=2 boxes 408 open 0 closed
+P4 o=3 boxes 468 open 0 closed
+P4 o=4 boxes 428 open 0 closed
+CLOSED

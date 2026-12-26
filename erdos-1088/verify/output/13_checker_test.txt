@@ -1,0 +1,119 @@
+ok   unchanged -> PART | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} OK, settings line III
+ok   a closed box removed (hole) -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1227, 'N': 69} PROBLEM: volume
+ok   a box twice -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1229, 'N': 69} PROBLEM: volume
+ok   hole and overlap with the right volume -> PROBLEMS | 0, 'C': 1228, 'N': 69} PROBLEM: hole at (513365, 524288, 1376256, 1409024, 851968, 884736)
+ok   half a box missing -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} PROBLEM: volume
+ok   one unit missing -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} PROBLEM: volume
+ok   a closed box called D -> PROBLEMS |  'N': 69} PROBLEM: reason not proved: D (513365, 524288, 1376256, 1409024, 851968, 884736)
+ok   a closed box called N -> PROBLEMS | C': 1227} PROBLEM: reason not proved: N (513365, 524288, 1376256, 1409024, 851968, 884736)
+ok   a closed box called M -> PROBLEMS |  'N': 69} PROBLEM: reason not proved: M (513365, 524288, 1376256, 1409024, 851968, 884736)
+ok   a closed box called X -> PROBLEMS |  'N': 69} PROBLEM: reason not proved: X (513365, 524288, 1376256, 1409024, 851968, 884736)
+ok   a closed box called U -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line U 513365 524288 1376256 1409024 851968 884736
+ok   a closed box called O -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line O 513365 524288 1376256 1409024 851968 884736
+ok   a closed box called S -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line S 513365 524288 1376256 1409024 851968 884736
+ok   NOT_CLOSED -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: not DONE
+ok   list cut off -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: not DONE
+ok   box count -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} PROBLEM: box count
+ok   target 13 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: header
+ok   setting CLUS=3 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting SM25=25.0001 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting SMALL=2 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting 0.03 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting :.01,0 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting L39=1 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting RULE=13 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting ORDER=6-96u -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line I -> PART | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} OK, settings line I
+ok   settings line II -> PART | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} OK, settings line II
+ok   settings line III -> PART | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} OK, settings line III
+ok   cap 1 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 2 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 3 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 4 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 5 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 6 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 7 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 8 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 9 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 10 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 11 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 12 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 13 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 14 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 15 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of III without the last one -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of III for the eleven first patterns only -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   one cap too many -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps in another order -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of I with 11 for (H) -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   no caps -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line of the other case -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line with a blank at the end -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   header slab too wide -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'D': 2600, 'C': 1228, 'N': 69} PROBLEM: volume
+ok   list under the wrong chart -> PROBLEMS | c4_47_2.txt {} PROBLEM: header
+ok   unchanged -> PART | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} OK, settings line III
+ok   a closed box removed (hole) -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 322} PROBLEM: volume
+ok   a box twice -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 324} PROBLEM: volume
+ok   hole and overlap with the right volume -> PROBLEMS | xt {'X': 1394, 'C': 323} PROBLEM: hole at (218453, 229376, 524288, 557056, 540672, 573440)
+ok   half a box missing -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} PROBLEM: volume
+ok   one unit missing -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} PROBLEM: volume
+ok   a closed box called D -> PROBLEMS | , 'C': 322} PROBLEM: reason not proved: D (218453, 229376, 524288, 557056, 540672, 573440)
+ok   a closed box called N -> PROBLEMS | , 'C': 322} PROBLEM: reason not proved: N (218453, 229376, 524288, 557056, 540672, 573440)
+ok   a closed box called M -> PROBLEMS | , 'C': 322} PROBLEM: reason not proved: M (218453, 229376, 524288, 557056, 540672, 573440)
+ok   a closed box called X -> PROBLEMS | , 'C': 322} PROBLEM: reason not proved: X (218453, 229376, 524288, 557056, 540672, 573440)
+ok   a closed box called U -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line U 218453 229376 524288 557056 540672 573440
+ok   a closed box called O -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line O 218453 229376 524288 557056 540672 573440
+ok   a closed box called S -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: line S 218453 229376 524288 557056 540672 573440
+ok   NOT_CLOSED -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: not DONE
+ok   list cut off -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: not DONE
+ok   box count -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} PROBLEM: box count
+ok   target 13 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: header
+ok   setting CLUS=3 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting SM25=25.0001 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting SMALL=2 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting 0.03 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting :.01,0 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting L39=1 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting RULE=13 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   setting 0.08 -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line I -> PART | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} OK, settings line I
+ok   settings line II -> PART | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} OK, settings line II
+ok   settings line III -> PART | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} OK, settings line III
+ok   cap 1 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 2 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 3 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 4 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 5 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 6 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 7 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 8 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 9 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 10 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 11 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 12 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 13 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 14 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   cap 15 of III smaller -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of III without the last one -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of III for the eleven first patterns only -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   one cap too many -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps in another order -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   caps of I with 11 for (H) -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   no caps -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line of the other case -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   settings line with a blank at the end -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {} PROBLEM: settings
+ok   header slab too wide -> PROBLEMS | /tmp/tmp1ypjxv4o/x.txt {'X': 1394, 'C': 323} PROBLEM: volume
+ok   list under the wrong chart -> PROBLEMS | c2_20_0.txt {} PROBLEM: header
+ok   chart 4: full -> COVERED | chart 4 files 276 boxes 276 {'C': 276} problems 0 
+ok   chart 4: one block missing -> PART | } problems 0 hole at (546133, 557056, 557056, 1114112, 0, 1)
+ok   chart 4: from K = 5 -> PART | es 273 boxes 273 {'C': 273} problems 0 range of r not filled
+ok   chart 4: from 43691 > 2^20/24 -> PART | es 276 boxes 276 {'C': 276} problems 0 range of r not filled
+ok   chart 1: full -> COVERED | chart 1 files 276 boxes 276 {'C': 276} problems 0 
+ok   chart 1: one block missing -> PART | } problems 0 hole at (546133, 557056, 557056, 1114112, 0, 1)
+ok   chart 1: from K = 5 -> PART | es 273 boxes 273 {'C': 273} problems 0 range of r not filled
+ok   chart 1: from 43691 > 2^20/24 -> PART | es 276 boxes 276 {'C': 276} problems 0 range of r not filled
+ok   chart 2: full -> COVERED | chart 2 files 276 boxes 276 {'C': 276} problems 0 
+ok   chart 2: one block missing -> PART | } problems 0 hole at (546133, 557056, 557056, 1114112, 0, 1)
+ok   chart 2: from K = 5 -> PART | es 273 boxes 273 {'C': 273} problems 0 range of r not filled
+ok   chart 2: from 43691 > 2^20/24 -> PART | es 276 boxes 276 {'C': 276} problems 0 range of r not filled
+ALL AS EXPECTED

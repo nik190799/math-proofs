@@ -1,92 +1,279 @@
-c2_6.txt boxes 5175 closed 2611 outside the region 2564 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_7.txt boxes 5155 closed 2599 outside the region 2556 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_8.txt boxes 5153 closed 2593 outside the region 2560 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_9.txt boxes 5152 closed 2498 outside the region 2654 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_10.txt boxes 5151 closed 2495 outside the region 2656 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_11.txt boxes 5151 closed 2492 outside the region 2659 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_12.txt boxes 5151 closed 2492 outside the region 2659 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_13.txt boxes 5151 closed 2489 outside the region 2662 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_14.txt boxes 5151 closed 2394 outside the region 2757 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_15.txt boxes 5151 closed 2394 outside the region 2757 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_16.txt boxes 5151 closed 2391 outside the region 2760 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_17.txt boxes 5151 closed 2387 outside the region 2764 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_18.txt boxes 5151 closed 2387 outside the region 2764 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_19.txt boxes 5151 closed 2383 outside the region 2768 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_20.txt boxes 5151 closed 2291 outside the region 2860 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_21.txt boxes 5151 closed 2289 outside the region 2862 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_22.txt boxes 5151 closed 2287 outside the region 2864 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_23.txt boxes 5151 closed 2282 outside the region 2869 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_24.txt boxes 5151 closed 2278 outside the region 2873 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_25.txt boxes 5151 closed 2277 outside the region 2874 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_26.txt boxes 5151 closed 2188 outside the region 2963 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_27.txt boxes 5151 closed 2183 outside the region 2968 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_28.txt boxes 5151 closed 2183 outside the region 2968 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_29.txt boxes 5151 closed 2177 outside the region 2974 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_30.txt boxes 5151 closed 2171 outside the region 2980 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_31.txt boxes 5151 closed 2171 outside the region 2980 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_32.txt boxes 5151 closed 2085 outside the region 3066 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_33.txt boxes 5151 closed 2079 outside the region 3072 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_34.txt boxes 5151 closed 2076 outside the region 3075 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_35.txt boxes 5151 closed 2072 outside the region 3079 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_36.txt boxes 5151 closed 2065 outside the region 3086 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_37.txt boxes 5151 closed 2060 outside the region 3091 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_38.txt boxes 5151 closed 1982 outside the region 3169 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_39.txt boxes 5151 closed 1975 outside the region 3176 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_40.txt boxes 5151 closed 1969 outside the region 3182 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_41.txt boxes 5151 closed 1963 outside the region 3188 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_42.txt boxes 5151 closed 1959 outside the region 3192 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_43.txt boxes 5151 closed 1952 outside the region 3199 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_44.txt boxes 5151 closed 1873 outside the region 3278 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_45.txt boxes 5151 closed 1852 outside the region 3299 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_46.txt boxes 5151 closed 1832 outside the region 3319 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_47.txt boxes 5151 closed 1807 outside the region 3344 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_48.txt boxes 5151 closed 1790 outside the region 3361 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_49.txt boxes 5151 closed 1780 outside the region 3371 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_50.txt boxes 5151 closed 1707 outside the region 3444 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_51.txt boxes 5152 closed 1712 outside the region 3440 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_52.txt boxes 5151 closed 1713 outside the region 3438 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_53.txt boxes 5151 closed 1711 outside the region 3440 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_54.txt boxes 5161 closed 1710 outside the region 3451 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_55.txt boxes 5194 closed 1673 outside the region 3521 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_56.txt boxes 5156 closed 1635 outside the region 3521 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_57.txt boxes 5151 closed 1623 outside the region 3528 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_58.txt boxes 5151 closed 1616 outside the region 3535 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_59.txt boxes 5151 closed 1608 outside the region 3543 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_60.txt boxes 5151 closed 1600 outside the region 3551 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_61.txt boxes 5151 closed 1533 outside the region 3618 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_62.txt boxes 5151 closed 1526 outside the region 3625 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_63.txt boxes 5151 closed 1516 outside the region 3635 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_64.txt boxes 5151 closed 1505 outside the region 3646 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_65.txt boxes 5151 closed 1496 outside the region 3655 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_66.txt boxes 5151 closed 1487 outside the region 3664 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_67.txt boxes 5151 closed 1420 outside the region 3731 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_68.txt boxes 5151 closed 1410 outside the region 3741 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_69.txt boxes 5151 closed 1400 outside the region 3751 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_70.txt boxes 5151 closed 1387 outside the region 3764 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_71.txt boxes 5151 closed 1376 outside the region 3775 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_72.txt boxes 5151 closed 1310 outside the region 3841 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_73.txt boxes 5151 closed 1300 outside the region 3851 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_74.txt boxes 5151 closed 1288 outside the region 3863 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_75.txt boxes 5151 closed 1273 outside the region 3878 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_76.txt boxes 5151 closed 1259 outside the region 3892 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_77.txt boxes 5151 closed 1246 outside the region 3905 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_78.txt boxes 5151 closed 1184 outside the region 3967 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_79.txt boxes 5151 closed 1173 outside the region 3978 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_80.txt boxes 5151 closed 1155 outside the region 3996 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_81.txt boxes 5151 closed 1138 outside the region 4013 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_82.txt boxes 5151 closed 1122 outside the region 4029 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_83.txt boxes 5151 closed 1059 outside the region 4092 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_84.txt boxes 5151 closed 1041 outside the region 4110 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_85.txt boxes 5151 closed 1025 outside the region 4126 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_86.txt boxes 5151 closed 1004 outside the region 4147 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_87.txt boxes 5152 closed 983 outside the region 4169 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_88.txt boxes 5154 closed 964 outside the region 4190 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_89.txt boxes 5166 closed 908 outside the region 4258 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_90.txt boxes 5189 closed 905 outside the region 4284 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_91.txt boxes 5187 closed 826 outside the region 4361 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_92.txt boxes 5173 closed 727 outside the region 4446 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_93.txt boxes 5180 closed 698 outside the region 4482 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_94.txt boxes 5168 closed 629 outside the region 4539 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-c2_95.txt boxes 5259 closed 661 outside the region 4598 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-chart 2 slabs 90 boxes 463949 {'D': 86140, 'C': 155795, 'X': 220554, 'M': 957, 'U': 30, 'N': 473} problems 0
+c2_10_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_10_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_10_2.txt {'D': 207, 'X': 242, 'C': 1273} OK, settings line III
+c2_11_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_11_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_11_2.txt {'D': 211, 'X': 240, 'C': 1271} OK, settings line III
+c2_12_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_12_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_12_2.txt {'D': 209, 'X': 240, 'C': 1268} OK, settings line III
+c2_13_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_13_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_13_2.txt {'D': 212, 'X': 240, 'C': 1265} OK, settings line III
+c2_14_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_14_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_14_2.txt {'D': 307, 'X': 240, 'C': 1170} OK, settings line III
+c2_15_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_15_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_15_2.txt {'D': 307, 'X': 240, 'C': 1170} OK, settings line III
+c2_16_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_16_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_16_2.txt {'D': 310, 'X': 240, 'C': 1167} OK, settings line III
+c2_17_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_17_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_17_2.txt {'D': 314, 'X': 240, 'C': 1163} OK, settings line III
+c2_18_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_18_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_18_2.txt {'D': 314, 'X': 240, 'C': 1163} OK, settings line III
+c2_19_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_19_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_19_2.txt {'D': 318, 'X': 240, 'C': 1159} OK, settings line III
+c2_20_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_20_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_20_2.txt {'D': 410, 'X': 240, 'C': 1067} OK, settings line III
+c2_21_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_21_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_21_2.txt {'D': 412, 'X': 240, 'C': 1065} OK, settings line III
+c2_22_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_22_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_22_2.txt {'D': 414, 'X': 240, 'C': 1063} OK, settings line III
+c2_23_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_23_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_23_2.txt {'D': 419, 'X': 240, 'C': 1058} OK, settings line III
+c2_24_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_24_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_24_2.txt {'D': 423, 'X': 240, 'C': 1054} OK, settings line III
+c2_25_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_25_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_25_2.txt {'D': 424, 'X': 240, 'C': 1053} OK, settings line III
+c2_26_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_26_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_26_2.txt {'D': 513, 'X': 240, 'C': 964} OK, settings line III
+c2_27_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_27_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_27_2.txt {'D': 518, 'X': 240, 'C': 959} OK, settings line III
+c2_28_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_28_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_28_2.txt {'D': 518, 'X': 240, 'C': 959} OK, settings line III
+c2_29_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_29_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_29_2.txt {'D': 524, 'X': 240, 'C': 953} OK, settings line III
+c2_30_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_30_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_30_2.txt {'D': 530, 'X': 240, 'C': 947} OK, settings line III
+c2_31_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_31_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_31_2.txt {'D': 530, 'X': 240, 'C': 947} OK, settings line III
+c2_32_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_32_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_32_2.txt {'D': 616, 'X': 240, 'C': 861} OK, settings line III
+c2_33_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_33_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_33_2.txt {'D': 622, 'X': 240, 'C': 855} OK, settings line III
+c2_34_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_34_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_34_2.txt {'D': 625, 'X': 240, 'C': 852} OK, settings line III
+c2_35_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_35_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_35_2.txt {'D': 629, 'X': 240, 'C': 848} OK, settings line III
+c2_36_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_36_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_36_2.txt {'D': 636, 'X': 240, 'C': 841} OK, settings line III
+c2_37_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_37_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_37_2.txt {'D': 641, 'X': 240, 'C': 836} OK, settings line III
+c2_38_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_38_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_38_2.txt {'D': 719, 'X': 240, 'C': 758} OK, settings line III
+c2_39_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_39_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_39_2.txt {'D': 726, 'X': 240, 'C': 751} OK, settings line III
+c2_40_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_40_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_40_2.txt {'D': 732, 'X': 240, 'C': 745} OK, settings line III
+c2_41_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_41_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_41_2.txt {'D': 738, 'X': 240, 'C': 739} OK, settings line III
+c2_42_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_42_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_42_2.txt {'D': 742, 'X': 240, 'C': 735} OK, settings line III
+c2_43_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_43_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_43_2.txt {'D': 749, 'X': 240, 'C': 728} OK, settings line III
+c2_44_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_44_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_44_2.txt {'D': 828, 'X': 240, 'C': 649} OK, settings line III
+c2_45_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_45_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_45_2.txt {'D': 833, 'X': 240, 'C': 644} OK, settings line III
+c2_46_0.txt {'X': 1394, 'C': 323, 'M': 1} OK, settings line III
+c2_46_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_46_2.txt {'D': 838, 'X': 240, 'C': 639} OK, settings line III
+c2_47_0.txt {'X': 1399, 'C': 313, 'M': 16} OK, settings line III
+c2_47_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_47_2.txt {'D': 846, 'X': 240, 'C': 631} OK, settings line III
+c2_48_0.txt {'X': 1403, 'C': 317, 'M': 28} OK, settings line III
+c2_48_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_48_2.txt {'D': 853, 'X': 240, 'C': 624} OK, settings line III
+c2_49_0.txt {'X': 1395, 'C': 304, 'M': 24} OK, settings line III
+c2_49_1.txt {'X': 816, 'C': 900, 'D': 1} OK, settings line III
+c2_49_2.txt {'D': 859, 'X': 240, 'C': 618} OK, settings line III
+c2_4_0.txt {'X': 1394, 'C': 330} OK, settings line III
+c2_4_1.txt {'X': 816, 'C': 903} OK, settings line III
+c2_4_2.txt {'D': 105, 'C': 1426, 'X': 240} OK, settings line III
+c2_50_0.txt {'X': 1399, 'C': 311, 'M': 16} OK, settings line III
+c2_50_1.txt {'X': 816, 'C': 900, 'D': 1} OK, settings line III
+c2_50_2.txt {'D': 932, 'X': 240, 'C': 545} OK, settings line III
+c2_51_0.txt {'X': 1399, 'C': 319, 'M': 16} OK, settings line III
+c2_51_1.txt {'X': 816, 'C': 899, 'D': 2} OK, settings line III
+c2_51_2.txt {'D': 939, 'X': 240, 'C': 538} OK, settings line III
+c2_52_0.txt {'X': 1398, 'C': 317, 'M': 12} OK, settings line III
+c2_52_1.txt {'X': 816, 'C': 897, 'D': 4} OK, settings line III
+c2_52_2.txt {'D': 945, 'X': 240, 'C': 532} OK, settings line III
+c2_53_0.txt {'X': 1400, 'C': 316, 'M': 10} OK, settings line III
+c2_53_1.txt {'X': 816, 'C': 896, 'D': 6} OK, settings line III
+c2_53_2.txt {'D': 951, 'X': 240, 'C': 526} OK, settings line III
+c2_54_0.txt {'X': 1403, 'M': 9, 'C': 328} OK, settings line III
+c2_54_1.txt {'X': 816, 'C': 895, 'D': 9, 'M': 1} OK, settings line III
+c2_54_2.txt {'D': 957, 'X': 240, 'C': 520} OK, settings line III
+c2_55_0.txt {'X': 1401, 'M': 3, 'C': 337} OK, settings line III
+c2_55_1.txt {'X': 819, 'C': 902, 'D': 9, 'M': 5} OK, settings line III
+c2_55_2.txt {'D': 1026, 'X': 240, 'C': 451} OK, settings line III
+c2_56_0.txt {'X': 1397, 'M': 1, 'C': 324} OK, settings line III
+c2_56_1.txt {'X': 817, 'C': 892, 'D': 12, 'M': 5} OK, settings line III
+c2_56_2.txt {'D': 1032, 'X': 240, 'C': 445} OK, settings line III
+c2_57_0.txt {'X': 1395, 'C': 324} OK, settings line III
+c2_57_1.txt {'X': 817, 'C': 880, 'D': 16, 'M': 6} OK, settings line III
+c2_57_2.txt {'D': 1037, 'X': 240, 'C': 440} OK, settings line III
+c2_58_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_58_1.txt {'X': 818, 'C': 877, 'D': 20, 'M': 5} OK, settings line III
+c2_58_2.txt {'D': 1043, 'X': 240, 'C': 434} OK, settings line III
+c2_59_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_59_1.txt {'X': 816, 'C': 873, 'D': 24, 'M': 6} OK, settings line III
+c2_59_2.txt {'D': 1048, 'X': 240, 'C': 429} OK, settings line III
+c2_5_0.txt {'X': 1394, 'C': 326} OK, settings line III
+c2_5_1.txt {'X': 816, 'C': 902} OK, settings line III
+c2_5_2.txt {'D': 118, 'C': 1432, 'X': 255} OK, settings line III
+c2_60_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_60_1.txt {'X': 817, 'C': 869, 'D': 28, 'M': 5} OK, settings line III
+c2_60_2.txt {'D': 1053, 'X': 240, 'C': 424} OK, settings line III
+c2_61_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_61_1.txt {'X': 818, 'C': 867, 'D': 30, 'M': 5} OK, settings line III
+c2_61_2.txt {'D': 1118, 'X': 240, 'C': 359} OK, settings line III
+c2_62_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_62_1.txt {'X': 816, 'C': 862, 'D': 36, 'M': 5} OK, settings line III
+c2_62_2.txt {'D': 1121, 'X': 240, 'C': 356} OK, settings line III
+c2_63_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_63_1.txt {'X': 818, 'C': 855, 'D': 42, 'M': 4} OK, settings line III
+c2_63_2.txt {'D': 1125, 'X': 240, 'C': 352} OK, settings line III
+c2_64_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_64_1.txt {'X': 816, 'C': 851, 'D': 48, 'M': 4} OK, settings line III
+c2_64_2.txt {'D': 1131, 'X': 240, 'C': 346} OK, settings line III
+c2_65_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_65_1.txt {'X': 817, 'C': 844, 'D': 54, 'M': 4} OK, settings line III
+c2_65_2.txt {'D': 1135, 'X': 240, 'C': 342} OK, settings line III
+c2_66_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_66_1.txt {'X': 817, 'C': 838, 'D': 61, 'M': 4} OK, settings line III
+c2_66_2.txt {'D': 1138, 'X': 240, 'C': 339} OK, settings line III
+c2_67_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_67_1.txt {'X': 817, 'C': 831, 'D': 68, 'M': 3} OK, settings line III
+c2_67_2.txt {'D': 1198, 'X': 240, 'C': 279} OK, settings line III
+c2_68_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_68_1.txt {'X': 817, 'C': 823, 'D': 75, 'M': 4} OK, settings line III
+c2_68_2.txt {'D': 1202, 'X': 240, 'C': 275} OK, settings line III
+c2_69_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_69_1.txt {'X': 817, 'C': 817, 'D': 82, 'M': 3} OK, settings line III
+c2_69_2.txt {'D': 1206, 'X': 240, 'C': 271} OK, settings line III
+c2_6_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_6_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_6_2.txt {'D': 119, 'C': 1403, 'X': 257} OK, settings line III
+c2_70_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_70_1.txt {'X': 817, 'C': 809, 'D': 90, 'M': 3} OK, settings line III
+c2_70_2.txt {'D': 1209, 'X': 240, 'C': 268} OK, settings line III
+c2_71_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_71_1.txt {'X': 816, 'C': 799, 'D': 99, 'M': 4} OK, settings line III
+c2_71_2.txt {'D': 1214, 'X': 240, 'C': 263} OK, settings line III
+c2_72_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_72_1.txt {'X': 817, 'C': 792, 'D': 108, 'M': 2} OK, settings line III
+c2_72_2.txt {'D': 1269, 'X': 240, 'C': 208} OK, settings line III
+c2_73_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_73_1.txt {'X': 817, 'C': 780, 'D': 118, 'M': 4} OK, settings line III
+c2_73_2.txt {'D': 1271, 'X': 240, 'C': 206} OK, settings line III
+c2_74_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_74_1.txt {'X': 817, 'C': 771, 'D': 128, 'M': 3} OK, settings line III
+c2_74_2.txt {'D': 1274, 'X': 240, 'C': 203} OK, settings line III
+c2_75_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_75_1.txt {'X': 818, 'C': 761, 'D': 138, 'M': 2} OK, settings line III
+c2_75_2.txt {'D': 1278, 'X': 240, 'C': 199} OK, settings line III
+c2_76_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_76_1.txt {'X': 817, 'C': 749, 'D': 150, 'M': 3} OK, settings line III
+c2_76_2.txt {'D': 1280, 'X': 240, 'C': 197} OK, settings line III
+c2_77_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_77_1.txt {'X': 816, 'C': 739, 'D': 161, 'M': 2} OK, settings line III
+c2_77_2.txt {'D': 1283, 'X': 240, 'C': 194} OK, settings line III
+c2_78_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_78_1.txt {'X': 818, 'C': 726, 'D': 173, 'M': 2} OK, settings line III
+c2_78_2.txt {'D': 1334, 'X': 240, 'C': 143} OK, settings line III
+c2_79_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_79_1.txt {'X': 817, 'C': 716, 'D': 184, 'M': 2} OK, settings line III
+c2_79_2.txt {'D': 1335, 'X': 240, 'C': 142} OK, settings line III
+c2_7_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_7_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_7_2.txt {'D': 115, 'C': 1393, 'X': 256} OK, settings line III
+c2_80_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_80_1.txt {'X': 816, 'C': 702, 'D': 198, 'M': 3} OK, settings line III
+c2_80_2.txt {'D': 1337, 'X': 240, 'C': 140} OK, settings line III
+c2_81_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_81_1.txt {'X': 818, 'C': 686, 'D': 213, 'M': 2} OK, settings line III
+c2_81_2.txt {'D': 1340, 'X': 240, 'C': 137} OK, settings line III
+c2_82_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_82_1.txt {'X': 819, 'C': 672, 'D': 227, 'M': 2} OK, settings line III
+c2_82_2.txt {'D': 1342, 'X': 240, 'C': 135} OK, settings line III
+c2_83_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_83_1.txt {'X': 816, 'C': 656, 'D': 244, 'M': 3} OK, settings line III
+c2_83_2.txt {'D': 1388, 'X': 240, 'C': 89} OK, settings line III
+c2_84_0.txt {'X': 1394, 'C': 322, 'D': 1} OK, settings line III
+c2_84_1.txt {'X': 816, 'C': 640, 'D': 260, 'M': 3} OK, settings line III
+c2_84_2.txt {'D': 1390, 'X': 240, 'C': 87} OK, settings line III
+c2_85_0.txt {'X': 1394, 'C': 324, 'D': 2} OK, settings line III
+c2_85_1.txt {'X': 818, 'C': 623, 'D': 276, 'M': 2} OK, settings line III
+c2_85_2.txt {'D': 1391, 'X': 240, 'C': 86} OK, settings line III
+c2_86_0.txt {'X': 1396, 'C': 323, 'D': 4} OK, settings line III
+c2_86_1.txt {'X': 818, 'C': 611, 'D': 291, 'M': 1} OK, settings line III
+c2_86_2.txt {'D': 1393, 'X': 240, 'C': 84} OK, settings line III
+c2_87_0.txt {'X': 1394, 'C': 316, 'D': 9} OK, settings line III
+c2_87_1.txt {'X': 817, 'C': 597, 'D': 306, 'M': 2} OK, settings line III
+c2_87_2.txt {'D': 1395, 'X': 240, 'C': 82} OK, settings line III
+c2_88_0.txt {'X': 1395, 'C': 311, 'D': 14} OK, settings line III
+c2_88_1.txt {'X': 819, 'C': 584, 'D': 322, 'M': 3} OK, settings line III
+c2_88_2.txt {'D': 1395, 'X': 240, 'C': 83} OK, settings line III
+c2_89_0.txt {'X': 1396, 'C': 307, 'D': 20} OK, settings line III
+c2_89_1.txt {'X': 821, 'C': 577, 'M': 4, 'D': 338} OK, settings line III
+c2_89_2.txt {'D': 1437, 'X': 240, 'C': 46} OK, settings line III
+c2_8_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_8_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_8_2.txt {'D': 110, 'C': 1378, 'X': 248} OK, settings line III
+c2_90_0.txt {'X': 1401, 'C': 330, 'D': 28} OK, settings line III
+c2_90_1.txt {'X': 823, 'C': 579, 'M': 6, 'D': 352} OK, settings line III
+c2_90_2.txt {'D': 1438, 'X': 240, 'C': 52} OK, settings line III
+c2_91_0.txt {'X': 1410, 'C': 362, 'D': 38} OK, settings line III
+c2_91_1.txt {'X': 823, 'C': 587, 'M': 12, 'D': 368} OK, settings line III
+c2_91_2.txt {'D': 1447, 'X': 240, 'C': 50} OK, settings line III
+c2_92_0.txt {'X': 1407, 'C': 666, 'N': 279, 'D': 50} OK, settings line III
+c2_92_1.txt {'X': 823, 'C': 913, 'M': 14, 'N': 272, 'D': 383} OK, settings line III
+c2_92_2.txt {'D': 1452, 'X': 240, 'C': 55, 'M': 1, 'N': 4} OK, settings line III
+c2_93_0.txt {'X': 1400, 'C': 402, 'N': 279, 'D': 66} OK, settings line III
+c2_93_1.txt {'X': 824, 'M': 14, 'C': 726, 'N': 289, 'D': 402} OK, settings line III
+c2_93_2.txt {'D': 1460, 'X': 240, 'C': 42, 'M': 2, 'N': 3} OK, settings line III
+c2_94_0.txt {'X': 1400, 'C': 444, 'N': 83, 'D': 85} OK, settings line III
+c2_94_1.txt {'X': 822, 'M': 11, 'C': 743, 'N': 85, 'D': 426} OK, settings line III
+c2_94_2.txt {'D': 1477, 'X': 240} OK, settings line III
+c2_95_0.txt {'X': 1430, 'C': 583, 'N': 216, 'D': 129} OK, settings line III
+c2_95_1.txt {'X': 823, 'M': 6, 'C': 575, 'D': 476, 'N': 168} OK, settings line III
+c2_95_2.txt {'D': 1477, 'X': 240} OK, settings line III
+c2_9_0.txt {'X': 1394, 'C': 323} OK, settings line III
+c2_9_1.txt {'X': 816, 'C': 901} OK, settings line III
+c2_9_2.txt {'D': 204, 'X': 240, 'C': 1277} OK, settings line III
+chart 2 settings lines: I: 0, II: 0, III: 276
+chart 2 files 276 boxes 478826 {'X': 225689, 'C': 164641, 'D': 86495, 'M': 323, 'N': 1678} problems 0 
 COVERED

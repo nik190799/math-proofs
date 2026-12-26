@@ -1,0 +1,9 @@
+S5 o=0 boxes 1966 open 0 closed
+S5 o=4 boxes 1454 open 0 closed
+P5 o=0 boxes 1922 open 0 closed
+P4 o=0 boxes 1902 open 0 closed
+P4 o=1 boxes 1786 open 0 closed
+P4 o=2 boxes 1898 open 0 closed
+P4 o=3 boxes 2110 open 0 closed
+P4 o=4 boxes 1444 open 0 closed
+CLOSED

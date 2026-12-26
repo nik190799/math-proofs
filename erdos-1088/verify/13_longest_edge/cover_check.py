@@ -1,107 +1,118 @@
-# cover_check.py: check of the lists written by edge_search.cpp for Claim C15 (target 13); uses none of its code.   python3 cover_check.py CHART FILE...
-# Each file: header "H chart top L0 L1 target 0 -1", a line "P <settings>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), and at the end DONE.
-# T = C: closed by the search;  D: a distance > 1;  N: c or d within 1/16 of a or b;  U: c and d both in the disc of radius .04 about (1/2,0)
-# (charts 1, 2 only);  X: chart 2, al < |be|;  M: |cd| < .08 (charts 1, 2 only);  O: given up.
-# Checked: (1) the boxes lie in the slab times the range of the other parameters, have disjoint interiors and the right total volume; (2) no O or other
-# letter; (3) each D, N, U, X, M box satisfies its reason (interval arithmetic, mpmath); (4) target 13, and the settings line is the one below;
-# (5) the slabs fill [1/16,1].
-# Region: chart 4: r in [1/16,1], al in [0,51/32], psi in [-101/32,101/32];  c = r e^{i al}, d = c + r e^{i psi}.
-#   chart 1: r in [1/16,1], mu, del in [0,51/32];  chart 2: r in [1/16,1], al in [0,51/32], be in [-101/64,101/64].
-# (The header field "top" belongs to forbidden radii of an earlier claim, which NOBAN=1 switches off; it is 0.9375 for chart 1 and 0 otherwise.)
-# Last line: COVERED (exit 0), PART (exit 0: all right, slabs do not fill the range), PROBLEMS (exit 1).
+# cover_check.py: check of the lists written by edge_search.cpp (Claim C15, target 12); uses none of its code.
+#   python3 cover_check.py CHART FILE...      last line COVERED (exit 0), PART (exit 0: every file right, but they do not fill the region), PROBLEMS (exit 1)
+# File: "H chart L0 L1 J0 J1 12", "P <settings>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), "DONE boxes n open 0 seconds s".
+# Checked: header, settings line, (one of three, see CAPS), box count of the last line; only the letters C D N M X; every D, N, M, X box satisfies its reason (interval arithmetic,
+# mpmath, value and mean value form, subdivision); the boxes tile the job's block exactly (integers, recursion on cuts, and the volume);
+# the blocks tile [1/24,1] x (range of the second parameter), each with the whole range of the third one.
+# D: a distance > 1;  N: c or d within 1/24 of a or b;  M: |cd| < .0454 (charts 1, 2 only);  X: chart 2, al <= |be|.   No letter U.
+# chart 4: c = r e^{i al}, d = c + r e^{i psi}, al in [0,51/32], psi in [-101/32,101/32];  chart 1: c, d = r e^{i(mu +- del)}, mu, del in [0,51/32];
+# chart 2: c = r e^{i al}, d = 1 - r e^{-i be}, al in [0,51/32], be in [-101/64,101/64].
 import sys
-WN = 0; TARGET = "13"
 from mpmath import iv, mpf
-iv.prec = 80
-U = 1 << 20
-REG = {1: ((0, 51 * U // 32), (0, 51 * U // 32)), 2: ((0, 51 * U // 32), (-101 * U // 64, 101 * U // 64)), 4: ((0, 51 * U // 32), (-101 * U // 32, 101 * U // 32))}
-# The admissible settings line: the rules of Lemma 45(d), Lemma 46(a) to (c), Lemma 47 and (R1) or (R2).
-PA = 'P SMALL=1 CLUS=3 DCAP=5 ETA=0.0555 SM25=25.0001 NOBAN=1 '
-T4 = 'PAIRF=0 MINCD=0 WNUM=0 SPOT=1 ORDER=6-96u'; T1 = 'PAIRF=7 MINCD=0.08 WNUM=0 SPOT=1 ORDER=-'
-SET = {4: PA + T4, 1: PA + T1, 2: PA + T1}
-UOK = {1: True, 2: True, 4: False}   # c, d both in U: chart 4 has |cd| = |ca| >= .46 there, so the letter never occurs
+iv.prec = 80; sys.setrecursionlimit(10000)
+U = 1 << 20; H = U // 32
+REG = {1: (0, 51 * H, 0, 51 * H), 2: (0, 51 * H, -101 * H // 2, 101 * H // 2), 4: (0, 51 * H, -101 * H, 101 * H)}
+# The settings line: exactly three lists of caps for the unions of Lemma 47 are accepted (Section 10.5); III is Lemma 47, and I and II follow from it.
+CAPS = {'I': '12,12,14,13,13,13,12,12,13,13,13', 'II': '12,12,14,13,13,13,12,12,13,13,13,12,12,12,12', 'III': '10,10,12,13,13,13,10,10,12,11,11,12,12,12,12'}
+CASE = {4: 'PAIRF=0 MINCD=0 ORDER=4-96u', 1: 'PAIRF=7 MINCD=0.0454 ORDER=-', 2: 'PAIRF=7 MINCD=0.0454 ORDER=-'}
+def settings(ch, k): return 'P SMALL=1 CLUS=1 DCAP=5 ETA=0.0555 SM25=121.0001 L39=0 SPOT=0 UNION=0.0235:.015:.01,%s RULE=0 %s' % (CAPS[k], CASE[ch])
+LINE = {ch: {settings(ch, k): k for k in CAPS} for ch in CASE}
+RHO2 = (1, 576); MIN2 = (454 ** 2, 10 ** 8)                             # exact fractions: squares of 1/24 and of .0454
 def I(a, b): return iv.mpf([mpf(a) / U, mpf(b) / U])
-class G:                                                                # interval value and interval gradient (forward mode)
+class G:                                                                # interval with interval gradient
     def __init__(s, v, g): s.v, s.g = v, g
-    def __add__(s, o): o = lift(o); return G(s.v + o.v, [x + y for x, y in zip(s.g, o.g)])
+    def __add__(s, o): return G(s.v + o.v, [x + y for x, y in zip(s.g, o.g)]) if isinstance(o, G) else G(s.v + o, s.g)
     __radd__ = __add__
     def __neg__(s): return G(-s.v, [-x for x in s.g])
-    def __sub__(s, o): return s + (-lift(o))
-    def __rsub__(s, o): return lift(o) - s
-    def __mul__(s, o): o = lift(o); return G(s.v * o.v, [s.v * y + o.v * x for x, y in zip(s.g, o.g)])
-    __rmul__ = __mul__
-    def __truediv__(s, o): o = lift(o); q = s.v / o.v; return G(q, [(x - q * y) / o.v for x, y in zip(s.g, o.g)])
-    def __rtruediv__(s, o): return lift(o) / s
-    def __pow__(s, k): assert k == 2; return s * s
-def lift(x): return x if isinstance(x, G) else G(iv.mpf(x), [iv.mpf(0)] * 3)
+    def __sub__(s, o): return s + (-o)
+    def __rsub__(s, o): return (-s) + o
+    def __mul__(s, o): return G(s.v * o.v, [s.v * y + o.v * x for x, y in zip(s.g, o.g)])
 def gcos(x): return G(iv.cos(x.v), [-iv.sin(x.v) * y for y in x.g])
 def gsin(x): return G(iv.sin(x.v), [iv.cos(x.v) * y for y in x.g])
-def points(ch, b, mv=None):
-    if mv is not None: return points_g(ch, b, mv)
-    v0, v1, v2 = I(b[0], b[1]), I(b[2], b[3]), I(b[4], b[5])
-    if ch == 1:
-        c = (v0 * iv.cos(v1 + v2), v0 * iv.sin(v1 + v2)); d = (v0 * iv.cos(v1 - v2), v0 * iv.sin(v1 - v2))
-    elif ch == 2:
-        c = (v0 * iv.cos(v1), v0 * iv.sin(v1)); d = (1 - v0 * iv.cos(v2), v0 * iv.sin(v2))
-    else:
-        assert ch == 4
-        c = (v0 * iv.cos(v1), v0 * iv.sin(v1)); d = (c[0] + v0 * iv.cos(v2), c[1] + v0 * iv.sin(v2))
-    return c, d
-def points_g(ch, b, at):                                              # at = None: whole box with gradients; else the point at (centre)
-    v = [G(I(b[2*i], b[2*i+1]) if at is False else iv.mpf(mpf(b[2*i] + b[2*i+1]) / (2 * U)), [iv.mpf(1 if j == i else 0) for j in range(3)]) for i in range(3)]
-    cs, sn = gcos, gsin
-    if ch == 1: c = (v[0] * cs(v[1] + v[2]), v[0] * sn(v[1] + v[2])); d = (v[0] * cs(v[1] - v[2]), v[0] * sn(v[1] - v[2]))
-    elif ch == 2: c = (v[0] * cs(v[1]), v[0] * sn(v[1])); d = (1 - v[0] * cs(v[2]), v[0] * sn(v[2]))
-    else: c = (v[0] * cs(v[1]), v[0] * sn(v[1])); d = (c[0] + v[0] * cs(v[2]), c[1] + v[0] * sn(v[2]))
-    return c, d
-def mvf(ch, b, f):                                                      # mean value form of f(c, d) on the box
-    cm, dm = points_g(ch, b, True); cb, db = points_g(ch, b, False); fm, fb = f(cm, dm), f(cb, db)
-    r = fm.v
-    for i in range(3): h = mpf(b[2*i+1] - b[2*i]) / (2 * U); r = r + fb.g[i] * iv.mpf([-h, h])
-    return r
-def n2(p, q): return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
-def reason(ch, t, b):
+def pos(ch, v, cs, sn):
+    r, s, t = v
+    if ch == 1: return (r * cs(s + t), r * sn(s + t)), (r * cs(s - t), r * sn(s - t))
+    c = (r * cs(s), r * sn(s))
+    if ch == 2: return c, (1 - r * cs(t), r * sn(t))
+    return c, (c[0] + r * cs(t), c[1] + r * sn(t))
+def sq(x):
+    if isinstance(x, G): return G(x.v ** 2, [2 * x.v * y for y in x.g])
+    return x ** 2
+def dist2(c, d): return {'ca': sq(c[0]) + sq(c[1]), 'cb': sq(c[0] - 1) + sq(c[1]), 'da': sq(d[0]) + sq(d[1]), 'db': sq(d[0] - 1) + sq(d[1]), 'cd': sq(c[0] - d[0]) + sq(c[1] - d[1])}
+def bounds(ch, b):                                                      # [lower, upper] bounds of the five squares: value form, then mean value form
+    v = [I(b[2 * i], b[2 * i + 1]) for i in range(3)]; D = dist2(*pos(ch, v, iv.cos, iv.sin)); yield {k: (x.a, x.b) for k, x in D.items()}
+    E = [[iv.mpf(int(i == j)) for j in range(3)] for i in range(3)]
+    m = [iv.mpf(mpf(b[2 * i] + b[2 * i + 1]) / (2 * U)) for i in range(3)]
+    F0 = dist2(*pos(ch, m, iv.cos, iv.sin)); F = dist2(*pos(ch, [G(v[i], E[i]) for i in range(3)], gcos, gsin)); R = {}
+    for k in D:
+        x = F0[k]
+        for i in range(3): h = mpf(b[2 * i + 1] - b[2 * i]) / (2 * U); x = x + F[k].g[i] * iv.mpf([-h, h])
+        R[k] = (max(x.a, D[k].a), min(x.b, D[k].b))
+    yield R
+def below(x, q): return (iv.mpf(x) * q[1]).b < q[0]
+def reason(ch, t, b, depth=0):
     if t == 'X': return ch == 2 and (b[4] >= b[3] or -b[5] >= b[3])
-    c, d = points(ch, b); A, B, M = (0, 0), (1, 0), (mpf(1) / 2, 0)
-    if t == 'D':
-        F = [lambda c, d: n2(c, A), lambda c, d: n2(c, B), lambda c, d: n2(d, A), lambda c, d: n2(d, B), lambda c, d: n2(c, d)]
-        return any(x.a > 1 for x in (n2(c, A), n2(c, B), n2(d, A), n2(d, B), n2(c, d))) or any(mvf(ch, b, f).a > 1 for f in F)
-    def up(f): return min(f(c, d).b, mvf(ch, b, f).b)                  # an upper bound of f on the box
-    if t == 'N': return any(up(f) < mpf(1) / 256 for f in (lambda c, d: n2(c, A), lambda c, d: n2(c, B), lambda c, d: n2(d, A), lambda c, d: n2(d, B)))
-    if t == 'U': return UOK[ch] and up(lambda c, d: n2(c, M)) < mpf(16) / 10000 and up(lambda c, d: n2(d, M)) < mpf(16) / 10000
-    if t == 'M': return ch < 3 and up(lambda c, d: n2(c, d)) < mpf(64) / 10000
-    return False
-def reason_split(ch, t, b, depth=0):                                  # the reason may be proved on parts of the box
-    if reason(ch, t, b): return True
-    if depth >= 9: return False
+    if t == 'M' and ch == 4: return False
+    for B in bounds(ch, b):
+        if t == 'D' and any(x[0] > 1 for x in B.values()): return True
+        if t == 'N' and any(below(B[k][1], RHO2) for k in ('ca', 'cb', 'da', 'db')): return True
+        if t == 'M' and below(B['cd'][1], MIN2): return True
+    if depth >= 24: return False
     i = max(range(3), key=lambda i: b[2 * i + 1] - b[2 * i]); m = (b[2 * i] + b[2 * i + 1]) // 2
     if m == b[2 * i]: return False
     lo = list(b); hi = list(b); lo[2 * i + 1] = m; hi[2 * i] = m
-    return reason_split(ch, t, tuple(lo), depth + 1) and reason_split(ch, t, tuple(hi), depth + 1)
+    return reason(ch, t, lo, depth + 1) and reason(ch, t, hi, depth + 1)
 def vol(b): return (b[1] - b[0]) * (b[3] - b[2]) * (b[5] - b[4])
-def overlap(a, b): return all(max(a[2 * i], b[2 * i]) < min(a[2 * i + 1], b[2 * i + 1]) for i in range(3))
-CR = -1; ch = int(sys.argv[1]); assert ch in REG; bad = 0; slabs = []; tot = {}
-for f in sys.argv[2:]:
-    T = open(f).read().split('\n'); L = [l.split() for l in T if l]; h = L[0]; setting = len(T) > 1 and T[1] == SET[ch]; L.pop(1); assert h[0] == 'H' and int(h[1]) == ch and len(h) == 8, f
-    L0, L1 = int(h[3]), int(h[4]); (j0, j1), (k0, k1) = REG[ch]; S = (L0, L1, j0, j1, k0, k1); top = h[2]
-    assert all(l[0] in ('C', 'D', 'N', 'U', 'X', 'M', 'O') and len(l) == 7 for l in L[1:-1]), f
-    bx = [(l[0], tuple(map(int, l[1:7]))) for l in L[1:-1]]; done = L[-1][0] == 'DONE'
-    inside = all(S[2 * i] <= b[2 * i] < b[2 * i + 1] <= S[2 * i + 1] for _, b in bx for i in range(3))
-    volume = sum(vol(b) for _, b in bx) == vol(S)
-    nO = sum(t == 'O' for t, _ in bx)
-    srt = sorted(b for _, b in bx); ov = 0
-    for i in range(len(srt)):                                         # sweep in the first coordinate
-        for j in range(i + 1, len(srt)):
-            if srt[j][0] >= srt[i][1]: break
-            ov += overlap(srt[i], srt[j])
-    wrong = [(t, b) for t, b in bx if t in 'DNUXM' and not reason_split(ch, t, b)]
-    for w in wrong[:3]: print('  reason not proved', w)
-    ok = done and L[-1][1:3] == h[3:5] and inside and volume and nO == 0 and ov == 0 and not wrong and setting and h[2] == ('0.9375' if ch == 1 else '0') and h[5:] == [TARGET, '0', '-1']
-    for t, _ in bx: tot[t] = tot.get(t, 0) + 1
-    print(f, 'boxes', len(bx), 'closed', sum(t == 'C' for t, _ in bx), 'outside the region', sum(t in 'DNUXM' for t, _ in bx), 'open', nO, 'overlaps', ov,
-          'reasons not proved', len(wrong), 'settings', 'right' if setting else 'WRONG', 'target', h[5], 'OK' if ok else 'PROBLEM', flush=True)
-    bad += not ok; slabs.append((L0, L1))
-slabs.sort()
-full = bool(slabs) and slabs[0][0] == U // 16 and slabs[-1][1] == U and all(x[1] == y[0] for x, y in zip(slabs, slabs[1:]))
-print('chart', ch, 'slabs', len(slabs), 'boxes', sum(tot.values()), tot, 'problems', bad)
-print('PROBLEMS' if bad else 'COVERED' if full else 'PART'); sys.exit(bad > 0)
+def tiles(reg, bx):                                                     # do the boxes (all meet the interior of reg) cover reg, with disjoint interiors in reg?
+    st = [(reg, bx)]
+    while st:
+        reg, bx = st.pop()
+        if not bx: return 'hole at %s' % (reg,)
+        if any(all(b[2 * i] <= reg[2 * i] and b[2 * i + 1] >= reg[2 * i + 1] for i in range(3)) for b in bx):
+            if len(bx) > 1: return 'overlap in %s' % (reg,)
+            continue
+        best = None                                                     # cut at the median face inside reg, in the direction with the most faces
+        for i in range(3):
+            f = sorted(x for b in bx for x in b[2 * i:2 * i + 2] if reg[2 * i] < x < reg[2 * i + 1])
+            if f and (best is None or len(f) > best[0]): best = (len(f), i, f[len(f) // 2])
+        _, i, m = best                                                  # exists: no box covers reg, and each of them meets its interior
+        lo = list(reg); hi = list(reg); lo[2 * i + 1] = m; hi[2 * i] = m
+        st.append((tuple(lo), [b for b in bx if b[2 * i] < m])); st.append((tuple(hi), [b for b in bx if b[2 * i + 1] > m]))
+    return ''
+def check(ch, f):
+    T = open(f).read().split('\n'); J0, J1, K0, K1 = REG[ch]
+    if len(T) < 4 or T[-1] != '': return None, 'file not complete', {}
+    h = T[0].split()
+    if len(h) != 7 or h[0] != 'H' or h[1] != str(ch) or h[6] != '12': return None, 'header', {}
+    if T[1] not in LINE[ch]: return None, 'settings', {}
+    e = T[-2].split()
+    if len(e) != 7 or e[0] != 'DONE' or e[1] != 'boxes' or e[3:5] != ['open', '0']: return None, 'not DONE', {}
+    L0, L1, j0, j1 = map(int, h[2:6]); reg = (L0, L1, j0, j1, K0, K1); bx = []; n = {}
+    if not (0 < L0 < L1 <= U and J0 <= j0 < j1 <= J1): return None, 'block outside the region', {}
+    for l in T[2:-2]:
+        w = l.split()
+        if len(w) != 7 or w[0] not in ('C', 'D', 'N', 'M', 'X'): return None, 'line ' + l, {}
+        b = tuple(map(int, w[1:]))
+        if not all(reg[2 * i] <= b[2 * i] < b[2 * i + 1] <= reg[2 * i + 1] for i in range(3)): return None, 'box outside: ' + l, {}
+        bx.append((w[0], b)); n[w[0]] = n.get(w[0], 0) + 1
+    if len(bx) != int(e[2]) + n.get('X', 0): return None, 'box count', n
+    if sum(vol(b) for _, b in bx) != vol(reg): return None, 'volume', n
+    t = tiles(reg, [b for _, b in bx])
+    if t: return None, t, n
+    for t, b in bx:
+        if t != 'C' and not reason(ch, t, b): return None, 'reason not proved: %s %s' % (t, b), n
+    return reg[:4], LINE[ch][T[1]], n
+if __name__ == '__main__':
+    ch = int(sys.argv[1]); assert ch in REG; bad = 0; bl = []; tot = {}; ln = {k: 0 for k in CAPS}
+    for f in sys.argv[2:]:
+        try: r, msg, n = check(ch, f)
+        except (ValueError, IndexError, OSError) as x: r, msg, n = None, 'unreadable: %s' % x, {}
+        for t in n: tot[t] = tot.get(t, 0) + n[t]
+        print(f, n, 'OK, settings line ' + msg if r else 'PROBLEM: ' + msg, flush=True)
+        if r: bl.append(r); ln[msg] += 1
+        else: bad += 1
+    J0, J1 = REG[ch][:2]; lo = min((b[0] for b in bl), default=U); full = bool(bl) and 24 * lo <= U and max(b[1] for b in bl) == U
+    m = tiles((lo, U, J0, J1, 0, 1), [b + (0, 1) for b in sorted(set(bl))]) if full else 'range of r not filled'  # the same block twice (a job run again) is harmless
+    print('chart', ch, 'settings lines:', ', '.join('%s: %d' % x for x in ln.items()))
+    print('chart', ch, 'files', len(sys.argv) - 2, 'boxes', sum(tot.values()), tot, 'problems', bad, m)
+    print('PROBLEMS' if bad else 'PART' if m else 'COVERED'); sys.exit(bad > 0)

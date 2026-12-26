@@ -79,7 +79,7 @@ struct Val{ vector<array<signed char,2>> disc,num; array<signed char,2> D4[4][4]
 Val*curV=0,*recV=0; int Ea=0,Eb=0;
 template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M> X; e.L=L;e.T=T; fill(e.sf.begin(),e.sf.end(),0); X uj(L);if(N>0)uj.c[1][0]=I(1); X tj(T); if(M>0)tj.c[0][1]=I(1); X t=(ex==2)?tj*tj:tj; X Lj=uj; X uq=Q==2?uj*uj:uj;
  if(CH==1)t=uj*uj*t; if(CH==2){Lj=uj*tj;t=uj*uj;} if(CH==3)Lj=X(LC0)+(Q==2?tj*tj:tj)*uj; if(CH==4){Lj=X(LC0)+X(I(LS))*uq; t=uj*tj; if(ex==2)t=t*t;}
- if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t); if(LA==5){X xx=mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=X(I(2))*(X(I(2)*inv(I(5)))*xx-X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);} if(LA==4){Lj=X(LC0)-mono(uj,EP[0])*mono(tj,EP[1]); t=X(I(-2))*(mono(uj,EP[0])*mono(tj,EP[1])*X(inv(I(3)))+X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);}} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
+ if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t); if(LA==6)Lj=Lj-X(LC0)*t*jinv(X(I(1))+t); if(LA==5){X xx=mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=X(I(2))*(X(I(2)*inv(I(5)))*xx-X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);} if(LA==4){Lj=X(LC0)-mono(uj,EP[0])*mono(tj,EP[1]); t=X(I(-2))*(mono(uj,EP[0])*mono(tj,EP[1])*X(inv(I(3)))+X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);}} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
  if(CH)L=Lj.c[0][0];
 #ifdef FP
  setang(L,LC0,getenv("LCV")?3:(CH==9||CH==3||CH==4)?(getenv("PI")?2:1):0);
@@ -225,6 +225,13 @@ template<int N,int M> int clique(D L0,D L1,D T0,D T1,bool eL,bool eT){ evals++; 
    if(best>K){ I LL=B.Lj.c[0][0]; if(LL.h<3.04){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-4; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+4); } } }
    if(best>K&&K>=9){ bool far=true; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(j-i<3&&!(absl(B.hC[i][j])>.0501))far=false;
      if(far){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-9; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+9); } } }
+   // SIX RULE (Lemma 20(c)): p2 is seen from p1 under 58 to 61.4 degrees, the arc is at least 176 degrees, p4 is seen from p3 under 55 to 63 degrees, and the lines
+   // p_ip_j other than p1p4 have distance > .05 from O: then at most 6 points of S other than O are within .05 of O. hC = distance of the line p_ip_j from O.
+   if(best>K&&K>=6){ bool far=true; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(j-i<3&&!(absl(B.hC[i][j])>.0501))far=false; I LL=B.Lj.c[0][0],h=B.hC[0][1],h3=B.hC[2][3];
+     auto in=[&](I v,D a,D b){return v.lo()>=a&&v.h<=b;};
+     if(far&&LL.lo()>=3.0718&&in(h,.85985,.87462)&&in(h3,.85265,.88701)){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-6; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+6); } } }
+   if(best>K&&K>=9){ bool far=true; for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(j-i<3&&!(absl(B.hC[i][j])>.0501))far=false;
+     if(far){ vector<int> R3; for(int a:R)if(!((B.st[a]==1||B.st[a]==2)&&B.LV[a].c[0][0].h<.0025))R3.push_back(a); if(R3.size()<R.size()){ int b1=best; best=0; int K0=K; K=K0-9; nod2=0; CH2.clear(); expand2(R3,0); K=K0; best=min(b1,best+9); } } }
    best=min(best,b0); }
  if(dbg){printf("nodes %zu wild %d uni %d edges %ld clique %d\n",R.size(),nw,uni,ne,best);}
  return best; }
@@ -244,7 +251,17 @@ int disp(D l0,D l1,D t0,D t1){ if(CH)return disp2(l0,l1,t0,t1); bool tT=TT.n&&te
  if(max(l1-l0,(t1-t0)/(TM1-TM0)*3)>.4)return 999;
  if(eL&&!toT){c=min(c,clique<5,2>(l0,l1,t0,t1,1,0)); if(c<=K)return c; AND=true;} if(eT&&!toL){c=min(c,ex==2?clique<2,8>(l0,l1,t0,t1,0,1):clique<2,5>(l0,l1,t0,t1,0,1));if(c<=K)return c;AND=true;}
  if(eL&&eT){c=min(c,ex==2?clique<5,8>(l0,l1,t0,t1,1,1):clique<5,5>(l0,l1,t0,t1,1,1));} return c;}
-void rec(D l0,D l1,D t0,D t1,int dep){ static bool X6=getenv("EXC6")!=0; if(X6&&l1<=.0316&&t0>=.2122066-5e-4&&t1<=.2122066+5e-4){bad.push_back({l0,l1,t0,t1,-1.});return;} /* left to the charts 96 to 98; driver.py checks the box in rationals */ int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
+// Strips left to other charts (environment EXC = number of the chart, set by driver.py only for the charts 6, 11, 14, 112). A box that lies certainly in the strip is not
+// evaluated; it is printed with the bad boxes, and driver.py proves in rational arithmetic that it lies in the images of the charts that cover the strip.
+// 6: |a/x| <= .0198, x = pi-L, a = L(1-t)/2-pi/3 (charts 109 to 111). 11: x/d within .0624 of the curve |p1p2| = 1 or |p1p3| = 1 (103 to 106).
+// 14: |x| <= 4.09 d, d <= .1023 (112). 112: x/d within .0624 of the curve |p1p3| = 1 (107, 108).
+bool strip(D l0,D l1,D t0,D t1){ static const int E=getenv("EXC")?atoi(getenv("EXC")):0; static const I P(M_PI,nextafter(M_PI,4)); if(!E||t0<0)return false;
+ if(E==6){ I x=I(l0,l1)*I(l0,l1),tt=I(t0,t1),r=P*tt*I(.5)-inv(I(3))-x*tt*I(.5); return r.h<=.0198&&r.lo()>=-.0198; }
+ if(E==14){ I x=I(l0,l1)-P*inv(I(3)); return t1<=.1023&&x.h<=4.09*t0*.999999&&x.lo()>=-4.09*t0*.999999; }
+ I d=I(t0,t1)*I(t0,t1); auto near=[&](I c){return l0>=c.h-.0624&&l1<=c.lo()+.0624;};
+ if(E==112)return near(P*inv(I(6))*inv(I(1)-d*I(.5)));
+ return E==11&&(near(LC0*inv(I(1)-d))||near(-(LC0*inv(I(1)+d)))); }
+void rec(D l0,D l1,D t0,D t1,int dep){ if(strip(l0,l1,t0,t1)){bad.push_back({l0,l1,t0,t1,-1.});return;} int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
  if(l1-l0<minw&&t1-t0<minw){bad.push_back({l0,l1,t0,t1,(D)c});if(bad.size()%50==1)fprintf(stderr,"bad %zu L[%.6f,%.6f] T[%.6f,%.6f] c%d evals %ld\n",bad.size(),l0,l1,t0,t1,c,evals);return;}
  bool sp=(CH?(l1-l0)/(LMX-LMN):(l1-l0)/3)>(t1-t0)/(TM1-TM0)*1.0; if(sp){D m=(l0+l1)/2;rec(l0,m,t0,t1,dep+1);rec(m,l1,t0,t1,dep+1);} 
  else {D m=(t0+t1)/2; if(t0<0&&t1>0&&TT.n&&t1-t0>2*minw){ // keep the edge line inside, not on a border

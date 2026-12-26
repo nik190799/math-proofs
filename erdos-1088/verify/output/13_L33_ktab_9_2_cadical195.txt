@@ -1,2 +1,2 @@
-n=9 k=2 drop=['none'] cadical195: tables 532 UNSAT 532 SAT 0 t=20.8 []
+n=9 k=2 drop=['none'] cadical195: tables 532 UNSAT 532 SAT 0 t=23.4 []
 UNSAT in all tables

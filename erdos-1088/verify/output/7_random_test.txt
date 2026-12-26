@@ -1,2 +1,2 @@
-Counter({'degenerate': 81913, 'listed': 12239, 'same orbit': 4241}) distinct listed pairs hit 1534 of 1980
+Counter({'degenerate': 50095, 'listed': 7389, 'same orbit': 2545}) distinct listed pairs hit 1315 of 1980
 []

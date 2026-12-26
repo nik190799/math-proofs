@@ -1,4 +1,4 @@
-# Erdős problem 1088, four points in the plane: 13 ≤ f₂(4) ≤ 17
+# Erdős problem 1088, four points in the plane: 13 ≤ f₂(4) ≤ 16
 
 Let f₂(4) be the least m such that any m points of the plane contain four points whose six pairwise distances are all
 different. This is the case of four points in dimension 2 of
@@ -6,14 +6,14 @@ different. This is the case of four points in dimension 2 of
 
 ## Result
 
-**Any 17 points of the plane contain four whose six pairwise distances are all different.** So 13 ≤ f₂(4) ≤ 17. The lower bound
+**Any 16 points of the plane contain four whose six pairwise distances are all different.** So 13 ≤ f₂(4) ≤ 16. The lower bound
 comes from the regular 11-gon together with its centre: 12 points, among which any four repeat a distance.
 
-- [proof-17.md](proof-17.md) ([PDF](proof-17.pdf)): the proof. Arguments by hand reduce the statement to finitely many claims, which programs check.
+- [proof-16.md](proof-16.md) ([PDF](proof-16.pdf)): the proof. Arguments by hand reduce the statement to finitely many claims, which programs check.
 - [verify/](verify/): all programs, their recorded output and a [guide](verify/README.md).
 
-Earlier versions proved [30](https://doi.org/10.5281/zenodo.25573766), [26](https://doi.org/10.5281/zenodo.25592784) and
-[22](https://doi.org/10.5281/zenodo.25610800). The best bound by others that I know of is f₂(4) ≤ 280, by Yitzchak Shmalo
+Earlier versions proved [30](https://doi.org/10.5281/zenodo.25573766), [26](https://doi.org/10.5281/zenodo.25592784),
+[22](https://doi.org/10.5281/zenodo.25610800) and [17](https://doi.org/10.5281/zenodo.25642215). The best bound by others that I know of is f₂(4) ≤ 280, by Yitzchak Shmalo
 ([repository](https://github.com/yspennstate/rainbow-distance-cube-certificates), Zenodo record 24733737).
 The proof here uses the same covering idea. It adds strong bounds on how many points one line, one short arc, one circle or one small disc can carry,
 and a search over the positions of two points that repeat a distance together with the ends of a longest edge.
@@ -21,12 +21,12 @@ and a search over the positions of two points that repeat a distance together wi
 ## Correction to the proof of 26
 
 Section 8.5 of the proof of 26 has a gap: for a few four-point shapes on the edge of a chart its computation proved nothing.
-The proof of 22 closed it, and the present proof treats these shapes in the same way (Claim C14).
+The proof of 22 closed it, and the proofs after it treat these shapes in the same way (Claim C14).
 
 ## What it rests on
 
 - **One step is randomised.** Certain stored orders of vanishing are checked at random points modulo random primes. The proof shows
-  that this check accepts a wrong order with probability at most 2⁻¹⁰⁴ (Appendix A).
+  that this check accepts a wrong order with probability at most 2⁻¹⁰³ (Appendix A).
 - **Several claims rest on a single program**, above all C15, the search in the last step, and C13 with C14; also C3, C4, C6, C7(i) and (ii), C8, C9, C10 and C12.
   For C15 a separate program checks that the closed boxes cover everything, but not that each box is closed rightly.
   The table in Section 11 of the proof gives the details.
@@ -41,8 +41,8 @@ Python 3 with python-flint, sympy, numpy, scipy, networkx, mpmath and python-sat
 
     cd verify
     sh run_all.sh short      # everything except the long parts, about two hours on one core
-    sh run_all.sh 13cover    # checks that the recorded lists of the long search cover everything, about 90 minutes
-    sh run_all.sh            # everything, more than 17 hours on one core
+    sh run_all.sh 13cover    # checks that the recorded lists of the long search cover everything, about 10 minutes
+    sh run_all.sh            # everything, more than 30 hours on one core
 
 The [guide](verify/README.md) lists what to look for in each output file, and the few tests that must end with exit status 1.
 

@@ -1,0 +1,1 @@
+R 0.05 scale 0.3 uses {'class': 13452, 'line': 7938, 'arc': 682} violations {'class': 50, 'line': 5, 'arc': 0}

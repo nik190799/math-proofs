@@ -43,7 +43,7 @@ class R2:   # (a+b w)/d, w^2+w+1=0, canonical
     def z(x): return x.a==0 and x.b==0
     def __eq__(x,y): return x.a==y.a and x.b==y.b and x.d==y.d
     def __hash__(x): return hash((str(x.a),str(x.b),str(x.d)))
-if KIND in('TW','SX'): R=R2
+if KIND in('TW','SX','CE6'): R=R2
 W={'w':lambda:R2(zero,one,one),'W':lambda:R2(-one,one,-one),'s':lambda:R2(one,one,one),'S':lambda:R2(zero,one,-one)}
 def PT(s,m): return (W[s]() if s in W else I(s))*qp(m)
 def CJ(s,m): return (W[{'w':'W','W':'w','s':'S','S':'s'}[s]]() if s in W else I(s))*qp(-m)
@@ -80,6 +80,7 @@ else:
     elif KIND=='T3': B=[(1,m) for m in(0,1,-1,3,-3)]; hi=.5
     elif KIND=='PI': B=[(1,0),(1,1),(1,-1),(-1,1),(-1,-1)]; hi=.5
     elif KIND=='TW': B=[(1,0),('w',0),('W',0),(1,1),(1,-1)]; hi=.5
+    elif KIND=='CE6': B=[(1,0),('s',0),(1,1),('s',1)]; hi=.25   # the curves L(1-+t) = 2pi/3 of (sym), Claim C14(ii)
     elif KIND=='SX': B=[(1,0),('s',0),('S',0),(1,1),(1,-1)]; hi=.5
     lo=0.0
 n=len(B)

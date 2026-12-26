@@ -1,0 +1,8 @@
+  nogood [0, 2, 2, 2, 2, 0] size 8 open 742 0
+  nogood [0, 2, 2, 2, 0, 2] size 8 open 722 0
+  nogood [2, 2, 3, 0, 0, 0] size 7 open 610 0
+  nogood [2, 3, 0, 2, 0, 0] size 7 open 466 0
+  nogood [2, 0, 0, 0, 2, 3] size 7 open 236 1
+  nogood [0, 0, 2, 3, 0, 2] size 7 open 165 1
+  nogood [1, 4, 0, 1, 0, 0] size 6 open 2 3
+L5 R 0.0235 N 11 ['T1500'] vectors 763 refuted 763 SAT 0 time-out 0 nogoods 50 solves 213 slowest 0.1 time 3

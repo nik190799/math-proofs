@@ -1,12 +1,14 @@
 #!/bin/sh
 # Runs the checks in order, on one core. Arguments: part numbers; "short" = every part except the long ones; no argument: everything.
 # The long parts:
-#   8long    about 30 minutes: tables and certificate of all 103 charts (Claim C13 with the targets 9 and 11), then curves.py (Claim C14(ii))
-#   8edges   about 6 minutes: statement (E'); needs the tables of 8long, from the same call or from the folder W8
-#   8orders  about 40 minutes: the randomised check of the stored orders, statement (O); needs the tables of 8long in the same way
-#   13long   about 17.4 hours: the complete computation for Claim C15 (13 further points, charts 4, 1, 2) with the check of the cover
-#   13cover  about 90 minutes: the check of the cover for the recorded lists of 13long in 13_longest_edge/recorded/lists.tar.xz (not in the default)
-# CHARTS="3 99" restricts the three long parts of part 8 to these charts, SLABS="4:63 1:95" (chart:slab) restricts 13long to these slabs, without the check of the cover.
+#   8long    about 40 minutes and 1.9 GB of disk: tables and certificate of all 113 charts (Claim C13 with the targets 8 and 10), then curves.py (Claim C14(ii))
+#   8edges   about 7 minutes: statement (E'); needs the tables of 8long, from the same call or from the folder W8
+#   8orders  about 45 minutes: the randomised check of the stored orders, statement (O); needs the tables of 8long in the same way
+#   9        about 3 hours: Claim C12, in pieces; most of the time near t = pi/6 and t = 1.0239 for the set 0,1,2,3
+#   13long   days: the complete computation for Claim C15 (12 further points, charts 4, 1, 2; 828 parts, see jobs.txt) with the check of the cover;
+#            JOBS=4 runs four processes. Finished parts in output/13_slabs are kept, so it can be started again.
+#   13cover  about 10 minutes: the check of the cover for the recorded lists of 13long in 13_longest_edge/recorded/lists.tar.xz (not in the default)
+# CHARTS="3 99" restricts the three long parts of part 8 to these charts.
 #   13one    about 8 minutes: Lemma 34. Needs Singular (on the PATH, or named in SINGULAR), and is run only when it is named (not in the default).
 #   13two    about 9 minutes: Lemma 34, second program, without Singular (in the default and in "short")
 # Each line of output/times.txt: program, exit status, seconds. Numbers in brackets below: seconds on one core. The status is 0 except where a comment says otherwise.
@@ -14,8 +16,8 @@ cd "$(dirname "$0")" || exit 1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
 BIN=$(mktemp -d); trap 'rm -rf "$BIN"' EXIT   # compiled programs and work files go to a scratch directory
 V=$PWD; mkdir -p output; [ $# -eq 0 ] && : > output/times.txt
-SHORT="1 2 3 5 6 7 8 9 10 11 12 13 13two"   # there is no part 4: the program in 4_four_on_line is called by part 12
-[ $# -eq 0 ] && set -- $SHORT 8long 8edges 8orders 13long
+SHORT="1 2 3 5 6 7 8 9three 10 11 12 13 13two"   # there is no part 4: the program in 4_four_on_line is called by part 12
+[ $# -eq 0 ] && set -- $SHORT 8long 8edges 8orders 9 13long
 [ "$1" = short ] && set -- $SHORT
 r() { # folder name command...
   d=$1; n=$2; shift 2; cd "$V/$d" || exit 1; s=$(date +%s)
@@ -50,15 +52,17 @@ for part in "$@"; do case $part in
    for f in 0 1 2; do r 8_generic_arcs/first 8a_names_same_$f cmp names$f.txt "$BIN/names$f.txt"; done
    r 8_generic_arcs/second 8b_names_check $p names_check.py                         # [1]
    r 8_generic_arcs/first 8a_covering $p covering.py charts.json                     # [2]
+   r 8_generic_arcs/first 8a_strips $p strips.py                                     # [25]  the strips left out of the charts 6, 11, 14, 112
+   for q in 1 2 3 4; do r 8_generic_arcs/first 8a_strips_planted_$q $p strips.py $q; done    # [100] planted errors: exit status 1
    r 8_generic_arcs/first/on_edges 8a_exact_shapes $p exact_shapes.py               # [1]
    r 8_generic_arcs/second 8b_mirror_test $p mirror_test.py "$BIN/mt"                # [95]  test of the mirror rule with two planted errors
    r 8_generic_arcs/second 8b_second_search_test $p second_search_test.py "$BIN/st";;   # [167]  test of the second search with four planted errors
-8long) mkdir -p "$BIN/w8"                                                           # Claim C13 at 9 (sym) / 11 (in, out), then Claim C14(ii)
+8long) mkdir -p "$BIN/w8"                                                           # Claim C13 at 8 (sym) / 10 (in, out), then Claim C14(ii)
    r 8_generic_arcs/first 8a_compile g++ -O2 -march=native -ffp-contract=off -frounding-math -std=c++17 -w -o "$BIN/w8/cert" certificate.cpp   # [18]
    r 8_generic_arcs/first 8a_compile_field g++ -O2 -march=native -std=c++17 -DFP -w -o "$BIN/w8/cert_fp" certificate.cpp                  # [13]
-   r 8_generic_arcs/first 8a_certificate env -u EXC6 -u NOD2 $p driver.py "$BIN/w8" $CHARTS                                          # [1416 with the tables already made; making them takes about 300 more]
-   cp "$BIN/w8/cert_9_11.txt" "$V/output/8a_charts.txt"                                            # target K and largest accepted bound (worst) of every chart
-   [ -z "$CHARTS" ] && r 8_generic_arcs/first/on_edges 8a_curves env -u NOD2 $p curves.py "$BIN/w8c" "$BIN/w8";;                                     # [43]
+   r 8_generic_arcs/first 8a_certificate env -u EXC -u NOD2 $p driver.py "$BIN/w8" $CHARTS   # [2400]
+   cp "$BIN/w8/cert_8_10.txt" "$V/output/8a_charts.txt"                                            # target K and largest accepted bound (worst) of every chart
+   [ -z "$CHARTS" ] && r 8_generic_arcs/first/on_edges 8a_curves env -u NOD2 $p curves.py "$BIN/w8c" "$BIN/w8";;                                 # [60]
 8edges) r 8_generic_arcs/first 8a_edges_check $p edges_check.py "$BIN/w8e" "${W8:-$BIN/w8}" $CHARTS;;   # statement (E') [333]
 8orders) O=8_generic_arcs/first/orders; mkdir -p "$BIN/w8o"   # randomised check of the stored orders (Appendix A); needs the tables of 8long
    r $O 8o_compile_interval g++ -O2 -march=native -ffp-contract=off -frounding-math -std=c++17 -w -o "$BIN/w8o/cert" ../certificate.cpp
@@ -69,10 +73,18 @@ for part in "$@"; do case $part in
    rm -rf "$V/output/8o_logs"; r $O 8o_orders $p run_orders.py "$BIN/w8o" "${W8:-$BIN/w8}" "$V/output/8o_logs" $CHARTS
    r $O 8o_summary $p summarize.py "$V/output/8o_logs"
    [ -n "$CHARTS" ] && r $O 8o_planted sh plantall.sh "$BIN/w8o" "${W8:-$BIN/w8}" "$V/output/8o_logs/planted.txt" $(echo $CHARTS | cut -d' ' -f1-2);;
-9) r 9_rigid_ratios/third 9c_compile g++ -O3 -march=native -frounding-math -w -o "$BIN/all_points" all_points.cpp
-   export N0 VB=1; N0=100; r 9_rigid_ratios/third 9c_0124 "$BIN/all_points" 0124 11 0.0625 0.7853982 3e-7 48 20   # [796]  Claim C12
-   N0=100; r 9_rigid_ratios/third 9c_0123_a "$BIN/all_points" 0123 11 0.0833 1.0 3e-7 48 20   # [1039]
-   N0=40; r 9_rigid_ratios/third 9c_0123_b "$BIN/all_points" 0123 11 1.0 1.0471975512 3e-7 48 20   # [636]
+9three) r 9_rigid_ratios/three_points/first 9d_compile g++ -O2 -march=native -frounding-math -w -o "$BIN/three" three.cpp   # Claim C12a, two programs
+   r 9_rigid_ratios/three_points/first 9d_three "$BIN/three" 1.0239308 1e-4                       # [1]
+   r 9_rigid_ratios/three_points/first 9d_three_test env TEST=../test.txt "$BIN/three"            # [1]   true and false positions
+   r 9_rigid_ratios/three_points/second 9d_three2 $p three2.py 1.0239308                          # [3]
+   r 9_rigid_ratios/three_points/first 9d_three_near_30 env CH=2 "$BIN/three" .51 1e-4 .535       # [1]   Claim C12a(ii)
+   r 9_rigid_ratios/three_points/second 9d_three2_near_30 $p three2.py .51 .535                   # [12]  Claim C12a(ii)
+   r 9_rigid_ratios/three_points/second 9d_three2_test $p three2.py TEST ../test.txt;;            # [2]
+9) r 9_rigid_ratios/third 9c_compile g++ -O3 -march=native -frounding-math -w -o "$BIN/all_points" all_points.cpp      # Claim C12, in pieces
+   export VB=1 N0
+   for z in 1:0124:.0625:.30 2:0124:.30:.55 3:0124:.55:.7853982 4a:0123:.0833:.1 4b:0123:.1:.3 4c:0123:.3:.51 4d:0123:.51:.535 4e:0123:.535:.55 5:0123:.55:1 6:0123:.9999:1.01 7:0123:1.01:1.02 8:0123:1.02:1.029 9:0123:1.029:1.037 10:0123:1.0369:1.047197552; do
+      i=${z%%:*}; z=${z#*:}; s=${z%%:*}; e=${z#*:}; N0=100; case $i in 4a|4d) N0=6;; 4e) N0=4;; 4b|4c|10) N0=40;; esac
+      r 9_rigid_ratios/third 9_rigid_$i "$BIN/all_points" $s 10 ${e%%:*} ${e#*:} 1e-6 48 20; done
    unset N0 VB;;
 10) r 10_short_arcs/first 10a_short_arc $p short_arc.py                              # [9]  Claim C11
    r 10_short_arcs/first 10a_short_arc_test $p short_arc.py test                     # [5]  test of the geometric rules
@@ -90,11 +102,11 @@ for part in "$@"; do case $part in
    r 12_joint/first 12a_free sh run.sh "$BIN" free          # Claim C3(iii)                              [14]
    r 12_joint/first 12a_mirror sh run.sh "$BIN" mirror      # Claims C6, C8                             [61]
    r 12_joint/first 12a_plane sh run.sh "$BIN" plane        # Claim C7(i)-(ii)                           [112]
+   r 12_joint/first 12a_curve sh run.sh "$BIN" curve        # Claim C14(ii), ends of two curves          [90]
    r 12_joint/second 12b_check sh run.sh "$BIN";;           # Claims C2, C3: second program (a check)   [137]
 13) D=13_longest_edge
    r $D 13_isosceles_sets $p isosceles_sets.py                      # [1]    Lemma 31(c) (check)
    r $D 13_constants $p constants.py                                # [1]    numerical inequalities of Section 9 (check)
-   r $D 13_diameter_graph $p diameter_graph.py                      # [3]    graph argument of Proposition 44 (check)
    r $D 13_compile_rup g++ -O2 -w -o "$BIN/rup" rup.cpp             # [1]
    r $D 13_far_point $p far_point.py "$BIN/rup"                     # [180]  Lemma 32
    for nk in 9:2 8:4 7:7 6:9; do N=${nk%%:*}; K=${nk#*:}            # Lemma 33, two encodings
@@ -109,27 +121,47 @@ for part in "$@"; do case $part in
    r $D/two_clusters 13_L39_second_controls $p twoc_second.py controls   # [31]
    r $D/two_clusters 13_L39_second_real $p twoc_second.py real           # [168]  the rules on real positions, two planted errors
    r $D/two_clusters 13_L41_hand5 $p hand5.py                        # [1]    constants of Lemma 41 (check)
-   r $D/spots 13_L47_spotmax_pent $p spotmax.py pent 13 3000         # [24]   Lemma 47
-   r $D/spots 13_L47_spotmax_rhomb $p spotmax.py rhomb 17 3000       # [29]
-   r $D/spots 13_L47_spot47_pent $p spot47.py pent 13 TICBO cadical153 3000    # [63]  Lemma 47, second encoding
-   r $D/spots 13_L47_spot47_rhomb $p spot47.py rhomb 17 TICBO cadical153 3000  # [40]
+   # Lemma 47, pattern by pattern; name of the pattern in the text : name in the program : one more than the cap : radius
+   for z in Ta:T2a:14:.0235 Tb:T2b:14:.0235 L5:L5:11:.0235 L3:L3:11:.0235 Q:Q366:13:.0235 H:H:13:.01; do   # weaker rules, not enough for P, R and PG, [13, 14, 7, 1, 45, 186]
+      set -- $(echo $z | tr : ' '); r $D/unions 13_L47_first_$1 $p first.py $2 $3 1500 $4; done
+   for z in P:P:11:.015: R:R:13:.0235:L39 Ta:T2a:14:.0235: Tb:T2b:14:.0235:L39 L5:L5:11:.0235: L3:L3:11:.0235: Q:K9:13:.0235:; do   # one encoding, [1 to 30 each]
+      set -- $(echo $z | tr : ' '); r $D/unions 13_L47_second_$1 $p second.py $2 $4 $3 $5 T1500; done
+   r $D/unions 13_L47_second_PG $p second_large.py PG .01 12 1500 L39                              # [51]
+   r $D/unions 13_L47_second_H $p second_large.py H .01 13 1500 L39                                # [150]
+   for z in P:11 R:13 Ta:14 Tb:14 L5:11 L3:11 Q:13 PG:12 H:13; do r $D/unions 13_L47_third_${z%%:*} $p third.py ${z%%:*} ${z#*:} glucose4; done   # the other encoding, [28, 17, 16, 15, 145, 1, 65, 200, 314]
+   for z in H:12 P:10 R:12 L3:10; do r $D/unions 13_L47_control_${z%%:*}_${z#*:} $p third.py ${z%%:*} ${z#*:} glucose4; done   # [1 to 6]  controls: satisfiable, exit status 1 expected
+   r $D/unions 13_L47_control_H_tame $p third.py H 13 glucose4 tame                                # [1]
+   r $D/unions 13_L47_control_R_U2 $p third.py R 13 glucose4 U2                                    # [19]
+   r $D/unions 13_L47_control_H_second $p second_large.py H .01 13 1500 L39 notame
+   r $D/unions 13_L47_patterns $p compare_patterns.py                                             # [1]   the table of edge_search.cpp is that of the lemma
+   r $D/unions 13_L47_real $p real_positions_test.py .0235 1                                      # [20]  the rules on real positions
+   r $D/unions 13_L47_real_planted $p real_positions_test.py .05 .3                             # [20]  planted error: violations are printed
+   for z in "4 4 4" "4 3 4" "3 4 4"; do n=$(echo $z | tr -d ' ')                                  # Claim C16
+      r $D/three_clusters 13_C16_$n $p three_clusters.py $z cadical153 4; done                    # [10 each]
+   r $D/three_clusters 13_C16_glucose $p three_clusters.py 4 4 4 glucose4 4                       # [15]
+   r $D/three_clusters 13_C16_control $p three_clusters.py 4 3 4 cadical153 4 mono                # [3]   satisfiable
+   r $D/three_clusters 13_C16_real $p real_positions_test.py                                      # [60]  the rules on real positions, planted errors
+   r $D/three_clusters 13_C16_second $p second_encoding.py                                        # [280]  Claim C16, second encoding
+   r $D/three_clusters 13_C16_second_controls $p second_encoding.py controls                      # [126]
+   r $D/three_clusters 13_C16_second_test $p second_encoding.py test                              # [150]  random isosceles sets, planted error
    b13
-   r $D 13_compile_test g++ -DTEST -O3 -march=native -w -o "$BIN/t13" edge_search.cpp      # [6]
-   r $D 13_test_4 env NOBAN=1 ORDER=6-96u "$BIN/t13" 7 60 known_sets.txt 0                   # [60]
-   r $D 13_test_12 env NOBAN=1 PAIRF=7 MINCD=.08 "$BIN/t13" 7 60 known_sets.txt 0           # [61]
-   r $D 13_test_planted_1 env NOBAN=1 PAIRF=7 MINCD=.08 "$BIN/t13" 7 40 known_sets.txt 1    # [42]  must report errors: exit status 1
-   r $D 13_sample_4_63 sh run_slab.sh "$BIN/edge_search" 4 63 "$BIN/c4_63.txt"                # [81]  one whole slab
-   r $D 13_sample_cover_4_63 $p cover_check.py 4 "$BIN/c4_63.txt";;                         # [39]
-13long) b13; D=13_longest_edge; O="$V/output/13_slabs"; mkdir -p "$O/chart4" "$O/chart1" "$O/chart2"
-   for z in ${SLABS:-$(for c in 4 1 2; do for k in $(seq 6 95); do echo $c:$k; done; done)}; do
-      c=${z%%:*}; k=${z#*:}; f="$O/chart$c/slab_$k.txt"
-      tail -n 1 "$f" 2>/dev/null | grep -q '^DONE' || (cd "$V/$D" && sh run_slab.sh "$BIN/edge_search" $c $k "$f") >> output/13_search.txt; done
-   [ -z "$SLABS" ] && for c in 4 1 2; do r $D 13_cover_$c $p cover_check.py $c "$O/chart$c"/slab_*.txt; done;;
+   (cd $D/tests && sh mk_e2e.sh "$BIN/e2e"); r $D/tests 13_e2e env ORDER=4-96u SPT=1 FILTER=1 "$BIN/e2e" 2 1000 0   # [15]  artificial point sets that obey the rules
+   (cd $D/tests && PLANT=13 sh mk_e2e.sh "$BIN/e2e13"); r $D/tests 13_e2e_planted env ORDER=4-96u SPT=1 FILTER=1 "$BIN/e2e13" 2 1000 0   # [15]  planted error, exit status 1 expected
+   (cd $D/tests && PAIRS=1 sh mk_e2e.sh "$BIN/e2ep"); r $D/tests 13_e2e_pairs env PAIRS=1 ORDER=4-96u SPT=1 FILTER=1 "$BIN/e2ep" 2 500 0   # [4]  the same with the rules for pairs
+   T="$V/$D/tests"; Q='if (p.l[X] == q.l[Z] && !x[X][Z]) return false;'
+   bash "$T/replay_test.sh" "$BIN/replay"; r $D/tests 13_replay sh -c "\"$BIN/replay\" 1 200 < positions.txt"                     # [80]  boxes about positions with exact sets: WRONGLY CLOSED 0
+   bash "$T/replay_test.sh" "$BIN/replayq" "$Q" "if (p.l[X] == q.l[Z] && (X != Z || !x[X][Z])) return false;"
+   r $D/tests 13_replay_planted sh -c "\"$BIN/replayq\" 1 200 < positions.txt"                                                # [80]  planted error: some boxes are closed wrongly
+   (cd "$T" && bash time_limits.sh ../edge_search.cpp "$BIN/cut"); r $D/tests 13_time_limits sh -c "grep '^E [12] [12] ' positions.txt | \"$BIN/cut\" 1 80"   # [90]  WRONGLY CLOSED 0
+   sed 's/else if (srch) FND = true;/else if (srch) {}/' "$V/$D/edge_search.cpp" > "$BIN/bad.cpp"
+   (cd "$T" && bash time_limits.sh "$BIN/bad.cpp" "$BIN/cutq"); r $D/tests 13_time_limits_planted sh -c "grep '^E [12] [12] ' positions.txt | \"$BIN/cutq\" 1 80";;   # [90]  planted error: some boxes are closed wrongly
+13long) b13; O="$V/output/13_slabs"; mkdir -p "$O"; r 13_longest_edge 13_long sh run_jobs.sh "$O" ${JOBS:-1}
+   r 13_longest_edge 13_checker_test $p test_checker.py "$O/c4_47_2.txt" "$O/c2_20_0.txt";;   # [25]  planted errors in two lists
 13one) D=13_longest_edge/one_far   # Lemma 34, needs Singular
    r $D 13_L34_search sh lemma34.sh "$BIN/one_far"                    # [315]
    r $D 13_L34_checks sh lemma34_checks.sh "$BIN/one_far";;           # [128]  second route and checks
 13two) r 13_longest_edge/one_far_second 13_L34_second sh lemma34_second.sh;;   # [537]  Lemma 34, second program, without Singular
-13cover) D=13_longest_edge   # the check of the cover for the recorded lists [90 minutes]
+13cover) D=13_longest_edge   # the check of the cover for the recorded lists [8 minutes]
    mkdir -p "$BIN/rec"; tar xJf "$V/$D/recorded/lists.tar.xz" -C "$BIN/rec"
    for c in 4 1 2; do r $D 13_recorded_cover_$c $p cover_check.py $c "$BIN/rec"/c${c}_*.txt; done;;
 *) echo "unknown part $part"; exit 2;;

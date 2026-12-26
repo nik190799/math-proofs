@@ -1,16 +1,16 @@
 families 43 with a parameter value where all arcs are <= 1/2: 43
-M0 boxes 289 closed 140 unresolved 5 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 37 time 0.3
+M0 boxes 289 closed 140 unresolved 5 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 37 time 0.5
   bad [0,6.81195940291e-08] of [0,0.0714286]
   bad [0.0178570747376,0.0178572109768] of [0,0.0714286]
   bad [0.0317459787642,0.0317461150034] of [0,0.0714286]
   codes 9:5
-M1 boxes 495 closed 236 unresolved 12 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 107 time 0.5
+M1 boxes 495 closed 236 unresolved 12 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 107 time 0.9
   bad [0,1.58945719402e-07] of [0,0.0833334]
   bad [0.0238093535106,0.023809671402] of [0,0.0833334]
   bad [0.0416665871939,0.0416667461396] of [0,0.0833334]
   bad [0.0555554231008,0.0555557409923] of [0,0.0833334]
   codes 9:12
-M2 boxes 821 closed 388 unresolved 23 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 170 time 0.9
+M2 boxes 821 closed 388 unresolved 23 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 170 time 2.0
   bad [0,3.81469726563e-07] of [0,0.100001]
   bad [0.0181817054749,0.0181818962098] of [0,0.100001]
   bad [0.0333331108094,0.0333335876465] of [0,0.100001]
@@ -18,10 +18,10 @@ M2 boxes 821 closed 388 unresolved 23 maxcount 8 free 0 depth 20 curves 32 tripl
   bad [0.0749999046326,0.0750000953675] of [0,0.100001]
   bad [0.0888887405396,0.0888890266419] of [0,0.100001]
   codes 9:23
-M3 boxes 209 closed 103 unresolved 2 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 208 time 0.3
+M3 boxes 209 closed 103 unresolved 2 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 208 time 0.5
   bad [0.013888835907,0.0138889551163] of [0,0.0625]
   codes 9:2
-M4 boxes 861 closed 406 unresolved 25 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 264 time 1.0
+M4 boxes 861 closed 406 unresolved 25 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 264 time 1.7
   bad [0,3.81469726563e-07] of [0,0.100001]
   bad [0.0181818008423,0.0181818962098] of [0,0.100001]
   bad [0.0333329200745,0.0333337783814] of [0,0.100001]
@@ -29,45 +29,45 @@ M4 boxes 861 closed 406 unresolved 25 maxcount 8 free 0 depth 20 curves 33 tripl
   bad [0.0749999046326,0.0750000953675] of [0,0.100001]
   bad [0.0888887405396,0.0888892173768] of [0,0.100001]
   codes 9:25
-M5 boxes 921 closed 434 unresolved 27 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 328 time 0.9
+M5 boxes 921 closed 434 unresolved 27 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 328 time 1.5
   bad [0,3.81469726563e-07] of [0,0.100001]
   bad [0.0166666030884,0.0166666984559] of [0,0.100001]
   bad [0.0285712242127,0.0285716056824] of [0,0.100001]
   bad [0.0444442749024,0.0444445610047] of [0,0.100001]
   bad [0.0999985694886,0.100000000001] of [0,0.100001]
   codes 9:27
-M6 boxes 395 closed 187 unresolved 11 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 369 time 0.4
+M6 boxes 395 closed 187 unresolved 11 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 369 time 0.7
   bad [0,3.81469726563e-07] of [0,0.0500001]
   bad [0.0222220420838,0.0222223281861] of [0,0.0500001]
   bad [0.0499996185303,0.0500000000001] of [0,0.0500001]
   codes 9:11
-M7 boxes 489 closed 234 unresolved 11 maxcount 8 free 0 depth 22 curves 42 triples 7 conc 407 time 0.5
+M7 boxes 489 closed 234 unresolved 11 maxcount 8 free 0 depth 22 curves 42 triples 7 conc 407 time 0.9
   bad [0,2.98023223877e-07] of [0,0.25]
   bad [3.57627868653e-07,4.17232513428e-07] of [0,0.25]
   bad [0.124999940396,0.125000059605] of [0,0.25]
   bad [0.249999821187,0.25] of [0,0.25]
   codes 9:11
-M8 boxes 675 closed 319 unresolved 19 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 491 time 0.8
+M8 boxes 675 closed 319 unresolved 19 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 491 time 2.3
   bad [0,9.53674316407e-07] of [0,0.0833334]
   bad [0.0476188659668,0.0476191838583] of [0,0.0833334]
   bad [0.0833330949148,0.0833333333334] of [0,0.0833334]
   codes 9:19
-M9 boxes 163 closed 78 unresolved 4 maxcount 8 free 0 depth 18 curves 43 triples 7 conc 505 time 0.2
+M9 boxes 163 closed 78 unresolved 4 maxcount 8 free 0 depth 18 curves 43 triples 7 conc 505 time 0.4
   bad [0.0249996185303,0.0250000000001] of [0,0.0250001]
   codes 9:4
-M10 boxes 263 closed 125 unresolved 7 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 560 time 0.4
+M10 boxes 263 closed 125 unresolved 7 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 560 time 0.8
   bad [0.0416661103567,0.0416666666667] of [0,0.0416667]
   codes 9:7
-M11 boxes 351 closed 166 unresolved 10 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 602 time 0.6
+M11 boxes 351 closed 166 unresolved 10 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 602 time 0.7
   bad [0,9.08261253721e-08] of [0,0.0476191]
   bad [0.047618230184,0.0476190476191] of [0,0.0476191]
   codes 9:10
-M12 boxes 521 closed 248 unresolved 13 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 662 time 0.9
+M12 boxes 521 closed 248 unresolved 13 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 662 time 1.1
   bad [0,5.08626302084e-07] of [0,0.0666667]
   bad [0.0416666030884,0.041666730245] of [0,0.0666667]
   bad [0.0666664759319,0.0666666666667] of [0,0.0666667]
   codes 9:13
-M13 boxes 4717 closed 1434 unresolved 925 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 740 time 6.6
+M13 boxes 4717 closed 1434 unresolved 925 maxcount 8 free 0 depth 20 curves 43 triples 7 conc 740 time 7.6
   bad [0,6.81195940291e-08] of [0,0.0714286]
   bad [0.0158729553223,0.0158730915615] of [0,0.0714286]
   bad [0.0713609967913,0.0713611330305] of [0,0.0714286]
@@ -85,7 +85,7 @@ M13 boxes 4717 closed 1434 unresolved 925 maxcount 8 free 0 depth 20 curves 43 t
   bad [0.071367263794,0.0713682174683] of [0,0.0714286]
   bad [0.0713683537075,0.0714285714286] of [0,0.0714286]
   codes 9:925
-M14 boxes 6553 closed 2047 unresolved 1230 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 827 time 9.4
+M14 boxes 6553 closed 2047 unresolved 1230 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 827 time 11.4
   bad [0,2.86102294922e-07] of [0,0.100001]
   bad [0.016666507721,0.0166667938233] of [0,0.100001]
   bad [0.0285712242127,0.0285716056824] of [0,0.100001]
@@ -93,145 +93,145 @@ M14 boxes 6553 closed 2047 unresolved 1230 maxcount 8 free 0 depth 20 curves 32 
   bad [0.0545454025269,0.0545454978943] of [0,0.100001]
   bad [0.0998841285706,0.100000000001] of [0,0.100001]
   codes 9:1230
-M15 boxes 169 closed 81 unresolved 4 maxcount 8 free 0 depth 19 curves 38 triples 7 conc 855 time 0.2
+M15 boxes 169 closed 81 unresolved 4 maxcount 8 free 0 depth 19 curves 38 triples 7 conc 855 time 0.3
   bad [0,1.90734863282e-07] of [0,0.0333334]
   bad [0.0333332697551,0.0333333333334] of [0,0.0333334]
   codes 9:4
-M16 boxes 573 closed 272 unresolved 15 maxcount 8 free 0 depth 21 curves 37 triples 8 conc 948 time 1.0
+M16 boxes 573 closed 272 unresolved 15 maxcount 8 free 0 depth 21 curves 37 triples 8 conc 948 time 1.2
   bad [0,3.17891438803e-07] of [0,0.166667]
   bad [0.0555555025737,0.0555556615194] of [0,0.166667]
   bad [0.0833332538605,0.0833334128062] of [0,0.166667]
   bad [0.166666110357,0.166666666667] of [0,0.166667]
   codes 9:15
-M17 boxes 533 closed 253 unresolved 14 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1015 time 0.9
+M17 boxes 533 closed 253 unresolved 14 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1015 time 1.1
   bad [0,2.54313151042e-07] of [0,0.0666667]
   bad [0.0249999364218,0.0250000635783] of [0,0.0666667]
   bad [0.0666661580404,0.0666666666667] of [0,0.0666667]
   codes 9:14
-M18 boxes 551 closed 262 unresolved 14 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1103 time 0.9
+M18 boxes 551 closed 262 unresolved 14 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1103 time 1.2
   bad [0,1.58945719402e-07] of [0,0.0833334]
   bad [0.0357141494751,0.0357144673666] of [0,0.0833334]
   bad [0.0833326975505,0.0833333333334] of [0,0.0833334]
   codes 9:14
-M19 boxes 1033 closed 488 unresolved 29 maxcount 8 free 0 depth 22 curves 37 triples 8 conc 1227 time 2.0
+M19 boxes 1033 closed 488 unresolved 29 maxcount 8 free 0 depth 22 curves 37 triples 8 conc 1227 time 2.3
   bad [0,9.53674316407e-07] of [0,0.333334]
   bad [0.111111005148,0.111111243566] of [0,0.333334]
   bad [0.166666507721,0.166666825613] of [0,0.333334]
   bad [0.222222089768,0.222222328187] of [0,0.333334]
   bad [0.333332777024,0.333333333334] of [0,0.333334]
   codes 9:29
-M20 boxes 5305 closed 1651 unresolved 1002 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1298 time 8.2
+M20 boxes 5305 closed 1651 unresolved 1002 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1298 time 9.6
   bad [0,3.81469726563e-07] of [0,0.100001]
   bad [0.0285712242127,0.0285716056824] of [0,0.100001]
   bad [0.0444443702698,0.0444445610047] of [0,0.100001]
   bad [0.0545454025269,0.0545454978943] of [0,0.100001]
   bad [0.0999054908753,0.100000000001] of [0,0.100001]
   codes 9:1002
-M21 boxes 3919 closed 1250 unresolved 710 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1375 time 4.2
+M21 boxes 3919 closed 1250 unresolved 710 maxcount 8 free 0 depth 20 curves 38 triples 7 conc 1375 time 6.1
   bad [0,4.76837158204e-07] of [0,0.100001]
   bad [0.0285712242127,0.0285716056824] of [0,0.100001]
   bad [0.0444443702698,0.0444445610047] of [0,0.100001]
   bad [0.0999333381653,0.100000000001] of [0,0.100001]
   codes 9:710
-M22 boxes 11739 closed 3546 unresolved 2324 maxcount 8 free 0 depth 22 curves 30 triples 8 conc 1448 time 14.5
+M22 boxes 11739 closed 3546 unresolved 2324 maxcount 8 free 0 depth 22 curves 30 triples 8 conc 1448 time 20.0
   bad [0,1.19209289551e-07] of [0,0.25]
   bad [0.0833331346512,0.0833335518837] of [0,0.25]
   bad [0.124999940396,0.125000059605] of [0,0.25]
   bad [0.249862134457,0.25] of [0,0.25]
   codes 9:2324
-M23 boxes 183 closed 88 unresolved 4 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1494 time 0.2
+M23 boxes 183 closed 88 unresolved 4 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1494 time 0.4
   bad [0,7.94728597006e-08] of [0,0.0416667]
   bad [0.0238094329834,0.023809671402] of [0,0.0416667]
   codes 9:4
-M24 boxes 379 closed 179 unresolved 11 maxcount 8 free 0 depth 19 curves 32 triples 7 conc 1545 time 0.4
+M24 boxes 379 closed 179 unresolved 11 maxcount 8 free 0 depth 19 curves 32 triples 7 conc 1545 time 0.7
   bad [0,4.76837158204e-07] of [0,0.0500001]
   bad [0.027777671814,0.0277778625489] of [0,0.0500001]
   bad [0.0499996185303,0.0500000000001] of [0,0.0500001]
   codes 9:11
-M25 boxes 153 closed 73 unresolved 4 maxcount 8 free 0 depth 18 curves 43 triples 7 conc 1553 time 0.2
+M25 boxes 153 closed 73 unresolved 4 maxcount 8 free 0 depth 18 curves 43 triples 7 conc 1553 time 0.3
   bad [0,2.72478376117e-07] of [0,0.0238096]
   bad [0.0238094329834,0.0238095238096] of [0,0.0238096]
   codes 9:4
-M26 boxes 353 closed 167 unresolved 10 maxcount 8 free 0 depth 19 curves 33 triples 8 conc 1618 time 0.4
+M26 boxes 353 closed 167 unresolved 10 maxcount 8 free 0 depth 19 curves 33 triples 8 conc 1618 time 0.7
   bad [0,3.81469726563e-07] of [0,0.0500001]
   bad [0.027777671814,0.0277778625489] of [0,0.0500001]
   bad [0.0499996185303,0.0500000000001] of [0,0.0500001]
   codes 9:10
-M27 boxes 193 closed 93 unresolved 4 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1640 time 0.2
+M27 boxes 193 closed 93 unresolved 4 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1640 time 0.3
   bad [0,1.6348702567e-07] of [0,0.0285715]
   bad [0.0285713740758,0.0285714285715] of [0,0.0285715]
   codes 9:4
-M28 boxes 275 closed 132 unresolved 6 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1678 time 0.3
+M28 boxes 275 closed 132 unresolved 6 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1678 time 0.6
   bad [0,2.72478376117e-07] of [0,0.0357143]
   bad [0.0357141494751,0.0357142857143] of [0,0.0357143]
   codes 9:6
-M29 boxes 529 closed 251 unresolved 14 maxcount 8 free 0 depth 21 curves 37 triples 8 conc 1775 time 0.6
+M29 boxes 529 closed 251 unresolved 14 maxcount 8 free 0 depth 21 curves 37 triples 8 conc 1775 time 1.0
   bad [0,7.15255737305e-07] of [0,0.166667]
   bad [0.111111005148,0.111111243566] of [0,0.166667]
   bad [0.166666507721,0.166666666667] of [0,0.166667]
   codes 9:14
-M30 boxes 293 closed 138 unresolved 9 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1797 time 0.3
+M30 boxes 293 closed 138 unresolved 9 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1797 time 0.5
   bad [0,3.81469726563e-07] of [0,0.0333334]
   bad [0.0333331425985,0.0333333333334] of [0,0.0333334]
   codes 9:9
-M31 boxes 231 closed 111 unresolved 5 maxcount 8 free 0 depth 21 curves 39 triples 6 conc 1817 time 0.2
+M31 boxes 231 closed 111 unresolved 5 maxcount 8 free 0 depth 21 curves 39 triples 6 conc 1817 time 0.3
   bad [0,1.90734863282e-07] of [0,0.200001]
   bad [0.199999713898,0.200000000001] of [0,0.200001]
   codes 9:5
-M32 boxes 629 closed 298 unresolved 17 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1863 time 0.8
+M32 boxes 629 closed 298 unresolved 17 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1863 time 1.3
   bad [0,5.72204589844e-07] of [0,0.0666667]
   bad [0.0303030014039,0.0303030649821] of [0,0.0666667]
   bad [0.0416666030884,0.041666730245] of [0,0.0666667]
   bad [0.0666663487753,0.0666666666667] of [0,0.0666667]
   codes 9:17
-M33 boxes 919 closed 433 unresolved 27 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1927 time 1.1
+M33 boxes 919 closed 433 unresolved 27 maxcount 8 free 0 depth 20 curves 33 triples 8 conc 1927 time 1.9
   bad [0,1.03314717611e-06] of [0,0.0833334]
   bad [0.047618786494,0.047619342804] of [0,0.0833334]
   bad [0.0606060028077,0.0606060822805] of [0,0.0833334]
   bad [0.0833328564962,0.0833333333334] of [0,0.0833334]
   codes 9:27
-M34 boxes 229 closed 110 unresolved 5 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1966 time 0.3
+M34 boxes 229 closed 110 unresolved 5 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 1966 time 0.5
   bad [0,1.27156575521e-07] of [0,0.0333334]
   bad [0.0333331425985,0.0333333333334] of [0,0.0333334]
   codes 9:5
-M35 boxes 879 closed 418 unresolved 22 maxcount 8 free 0 depth 22 curves 39 triples 6 conc 2023 time 0.7
+M35 boxes 879 closed 418 unresolved 22 maxcount 8 free 0 depth 22 curves 39 triples 6 conc 2023 time 1.2
   bad [0,4.76837158204e-07] of [0,0.400001]
   bad [0.199999427796,0.200000572205] of [0,0.400001]
   bad [0.399999523163,0.400000000001] of [0,0.400001]
   codes 9:22
-M36 boxes 443 closed 210 unresolved 12 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 2056 time 0.4
+M36 boxes 443 closed 210 unresolved 12 maxcount 8 free 0 depth 19 curves 43 triples 7 conc 2056 time 0.8
   bad [0,3.81469726563e-07] of [0,0.0500001]
   bad [0.027777671814,0.0277779579163] of [0,0.0500001]
   bad [0.0499995231629,0.0500000000001] of [0,0.0500001]
   codes 9:12
-M37 boxes 615 closed 289 unresolved 19 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 2130 time 0.8
+M37 boxes 615 closed 289 unresolved 19 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 2130 time 1.3
   bad [0,7.62939453126e-07] of [0,0.0666667]
   bad [0.0303030014039,0.0303030649821] of [0,0.0666667]
   bad [0.0555554707846,0.0555556615194] of [0,0.0666667]
   bad [0.0666664759319,0.0666666666667] of [0,0.0666667]
   codes 9:19
-M38 boxes 209 closed 101 unresolved 4 maxcount 8 free 0 depth 21 curves 39 triples 6 conc 2158 time 0.2
+M38 boxes 209 closed 101 unresolved 4 maxcount 8 free 0 depth 21 curves 39 triples 6 conc 2158 time 0.3
   bad [0,1.90734863282e-07] of [0,0.200001]
   bad [0.199999809266,0.200000000001] of [0,0.200001]
   codes 9:4
-M39 boxes 285 closed 136 unresolved 7 maxcount 8 free 0 depth 19 curves 38 triples 7 conc 2208 time 0.3
+M39 boxes 285 closed 136 unresolved 7 maxcount 8 free 0 depth 19 curves 38 triples 7 conc 2208 time 0.6
   bad [0,1.90734863282e-07] of [0,0.0500001]
   bad [0.0222221374512,0.0222223281861] of [0,0.0500001]
   bad [0.0499997138978,0.0500000000001] of [0,0.0500001]
   codes 9:7
-M40 boxes 309 closed 149 unresolved 6 maxcount 8 free 0 depth 22 curves 38 triples 6 conc 2239 time 0.3
+M40 boxes 309 closed 149 unresolved 6 maxcount 8 free 0 depth 22 curves 38 triples 6 conc 2239 time 0.4
   bad [0,1.19209289551e-07] of [0,0.25]
   bad [0.124999940396,0.125] of [0,0.25]
   bad [0.249999821187,0.25] of [0,0.25]
   codes 9:6
-M41 boxes 743 closed 351 unresolved 21 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 2318 time 0.9
+M41 boxes 743 closed 351 unresolved 21 maxcount 8 free 0 depth 20 curves 32 triples 7 conc 2318 time 1.5
   bad [0,3.97364298503e-07] of [0,0.0833334]
   bad [0.0227272510529,0.0227273305258] of [0,0.0833334]
   bad [0.027777671814,0.0277778307597] of [0,0.0833334]
   bad [0.0357141494751,0.0357144673666] of [0,0.0833334]
   bad [0.0833326180776,0.0833333333334] of [0,0.0833334]
   codes 9:21
-M42 boxes 11825 closed 3523 unresolved 2390 maxcount 8 free 0 depth 22 curves 27 triples 9 conc 2445 time 16.9
+M42 boxes 11825 closed 3523 unresolved 2390 maxcount 8 free 0 depth 22 curves 27 triples 9 conc 2445 time 28.5
   bad [0,4.76837158204e-07] of [0,0.333334]
   bad [0.111111084621,0.111111164094] of [0,0.333334]
   bad [0.166666428249,0.166666984559] of [0,0.333334]

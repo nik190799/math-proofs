@@ -1,0 +1,10 @@
+CE6.out special totals [(9, 27), (10, 8), (11, 2), (12, 1)] pair-only 14 | between [(9, 39)] pair-only 9 | sep 0.00037 gap 4.6e-06 nontame 0
+    S [(12, 'S:0.25', '9', '1'), (11, 'S:0.10614780750482830219', '6', '1'), (11, 'S:0.060518859161838364475', '6', '1')]
+    G [(9, 'G:0.2406809260313316768', '4', '1'), (9, 'G:0.22679203714244278791', '4', '1'), (9, 'G:0.21774813177911160784', '4', '1')]
+S:0.13416035407887578139 Z=57 pair=4 full=4 total=9 sep=5.3e-03 gap=1.6e-04 free=1 tameP=1 off=57
+S:0.20216088453154522361 Z=67 pair=4 full=4 total=9 sep=2.4e-03 gap=1.9e-04 free=1 tameP=1 off=67
+G:0.15041351037277122403 Z=59 pair=4 full=4 total=9 sep=4.6e-04 gap=4.6e-06 free=1 tameP=1 off=59
+G:0.18441377559910594514 Z=67 pair=4 full=4 total=9 sep=3.7e-04 gap=6.3e-06 free=1 tameP=1 off=67
+CE6 special values 38 largest joint bound 12 | generic intervals 39 largest pair bound 9
+phi in (48.298, 60) and (60, 72.778) degrees: at most 4 points off the axis
+RESULT OK curve

@@ -2,9 +2,9 @@ same equations 93 excluded 23 clauses [13, 13, 13, 13, 13, 13, 15, 15, 13, 13, 1
 rank 0 flats 1 terminal 0 next 13 dead 0 0 s
 rank 1 flats 13 terminal 0 next 131 dead 7 0 s
 rank 2 flats 131 terminal 0 next 1165 dead 83 1 s
-rank 3 flats 1165 terminal 414 next 40 dead 6212 9 s
-rank 4 flats 40 terminal 40 next 0 dead 0 9 s
-rank 5 flats 0 terminal 0 next 0 dead 0 9 s
-rank 6 flats 0 terminal 0 next 0 dead 0 9 s
-rank 7 flats 0 terminal 0 next 0 dead 0 9 s
-terminal flats 454 ; families [] ; real solutions kept 0 , certified excluded 68 10 s
+rank 3 flats 1165 terminal 414 next 40 dead 6212 20 s
+rank 4 flats 40 terminal 40 next 0 dead 0 21 s
+rank 5 flats 0 terminal 0 next 0 dead 0 21 s
+rank 6 flats 0 terminal 0 next 0 dead 0 21 s
+rank 7 flats 0 terminal 0 next 0 dead 0 21 s
+terminal flats 454 ; families [] ; real solutions kept 0 , certified excluded 68 22 s

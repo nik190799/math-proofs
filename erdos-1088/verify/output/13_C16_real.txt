@@ -1,0 +1,8 @@
+(4, 3, 4) step 2.0 clusters x 1 plant None refused 0 of 1500
+(4, 3, 4) step 2.0 clusters x 1 plant axis refused 197 of 200
+(4, 3, 4) step 2.0 clusters x 1 plant shape refused 200 of 200
+(4, 3, 4) step 2.0 clusters x 3 plant None refused 25 of 200
+(4, 4, 4) step 2.0 clusters x 1 plant None refused 0 of 1500
+(4, 4, 4) step 2.0 clusters x 1 plant axis refused 199 of 200
+(4, 4, 4) step 2.0 clusters x 1 plant shape refused 200 of 200
+(4, 4, 4) step 2.0 clusters x 3 plant None refused 25 of 200

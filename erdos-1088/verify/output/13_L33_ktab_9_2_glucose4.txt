@@ -1,2 +1,2 @@
-n=9 k=2 drop=['none'] glucose4: tables 532 UNSAT 532 SAT 0 t=13.5 []
+n=9 k=2 drop=['none'] glucose4: tables 532 UNSAT 532 SAT 0 t=16.6 []
 UNSAT in all tables

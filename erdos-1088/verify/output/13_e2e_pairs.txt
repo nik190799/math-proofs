@@ -1,0 +1,1 @@
+boxes 500 (void 0, at time limit 0), sets with >= 14 points 0, largest disc 4: 2, >=5: 0; points kept 19201 lost 0; WRONGLY CLOSED 0; sizes (>=7 in a disc: 0; charts 1:25 2:171 4:304) sizes 3:331 4:105 5:17 6:47; base in spots 318, with all points in spots 85

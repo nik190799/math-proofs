@@ -1,0 +1,6 @@
+('mirrorpair_false', 'refused') 240
+('rot1', 'refused') 132
+('rot2', 'refused') 84
+('true1', 'kept') 132
+('true1f', 'kept') 240
+('true2', 'kept') 84

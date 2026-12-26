@@ -1,0 +1,46 @@
+cluster a points 3 form iso vectors 112 2 s
+cluster a points 3 form equi vectors 36 1 s
+test: cluster a points 3 axis turned by 0 sets 2000 not in the list 0
+test: cluster a points 3 axis turned by 40 sets 2000 not in the list 167
+cluster a points 4 form circ vectors 820 26 s
+cluster a points 4 form circ30 vectors 82 3 s
+cluster a points 4 form circ150 vectors 78 3 s
+cluster a points 4 form circ60 vectors 136 4 s
+cluster a points 4 form circ120 vectors 84 3 s
+cluster a points 4 form rh vectors 460 14 s
+cluster a points 4 form rh30 vectors 136 4 s
+cluster a points 4 form sq vectors 112 4 s
+cluster a points 4 form pent vectors 92 3 s
+test: cluster a points 4 axis turned by 0 sets 2000 not in the list 0
+test: cluster a points 4 axis turned by 40 sets 2000 not in the list 1058
+cluster b points 3 form iso vectors 112 2 s
+cluster b points 3 form equi vectors 36 1 s
+test: cluster b points 3 axis turned by 0 sets 2000 not in the list 0
+test: cluster b points 3 axis turned by 40 sets 2000 not in the list 308
+cluster b points 4 form circ vectors 820 40 s
+cluster b points 4 form circ30 vectors 82 6 s
+cluster b points 4 form circ150 vectors 78 4 s
+cluster b points 4 form circ60 vectors 136 6 s
+cluster b points 4 form circ120 vectors 84 4 s
+cluster b points 4 form rh vectors 460 19 s
+cluster b points 4 form rh30 vectors 136 4 s
+cluster b points 4 form sq vectors 112 4 s
+cluster b points 4 form pent vectors 92 4 s
+test: cluster b points 4 axis turned by 0 sets 2000 not in the list 0
+test: cluster b points 4 axis turned by 40 sets 2000 not in the list 1039
+cluster C points 3 form iso vectors 140 3 s
+cluster C points 3 form equi vectors 42 1 s
+test: cluster C points 3 axis turned by 0 sets 2000 not in the list 0
+test: cluster C points 3 axis turned by 40 sets 2000 not in the list 194
+cluster C points 4 form circ vectors 1856 51 s
+cluster C points 4 form circ30 vectors 114 4 s
+cluster C points 4 form circ150 vectors 98 3 s
+cluster C points 4 form circ60 vectors 166 6 s
+cluster C points 4 form circ120 vectors 120 4 s
+cluster C points 4 form rh vectors 910 19 s
+cluster C points 4 form rh30 vectors 166 5 s
+cluster C points 4 form sq vectors 208 6 s
+cluster C points 4 form pent vectors 128 4 s
+test: cluster C points 4 axis turned by 0 sets 2000 not in the list 0
+test: cluster C points 4 axis turned by 40 sets 2000 not in the list 652
+RESULT as expected

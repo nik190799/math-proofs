@@ -1,0 +1,70 @@
+112 interval rc 0 0.8s
+112 cert_deg run 1 rc 0 0.8s ODDNAMES 0 | DEGREPORT degmax 268.0 log2lenmax 1061.3 nsmax 2 badcoef 336 factors 250 sigmas 176 anginv new 5 reused 297 zeroangle 78 prime 2648533960196511841
+112 cert_deg run 2 rc 0 0.7s ODDNAMES 0 | DEGREPORT degmax 268.0 log2lenmax 1061.3 nsmax 2 badcoef 336 factors 250 sigmas 176 anginv new 5 reused 297 zeroangle 78 prime 2822884774525989361
+112 cert_deg run 3 rc 0 0.9s ODDNAMES 0 | DEGREPORT degmax 268.0 log2lenmax 1061.3 nsmax 2 badcoef 336 factors 250 sigmas 176 anginv new 5 reused 297 zeroangle 78 prime 4251580213758135553
+112 cert_deg run 4 rc 0 0.9s ODDNAMES 0 | DEGREPORT degmax 268.0 log2lenmax 1061.3 nsmax 2 badcoef 336 factors 250 sigmas 176 anginv new 5 reused 297 zeroangle 78 prime 3657303332988293089
+112 cert_deg run 5 rc 0 0.8s ODDNAMES 0 | DEGREPORT degmax 268.0 log2lenmax 1061.3 nsmax 2 badcoef 336 factors 250 sigmas 176 anginv new 5 reused 297 zeroangle 78 prime 3072561950837414017
+112 CHECK rc 0 runs 5 positive 771966 rejected 0 | T: positive 771966 rejected 0
+103 interval rc 0 1.2s
+103 cert_deg run 1 rc 0 1.3s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4142924618843798929
+103 cert_deg run 2 rc 0 1.4s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3662831403857388817
+103 cert_deg run 3 rc 0 1.4s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2778045949979914609
+103 cert_deg run 4 rc 0 1.2s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3675579819979568833
+103 cert_deg run 5 rc 0 1.3s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2651215646290634497
+103 CHECK rc 0 runs 5 positive 472822 rejected 0 | U: positive 54586 rejected 0; T: positive 418236 rejected 0
+104 interval rc 0 1.2s
+104 cert_deg run 1 rc 0 1.6s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4521235244671765441
+104 cert_deg run 2 rc 0 1.6s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4599873642998890801
+104 cert_deg run 3 rc 0 1.4s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3300225660106870321
+104 cert_deg run 4 rc 0 1.1s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2966202954954825697
+104 cert_deg run 5 rc 0 1.2s ODDNAMES 0 | DEGREPORT degmax 9320.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2759594887734412033
+104 CHECK rc 0 runs 5 positive 416790 rejected 0 | U: positive 54586 rejected 0; T: positive 362204 rejected 0
+105 interval rc 0 1.1s
+105 cert_deg run 1 rc 0 1.5s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4136983709849348401
+105 cert_deg run 2 rc 0 2.0s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4405307704926187681
+105 cert_deg run 3 rc 0 2.0s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3045829648034339857
+105 cert_deg run 4 rc 0 2.0s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2717078713909248097
+105 cert_deg run 5 rc 0 1.5s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4560539684728320001
+105 CHECK rc 0 runs 5 positive 414566 rejected 0 | U: positive 52362 rejected 0; T: positive 362204 rejected 0
+106 interval rc 0 0.8s
+106 cert_deg run 1 rc 0 1.5s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2601849825122194081
+106 cert_deg run 2 rc 0 1.4s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 2322401992470057889
+106 cert_deg run 3 rc 0 1.4s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3449079459233240113
+106 cert_deg run 4 rc 0 1.7s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 3533794022739758977
+106 cert_deg run 5 rc 0 1.7s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 2668.0 nsmax 2 badcoef 196 factors 604 sigmas 380 anginv new 33 reused 731 zeroangle 24 prime 4239985654127498113
+106 CHECK rc 0 runs 5 positive 362566 rejected 0 | U: positive 52362 rejected 0; T: positive 310204 rejected 0
+107 interval rc 0 1.2s
+107 cert_deg run 1 rc 0 1.5s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 2572530146639799553
+107 cert_deg run 2 rc 0 1.9s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 4024683593038693297
+107 cert_deg run 3 rc 0 2.1s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 3294961487086787137
+107 cert_deg run 4 rc 0 1.9s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 2966421253435212241
+107 cert_deg run 5 rc 0 2.0s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 4134723799916371537
+107 CHECK rc 0 runs 5 positive 828720 rejected 0 | U: positive 56754 rejected 0; T: positive 771966 rejected 0
+108 interval rc 0 1.4s
+108 cert_deg run 1 rc 0 2.0s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 3644763405206240593
+108 cert_deg run 2 rc 0 2.1s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 4494544812620760097
+108 cert_deg run 3 rc 0 2.1s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 2539352515742243281
+108 cert_deg run 4 rc 0 1.6s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 3773112219865643617
+108 cert_deg run 5 rc 0 2.1s ODDNAMES 0 | DEGREPORT degmax 9440.0 log2lenmax 4424.5 nsmax 2 badcoef 336 factors 581 sigmas 376 anginv new 30 reused 668 zeroangle 86 prime 2481431854173284161
+108 CHECK rc 0 runs 5 positive 828720 rejected 0 | U: positive 56754 rejected 0; T: positive 771966 rejected 0
+109 interval rc 0 1.8s
+109 cert_deg run 1 rc 0 1.6s ODDNAMES 24 | DEGREPORT degmax 1216.0 log2lenmax 3431.5 nsmax 2 badcoef 74 factors 296 sigmas 200 anginv new 13 reused 367 zeroangle 24 prime 2650099394090601361
+109 cert_deg run 2 rc 0 1.7s ODDNAMES 24 | DEGREPORT degmax 1216.0 log2lenmax 3431.5 nsmax 2 badcoef 74 factors 296 sigmas 200 anginv new 13 reused 367 zeroangle 24 prime 2321195614299991873
+109 cert_deg run 3 rc 0 0.8s ODDNAMES 24 | DEGREPORT degmax 1216.0 log2lenmax 3431.5 nsmax 2 badcoef 74 factors 296 sigmas 200 anginv new 13 reused 367 zeroangle 24 prime 3283576799447529649
+109 cert_deg run 4 rc 0 0.7s ODDNAMES 24 | DEGREPORT degmax 1216.0 log2lenmax 3431.5 nsmax 2 badcoef 74 factors 296 sigmas 200 anginv new 13 reused 367 zeroangle 24 prime 4151358809284129489
+109 cert_deg run 5 rc 0 0.7s ODDNAMES 24 | DEGREPORT degmax 1216.0 log2lenmax 3431.5 nsmax 2 badcoef 74 factors 296 sigmas 200 anginv new 13 reused 367 zeroangle 24 prime 4541440005609004657
+109 CHECK rc 0 runs 5 positive 342820 rejected 0 | U: positive 342820 rejected 0
+110 interval rc 0 2.0s
+110 cert_deg run 1 rc 0 1.5s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 3700008033778743409
+110 cert_deg run 2 rc 0 2.0s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 2478750819720901777
+110 cert_deg run 3 rc 0 1.9s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 3780585576618430609
+110 cert_deg run 4 rc 0 2.1s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 3517108460613056017
+110 cert_deg run 5 rc 0 2.1s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 4053951454081064257
+110 CHECK rc 0 runs 5 positive 633906 rejected 0 | U: positive 342820 rejected 0; T: positive 291086 rejected 0
+111 interval rc 0 1.8s
+111 cert_deg run 1 rc 0 1.6s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 2981177841943707841
+111 cert_deg run 2 rc 0 1.9s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 2363984509423712689
+111 cert_deg run 3 rc 0 2.1s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 4077166191925638529
+111 cert_deg run 4 rc 0 1.7s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 2940168824368817761
+111 cert_deg run 5 rc 0 1.7s ODDNAMES 60 | DEGREPORT degmax 1264.0 log2lenmax 3472.9 nsmax 2 badcoef 74 factors 579 sigmas 400 anginv new 26 reused 734 zeroangle 48 prime 4138423143500396449
+111 CHECK rc 0 runs 5 positive 582172 rejected 0 | U: positive 291086 rejected 0; T: positive 291086 rejected 0

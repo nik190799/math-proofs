@@ -1,1 +1,0 @@
-rule 0 boxes 202 (P 40, P2 162, P2 near 0) sets 114, at most 6 further points; levels 1334 points 3673 lost 0, pairs 4424 lost 0, boxes wrongly closed 0; exempt pairs met 0

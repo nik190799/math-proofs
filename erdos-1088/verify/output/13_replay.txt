@@ -1,0 +1,1 @@
+boxes 1110 WRONGLY CLOSED 0; chart1/size1:261+0 chart1/size2:39+0 chart2/size1:114+0 chart2/size2:174+0 chart2/size3:12+0 chart4/size1:21+0 chart4/size2:360+0 chart4/size3:108+0 chart4/size4:12+0 chart4/size5:6+0 chart4/size7:3+0

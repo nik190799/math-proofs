@@ -1,2 +1,0 @@
-pent sum 13 symmetries 10 vectors 434 possible 0 33 s
-IMPOSSIBLE for all vectors

@@ -1,7 +1,7 @@
 [    1] shape (0, 1, 2, 4, 5) atoms 33 triples 5456 identities 215 distinct Q 3373 factors 395
 [    1] generic t: at most 13 points
 [    1] generic t, no four on a line: (3, 0, {6: 1, 5: 12})
-[   12] special t: 150 angles; largest counts (points, degrees): [(22, [30.0]), (21, [33.6035]), (19, [26.5574]), (19, [12.0])]
+[   23] special t: 150 angles; largest counts (points, degrees): [(22, [30.0]), (21, [33.6035]), (19, [26.5574]), (19, [12.0])]
 REAL points at special t: largest counts (points, degrees): [(18, 30.0), (17, 33.6035), (15, 26.5574), (15, 12.0)]
 no four on a line, special t: [((12, 3, {1: 2, 3: 1, 5: 8, 6: 2, 9: 1, 7: 1}), 30.0), ((11, 2, {2: 1, 9: 1, 6: 2, 1: 1, 3: 1, 5: 8, 7: 1}), 33.6035), ((9, 1, {6: 2, 5: 8, 4: 1, 9: 2, 1: 1}), 12.0)]
 RESULT if no line contains four points of S: 12 further points, |S| <= 18

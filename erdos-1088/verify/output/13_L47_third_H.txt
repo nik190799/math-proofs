@@ -1,0 +1,1 @@
+H discs 10 R 0.01 N 13 glucose4 without () vectors 49412 solver calls 3744 minimal 387 ALL REFUTED 266 s

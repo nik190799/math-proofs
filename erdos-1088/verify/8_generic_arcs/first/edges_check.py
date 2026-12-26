@@ -8,7 +8,10 @@
 # The power of U or T is taken from the interval run; the program compares it with the stored table and stops if one order differs or exceeds 8, see (O). At a corner U = T = 0 the coefficients below the leading one are 0 because
 # the discriminant is divisible by the power of the other coordinate stored for the other edge; the program demands that the leading index is not larger than that power.
 # If that happens at a point inside an edge with an odd (code 9) or an even (code 8) number of earlier coefficients, it is counted and reported as a problem.
+# Charts 103 to 106: for the names of LOWER the sign of the divided discriminant is not decided at the corner U = T = 0. driver.py gives the certificate a table in which all orders
+# of these names are 0, so that (E') is not needed for them; they are left out here (SKIPN).
 import subprocess,sys,os,json,re,shutil
+LOWER={103:[44,50,52,58],104:[44,50,52,58],105:[45,51,53,59],106:[45,51,53,59]}   # the same list as in driver.py
 H=os.path.dirname(os.path.abspath(__file__))+'/'; W=os.path.abspath(sys.argv[1]); os.makedirs(W,exist_ok=True)
 J=json.load(open(H+'charts.json')); s=open(H+'certificate.cpp').read()
 s=s.replace(" auto ord=[&](const J<N,M>&x,const J<N,M>&y){int a=0;int m=el?N:M;"," return; auto ord=[&](const J<N,M>&x,const J<N,M>&y){int a=0;int m=el?N:M;",1)
@@ -32,7 +35,7 @@ s=s[:i]+r'''
     {static Ev<NU,NT> e;proc(e);} curV=0; SKIP=false;
     if(left.empty())return; if(b-a<(hi-lo)*2e-6||dep>40){for(int k:left)R[k].push_back({a,b,0});return;}
     D m=(a+b)/2; rec2(a,m,left,dep+1); rec2(m,b,left,dep+1); };
-  vector<int> S; for(int k=0;k<n;k++)if(!nm[k].rat)S.push_back(k);
+  set<int> SK; {stringstream z(getenv("SKIPN")?getenv("SKIPN"):""); int x; while(z>>x)SK.insert(x);} vector<int> S; for(int k=0;k<n;k++)if(!nm[k].rat&&!SK.count(k))S.push_back(k);
   int M=getenv("MM")?atoi(getenv("MM")):1; for(int q=0;q<M;q++)rec2(q?lo+(hi-lo)*q/M:lo,q==M-1?hi:lo+(hi-lo)*(q+1)/M,S,0);
   int mx=0,und=0,odd=0,multi=0,s9=0; D ulo=1e9,uhi=-1e9; string msg; set<pair<D,D>> US;
   for(int k:S){ auto&r=R[k]; sort(r.begin(),r.end(),[](const P&x,const P&y){return x.a<y.a;}); if((t.v.disc[k][0]&1)||(t.v.disc[k][1]&1))odd++;
@@ -52,7 +55,7 @@ nt=ne=nb=0
 TAB=os.path.abspath(sys.argv[2])
 for k in [int(x) for x in sys.argv[3:]] or range(len(J)):
     n_,f,te,sg,L,T,n,e=J[k]
-    try: r=subprocess.run([str(x) for x in [W+'/edges',f,te,sg,1,L[0],L[1],T[0],T[1],10,1e-5,1,1]],cwd=W,env={**os.environ,**{a:str(v) for a,v in e.items()},'TAB':'%s/tab_%d'%(TAB,k)},stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,timeout=600)
+    try: r=subprocess.run([str(x) for x in [W+'/edges',f,te,sg,1,L[0],L[1],T[0],T[1],10,1e-5,1,1]],cwd=W,env={**os.environ,**{a:str(v) for a,v in e.items()},'TAB':'%s/tab_%d'%(TAB,k),'SKIPN':' '.join(map(str,LOWER.get(k,[])))},stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,timeout=600)
     except subprocess.TimeoutExpired: print(k,n_,'TIMEOUT',flush=True); nb+=1; continue
     out=[l for l in r.stdout.strip().split('\n') if l]; nt+=bool(out)
     ok=r.returncode==0

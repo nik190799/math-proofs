@@ -1,0 +1,2 @@
+[3, 4, 4] step 4.0 tables [171, 1618, 531] clauses 366009 1s
+[3, 4, 4] cadical153 4.0 [] UNSAT 8s

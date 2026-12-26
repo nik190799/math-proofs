@@ -1,0 +1,1 @@
+L5 radius 0.0235 N 11 PROVED (all UNSAT) | spots 6 levels [0.0, 0.2, 0.4, 0.6, 0.8, 1.0] classes 6 tol 0.242 vectors 1418 solver calls 170 unknown 0 minimal 36 sat [] 11 s

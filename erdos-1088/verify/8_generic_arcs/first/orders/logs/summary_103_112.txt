@@ -1,0 +1,28 @@
+ ch runs        D   log2len  positive  rej  chk  badcf log2 P(fail), N_pr=2^49
+103    5     9320    2668.0    472822    0    0    196   -133.9
+104    5     9320    2668.0    416790    0    0    196   -134.1
+105    5     9440    2668.0    414566    0    0    196   -134.1
+106    5     9440    2668.0    362566    0    0    196   -134.3
+107    5     9440    4424.5    828720    0    0    336   -129.5
+108    5     9440    4424.5    828720    0    0    336   -129.5
+109    5     1216    3431.5    342820    0    0     74   -132.6
+110    5     1264    3472.9    633906    0    0     74   -131.6
+111    5     1264    3472.9    582172    0    0     74   -131.7
+112    5      268    1061.3    771966    0    0    336   -139.9
+charts with runs 10, CHECK exit 0 10, positive entries 5655048, rejected 0, max nsmax 2
+
+P(fail) over all charts run, as a function of N_pr  (R = runs per chart, see the table):
+  N_pr = 2^35   P(fail) <= 2^-58.0   (sharper form 2^-60.0)
+  N_pr = 2^40   P(fail) <= 2^-83.0   (sharper form 2^-85.0)
+  N_pr = 2^44   P(fail) <= 2^-103.0   (sharper form 2^-105.0)
+  N_pr = 2^45   P(fail) <= 2^-108.0   (sharper form 2^-110.0)
+  N_pr = 2^46   P(fail) <= 2^-113.0   (sharper form 2^-115.0)
+  N_pr = 2^48   P(fail) <= 2^-123.0   (sharper form 2^-125.0)
+  N_pr = 2^49   P(fail) <= 2^-128.0   (sharper form 2^-130.0)
+  N_pr = 2^50   P(fail) <= 2^-133.0   (sharper form 2^-134.9)
+
+smallest N_pr that gives P(fail) <= 2^-80 over these charts:
+  N_pr >= 2^39.4
+
+with N_pr - 2 = 2^49.87: 5 given runs per chart P(fail) <= 2^-132.365 (sharper form 2^-134.300)
+times C(100,5) = 75287520 = 2^26.166: P(fail) <= 2^-106.199 (sharper form 2^-108.134)

@@ -1,19 +1,29 @@
-ok  Lemma 40: .7>.6; .3-rho>2rho; 13/16>3/8
-ok  Lemma 41(i): 1/2-.16>.24
-ok  Lemma 41(ii): .8507*.08<.0681, 1-2*.0681>.08
-ok  P4 ratio [0.85065080835203993218154049706262331, 0.850650808352039932181540497063708] < .8507
-ok  Lemma 42, distance of C: T<15/32 -> 1-T>T+rho; within C: .08<T+rho
-ok  Lemma 42, C from a and b: 0.38875
-ok  Lemma 42, sizes (5,3): angle [17.698011632625665974233017030064762, 17.698011632625665974233017030080539] <17.8
-ok  Lemma 42, sizes (5,3): cross > inside
-ok  Lemma 42, step 1: bis 1/2-T>=T+rho, p 1-T-rho, Xb 1-T-rho
-ok  Lemma 42, step 1: 7/32-.08>1/8
-ok  Lemma 42, step 2: diam 3/16 < 3/8, 1-3/16
-ok  Lemma 42, step 2: angle [10.806922874860341500592810041897912, 10.806922874860341500592810041908956] <17.8
-ok  Lemma 43(a): diam 0.2075< C dist 0.24375, bis 0.355, Xb
-ok  Lemma 43(a): angle [11.97588595834928872539966327787993, 11.975885958349288725399663277889396] <17.8
-ok  Lemma 43(b): rho+.08=.1425<.145
-ok  Proposition 44: angle of chord 7/8 = [51.888959544740012574701545375248862, 51.888959544740012574701545375274105]; complement chord [0.14144618230975109813126186262140841, 0.14144618230975109813126186262195076] <.145
-ok  Proposition 44: 5 angles > 180, [259.44479772370006287350772687620644, 259.44479772370006287350772687640839]
+ok  Lemma 35(a): 21/42 = 1/2
+ok  Lemma 35(b): 1/2-3e > 6e
+ok  Lemma 36: 11-5 = 6, 11-2 > 3
+ok  Lemma 38(ii): sqrt2/15 > 1/12; .517*.866 > 1/12
+ok  Lemma 38(iii): turns
+ok  Lemma 38(iii): distances
+ok  Lemma 40(a): .7>.6, .3-.1 >= 2*.1
+ok  Lemma 40(b): 1 > 21 rho; Lemma 39
+ok  Lemma 41(i): 11*.0454 < 1/2
+ok  Lemma 41(ii): P4 ratio [0.85065080835203993218154049706262331, 0.850650808352039932181540497063708] < .8507, v < .0387 < rho
+ok  Lemma 41(ii): D<.0021, d>10D, .588d>2D
+ok  Lemma 42, star: 1 > 21*.0454; Lemma 39
+ok  Lemma 42, step 1: T = 0.4791666666666667 > .479, T-.0454 > .4337-.0002
+ok  Lemma 42, step 1, five points
+ok  Lemma 42, step 1, three points: T = 0.22916666666666666
+ok  Lemma 42, step 2
+ok  Lemma 42, step 3: radii >= 0.7842
+ok  Lemma 42, step 3: |aM|
+ok  Lemma 42, step 3: angles at a between 44 and 65.4 (cos in 0.4726625, 0.6692379145793746), at M between 59.9 and 97 (cos in 0.12587181699894145, 0.5012164780207952)
+ok  Lemma 42, step 3: half-cones
+ok  Lemma 43, remark: r+4t < .67 at r = .1; b and X_b far
+ok  Lemma 43(i): 5/15+4 rho = 1/2
+ok  Lemma 43(iii): .3-1/8 > 1/6; 1/2-1/6 > 1/4
+ok  Lemma 43(iv): angle [54.559225471956192171401439381273999, 54.559225471956192171401439381324486] > 54.5
+ok  Proposition 44, step 1
+ok  Proposition 44, step 3
+ok  Proposition 44, step 4
 ok  Lemma 39: 2 theta = 35.6 is 0.4 from the multiples of 18 and 45, and < 90
 constants OK

@@ -1,4 +1,4 @@
 {'tables': 75, 'verified': 1, 'sat': 0, 'trivial': 0, 'bad': 0} 0s
-{'tables': 75, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 15s
-n 6 k 9 {'tables': 75, 'verified': 75, 'sat': 0, 'trivial': 0, 'bad': 0} 28s []
+{'tables': 75, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 23s
+n 6 k 9 {'tables': 75, 'verified': 75, 'sat': 0, 'trivial': 0, 'bad': 0} 40s []
 Lemma 33 (6,9): VERIFIED

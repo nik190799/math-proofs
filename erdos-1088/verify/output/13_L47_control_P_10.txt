@@ -1,0 +1,1 @@
+P discs 6 R 0.015 N 10 glucose4 without () vectors 1066 solver calls 7 minimal 2 SATISFIABLE [3, 2, 5, 0, 0, 0] 0 s

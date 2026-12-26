@@ -1,3 +1,0 @@
-c4_63.txt boxes 10408 closed 2529 outside the region 7879 open 0 overlaps 0 reasons not proved 0 settings right target 13 OK
-chart 4 slabs 1 boxes 10408 {'D': 7699, 'C': 2529, 'N': 180} problems 0
-PART

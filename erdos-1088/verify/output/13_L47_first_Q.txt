@@ -1,0 +1,1 @@
+Q366 radius 0.0235 N 13 PROVED (all UNSAT) | spots 9 levels [0.0, 0.2588, 0.366, 0.5, 0.5176, 0.7071, 1.0] classes 6 tol 0.188 vectors 56040 solver calls 624 unknown 0 minimal 209 sat [] 70 s

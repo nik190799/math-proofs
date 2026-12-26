@@ -1,14 +1,14 @@
-{'tables': 474, 'verified': 1, 'sat': 0, 'trivial': 0, 'bad': 0} 5s
-{'tables': 474, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 17s
-{'tables': 474, 'verified': 81, 'sat': 0, 'trivial': 0, 'bad': 0} 28s
-{'tables': 474, 'verified': 121, 'sat': 0, 'trivial': 0, 'bad': 0} 39s
-{'tables': 474, 'verified': 161, 'sat': 0, 'trivial': 0, 'bad': 0} 52s
-{'tables': 474, 'verified': 201, 'sat': 0, 'trivial': 0, 'bad': 0} 62s
-{'tables': 474, 'verified': 241, 'sat': 0, 'trivial': 0, 'bad': 0} 74s
-{'tables': 474, 'verified': 281, 'sat': 0, 'trivial': 0, 'bad': 0} 91s
-{'tables': 474, 'verified': 321, 'sat': 0, 'trivial': 0, 'bad': 0} 106s
-{'tables': 474, 'verified': 361, 'sat': 0, 'trivial': 0, 'bad': 0} 119s
-{'tables': 474, 'verified': 401, 'sat': 0, 'trivial': 0, 'bad': 0} 130s
-{'tables': 474, 'verified': 441, 'sat': 0, 'trivial': 0, 'bad': 0} 140s
-n 9 k 2 {'tables': 474, 'verified': 474, 'sat': 0, 'trivial': 0, 'bad': 0} 152s []
+{'tables': 474, 'verified': 1, 'sat': 0, 'trivial': 0, 'bad': 0} 8s
+{'tables': 474, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 24s
+{'tables': 474, 'verified': 81, 'sat': 0, 'trivial': 0, 'bad': 0} 38s
+{'tables': 474, 'verified': 121, 'sat': 0, 'trivial': 0, 'bad': 0} 54s
+{'tables': 474, 'verified': 161, 'sat': 0, 'trivial': 0, 'bad': 0} 71s
+{'tables': 474, 'verified': 201, 'sat': 0, 'trivial': 0, 'bad': 0} 85s
+{'tables': 474, 'verified': 241, 'sat': 0, 'trivial': 0, 'bad': 0} 100s
+{'tables': 474, 'verified': 281, 'sat': 0, 'trivial': 0, 'bad': 0} 120s
+{'tables': 474, 'verified': 321, 'sat': 0, 'trivial': 0, 'bad': 0} 140s
+{'tables': 474, 'verified': 361, 'sat': 0, 'trivial': 0, 'bad': 0} 156s
+{'tables': 474, 'verified': 401, 'sat': 0, 'trivial': 0, 'bad': 0} 172s
+{'tables': 474, 'verified': 441, 'sat': 0, 'trivial': 0, 'bad': 0} 187s
+n 9 k 2 {'tables': 474, 'verified': 474, 'sat': 0, 'trivial': 0, 'bad': 0} 203s []
 Lemma 33 (9,2): VERIFIED

@@ -1,2 +1,2 @@
-n=8 k=4 drop=['none'] cadical195: tables 313 UNSAT 313 SAT 0 t=16.7 []
+n=8 k=4 drop=['none'] cadical195: tables 313 UNSAT 313 SAT 0 t=20.9 []
 UNSAT in all tables

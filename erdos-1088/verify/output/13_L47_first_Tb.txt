@@ -1,0 +1,1 @@
+T2b radius 0.0235 N 14 PROVED (all UNSAT) | spots 6 levels [0.0, 0.5, 0.866, 1.0] classes 4 tol 0.099 vectors 1760 solver calls 226 unknown 0 minimal 30 sat [] 20 s

@@ -1,0 +1,1 @@
+PG discs 11 R 0.01 N 12 glucose4 without () vectors 166901 solver calls 4596 minimal 1009 ALL REFUTED 171 s

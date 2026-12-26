@@ -1,0 +1,164 @@
+== chart 112 (runs: 5)
+positive 771966 rejected 0 | T: positive 771966 rejected 0
+chart 112 unmodified exit 0
+edge T kind f flat index 2584426 old 2 new 3
+positive 771966 rejected 1 | T: positive 771966 rejected 1
+chart 112 planted f seed 1 exit 1
+edge T kind f flat index 5271170 old 2 new 3
+positive 771966 rejected 1 | T: positive 771966 rejected 1
+chart 112 planted f seed 2 exit 1
+edge T kind f0 flat index 2712799 old 0 new 1
+positive 771967 rejected 1 | T: positive 771967 rejected 1
+chart 112 planted f0 seed 1 exit 1
+edge T kind f0 flat index 5326428 old 0 new 1
+positive 771967 rejected 1 | T: positive 771967 rejected 1
+chart 112 planted f0 seed 2 exit 1
+edge T kind t flat index 4866 old 2 new 3
+positive 771966 rejected 1 | T: positive 771966 rejected 1
+chart 112 planted t seed 1 exit 1
+edge T kind t flat index 6904 old 2 new 3
+positive 771966 rejected 1 | T: positive 771966 rejected 1
+chart 112 planted t seed 2 exit 1
+edge T kind d flat index 67 old 4 new 5
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored disc != interval A_k on edge T at [[33]] (stored 5, A_k 4)
+chart 112 planted d seed 1 exit 1
+edge T kind d flat index 169 old 4 new 5
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored disc != interval A_k on edge T at [[84]] (stored 5, A_k 4)
+chart 112 planted d seed 2 exit 1
+edge T kind num flat index 125 old 2 new 3
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored num != interval A_k on edge T at [[62]] (stored 3, A_k 2)
+chart 112 planted num seed 1 exit 1
+edge T kind num flat index 195 old 2 new 3
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored num != interval A_k on edge T at [[97]] (stored 3, A_k 2)
+chart 112 planted num seed 2 exit 1
+edge T kind D flat index 3 old 2 new 3
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored D4 != interval A_k on edge T at [[1]] (stored 3, A_k 2)
+chart 112 planted D seed 1 exit 1
+edge T kind D flat index 23 old 2 new 3
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored D4 != interval A_k on edge T at [[11]] (stored 3, A_k 2)
+chart 112 planted D seed 2 exit 1
+unmodified accepted 1 of 1; planted rejected 12 of 12
+== chart 105 (runs: 5)
+positive 414566 rejected 0 | U: positive 52362 rejected 0; T: positive 362204 rejected 0
+chart 105 unmodified exit 0
+edge L kind f flat index 2025366 old 2 new 3
+positive 414566 rejected 1 | U: positive 52362 rejected 1; T: positive 362204 rejected 0
+chart 105 planted f seed 1 exit 1
+edge L kind f flat index 3416328 old 2 new 3
+positive 414566 rejected 1 | U: positive 52362 rejected 1; T: positive 362204 rejected 0
+chart 105 planted f seed 2 exit 1
+edge L kind f0 flat index 2364835 old 0 new 1
+positive 414567 rejected 1 | U: positive 52363 rejected 1; T: positive 362204 rejected 0
+chart 105 planted f0 seed 1 exit 1
+edge L kind f0 flat index 4146244 old 0 new 1
+positive 414567 rejected 1 | U: positive 52363 rejected 1; T: positive 362204 rejected 0
+chart 105 planted f0 seed 2 exit 1
+edge L kind t flat index 2793 old 2 new 3
+positive 414566 rejected 1 | U: positive 52362 rejected 1; T: positive 362204 rejected 0
+chart 105 planted t seed 1 exit 1
+edge L kind t flat index 3802 old 2 new 3
+positive 414566 rejected 1 | U: positive 52362 rejected 1; T: positive 362204 rejected 0
+chart 105 planted t seed 2 exit 1
+edge L kind d flat index 112 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored disc != interval A_k on edge U at [[56]] (stored 1, A_k 0)
+chart 105 planted d seed 1 exit 1
+edge L kind d flat index 200 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored disc != interval A_k on edge U at [[100]] (stored 1, A_k 0)
+chart 105 planted d seed 2 exit 1
+edge L kind num flat index 112 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored num != interval A_k on edge U at [[56]] (stored 1, A_k 0)
+chart 105 planted num seed 1 exit 1
+edge L kind num flat index 200 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored num != interval A_k on edge U at [[100]] (stored 1, A_k 0)
+chart 105 planted num seed 2 exit 1
+edge L kind D flat index 14 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored D4 != interval A_k on edge U at [[7]] (stored 1, A_k 0)
+chart 105 planted D seed 1 exit 1
+edge L kind D flat index 26 old 0 new 1
+Traceback (most recent call last):
+  File "orders/check.py", line 75, in <module>
+    p,r,s=check(sys.argv[1],sys.argv[2],sys.argv[3:]); print('positive',p,'rejected',r,'|',s); sys.exit(1 if r else 0)
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "orders/check.py", line 39, in check
+    assert len(d)==0, 'stored %s != interval A_k on edge %s at %s (stored %s, A_k %s)'%(nm,E,d[:5].tolist(),a[q][...,w][tuple(d[0])],A[w][q][...,w][tuple(d[0])])
+           ^^^^^^^^^
+AssertionError: stored D4 != interval A_k on edge U at [[13]] (stored 1, A_k 0)
+chart 105 planted D seed 2 exit 1
+unmodified accepted 1 of 1; planted rejected 12 of 12

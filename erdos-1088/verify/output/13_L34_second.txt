@@ -1,10 +1,10 @@
 == search.py
-sizes (2, 2, 2, 1, 1) models 2 lemmas from angles 2 impossible patterns 5 refuted by placing points 0 left 0 finished seconds 0
+sizes (2, 2, 2, 1, 1) models 2 lemmas from angles 2 impossible patterns 5 refuted by placing points 0 left 0 finished seconds 1
 sizes (3, 2, 1, 1, 1) models 0 lemmas from angles 2 impossible patterns 5 refuted by placing points 0 left 0 finished seconds 1
-sizes (3, 2, 2, 1) models 57 lemmas from angles 59 impossible patterns 42 refuted by placing points 0 left 0 finished seconds 11
-sizes (2, 2, 2, 2) models 2 lemmas from angles 61 impossible patterns 46 refuted by placing points 0 left 0 finished seconds 25
-sizes (3, 3, 1, 1) models 61 lemmas from angles 111 impossible patterns 73 refuted by placing points 6 left 0 finished seconds 37
-sizes (3, 3, 2) models 250 lemmas from angles 152 impossible patterns 303 refuted by placing points 159 left 6 finished seconds 136
+sizes (3, 2, 2, 1) models 57 lemmas from angles 59 impossible patterns 42 refuted by placing points 0 left 0 finished seconds 16
+sizes (2, 2, 2, 2) models 2 lemmas from angles 61 impossible patterns 46 refuted by placing points 0 left 0 finished seconds 38
+sizes (3, 3, 1, 1) models 61 lemmas from angles 111 impossible patterns 73 refuted by placing points 6 left 0 finished seconds 56
+sizes (3, 3, 2) models 250 lemmas from angles 152 impossible patterns 303 refuted by placing points 159 left 6 finished seconds 195
 decisions stopped by the time limit: 1
 RESULT search (2, 2, 2, 1, 1): 0 left; (3, 2, 1, 1, 1): 0 left; (3, 2, 2, 1): 0 left; (2, 2, 2, 2): 0 left; (3, 3, 1, 1): 0 left; (3, 3, 2): 6 left; all six types finished
 == last_patterns.py
@@ -22,16 +22,16 @@ RESULT last patterns: 6 patterns, not refuted 0
 == recheck.py
 Glucose, sizes (2, 2, 2, 1, 1) unsatisfiable seconds 0
 Glucose, sizes (3, 2, 1, 1, 1) unsatisfiable seconds 0
-Glucose, sizes (3, 2, 2, 1) unsatisfiable seconds 9
-Glucose, sizes (2, 2, 2, 2) unsatisfiable seconds 14
-Glucose, sizes (3, 3, 1, 1) unsatisfiable seconds 11
-Glucose, sizes (3, 3, 2) unsatisfiable seconds 131
+Glucose, sizes (3, 2, 2, 1) unsatisfiable seconds 26
+Glucose, sizes (2, 2, 2, 2) unsatisfiable seconds 63
+Glucose, sizes (3, 3, 1, 1) unsatisfiable seconds 39
+Glucose, sizes (3, 3, 2) unsatisfiable seconds 378
 control: (3,3,2) without the patterns of last_patterns.py: satisfiable
 control: regular pentagon refuted: False
 planted error (wrong determinant), regular pentagon refuted: True
 RESULT recheck: all six types unsatisfiable, controls as expected
 == controls.py
 true 8-sets 3000 class types 8 rule violations 0 linear-lemma violations 0 5/6-subpatterns 43517 wrongly refuted 0
-impossible patterns attacked 303 of 303 realised 0 ; control: regular pentagon found True seconds 148
+impossible patterns attacked 303 of 303 realised 0 ; control: regular pentagon found True seconds 414
 RESULT controls: no violation
 RESULT Lemma 34, second program: all six types of 8 points refuted, |N| <= 7

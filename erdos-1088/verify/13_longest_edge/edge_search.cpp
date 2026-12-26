@@ -1,40 +1,36 @@
-// edge_search.cpp: the search for Claim C15 (Section 10 of the paper): no tame set S with (H1), |S| = 17, largest distance |ab| = 1, has two points
-// c, d in F as in case (A') (chart 4: |cd| = |ca|, r = the least value of a coincidence) or case (B') (charts 1, 2: c, d the longest pair of F with a
-// common radius), together with 13 further points.  F = points p of S farther than 1/16 from a and b for which |pa|, |pb|, 1 are different.
-// a = (0,0), b = (1,0); a, b, c, d are the base points.  A box of positions of (c,d) is closed if 13 further points cannot be placed (env FURTHER=13).
-//
-//   edge_search CHART K OWN OUT   treats the slab [K/96,(K+1)/96] of r (K = 6..95), chart 4, 1 or 2.  Start it by run_slab.sh (empty environment).
-// OUT: a header line "H ...", a line "P <rules in force>", then one line "T i0 i1 j0 j1 k0 k1" for each box (integers, unit 2^-20), where
-//   T = C: closed by the search;  D: some distance is > 1;  N: c or d is within 1/16 of a or b;  U: c and d are both in the disc of radius .04 about
-//   (1/2,0);  M: |cd| < .08 (charts 1, 2);  X: al < |be| (chart 2; reflection);  O: given up;  and at the end DONE, or NOT_CLOSED if there is an O line.
-// cover_check.py checks this output.
-// Rules (environment; see Section 10.5): SMALL=1 CLUS=3 DCAP=5 (Lemma 45(d), Lemma 46(a), (b), (c)), NOBAN=1 SPOT=1, and ORDER=6-96u (chart 4) or PAIRF=7
-// MINCD=.08 (charts 1, 2).  Other values of SMALL, CLUS, DCAP belong to rules that are not used and, for SMALL=2, not proved for |S| = 17.  Other environment
-// variables (ETA, SM25, WNUM, CROWD, BOX, SAMPLE, PROF, DUMP, TBCH, STEPF, KDIV) exist for tests and measurements only; ETA and SM25 are written to the P
-// line and checked, the others are not used by run_slab.sh.  Older parts of the code still contain the forbidden radii of an earlier claim; NOBAN=1 switches them off.
-//   Compiled with -DTEST: edge_search SEED SECONDS SETS RULE, see follow.h.
-//
-// Arithmetic: IEEE double, round to nearest, first order Taylor models with a remainder.  All coordinates have absolute value < 4 (checked in
-// inside4; a box where this fails counts as not closed), so every number that occurs is < 128 and one rounding error is at most 2^-47; an operation
-// makes at most 40 of them, together < 2^-41; EPS = 2^-40 is added to the remainder.  The final comparison adds PAD = 2^-38 for its own roundings.
-// sin and cos are computed here, not in the library.
+// edge_search.cpp: the search for Claim C15: no tame set S with (H1), |S| = 16, largest distance |ab| = 1,
+// ab an edge with at most two extras, has two points c, d in F as in case (A') (chart 4) or case (B') (charts 1, 2), with 12 further points.
+// F = points p of S farther than 1/24 from a and b for which |pa|, |pb|, 1 are different.
+//   edge_search CHART K PART PARTS OUT : slab [K/96,(K+1)/96] of r (K = 4..95; ends rounded down to 2^-20), columns PART of PARTS of the second parameter.
+// OUT: "H chart L0 L1 J0 J1 12", "P <rules in force>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), then DONE or NOT_CLOSED.
+//   T = C closed;  D a distance > 1;  N c or d within 1/24 of a or b;  M |cd| < .0454 (charts 1, 2);  X al <= |be| (chart 2);  O given up.
+// Rules, all fixed here and not in the environment except ORDER / PAIRF, MINCD, which run_slab.sh sets: 45(a)-(c); cap 5 on discs of radius .0555
+// (Lemma 33, 9 points outside B(M,.1665)); FOUR (CLUS=1; not FIVE); small triples with factor 11 (SM25 = 121.0001); (R1) / (R2); normal rule;
+// UNION: caps for unions of small discs (Lemma 47).  Not used: FIVE, SMALL=2, L39, letter U, SPOT.
+// Discs about the midpoints of close base pairs (MIDD, on by default) and the last try with a limit of time for each partition of the base distances (SEC4)
+// influence only the strength of the search, so they are not in the P line.
+// Arithmetic as in Section 10.4 of the paper (Taylor models in double precision, EPS and PAD for the roundings).
 #include <bits/stdc++.h>
 #include <immintrin.h>
 using namespace std;
 typedef unsigned long long u64;
 typedef double V8 __attribute__((vector_size(64)));
 const double EPS = 0x1p-40, PAD = 0x1p-38;
-int FURTHER = 18; // default, not used: run_slab.sh always sets FURTHER=13, that is |S| = 17
+int FURTHER = 12; // |S| = 16
 double PHIW = 0; // chart 3: weight floor for the phi width (env PHIW); 0 = original rule
 // Exception W (charts 2, 3 only): discs of radius OMG = WNUM/2^20 about the apexes (1/2, +-sqrt(3)/2).  Pairs that are both in W may share a radius of
 // the second kind (|pa| = |qb|).  They are never exempt for the first kind.  CROWD = 0/1 (letter E in the header): the opposite run, for c, d both in W only,
 // under the extra assumption that S has 5 points in B(a,1/16) (CROWD = 0) or B(b,1/16) (CROWD = 1), so that all other points are >= 7/8 from this end.
-int WNUM = 0, CROWD = -1;
+const int WNUM = 0, CROWD = -1;
 double OMG2 = 0;
-int DCAP = 5; // disc cap of Lemma 35 (env DCAP overrides)
+const int DCAP = 5;
 bool CHART4 = false; int PAIRF = getenv("PAIRF") ? atoi(getenv("PAIRF")) : 0;
 double MINCD = getenv("MINCD") ? atof(getenv("MINCD")) : 0;
-int RULE = 0;           // test only: number of the planted wrong rule
+#ifdef PLANT
+int RULE = PLANT;
+#else
+const int RULE = 0; // number of the planted wrong rule (tests only, compile with -DPLANT=number)
+#endif
 
 // Variables e0, e1, e2: position in the box; e3: position of p on its cell; e4: position of q on its cell.
 // ---------------- Taylor models: x[0] + sum x[1+i] e_i + [-x[6], x[6]],  |e_i| <= 1 ----------------
@@ -162,8 +158,8 @@ static bool banned(int kind, const A &v, bool bothW = false) { // bothW: the two
   return false;
 }
 
-// Rule COIN (chart 4, env ORDER, e.g. "60-96d,6-45d,45-60d": blocks (lo,hi] in units 1/96 that partition (1/16,1], d = descending, u = ascending).
-// A coincidence is a triple p, q in F, X in {a,b} with |pq| = |pX|; |pq| is its value (> 1/16, <= 1).  Case (A') says that one exists.  (c,d) is chosen
+// Rule COIN (chart 4, env ORDER, e.g. "60-96d,6-45d,45-60d": blocks (lo,hi] in units 1/96 that partition (1/24,1], d = descending, u = ascending).
+// A coincidence is a triple p, q in F, X in {a,b} with |pq| = |pX|; |pq| is its value (> 1/24, <= 1).  Case (A') says that one exists.  (c,d) is chosen
 // with its value r in the first block that has a value, and there the largest (d) or smallest (u) one.  So no coincidence has a value in an earlier block,
 // nor in (r,hi] (d) or (lo,r) (u) of the block of r.
 struct Blk { int lo, hi; bool desc; };
@@ -172,8 +168,8 @@ static vector<Blk> parse_order() {
   int l, h, n; char c;
   while (sscanf(e, "%d-%d%c%n", &l, &h, &c, &n) == 3) { v.push_back({l, h, c == 'd'}); e += n; if (*e == ',') e++; }
   int cov = 0; for (auto &b : v) for (auto &a : v) if (&a != &b && max(a.lo, b.lo) < min(a.hi, b.hi)) { puts("ERROR: ORDER overlaps"); exit(1); }
-  for (auto &b : v) { cov += b.hi - b.lo; if (b.lo < 6 || b.hi > 96 || b.lo >= b.hi || b.lo % 3 || b.hi % 3) { puts("ERROR: ORDER"); exit(1); } }
-  if (cov != 90 || *e) { puts("ERROR: ORDER does not fill"); exit(1); }
+  for (auto &b : v) { cov += b.hi - b.lo; if (b.lo < 4 || b.hi > 96 || b.lo >= b.hi) { puts("ERROR: ORDER"); exit(1); } }
+  if (cov != 92 || *e) { puts("ERROR: ORDER does not fill"); exit(1); }
   return v;
 }
 const vector<Blk> ORD = parse_order();
@@ -264,8 +260,8 @@ static void init() {
   }
 }
 
-// ---------------- small triples (Lemma 46(c)): SMALL=1: a scalene triple with largest side t and vertex u has |xu| <= 5t for all x in S; SMALL=2 (not used): for all x but one ----------------
-int SMALL = getenv("SMALL") ? atoi(getenv("SMALL")) : 1; double SM25 = getenv("SM25") ? atof(getenv("SM25")) : 25.0001 /* env: tests only */; double FAR2[4]; // lower bound of max(|Xa|^2,|Xb|^2) for base point X; env SMALL=0 switches the rule off
+// ---------------- small triples (Lemma 46(b)): SMALL=1: a scalene triple with largest side t and vertex X has |Xa|, |Xb| <= 11t; SMALL=2 (not used): for all x but one ----------------
+const int SMALL = 1; const double SM25 = 121.0001; /* factor 11 */ double FAR2[4]; // lower bound of max(|Xa|^2,|Xb|^2) for base point X; env SMALL=0 switches the rule off
 static bool small3(double t2, double far2) { return SMALL && SM25 * t2 < far2; }
 // ---------------- cells ----------------
 struct Curve {
@@ -284,7 +280,7 @@ struct Cell {
   A d[4];
   bool F, U, W;
   vector<Type> ty;
-}; // piece [t-h,t+h] of curve k; F: certainly > 1/16 from a, b; U: may meet U
+}; // piece [t-h,t+h] of curve k; F: certainly > 1/16 from a, b (more than the 1/24 that would be enough); U: may meet U
 static inline bool longer(const A &x, const A &y) { return !same(x, y) && x.x[0] > y.x[0]; } // x > y certainly
 static bool on(const Curve &c, const signed char *l) { return c.X < 0 ? l[c.Y] == l[c.Z] : l[c.X] == c.l; }
 const double APEX = 0.8660254037844386; // error < 2^-53, covered by EPS in the Taylor models
@@ -581,7 +577,10 @@ static bool make_caps() { // false: the base violates a cap
   }
   return true;
 }
-static bool in_disc(const P &p, const Cap &g) { return hi(norm2(p - P{con(g.u), con(g.v)})) < g.eta * g.eta; }
+// UNION: at most SPM[k] points of S in the union of the discs of radius SPR about the points of pattern k (SAT; |S| >= 16)
+static bool in_union(const P &p, int k);
+static bool in_disc(const P &p, const Cap &g) {
+  if (g.kind == 4) return in_union(p, (int)g.u); return hi(norm2(p - P{con(g.u), con(g.v)})) < g.eta * g.eta; }
 
 // ---------------- sets of pairwise joined vertices that respect the caps ----------------
 const int MAXN = 4096, MW = MAXN / 64;
@@ -650,14 +649,42 @@ static bool eliminate(Bits &s, int need, int rounds) { // removes vertices that 
   }
   return bound(s, need) < need;
 }
-int SPOT = getenv("SPOT") ? atoi(getenv("SPOT")) : 0; bool SPON = false; vector<char> INS; // SPON: a, b, c, d are certainly in the spots; INS[v]: vertex v is
-static bool in_spots(const P &p, int g) { // certainly in a disc?  g = 0, 1: pentagon and its reflection; 2: rhombus (a, b, the centres of the two equilateral
-  static const double Q[2][6][2] = {{{0, 0}, {1, 0}, {.1909830056250526, .5877852522924731}, {.8090169943749475, .5877852522924731}, {.5, -.3632712640026804}, {.5, .1624598481164532}},
-    {{0, 0}, {1, 0}, {.5, .2886751345948129}, {.5, -.2886751345948129}, {.5, 0}, {.5, 0}}}; // triangles on ab, the midpoint of ab)
-  for (auto &q : Q[g == 2]) if (hi(norm2(p - P{con(q[0]), con(g == 1 ? -q[1] : q[1])})) < .015 * .015 * .9999) return true;
+const int SPOT = 0; bool SPON = false; vector<char> INS; // SPON: a, b, c, d are certainly in the spots; INS[v]: vertex v is
+// spot patterns: 0,1 pentagon and reflection; 2 (R); 3 T2a, 4,5 T2b and reflection, 6 L5, 7 L3, 8 Q, 9, 10 PG and reflection, 11-14 H and its images (Lemma 47)
+const double H3 = .8660254037844386;
+const double QA = .3169872981077807, QB = .18301270189221932; // (3 - sqrt 3)/4, (sqrt 3 - 1)/4
+const vector<vector<array<double, 2>>> SPQ = {
+  {{0, 0}, {1, 0}, {.1909830056250526, .5877852522924731}, {.8090169943749475, .5877852522924731}, {.5, -.3632712640026804}, {.5, .1624598481164532}},
+  {{0, 0}, {1, 0}, {.1909830056250526, -.5877852522924731}, {.8090169943749475, -.5877852522924731}, {.5, .3632712640026804}, {.5, -.1624598481164532}},
+  {{0, 0}, {1, 0}, {.5, .2886751345948129}, {.5, -.2886751345948129}, {.5, 0}},
+  {{0, 0}, {1, 0}, {.5, 0}, {.25, H3 / 2}, {.75, H3 / 2}, {.25, -H3 / 2}, {.75, -H3 / 2}},
+  {{0, 0}, {1, 0}, {.5, 0}, {.25, H3 / 2}, {.75, H3 / 2}, {.5, H3}},
+  {{0, 0}, {1, 0}, {.5, 0}, {.25, -H3 / 2}, {.75, -H3 / 2}, {.5, -H3}},
+  {{0, 0}, {1, 0}, {.2, 0}, {.4, 0}, {.6, 0}, {.8, 0}},
+  {{0, 0}, {1, 0}, {1 / 3., 0}, {2 / 3., 0}},
+  {{0, 0}, {1, 0}, {.5, 0}, {.5, .5}, {.5, -.5}, {QA, QB}, {1 - QA, QB}, {QA, -QB}, {1 - QA, -QB}},
+  // 9, 10: pentagram (vertices, crossings of the diagonals, centre) and its reflection, radius .01
+  {{0, 0}, {1, 0}, {0.5, -0.3632712640026804}, {0.8090169943749475, 0.5877852522924731}, {0.1909830056250527, 0.5877852522924731}, {0.6909830056250525, 0.2245139882897927}, {0.5, 0.3632712640026804}, {0.3090169943749475, 0.2245139882897927}, {0.3819660112501052, 0}, {0.6180339887498948, 0}, {0.5, 0.1624598481164531}},
+  {{0, 0}, {1, 0}, {0.5, 0.3632712640026804}, {0.8090169943749475, -0.5877852522924731}, {0.1909830056250527, -0.5877852522924731}, {0.6909830056250525, -0.2245139882897927}, {0.5, -0.3632712640026804}, {0.3090169943749475, -0.2245139882897927}, {0.3819660112501052, 0}, {0.6180339887498948, 0}, {0.5, -0.1624598481164531}},
+  // 11-14: 30-degree pattern H, its reflections in ab and in x = 1/2, and their product, radius .01
+  {{0, 0}, {1, 0}, {0.5, 0.1339745962155614}, {0.1339745962155614, 0.5}, {0.1339745962155614, -0.5}, {0.5, -0.1339745962155614}, {0.5, 0.8660254037844386}, {0.8660254037844386, 0.5}, {0.6339745962155614, 0.3660254037844386}, {0.6339745962155614, -0.3660254037844386}},
+  {{0, 0}, {1, 0}, {0.5, -0.1339745962155614}, {0.1339745962155614, -0.5}, {0.1339745962155614, 0.5}, {0.5, 0.1339745962155614}, {0.5, -0.8660254037844386}, {0.8660254037844386, -0.5}, {0.6339745962155614, -0.3660254037844386}, {0.6339745962155614, 0.3660254037844386}},
+  {{1.0, 0}, {0.0, 0}, {0.5, 0.1339745962155614}, {0.8660254037844386, 0.5}, {0.8660254037844386, -0.5}, {0.5, -0.1339745962155614}, {0.5, 0.8660254037844386}, {0.1339745962155614, 0.5}, {0.3660254037844386, 0.3660254037844386}, {0.3660254037844386, -0.3660254037844386}},
+  {{1.0, 0}, {0.0, 0}, {0.5, -0.1339745962155614}, {0.8660254037844386, -0.5}, {0.8660254037844386, 0.5}, {0.5, 0.1339745962155614}, {0.5, -0.8660254037844386}, {0.1339745962155614, -0.5}, {0.3660254037844386, -0.3660254037844386}, {0.3660254037844386, 0.3660254037844386}},
+};
+const int NSPQ = 99;
+static bool in_spots(const P &p, int g) { // certainly in a disc of radius .015?
+  for (auto &q : SPQ[g]) if (hi(norm2(p - P{con(q[0]), con(q[1])})) < .015 * .015 * .9999) return true;
   return false;
 }
-vector<int> STK; bool DUMP = getenv("DUMP");
+const double SPR = .0235; const int UNI = 1;
+const int NUN = 15, SPM[NUN] = {10, 10, 12, 13, 13, 13, 10, 10, 12, 11, 11, 12, 12, 12, 12}; // same order as SPQ
+static bool in_union(const P &p, int k) {
+  const double R = k < 2 ? .015 : k > 8 ? .01 : SPR; // pentagon: radius .015; PG and H .01
+  for (auto &q : SPQ[k]) if (hi(norm2(p - P{con(q[0]), con(q[1])})) < R * R * .9999) return true;
+  return false;
+}
+vector<int> STK; const bool DUMP = getenv("DUMP") != 0;
 static void dump(bool full);
 static bool search(Bits s, int need) { // false: no admissible set of size need
   if (need <= 0) { if (DUMP) dump(true); return true; }
@@ -704,25 +731,20 @@ static bool searchS(Bits s, int need) { // as search; with SPON only sets with a
   return RULE == 12; // planted
 }
 
-#ifdef TEST
-struct Pt {
-  double x, y;
-};
-vector<Pt> TB, TP;
-static void follow(vector<Cell> &C);
-#endif
 // Every disc of radius < 1/18 contains at most 5 points of S.  First the fixed discs are taken, then up to 12 discs about cells with many vertices.
 // Every vertex is owned by one curve or disc; any partition of the vertices gives a valid bound, so the choice affects only the strength.
-double ETA = getenv("ETA") ? atof(getenv("ETA")) : .0555; // env: tests only
+const double ETA = .0555;
 const double FIXED[13][2] = {{.5, 0},    {.5, .2887}, {.5, -.2887}, {.5, .19},   {.5, -.19}, {.5, .1}, {.5, -.1},
                              {.5, .134}, {.5, -.134}, {.5, .866},   {.5, -.866}, {0, 0},     {1, 0}};
 const int NFIXED = 13;
+// MIDD: discs of radius ETA about the midpoints of the base pairs X, Y with |XY| < 2 ETA (centre values of the box); cap 5 as for every disc (Lemma 45(d)).
+int MIDD = getenv("MIDD") ? atoi(getenv("MIDD")) : 1; vector<pair<double,double>> MIDC;
 bool OWN = true, DEAD = false;
-double BIG = 0; // env BIG: largest disc radius, 0 = always ETA
+const double BIG = 0;
 // ---------------- clusters (Lemma 46(a), (b)), env CLUS = 0 switches the rules off ----------------
 // FOUR: if the disc B(M,eta) has >= 4 points of S, z, w in S are outside B(M,3eta) and |zw| > 2eta, then | |zM|-|wM| | <= 2eta or | |zM|-|zw| | <= eta
 //       or | |wM|-|zw| | <= eta.   FIVE (Lemma 46(b)): if it has 5 points, then | |zM|-|wM| | <= 2eta for all z, w in S outside B(M,3eta).
-int CLUS = 3 /* bit 1: FOUR, bit 2: FIVE */, MAXLEAF = 400, NBR = 3;
+const int CLUS = 1 /* bit 1: FOUR, bit 2: FIVE (not proved at 16 for this radius) */; int MAXLEAF = 400, NBR = 3;
 struct Iv { double l, h; };
 static Iv root(const A &a) { return {sqrt(max(0., lo(a))) - 1e-12, sqrt(max(0., hi(a))) + 1e-12}; }
 static double gap(Iv a, Iv b) { return max(a.l - b.h, b.l - a.h); } // certain lower bound of |x - y|
@@ -757,12 +779,18 @@ static int disc_max(const Cap &g, Iv bM[4]) {
 static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &all, int need) {
   int cur = bound(all, 99);
   static vector<Bits> save;
-  for (int round = 0; round < NFIXED + 12 && cur >= need && CG.size() < 60; round++) {
+  MIDC.clear();
+  if (MIDD) for (int s = 0; s < 6; s++) { double x = B[SX[s]].x.x[0] - B[SY[s]].x.x[0], y = B[SX[s]].y.x[0] - B[SY[s]].y.x[0]; if (x * x + y * y < 4 * ETA * ETA) MIDC.push_back({(B[SX[s]].x.x[0] + B[SY[s]].x.x[0]) / 2, (B[SX[s]].y.x[0] + B[SY[s]].y.x[0]) / 2}); }
+  const int NF = NFIXED + (int)MIDC.size();
+  for (int round = 0; round < NF + 12 && cur >= need && CG.size() < 60; round++) {
     int best = 0;
     Cap g{3, 0, 0, DCAP, 0, 0, ETA};
     vector<char> done(C.size());
-    bool fixed = round < NFIXED;
-    if (fixed) {
+    bool fixed = round < NF;
+    if (fixed && round >= NFIXED) {
+      g.u = MIDC[round - NFIXED].first;
+      g.v = MIDC[round - NFIXED].second;
+    } else if (fixed) {
       g.u = FIXED[round][0];
       g.v = FIXED[round][1];
     } else {
@@ -824,9 +852,33 @@ static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &
   }
 }
 
+static void add_unions(const vector<Cell> &C, const vector<int> &st, const Bits &all) {
+  if (!UNI) return;
+  int cur = bound(all, 99);
+  for (int q = 0; q < NUN && CG.size() < 63; q++) {
+    int k = CG.size(), cnt = 0; Cap g{4, 0, 0, 0, (double)q, 0, 0};
+    BC[k] = 0; TM[k] = 0; for (int X = 0; X < 4; X++) BC[k] += in_union(B[X], q);
+    g.cap = max(0, SPM[q] - (RULE == 13 ? 7 : 0) - BC[k]);
+    if (SPM[q] < BC[k]) continue;
+    IN[k].fill(0); R4[k].fill(0); R5[k].fill(0);
+    for (size_t i = 0; i < C.size(); i++) if (st[i + 1] > st[i] && in_union(C[i].p, q)) for (int v = st[i]; v < st[i + 1]; v++) IN[k][v >> 6] |= 1ull << (v & 63), cnt++;
+    if (cnt <= g.cap) continue;
+    vector<Bits> save(OW, OW + k); CG.push_back(g); cp[k] = g.cap; OW[k] = IN[k];
+    for (int h = 0; h < k; h++) for (int i = 0; i < W; i++) OW[h][i] &= ~IN[k][i];
+    int b = bound(all, 99);
+    if (b >= cur) { for (int h = 0; h < k; h++) OW[h] = save[h]; OW[k].fill(0); } else cur = b;
+    for (int v = 0; v < n; v++) if (IN[k][v >> 6] >> (v & 63) & 1) gm[v] |= 1ull << k;
+  }
+}
+
 // All combinations of "disc k has 5, 4, <= 3 points" for the discs in D; out = union of the vertices that survive in some combination.
 int PRE = getenv("PRE") ? atoi(getenv("PRE")) : 1, BL = getenv("BL") ? atoi(getenv("BL")) : 3; double FR = getenv("FR") ? atof(getenv("FR")) : 0;
-static long LEAF; static bool FND;
+static long LEAF; static bool FND; const int L39 = 0; static int TT[64]; // number of points assumed in the discs treated so far, 0 = open
+static bool two54(const vector<int> &D, size_t i, int t) { // Lemma 39: 5 points and >= 4 points in two discs at distance >= 2 ETA / sin 17.8
+  if (!L39 || t < 4) return false;
+  for (size_t j = 0; j < i; j++) { const Cap &g = CG[D[j]], &h = CG[D[i]]; if (TT[j] >= 4 && TT[j] + t >= 9 && hypot(g.u - h.u, g.v - h.v) * .3056 > 2 * ETA) return true; }
+  return false;
+}
 static void leaves(const vector<int> &D, size_t i, Bits s, int need, bool srch, Bits &out) {
   if (FND || bound(s, need) < need) return;
   if (LEAF > MAXLEAF) i = D.size(); // too many: no more case distinctions
@@ -841,6 +893,8 @@ static void leaves(const vector<int> &D, size_t i, Bits s, int need, bool srch, 
   int k = D[i], old = cp[k];
   for (int t = TM[k]; t >= (RULE == 7 ? 1 : 3); t--) {
     if (t < BC[k]) break;
+    if (two54(D, i, t)) continue;
+    TT[i] = t;
     Bits z = s; bool ch = false;
     cp[k] = t - BC[k];
     for (int j = 0; j < W; j++) {
@@ -849,7 +903,7 @@ static void leaves(const vector<int> &D, size_t i, Bits s, int need, bool srch, 
       if (cp[k] <= 0) z[j] &= ~IN[k][j];
     }
     leaves(D, i + 1, z, need, srch, out);
-    if (!ch) break;
+    if (!ch && !L39) break;
     if (!(CLUS & 2) && t > 4) t = 4; // without FIVE all t >= 4 remove the same vertices // nothing was excluded: the smaller numbers are included
   }
   cp[k] = old;
@@ -868,6 +922,7 @@ static void dump(bool) {
   }
   fflush(stdout);
 }
+char FAIL='?'; bool PERLAB = false; // PERLAB: the limit of time TEND is set again for each partition of the base distances (last try; strength only)
 int NBIG = getenv("NBIG") ? atoi(getenv("NBIG")) : 1000;
 double W0 = .1; // first length of the cells
 // true: need further points cannot be placed; the partition of the base distances is in NL, bl, LV
@@ -907,9 +962,6 @@ static bool impossible(int need, double wmin) {
   size_t G0 = CG.size();
   int LEV = 0;
   while (true) {
-#ifdef TEST
-    follow(C);
-#endif
     CG.resize(G0);
     int m = C.size();
     vector<int> st(m + 1), ci;
@@ -928,7 +980,7 @@ static bool impossible(int need, double wmin) {
     st[m] = n = ci.size();
     W = n / 64 + 1;
     if (DUMP) printf("w %.2e cells %d n %d\n", w, m, n);
-    if (n >= MAXN) { if (DUMP) puts("MAXN"); return false; }
+    if (n >= MAXN) { if (DUMP) puts("MAXN"); FAIL='M'; return false; }
     for (int i = 0; i < n; i++) memset(&AD[i], 0, 8 * W);
     for (int i = 0; i < m; i++) {
       if (now() > TEND) return false;
@@ -968,6 +1020,7 @@ static bool impossible(int need, double wmin) {
     DEAD = false;
     add_discs(C, st, s, need);
     if (DEAD) return true;
+    add_unions(C, st, s);
     if (DUMP) printf("  bound %d\n", bound(s, 99));
     vector<int> D;
     LEV++;
@@ -1006,7 +1059,7 @@ static bool impossible(int need, double wmin) {
       DCI = &ci; DCT = &ct; DC = &C;
       SPON = false;
       if (SPOT)
-        for (int sg = 0; sg < 3 && !SPON; sg++) {
+        for (int sg = 0; sg < min(NSPQ, (int)SPQ.size()) && !SPON; sg++) {
           SPON = true;
           for (int X = 0; X < 4; X++) SPON = SPON && in_spots(B[X], sg);
           if (SPON) { INS.assign(n, 0); for (int v = 0; v < n; v++) INS[v] = in_spots(C[ci[v]].p, sg); }
@@ -1020,7 +1073,7 @@ static bool impossible(int need, double wmin) {
       bool fnd = FND;
       if (DUMP) printf("search: %s nodes %ld n %d cells %d bound %d\n", LIMIT ? "LIMIT" : fnd ? "FOUND" : "none", nodes, n, m, bound(s, 99)), fflush(stdout);
       if (!fnd) return true;
-      if (w <= wmin || now() > TEND) return false;
+      if (w <= wmin || now() > TEND) { FAIL = LIMIT ? 'L' : 'F'; return false; }
     }
     vector<Cell> Z; // halve the cells that still carry a vertex
     for (int i = 0; i < m; i++) {
@@ -1042,7 +1095,7 @@ static bool impossible(int need, double wmin) {
 
 // ---------------- charts: positions of (c,d); all parameters are integers times 2^-20 ----------------
 // chart 1:  r, mu, del:  c = r(cos,sin)(mu+del), d = r(cos,sin)(mu-del);  bis(c,d) is the line at the angle mu through a.
-//     r in [1/16,1], mu in [0,51/32] (reflection in ab), del in [0,51/32] (exchange of c and d);  51/32 > pi/2.
+//     r in [1/24,1], mu in [0,51/32] (reflection in ab), del in [0,51/32] (exchange of c and d);  51/32 > pi/2.
 // chart 2:  r, al, be:  c = r(cos al, sin al), d = (1 - r cos be, r sin be);  al >= |be| (reflections, exchange of c and d).
 // chart 3 (|cd| <= 1/32):  y, ph, del:  c = (1/2+u,y), d = c + del(cos ph, sin ph), u = del(del - cos ph + 2y sin ph)/(2 - 2 del cos ph) from |ca| = |db|;
 //     y in [-1/32,.875], ph in [0,101/32], del in [0,1/32];  101/32 > pi.
@@ -1051,7 +1104,7 @@ const int U20 = 1 << 20;
 struct Box {
   long a[6];
 };
-const long KD = getenv("KDIV") ? atol(getenv("KDIV")) : 96; int CHART = 1; int NOBAN = getenv("NOBAN") ? atoi(getenv("NOBAN")) : 0;
+const long KD = 96; int CHART = 1; const int NOBAN = 1;
 bool ABOVE = false; // ABOVE: chart 1, r >= 15/16
 A VAL[6];           // squares of |ab|, |ac|, |ad|, |bc|, |bd|, |cd|
 double RHI2;
@@ -1129,15 +1182,10 @@ static bool set_base(const Box &b, bool mu0) { // false: outside the region
       return false;
     } // a distance > 1
   for (int i = 1; i < 5; i++)
-    if (hi(VAL[i]) < 1 / 256.) {
+    if (hi(VAL[i]) < 1 / 576.) {
       WHY = 'N';
       return false;
-    } // c or d within 1/16 of a or b
-  P u{con(.5), con(0)};
-  if (hi(norm2(B[2] - u)) < .0016 && hi(norm2(B[3] - u)) < .0016) {
-    WHY = 'U';
-    return false;
-  } // both in U
+    } // c or d within 1/24 of a or b
   if (WNUM && CHART > 1) {
     bool in = hi(apex2(B[2], 1)) < OMG2 && hi(apex2(B[3], 1)) < OMG2;
     if (CROWD < 0 && in) {
@@ -1235,6 +1283,7 @@ static bool closed0(const Box &b, int need, double seconds) {
             for (int i = 0; i < 4; i++)
               for (int j = 0; j < 4; j++) d[i][j] = bl[i][j];
             if (DUMP) printf("BASE %d %d %d %d %d %d\n", f[0], f[1], f[2], f[3], f[4], f[5]);
+            if (PERLAB) TEND = now() + seconds;
             if (g.ok(d, 4) && !impossible(need, wmin)) return false;
           }
   WHY = 'C';
@@ -1242,144 +1291,89 @@ static bool closed0(const Box &b, int need, double seconds) {
 }
 
 static bool closed(const Box &b, int need, double seconds) { try { return closed0(b, need, seconds); } catch (RangeErr &) { return false; } } // out of range: not closed
-#ifdef TESTC // stdin: lines  k eta zx zy wx wy  : cluster of k points in B(0,eta); counts the instances that viol4, viol5 exclude (must be 0 for the true rules)
-int main(int c, char **v) {
-  RULE = atoi(v[1]); int k; double e, a, b, x, y; long n4 = 0, n5 = 0, b4 = 0, b5 = 0;
-  while (cin >> k >> e >> a >> b >> x >> y) {
-    Iv z = root(norm2(P{con(a), con(b)})), w = root(norm2(P{con(x), con(y)})), zw = root(norm2(P{con(a) - con(x), con(b) - con(y)}));
-    n4++, b4 += viol4(z, w, zw, e);
-    if (k == 5) n5++, b5 += viol5(z, w, e);
-  }
-  printf("rule %d: clusters >= 4: %ld, excluded %ld;  clusters of 5: %ld, excluded %ld\n", RULE, n4, b4, n5, b5);
-  return b4 || b5;
+
+// edge_search CHART K PART PARTS OUT.  Environment: ORDER or PAIRF, MINCD (rules, written to the P line); WMIN, SECS, SEC2, SEC3, SEC4, NODES, MINW, MAXO, RESUME, MIDD, NBR, PRE, BL, FR,
+// NBIG (strength and limits only, no influence on correctness).  -DBOXES: reads boxes from stdin instead, see below.
+static bool try_box(const Box &b, double sec, double &used) { // both ownership rules are valid; often only the second one closes
+  double t0 = now(); OWN = true; bool cl = closed(b, FURTHER, sec);
+  if (!cl) { OWN = false; cl = closed(b, FURTHER, sec); OWN = true; }
+  used = now() - t0; return cl;
 }
-#elif defined(TB)
-// tb SEED N HW LO HI SECS : random positions of chart TBCH, box half width HW (units 2^-20); smallest need in [LO,HI] that is closed
-int main(int, char **v) {
-  mt19937_64 g(atoi(v[1])); int N = atoi(v[2]); long hw = atol(v[3]); int L = atoi(v[4]), H = atoi(v[5]); double secs = atof(v[6]);
-  init(); CHART = getenv("TBCH") ? atoi(getenv("TBCH")) : 4; map<int,int> hist;
-  double rl = getenv("RL") ? atof(getenv("RL")) : .0625, rh = getenv("RH") ? atof(getenv("RH")) : 1;
-  uniform_real_distribution<double> u(0, 1);
-  while (N > 0) {
-    double x[3] = {rl + (rh - rl) * u(g), 1.59 * u(g), 3.15 * (2 * u(g) - 1)};
-    if (CHART == 1) x[2] = 1.59 * u(g);
-    ABOVE = CHART == 1 && x[0] > .9375;
-    Box b; for (int i = 0; i < 3; i++) { long m = lround(x[i] * ONE); b.a[2*i] = m - hw, b.a[2*i+1] = m + hw; }
-    WHY = 'C'; if (!set_base(b, false)) continue;
-    bool out = false; for (int i = 1; i < (CHART == 5 ? 5 : 6); i++) out |= hi(VAL[i]) > 1; for (int i = 1; i < 5; i++) out |= lo(VAL[i]) < 1/256.;
-    if (out) continue;
-    N--; int k = H + 1; double t0 = now(), tl = 0;
-    for (int n = H; n >= L; n--) { double t1 = now(); if (!closed(b, n, secs)) { tl = now() - t1; break; } k = n; }
-    hist[k]++; printf("%.5f %.5f %.5f  k %d  lastfail %.2f total %.2f\n", x[0], x[1], x[2], k, tl, now() - t0); fflush(stdout);
-  }
-  for (auto &h : hist) printf("need %d closed: %d positions\n", h.first, h.second);
-}
-#elif defined(POS)
-// pos HW SECS < lines "r al psi [name]" : tiny box of half width HW/2^20 about the position, target FURTHER; prints closed or not, with OWN = 1 then 0
-int main(int, char **v) {
-  long hw = atol(v[1]); double secs = atof(v[2]); init(); CHART = getenv("TBCH") ? atoi(getenv("TBCH")) : 4;
-  if (getenv("FURTHER")) FURTHER = atoi(getenv("FURTHER"));
-  if (getenv("DCAP")) DCAP = atoi(getenv("DCAP"));
-  if (getenv("CLUS")) CLUS = atoi(getenv("CLUS"));
-  if (getenv("NODES")) NODES = atol(getenv("NODES"));
-  string line; int no = 0;
-  while (getline(cin, line)) {
-    istringstream is(line); double x[3]; string nm; is >> x[0] >> x[1] >> x[2]; getline(is, nm);
-    Box b; for (int i = 0; i < 3; i++) { long m = lround(x[i] * ONE); b.a[2*i] = m - hw, b.a[2*i+1] = m + hw; }
-    double t0 = now(); OWN = true; bool cl = closed(b, FURTHER, secs); char w = WHY; double t1 = now();
-    if (!cl) { OWN = false; cl = closed(b, FURTHER, secs); w = WHY; }
-    no += !cl; printf("%s %c %.6f %.6f %.6f hw %ld t %.2f %.2f %s\n", cl ? "closed" : "OPEN", cl ? w : 'O', x[0], x[1], x[2], hw, t1 - t0, now() - t1, nm.c_str()); fflush(stdout);
-  }
-  printf("open %d\n", no); return no > 0;
-}
-#elif !defined(TEST)
+static double env(const char *n, double d) { return getenv(n) ? atof(getenv(n)) : d; }
 int main(int argc, char **argv) {
-  if (argc != 5) {
-    puts("usage: shared_radius CHART K OWN OUT");
-    return 2;
+#ifndef BOXES
+  if (argc != 6) { puts("usage: edge_search CHART K PART PARTS OUT"); return 2; }
+#endif
+  init(); CHART = atoi(argv[1]); if (CHART != 1 && CHART != 2 && CHART != 4) { puts("chart 4, 1 or 2"); return 2; }
+  if ((CHART == 4) != (getenv("ORDER") != 0) || (CHART == 4) == (PAIRF == 7)) { puts("ORDER belongs to chart 4, PAIRF=7 to charts 1 and 2"); return 2; }
+  const double S1 = env("SECS", .25), S2 = env("SEC2", 1), S3 = env("SEC3", 10), MINW = env("MINW", 6e-6); NODES = (long)env("NODES", 1e8); const double S4 = env("SEC4", 300); const long MAXO = (long)env("MAXO", 8);
+  const long H = U20 / 32, NJ = 51, K0 = CHART == 4 ? -101 * H : CHART == 2 ? -101 * H / 2 : 0, K1 = CHART == 4 ? 101 * H : CHART == 2 ? 101 * H / 2 : 51 * H;
+  vector<Box> st; long nc = 0, no = 0; double t0 = now(), used;
+#ifdef BOXES // edge_search CHART CAP < lines "i0 i1 j0 j1 k0 k1": each box is subdivided for at most CAP seconds; prints cpu, closed share of the volume, leaves (measurement)
+  double cap = atof(argv[2]); Box q;
+  while (scanf("%ld %ld %ld %ld %ld %ld", q.a, q.a + 1, q.a + 2, q.a + 3, q.a + 4, q.a + 5) == 6) {
+    double t1 = now(), done = 0; long lv = 0, tries = 0, gu = 0; char first = 0; st.assign(1, q); bool li = getenv("LIST");
+    auto leaf = [&](char t, const Box &b) { if (li) printf("%c %ld %ld %ld %ld %ld %ld\n", t, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5]); }; // LIST: the closed boxes, for a list to be used with RESUME
+    auto vol = [&](const Box &b) { double z = 1; for (int i = 0; i < 6; i += 2) z *= double(b.a[i + 1] - b.a[i]) / (q.a[i + 1] - q.a[i]); return z; };
+    while (!st.empty() && now() - t1 < cap) {
+      Box b = st.back(); st.pop_back(); tries++; double big = 0; for (int i = 0; i < 6; i += 2) big = max(big, (b.a[i + 1] - b.a[i]) / ONE);
+      bool x = CHART == 2 && (b.a[4] >= b.a[3] || -b.a[5] >= b.a[3]);
+      if (x || try_box(b, big < .0005 ? S3 : big < .004 ? S2 : S1, used)) { if (!first) first = x ? 'X' : WHY; leaf(x ? 'X' : WHY, b); done += vol(b); lv++; continue; }
+      if (!first) first = '-';
+      double r = b.a[1] / ONE, w[3] = {(b.a[1] - b.a[0]) / ONE, (b.a[3] - b.a[2]) / ONE * r, (b.a[5] - b.a[4]) / ONE * r}; int i = max_element(w, w + 3) - w;
+      if (w[i] < MINW) { PERLAB = true; bool ok4 = try_box(b, S4, used); PERLAB = false; if (ok4) { leaf(WHY, b); done += vol(b); lv++; } else gu++; continue; } // last try as in the slab mode
+      long m = (b.a[2 * i] + b.a[2 * i + 1]) / 2; Box c = b; c.a[2 * i + 1] = m; b.a[2 * i] = m; st.push_back(b); st.push_back(c);
+    }
+    printf("%.3f %.5f leaves %ld tries %ld giveup %ld first %c box %ld %ld %ld %ld %ld %ld\n", now() - t1, done, lv, tries, gu, first, q.a[0], q.a[1], q.a[2], q.a[3], q.a[4], q.a[5]); fflush(stdout);
   }
-  if (getenv("FURTHER")) FURTHER = atoi(getenv("FURTHER"));
-  if (getenv("DCAP")) DCAP = atoi(getenv("DCAP"));
-  if (getenv("PHIW")) PHIW = atof(getenv("PHIW"));
-  if (getenv("WNUM")) WNUM = atoi(getenv("WNUM"));
-  if (getenv("CROWD")) CROWD = atoi(getenv("CROWD"));
-  OMG2 = (WNUM / 1048576.) * (WNUM / 1048576.);
-  if (getenv("CLUS")) CLUS = atoi(getenv("CLUS"));
-  if (getenv("NBR")) NBR = atoi(getenv("NBR"));
-  if (getenv("W0")) W0 = atof(getenv("W0"));
-  init();
-  if (getenv("BIG")) BIG = atof(getenv("BIG"));
-  if (getenv("SMALL")) SMALL = atoi(getenv("SMALL"));
-  CHART = atoi(argv[1]);
-  long K = atol(argv[2]), L0 = U20 * K / KD, L1 = U20 * (K + 1) / KD;
-  OWN = atoi(argv[3]);
-  ABOVE = false;
-  FILE *out = fopen(argv[4], "w");
-  if (!out) return 2;
+  return 0;
+#else
+  long K = atol(argv[2]), PA = atol(argv[3]), NP = atol(argv[4]), L0 = U20 * K / KD, L1 = U20 * (K + 1) / KD; // rounded down: 4/96 -> 43690/2^20 < 1/24
+  if (K < 4 || K > 95 || NP < 1 || PA < 0 || PA >= NP) { puts("K = 4..95, 0 <= PART < PARTS"); return 2; }
+  long JA = NJ * PA / NP * H, JB = NJ * (PA + 1) / NP * H;
+  FILE *out = fopen(argv[5], "w"); if (!out) return 2;
   setvbuf(out, NULL, _IOLBF, 0);
-  double SECONDS = getenv("SECS") ? atof(getenv("SECS")) : 2; const double MINW = getenv("MINW") ? atof(getenv("MINW")) : 1e-4;
-  if (getenv("NODES")) NODES = atol(getenv("NODES")); // limits for one box: CPU seconds, width
-  // ranges of the second and third parameter: chart 1: mu, del in [0,51/32]; chart 2: al in [0,51/32], be in [-101/64,101/64]; chart 3: ph in [0,101/32], del in [0,1/32]
-  const long SM = getenv("STEPF") ? atoi(getenv("STEPF")) : 1, STEP = SM * U20 / 32, J1 = CHART == 3 ? U20 / 32 * 101 : U20 / 32 * 51, K0 = CHART >= 4 ? -U20 / 32 * 101 : CHART == 2 ? -U20 / 64 * 101 : 0,
-             K1 = CHART >= 4 ? U20 / 32 * 101 : CHART == 3   ? U20 / 32
-                  : CHART == 2 ? U20 / 64 * 101
-                               : U20 / 32 * 51;
-  long nc = 0, no = 0;
-  double t0 = now();
-  vector<Box> st;
-  fprintf(out, "H %d %s %ld %ld %d\n", CHART, CHART > 1 ? "0" : ABOVE ? "-0.9375" : "0.9375", L0, L1, FURTHER);
-  { long p = ftell(out); fseek(out, p - 1, SEEK_SET); fprintf(out, " %d %d\n", CHART > 1 ? WNUM : 0, CROWD); }
-  fprintf(out, "P SMALL=%d CLUS=%d DCAP=%d ETA=%g SM25=%.10g NOBAN=%d PAIRF=%d MINCD=%g WNUM=%d SPOT=%d ORDER=%s\n", SMALL, CLUS, DCAP, ETA, SM25, NOBAN, PAIRF, MINCD, WNUM, SPOT,
-          getenv("ORDER") ? getenv("ORDER") : "-"); // the rules in force; the checker compares this line
+  fprintf(out, "H %d %ld %ld %ld %ld %d\n", CHART, L0, L1, JA, JB, FURTHER);
+  fprintf(out, "P SMALL=%d CLUS=%d DCAP=%d ETA=%g SM25=%.10g L39=%d SPOT=%d UNION=%g:.015:.01", SMALL, CLUS, DCAP, ETA, SM25, L39, SPOT, SPR);
+  for (int i = 0; i < NUN; i++) fprintf(out, ",%d", SPM[i]);
+  fprintf(out, " RULE=%d PAIRF=%d MINCD=%.10g ORDER=%s\n", RULE, PAIRF, MINCD, getenv("ORDER") ? getenv("ORDER") : "-"); // the rules in force; the checker compares this line
   auto line = [&](char t, const Box &b) { fprintf(out, "%c %ld %ld %ld %ld %ld %ld\n", t, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5]); };
-  if (getenv("BOX")) { Box b; sscanf(getenv("BOX"), "%ld %ld %ld %ld %ld %ld", &b.a[0], &b.a[1], &b.a[2], &b.a[3], &b.a[4], &b.a[5]); st.push_back(b); } else
-  for (long j = 0; j < J1; j += STEP)
-    for (long k = K0; k < K1; k += STEP) st.push_back({{L0, L1, j, min(J1, j + STEP), k, min(K1, k + STEP)}});
-  if (getenv("SAMPLE")) { // measurement only: one initial box in m; the output is no cover
-    int m = atoi(getenv("SAMPLE")); mt19937 g(K * 7 + CHART); shuffle(st.begin(), st.end(), g); st.resize((st.size() + m - 1) / m);
-    fputs("SAMPLE\n", out);
+  for (long j = JA; j < JB; j += H) for (long k = K0; k < K1; k += H) st.push_back({{L0, L1, j, j + H, k, min(K1, k + H)}});
+  // RESUME=FILE: an unfinished list of the same job.  Its first two lines must be the ones just written.  The boxes of the list come in the order of this loop, so they are taken over one by one;
+  // a box that contains the next listed box was not closed before and is halved without another try.  A last line without its end is dropped.
+  vector<pair<char, Box>> old; size_t no1 = 0;
+  if (const char *fn = getenv("RESUME")) {
+    fflush(out); FILE *f = fopen(fn, "r"), *g = fopen(argv[5], "r"); char x[600], y[600]; if (!f || !g) { puts("RESUME: no file"); return 2; }
+    for (int i = 0; i < 2; i++) if (!fgets(x, 600, f) || !fgets(y, 600, g) || strcmp(x, y)) { puts("RESUME: other job or rules"); return 2; }
+    while (fgets(x, 600, f)) { Box q; char t; int n = 0; if (!strchr(x, '\n') || sscanf(x, "%c %ld %ld %ld %ld %ld %ld%n", &t, q.a, q.a + 1, q.a + 2, q.a + 3, q.a + 4, q.a + 5, &n) != 7 || x[n] != '\n' || t == 'O') break; old.push_back({t, q}); }
+    fclose(f); fclose(g);
   }
   while (!st.empty()) {
-    Box b = st.back();
-    st.pop_back();
-    if (CHART == 2 && (b.a[4] >= b.a[3] || -b.a[5] >= b.a[3])) {
-      line('X', b);
-      continue;
+    Box b = st.back(); st.pop_back(); bool known = false;
+    if (no1 < old.size()) {
+      const Box &q = old[no1].second; bool in = true, same = true; for (int i = 0; i < 6; i++) same &= q.a[i] == b.a[i], in &= i % 2 ? q.a[i] <= b.a[i] : q.a[i] >= b.a[i];
+      if (same) { if (old[no1].first != 'X') nc++; line(old[no1].first, b); no1++; continue; }
+      if (!in) { puts("RESUME: the list does not fit"); return 2; }
+      known = true;
     }
-    double tb = now(); bool cl = closed(b, FURTHER, SECONDS);
-    if (!cl) { OWN = !OWN; cl = closed(b, FURTHER, SECONDS); OWN = !OWN; } // both ownership rules are valid; often only the second one closes
-    if (getenv("PROF")) fprintf(stderr, "%.3f %d %ld %ld %ld %ld %ld %ld %c\n", now() - tb, cl, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5], WHY);
-    if (cl) {
-      nc++;
-      line(WHY, b);
-      continue;
-    }
-    double r = CHART == 3 ? 1 : b.a[1] / ONE,
-           w[3] = {(b.a[1] - b.a[0]) / ONE, (b.a[3] - b.a[2]) / ONE * (CHART == 3 ? max(b.a[5] / ONE, b.a[5] / ONE < 0.004 ? PHIW : 0.0) : r), (b.a[5] - b.a[4]) / ONE * r};
+    if (CHART == 2 && (b.a[4] >= b.a[3] || -b.a[5] >= b.a[3])) { line('X', b); continue; }
+    double big = 0; for (int i = 0; i < 6; i += 2) big = max(big, (b.a[i + 1] - b.a[i]) / ONE);
+    if (!known && try_box(b, big < .0005 ? S3 : big < .004 ? S2 : S1, used)) { nc++; line(WHY, b); continue; }
+    double r = b.a[1] / ONE, w[3] = {(b.a[1] - b.a[0]) / ONE, (b.a[3] - b.a[2]) / ONE * r, (b.a[5] - b.a[4]) / ONE * r};
     int i = max_element(w, w + 3) - w; // halve the widest side
     if (w[i] < MINW || b.a[2 * i + 1] - b.a[2 * i] < 2) {
-      OWN = !OWN; // both values are valid; second try before giving up
-      bool again = closed(b, FURTHER, 20);
-      OWN = !OWN;
-      if (!again) again = closed(b, FURTHER, 20);
-      if (again) { nc++; line(WHY, b); continue; }
-      no++;
-      line('O', b);
-      if (getenv("MAXO") && no >= atol(getenv("MAXO"))) break; // hopeless: stop, the file ends with NOT_CLOSED
+      if (try_box(b, 20, used)) { nc++; line(WHY, b); continue; }
+      PERLAB = true; bool ok4 = try_box(b, S4, used); PERLAB = false; // last try, S4 seconds for each partition of the base distances
+      if (ok4) { nc++; line(WHY, b); continue; }
+      no++; line('O', b); if (no >= MAXO) break; // hopeless: the file ends with NOT_CLOSED
       continue;
     }
-    long m = (b.a[2 * i] + b.a[2 * i + 1]) / 2;
-    Box c = b;
-    c.a[2 * i + 1] = m;
-    b.a[2 * i] = m;
-    st.push_back(b);
-    st.push_back(c);
+    long m = (b.a[2 * i] + b.a[2 * i + 1]) / 2; Box c = b; c.a[2 * i + 1] = m; b.a[2 * i] = m; st.push_back(b); st.push_back(c);
   }
-  fprintf(out, "%s %ld %ld boxes %ld open %ld seconds %.0f\n", no ? "NOT_CLOSED" : "DONE", L0, L1, nc, no, now() - t0);
-  fclose(out);
-  printf("chart %d slab %ld: closed %ld open %ld seconds %.1f\n", CHART, K, nc, no, now() - t0);
+  if (no1 < old.size()) { puts("RESUME: boxes left over"); return 2; }
+  fprintf(out, "%s boxes %ld open %ld seconds %.0f\n", no ? "NOT_CLOSED" : "DONE", nc, no, now() - t0);
+  bool bad = ferror(out); bad |= fclose(out) != 0; if (bad) { puts("write error"); return 3; }
+  printf("chart %d slab %ld part %ld/%ld: closed %ld open %ld seconds %.1f\n", CHART, K, PA, NP, nc, no, now() - t0);
   return no > 0;
-}
-#else
-#include "follow.h"
 #endif
+}

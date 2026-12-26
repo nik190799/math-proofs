@@ -1,0 +1,1 @@
+R discs 5 R 0.0235 N 12 glucose4 without () vectors 403 solver calls 81 minimal 40 SATISFIABLE [3, 1, 0, 5, 3] 5 s

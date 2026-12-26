@@ -1,16 +1,13 @@
 #!/bin/sh
-# run_slab.sh BIN CHART K OUT: one slab of Claim C15 (target 13), as in Section 10.5.  BIN = compiled edge_search.cpp, CHART = 4, 1 or 2, K = 6..95.
-# One set of rules (SMALL=1 CLUS=3 DCAP=5).  First computation: least width 1e-4.  If boxes are given up (list ends with NOT_CLOSED), the slab is computed
-# again from the beginning with least width 6e-6.  The program gets an empty environment apart from the settings below; OUT is the list of the last
-# computation, the list of a first computation that did not close is kept as OUT.try1.  Exit status 0 iff OUT ends with DONE.
-B=$1; c=$2; k=$3; out=$4
-case $c in 4) X="ORDER=6-96u";; 1|2) X="PAIRF=7 MINCD=.08";; *) echo "chart must be 4, 1 or 2"; exit 2;; esac
-for t in 1 2; do
-  if [ $t = 1 ]; then R="MINW=1e-4"; else R="MINW=6e-6"; fi
-  rm -f "$out"
-  env -i NOBAN=1 $X SMALL=1 CLUS=3 DCAP=5 $R SPOT=1 WMIN=1e-4 NODES=100000000 FURTHER=13 SECS=.5 MAXO=$((4*t)) "$B" $c $k 1 "$out"
-  tail -n 1 "$out" | grep -q '^DONE' && { echo "slab $c/$k: DONE in computation $t"; exit 0; }
-  tail -n 1 "$out" | grep -q '^NOT_CLOSED' || { echo "slab $c/$k: program failed"; exit 1; }
-  cp "$out" "$out.try$t"
-done
-echo "slab $c/$k: NOT_CLOSED in both computations"; exit 1
+# run_slab.sh BIN CHART K PART PARTS OUT: one job of Claim C15.  Empty environment apart from the settings below.
+# One computation with least width 3e-6.  OUT is written as OUT.part and renamed when the program has ended; a job whose OUT ends with DONE is skipped.
+# A narrow box that is not closed within 20 seconds gets a last try with SEC4 seconds for each partition of the base distances (300 is also the value built in).
+# Exit 0 iff OUT ends with DONE.
+B=$1; c=$2; k=$3; p=$4; n=$5; out=$6
+case $c in 4) X="ORDER=4-96u";; 1|2) X="PAIRF=7 MINCD=.0454";; *) echo "chart must be 4, 1 or 2"; exit 2;; esac
+tail -n 1 "$out" 2>/dev/null | grep -q '^DONE' && exit 0
+rm -f "$out"; R=; n1=$(cat "$out.part" 2>/dev/null | wc -l); n2=$(cat "$out.old" 2>/dev/null | wc -l)   # an interrupted job goes on where its longest list ends
+[ "$n1" -gt "$n2" ] && mv "$out.part" "$out.old"; [ -s "$out.old" ] && R="RESUME=$out.old"
+env -i $X $R WMIN=1e-4 SECS=.25 SEC2=.5 SEC3=.7 SEC4=300 MINW=3e-6 MAXO=8 NODES=100000000 "$B" $c $k $p $n "$out.part"
+mv "$out.part" "$out" || exit 3
+tail -n 1 "$out" | grep -q '^DONE' && rm -f "$out.old" || { echo "job $c/$k/$p: NOT_CLOSED or program failed"; exit 1; }

@@ -7,15 +7,15 @@
 #include "geometry.h"
 #include <ctime>
 int TT[4]; vector<array<int,3>> SC; struct Cu{int a,n,cap;}; vector<Cu> CU; I cn[5]; int gg; D NR; int md; // md 0: no curve but the axis comes near O, NR=0, no vertex for O. md 1: the points of S at distance <NR from O, those on the axis included, are one vertex nearO
- D tl_,th_; bool nearE=false; // nearE: Lemma 27(b) applies
+ const bool NOTHREE=getenv("NOTHREE")!=0; /* test only: do not use Lemma 27(d) */ D tl_,th_; bool nearE=false; // nearE: Lemma 27(b) applies
 Q nearO; bool Nposs; 
 typedef unsigned long long U;
 bool setT(D l,D h){ // t=[l,h] radians; T in turns = u/(2 pi)
  T=pt(.5)*mkI(l,h)*inv(PI2); G.nb=5; G.B[0]={pt(0),pt(0)}; for(int i=1;i<=4;i++){I a=ang(G.A[i]);G.B[i]={cos1(a),sin1(a)};} for(int n=1;n<=4;n++) cn[n]=pt(2)*sin1(pt(n)*T);
  for(int i=0;i<=4;i++)for(int j=0;j<=4;j++) G.d2[i][j]= i==j?pt(0): !i||!j?pt(1): sqr(cn[abs(TT[i-1]-TT[j-1])]);
- md=0; NR=0; int w=4; nearE=TT[3]==3&&l>=1.04; for(int n=1;n<=4;n++){ if(n==4&&TT[3]!=4)continue; if(ov(cn[n]-pt(1),mkI(-.0601,.0601))) md=1; }
+ md=0; NR=0; /* Lemma 27(e): weight 3 for 0123 and .51<=t<=.535 */ int w=(TT[3]==3&&l>=.51&&h<=.535)?3:4; nearE=TT[3]==3&&l>=1.04; for(int n=1;n<=4;n++){ if(n==4&&TT[3]!=4)continue; if(ov(cn[n]-pt(1),mkI(-.0601,.0601))) md=1; }
  // Points near O (Lemma 20(a)): r<=.2 and r< distance of every line p_ip_j from O (cos of half the span, the smallest one) => at most 4 points of S other than O within r of O
- if(md){ I c=cos1(pt(TT[3])*T); D r=min(.2,lo(c)*.999); if(r>.05) NR=r; else { if(TT[3]!=3||l<1.0138) return false; w=5; NR=.2; } }
+ if(md){ I c=cos1(pt(TT[3])*T); D r=min(.2,lo(c)*.999); if(r>.05) NR=r; else { if(TT[3]!=3||l<1.0138) return false; w=5; NR=.19; } }
  nearO.cx=nearO.cy=0; nearO.r=NR; fill(nearO); nearO.d[0]=mkI(0,(NR*NR)); nearO.w=w; nearO.cv=-5;
  for(auto&c:CU){ if(c.n==0){c.cap=2;continue;} c.cap=4; for(int k=0;k<4;k++) if(abs(TT[k]-c.a)==c.n) c.cap--; } return true; }
 bool mk(Q&q){ const Cu&c=CU[q.cv]; Pt z; if(c.n==0){ z.x=mkI(q.u0,q.u1); z.y=pt(0);} else { int i=0;while(TT[i]!=c.a)i++; I f=mkI(q.u0,q.u1); z.x=G.B[i+1].x+cn[c.n]*cos1(f); z.y=G.B[i+1].y+cn[c.n]*sin1(f);} 
@@ -38,10 +38,15 @@ bool farok(const Q&q,int which){ bool P[5][5]; for(int x=0;x<5;x++)for(int y=x+1
 // Groups for the counting bound: a cell whose disc lies in B(site,GR) belongs to that site, with the cap weight(B(site,GR)); every other cell belongs to its curve.
 vector<Q> SITE; vector<int> gcap; D GR=0.03; void sites(){ SITE.clear(); gcap.clear(); for(auto&c:CU)gcap.push_back(c.cap); vector<pair<D,D>> c; for(int k=1;k<=4;k++) c.push_back({mid(G.B[k].x),mid(G.B[k].y)});
  if(tl_>1.0){ D h=.8660254037844386; for(int a=-3;a<=3;a++)for(int b=-6;b<=6;b++) if((a+b)%2==0&&(a||b)){ D x=a*h,y=b*.5; if(x*x+y*y<9.5&&!(a==0&&abs(b)==2)&&!(a==1&&abs(b)==1)) c.push_back({x,y}); } }
- for(auto&p:c){ Q q; q.cx=p.first;q.cy=p.second;q.r=GR; q.cv=-4; fill(q); q.w=weight(q); SITE.push_back(q); gcap.push_back(q.w);} }
+ for(auto&p:c){ Q q; q.cx=p.first;q.cy=p.second;q.r=GR; q.cv=-4; fill(q); q.w=weight(q); if(nearE&&(&p==&c[0]||&p==&c[3]))q.w=min(q.w,1); SITE.push_back(q); gcap.push_back(q.w);} }
 int gid(const Q&q){ if(CU[q.cv].n==0) return q.cv; for(size_t i=0;i<SITE.size();i++){ const Q&s=SITE[i]; D dx=q.cx-s.cx,dy=q.cy-s.cy; if((sqrt(dx*dx+dy*dy)+q.r)*(1+1e-12)<GR) return CU.size()+i; } return q.cv; }
-int bnd(const vector<Q>&v,bool no,int fa,const vector<U>&a,const vector<U>*b,const vector<vector<U>>&M,const vector<char>&al){ int t=no?nearO.w:0; int W=a.size(); for(size_t c=0;c<gcap.size();c++){ int s=0; if(c<CU.size()&&CU[c].n==0)s=fa; for(int k=0;k<W&&s<gcap[c];k++){U m=a[k]&M[c][k]; if(b)m&=(*b)[k]; while(m){int i=__builtin_ctzll(m)+64*k; m&=m-1; s+=v[i].w; if(s>=gcap[c])break;}} t+=min(s,gcap[c]);} return t;}
-int VB=0; vector<Q> last; long nodesT=0;
+// Bits: OB = cells certainly at distance >= .57 from O, W1 = cells of weight 1. used = number of the fixed cells (weight 1) that are in OB.
+vector<U> OB,W1; bool out6(const Q&q);
+int bnd(const vector<Q>&v,bool no,int fa,const vector<U>&a,const vector<U>*b,const vector<vector<U>>&M,const vector<char>&al,int used=0){ int W=a.size(); int tot=0,in=0,ou=0; bool five=nearO.w==5;
+ for(size_t c=0;c<gcap.size();c++){ int cap=gcap[c],s=0,so=0,si=0; for(int k=0;k<W;k++){ U m=a[k]&M[c][k]; if(b)m&=(*b)[k]; if(!m)continue; U m1=m&W1[k]; int co=__builtin_popcountll(m1&OB[k]),ca=__builtin_popcountll(m1); s+=ca;so+=co;si+=ca-co; m&=~W1[k]; while(m){int i=__builtin_ctzll(m); int w=v[i+64*k].w; m&=m-1; s+=w; if(OB[k]>>i&1)so+=w; else si+=w;} if(si>=cap&&so>=cap)break; }
+  bool axc=c<CU.size()&&CU[c].n==0; tot+=min(cap,s+(axc?fa:0)); in+=min(cap,si); ou+=min(cap,so); }
+ if(!no)return tot; if(!five)return nearO.w+tot; int nA=(tl_>=1.0239308&&!NOTHREE)?3:4; return max(nA+tot,min(5+tot,5+in+min(max(0,5-used),ou))); }
+int VB=0;  vector<Q> last; long nodesT=0;
 bool quadok(const Q&a,const Q&b,const Q&c,const Q*d,int x){ // 4 points in four different clusters / base
  I e[6]; auto dd=[&](const Q&p,const Q&q){I dx=pt(p.cx)-pt(q.cx),dy=pt(p.cy)-pt(q.cy); I s=sqrtI(sqr(dx)+sqr(dy)); D R=p.r+q.r; I r=mkI(-R,R)+s; if(r.m>0)r.m=0; return sqr(r);};
  e[0]=dd(a,b);e[1]=dd(a,c);e[2]=dd(b,c); if(d){e[3]=dd(a,*d);e[4]=dd(b,*d);e[5]=dd(c,*d);} else {e[3]=a.d[x];e[4]=b.d[x];e[5]=c.d[x];} for(int i=0;i<6;i++)for(int j=0;j<i;j++)if(ov(e[i],e[j]))return true; return false;}
@@ -67,7 +72,7 @@ bool FARV(const Q&q){return q.cv==-2||q.cv==-6;}
 // Lemma 27(b): 1 if the disc is certainly inside B(p_0,.13), 2 if inside B(p_3,.13), else 0; only for clusters off the axis
 int nearEnd(const Q&q){ if(q.cv!=-4)return 0; for(int k:{1,4}){ I dx=pt(q.cx)-G.B[k].x,dy=pt(q.cy)-G.B[k].y; I s=sqrtI(sqr(dx)+sqr(dy)); if((s+pt(q.r)).h<.1299)return k==1?1:2;} return 0;}
 // all points of the disc have distance >=.6 from O
-bool out6(const Q&q){ return !FARV(q)&&q.cv!=-5&&lo(sqrtI(sqr(pt(q.cx))+sqr(pt(q.cy)))+mkI(-q.r,q.r))>.6;}
+bool out6(const Q&q){ return !FARV(q)&&q.cv!=-5&&lo(sqrtI(sqr(pt(q.cx))+sqr(pt(q.cy)))+mkI(-q.r,q.r))>.57;}
 int clique(vector<Q>&v0){ vector<Q> v=v0; vector<char> mu; for(int x=0;x<5;x++)BQ[x]=disc(G.B[x]); { int n0=v.size(); for(int i=0;i<n0;i++) if(!FARV(v[i])&&v[i].w>1){Q q=v[i];q.w=1;v.push_back(q);} } vector<int> org; { int n0=v0.size(),k=n0; for(int i=0;i<n0;i++){org.push_back(i);} for(int i=0;i<n0;i++) if(!FARV(v0[i])&&v0[i].w>1) org.push_back(i); }
  auto okall=[&](const vector<int>&C){ for(int c:C) if(!FARV(v[c])&&v[c].w>1){ vector<const Q*> F; for(int x=0;x<5;x++)F.push_back(&BQ[x]); for(int e:C)if(e!=c&&!FARV(v[e]))F.push_back(&v[e]); if(!two(v[c],F))return false; }
   vector<const Q*> F; for(int x=0;x<5;x++)F.push_back(&BQ[x]); bool far=false; for(int e:C)if(FARV(v[e]))far=true; else F.push_back(&v[e]); int n=F.size(); if(far&&!okfar(F))return false;
@@ -75,12 +80,12 @@ int clique(vector<Q>&v0){ vector<Q> v=v0; vector<char> mu; for(int x=0;x<5;x++)B
  function<void(vector<int>,vector<int>,int)> rec=[&](vector<int>C,vector<int>R,int s0){ int s=0,ax=0,done=0,no=0,ot=0,axo=0; bool fr=false; // s, ot: points off the axis, those with o6; ax, axo: the same on the axis; no: weight of nearO
    for(int c:C){ int k=v[c].cv,w=v[c].w; if(k==-5){no=w;continue;} if(FARV(v[c])){ax+=w;fr=true;continue;} if(k==-3){ax+=w; if(o6[c])axo+=w; continue;}
      if(int e=nearE?nearEnd(v[c]):0){ w=(done&e)?0:1; done|=e; } s+=w; if(o6[c])ot+=w; }
-   int a2=min(ax,2); if(no<5) s+=a2+no; else { int A=4+s+a2,m=min(a2,ax-axo); if(!fr) A=max(A,5+(s-ot)+m+min(5,ot+a2-m)); s=A; } // Lemma 27(a),(c)
+   int a2=min(ax,2); if(no<5) s+=a2+no; else { int A=(tl_>=1.0239308&&!NOTHREE?3:4)+s+a2,m=min(a2,ax-axo); if(!fr) A=max(A,5+(s-ot)+m+min(5,ot+a2-m)); s=A; } // Lemma 27(a),(c),(d)
    if(s>best){best=s;if(VB>2){printf("    clique %d:",s);for(int c:C)printf(" (%.4f,%.4f)%d%s",v[c].cx,v[c].cy,v[c].w,v[c].cv==-3?"ax":"");puts("");}} if(best>gg)return; if(++nodes>300000){best=999;return;}
   vector<vector<int>> K; for(int x:R){size_t c=0;for(;c<K.size();c++){bool ok=true;for(int y:K[c])if(A[x][y]){ok=false;break;}if(ok)break;} if(c==K.size())K.push_back({});K[c].push_back(x);} int ub=s; vector<int>o,b; for(auto&k:K){int mx=0;for(int x:k){mx=max(mx,v[x].w);o.push_back(x);b.push_back(ub+mx);}ub+=mx;}
   for(int k=o.size()-1;k>=0;k--){ if(b[k]<=best||best>gg)return; int z=o[k]; vector<int>Z; for(int t=0;t<k;t++){int y=o[t]; if(!A[z][y])continue;  bool ok=true; if(v[z].cv!=-2&&v[y].cv!=-2&&v[z].cv!=-6&&v[y].cv!=-6) for(int c:C){ if(v[c].cv==-2||v[c].cv==-6)continue; for(int x=0;x<5&&ok;x++) ok=quadok(v[z],v[y],v[c],0,x); if(ok)for(int c2:C){if(c2==c)break; if(v[c2].cv==-2||v[c2].cv==-6)continue; if(!quadok(v[z],v[y],v[c],&v[c2],0)){ok=false;break;}} if(!ok)break;} if(ok)Z.push_back(y);} auto C2=C;C2.push_back(z); if(!okall(C2))continue; rec(C2,Z,s+v[z].w);} };
  vector<int>R; for(int i=0;i<m;i++)if(v[i].w>0)R.push_back(i); sort(R.begin(),R.end(),[&](int a,int b){return v[a].w<v[b].w;}); rec({},R,0); nodesT+=nodes; return best;}
-int NC=48,ML=12; const size_t KMAX=5000;
+int NC=48,ML=12; size_t KMAX=9000,KLIM=9000;
 int close1(){ // upper bound for the number of further points (<= gg if closed)
  vector<Q> v; for(size_t c=0;c<CU.size();c++){ int n=NC; D a=CU[c].n?0:-FX,b=CU[c].n?1:FX; if(!CU[c].n)n=2*NC; for(int i=0;i<n;i++){Q q; q.cv=c;q.u0=a+(b-a)*i/n;q.u1=a+(b-a)*(i+1)/n; v.push_back(q);} } for(auto&q:v){D m=q.u1; (void)m;}
  // drift of the window
@@ -89,9 +94,10 @@ int close1(){ // upper bound for the number of further points (<= gg if closed)
   for(auto&q:g) if(q.w<=0){ q.w=0; } 
   { vector<Q> h; for(auto&q:g) if(q.w>0) h.push_back(q); g=h; }
   int n=g.size(),W=(n+63)/64; vector<vector<U>> A(n,vector<U>(W)),M(gcap.size(),vector<U>(W)); for(int i=0;i<n;i++)M[gid(g[i])][i/64]|=1ull<<(i%64);
+  OB.assign(W,0);W1.assign(W,0); for(int i=0;i<n;i++){ if(out6(g[i]))OB[i/64]|=1ull<<(i%64); if(g[i].w==1)W1[i/64]|=1ull<<(i%64); } auto uo=[&](int i){return g[i].w==1&&(OB[i/64]>>(i%64)&1)?1:0;};
   for(int i=0;i<n;i++){ if(g[i].w>1)A[i][i/64]|=1ull<<(i%64); for(int j=0;j<i;j++) if(compat(g[i],g[j])){A[i][j/64]|=1ull<<(j%64);A[j][i/64]|=1ull<<(i%64);} }
-  vector<char> al(n,1),no(n),fa(n); for(int i=0;i<n;i++){no[i]=Nposs&&compat(g[i],nearO); fa[i]=CU[g[i].cv].n==0?2:min(2,(farok(g[i],0)?2:0)+(nsp&&farok(g[i],1)?nsp:0));} bool ch=true; int rd=0; while(ch&&rd++<20){ ch=false; for(int i=0;i<n;i++)if(al[i]){ if(bnd(g,no[i],fa[i],A[i],0,M,al)+(g[i].w>1?0:1)<=gg){al[i]=0;ch=true;for(int j=0;j<n;j++)A[j][i/64]&=~(1ull<<(i%64));fill_n(A[i].begin(),W,0ull);continue;}
-    for(int j=0;j<i;j++)if(A[i][j/64]>>(j%64)&1){ if(bnd(g,no[i]&&no[j],min(fa[i],fa[j]),A[i],&A[j],M,al)+(g[i].w>1?0:1)+(g[j].w>1?0:1)<=gg){A[i][j/64]&=~(1ull<<(j%64));A[j][i/64]&=~(1ull<<(i%64));ch=true;} } } }
+  vector<char> al(n,1),no(n),fa(n); for(int i=0;i<n;i++){no[i]=Nposs&&compat(g[i],nearO); fa[i]=CU[g[i].cv].n==0?2:min(2,(farok(g[i],0)?2:0)+(nsp&&farok(g[i],1)?nsp:0));} bool ch=true; int rd=0; while(ch&&rd++<20){ ch=false; for(int i=0;i<n;i++)if(al[i]){ if(bnd(g,no[i],fa[i],A[i],0,M,al,uo(i))+(g[i].w>1?0:1)<=gg){al[i]=0;ch=true;for(int j=0;j<n;j++)A[j][i/64]&=~(1ull<<(i%64));fill_n(A[i].begin(),W,0ull);continue;}
+    for(int j=0;j<i;j++)if(A[i][j/64]>>(j%64)&1){ if(bnd(g,no[i]&&no[j],min(fa[i],fa[j]),A[i],&A[j],M,al,uo(i)+uo(j))+(g[i].w>1?0:1)+(g[j].w>1?0:1)<=gg){A[i][j/64]&=~(1ull<<(j%64));A[j][i/64]&=~(1ull<<(i%64));ch=true;} } } }
   vector<Q> k; int offax=0; for(int i=0;i<n;i++)if(al[i]){k.push_back(g[i]);offax+=CU[g[i].cv].n>0;}
   if(VB>1){printf("  L%d in %zu single %d keep %zu\n",L,v.size(),n,k.size());fflush(stdout);}
   if(!offax&&!Nposs) return min(best,gg);
@@ -101,7 +107,7 @@ int close1(){ // upper bound for the number of further points (<= gg if closed)
    bool cg=true; while(cg){cg=false; for(size_t i=0;i<c.size();i++)for(size_t j=0;j<i;j++){ if(c[i].cv!=c[j].cv)continue; D dx=c[i].cx-c[j].cx,dy=c[i].cy-c[j].cy; D d=sqrt(dx*dx+dy*dy); if(d*(1-1e-14)<=(c[i].r+c[j].r)*(1+1e-14)){ Q q; if(d+c[j].r<=c[i].r)q=c[i]; else if(d+c[i].r<=c[j].r)q=c[j]; else { D R=(d+c[i].r+c[j].r)/2; D f=(R-c[i].r)/d; q.cx=c[i].cx-dx*f;q.cy=c[i].cy-dy*f; q.r=R*(1+1e-13)+1e-15;} q.cv=c[i].cv; fill(q); c[i]=q; c[j]=c.back(); c.pop_back(); cg=true; if(i>=c.size())i=c.size()-1; j=-1; } } }
    bool big=false; for(auto&q:c){ q.w=weight(q); if(q.cv==-3)q.w=min(q.w,2); else if(nearE&&nearEnd(q))q.w=min(q.w,1); if(q.r>.2)big=true; }
    if(!big){ if(Nposs)c.push_back(nearO); Q f; f.cv=-2; f.w=2; f.cx=1e9;f.cy=0;f.r=1; c.push_back(f); if(nsp){f.cv=-6;f.w=nsp;c.push_back(f);} int b=clique(c); if(b<best){best=b;last=c;} if(VB>1){printf("   clusters %zu clique %d\n",c.size(),b);} if(best<=gg)return best; } }
-  D mxl=0; for(auto&q:k)mxl=max(mxl,q.r); if(mxl<drift*1.0||k.size()>2500) break; 
+  D mxl=0; for(auto&q:k)mxl=max(mxl,q.r); if(mxl<drift*1.0||k.size()>KLIM) break; 
   v.clear(); for(auto q:k){ if(q.r<drift*.9){v.push_back(q);continue;} Q a=q,b=q; D m=(q.u0+q.u1)/2; a.u1=m;b.u0=m; v.push_back(a);v.push_back(b);} }
  return best;}
 int main(int ac,char**av){ fesetround(FE_UPWARD); PI2={-6.283185307179586,6.283185307179587}; HC=4;LC=3;L=1;n=4; string sh=av[1]; for(int i=0;i<4;i++)TT[i]=sh[i]-'0'; int m=TT[3]==3?3:5; for(int i=0;i<4;i++)G.A[i+1]={0,2*TT[i]-m}; G.A[0]={0,0}; gg=atoi(av[2]); D a=atof(av[3]),b=atof(av[4]),mw=atof(av[5]); if(ac>6)NC=atoi(av[6]); if(ac>7)ML=atoi(av[7]); if(getenv("GR"))GR=atof(getenv("GR")); if(getenv("VB"))VB=atoi(getenv("VB"));

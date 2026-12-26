@@ -1,0 +1,1 @@
+L5 discs 6 R 0.0235 N 11 glucose4 without () vectors 1418 solver calls 170 minimal 40 ALL REFUTED 3 s

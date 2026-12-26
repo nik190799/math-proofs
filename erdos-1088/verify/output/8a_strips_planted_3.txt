@@ -1,0 +1,18 @@
+11->103 (U=sqrt(u-A)) ok
+11->104 (U=sqrt(A-u)) ok
+11->105 (U=sqrt(u-B)) ok
+11->106 (U=sqrt(B-u)) ok
+6: x=pi-L ok
+6: a/x = r ok
+6->109 (U=x, T=r/x) ok
+6->110 (U=r, T=x/r) ok
+6->111 (U=-r, T=-x/r) ok
+14->112 (U=x/d, T=sqrt d) ok
+112->107 (U=sqrt(u-C)) ok
+112->108 (U=sqrt(C-u)) ok
+14 strip in 112 FAILED
+strip 6 cells 5284 ok
+strip 11 cells 929 ok
+strip 112 cells 452 ok
+holes 0 []
+RESULT FAIL plant 3

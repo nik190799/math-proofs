@@ -130,5 +130,23 @@ chart 101 u=0  case b kind 1 max|n1|  24 max|n2|  24 OK
 chart 101 t=0  case b kind 1 max|n1|  24 max|n2|  24 OK
 chart 102 u=0  case b kind 1 max|n1|  24 max|n2|  24 OK
 chart 102 t=0  case b kind 1 max|n1|  24 max|n2|  24 OK
+chart 103 u=0  case c kind 1 max|n1|  36 max|n2|  48 OK
+chart 103 t=0  case b kind 1 max|n1|  36 max|n2|  36 OK
+chart 104 u=0  case c kind 1 max|n1|  36 max|n2|  48 OK
+chart 104 t=0  case b kind 1 max|n1|  36 max|n2|  36 OK
+chart 105 u=0  case c kind 1 max|n1|  36 max|n2|  48 OK
+chart 105 t=0  case b kind 1 max|n1|  36 max|n2|  36 OK
+chart 106 u=0  case c kind 1 max|n1|  36 max|n2|  48 OK
+chart 106 t=0  case b kind 1 max|n1|  36 max|n2|  36 OK
+chart 107 u=0  case c kind 1 max|n1|  48 max|n2|  48 OK
+chart 107 t=0  case b kind 1 max|n1|  48 max|n2|  48 OK
+chart 108 u=0  case c kind 1 max|n1|  48 max|n2|  48 OK
+chart 108 t=0  case b kind 1 max|n1|  48 max|n2|  48 OK
+chart 109 u=0  case b kind 1 max|n1|  40 max|n2|  40 OK
+chart 110 u=0  case b kind 1 max|n1|  40 max|n2|  40 OK
+chart 110 t=0  case b kind 1 max|n1|  40 max|n2|  40 OK
+chart 111 u=0  case b kind 1 max|n1|  40 max|n2|  40 OK
+chart 111 t=0  case b kind 1 max|n1|  40 max|n2|  40 OK
+chart 112 t=0  case b kind 1 max|n1|  48 max|n2|  48 OK
 different angles per family [29, 35, 34]
-charts 96 edges 132 failures 0
+charts 106 edges 150 failures 0

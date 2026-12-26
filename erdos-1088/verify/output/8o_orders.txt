@@ -1,3 +1,114 @@
+0 chart without orders
+1 chart without orders
+2 CHECK exit 0 positive 61471 rejected 0 | T: positive 61471 rejected 0
 3 CHECK exit 0 positive 401500 rejected 0 | T: positive 401500 rejected 0
+4 CHECK exit 0 positive 395663 rejected 0 | U: positive 330084 rejected 0; T: positive 65579 rejected 0
+5 CHECK exit 0 positive 342820 rejected 0 | T: positive 342820 rejected 0
+6 CHECK exit 0 positive 408399 rejected 0 | U: positive 342820 rejected 0; T: positive 65579 rejected 0
+7 CHECK exit 0 positive 172254 rejected 0 | T: positive 172254 rejected 0
+8 CHECK exit 0 positive 193742 rejected 0 | T: positive 193742 rejected 0
+9 CHECK exit 0 positive 221526 rejected 0 | T: positive 221526 rejected 0
+10 CHECK exit 0 positive 415268 rejected 0 | U: positive 221526 rejected 0; T: positive 193742 rejected 0
+11 CHECK exit 0 positive 418236 rejected 0 | T: positive 418236 rejected 0
+12 CHECK exit 0 positive 611978 rejected 0 | U: positive 418236 rejected 0; T: positive 193742 rejected 0
+13 CHECK exit 0 positive 482458 rejected 0 | U: positive 310204 rejected 0; T: positive 172254 rejected 0
+14 CHECK exit 0 positive 491228 rejected 0 | T: positive 491228 rejected 0
+15 CHECK exit 0 positive 580148 rejected 0 | T: positive 580148 rejected 0
+16 CHECK exit 0 positive 661900 rejected 0 | T: positive 661900 rejected 0
+17 CHECK exit 0 positive 1209020 rejected 0 | U: positive 628872 rejected 0; T: positive 580148 rejected 0
+18 CHECK exit 0 positive 523992 rejected 0 | T: positive 523992 rejected 0
+19 CHECK exit 0 positive 632488 rejected 0 | T: positive 632488 rejected 0
+20 CHECK exit 0 positive 632488 rejected 0 | T: positive 632488 rejected 0
+21 CHECK exit 0 positive 659398 rejected 0 | U: positive 26910 rejected 0; T: positive 632488 rejected 0
+22 CHECK exit 0 positive 541450 rejected 0 | U: positive 17458 rejected 0; T: positive 523992 rejected 0
+23 CHECK exit 0 positive 1212636 rejected 0 | U: positive 632488 rejected 0; T: positive 580148 rejected 0
+24 CHECK exit 0 positive 1015220 rejected 0 | U: positive 523992 rejected 0; T: positive 491228 rejected 0
+25 chart without orders
+26 chart without orders
+27 CHECK exit 0 positive 63705 rejected 0 | T: positive 63705 rejected 0
+28 CHECK exit 0 positive 115778 rejected 0 | T: positive 115778 rejected 0
+29 CHECK exit 0 positive 188207 rejected 0 | U: positive 115778 rejected 0; T: positive 72429 rejected 0
+30 CHECK exit 0 positive 115778 rejected 0 | T: positive 115778 rejected 0
+31 CHECK exit 0 positive 188207 rejected 0 | U: positive 115778 rejected 0; T: positive 72429 rejected 0
+32 CHECK exit 0 positive 372243 rejected 0 | T: positive 372243 rejected 0
+33 CHECK exit 0 positive 403267 rejected 0 | T: positive 403267 rejected 0
+34 CHECK exit 0 positive 481313 rejected 0 | T: positive 481313 rejected 0
+35 CHECK exit 0 positive 884580 rejected 0 | U: positive 481313 rejected 0; T: positive 403267 rejected 0
+36 CHECK exit 0 positive 772006 rejected 0 | T: positive 772006 rejected 0
+37 CHECK exit 0 positive 1232990 rejected 0 | U: positive 829723 rejected 0; T: positive 403267 rejected 0
+38 CHECK exit 0 positive 1089162 rejected 0 | U: positive 716919 rejected 0; T: positive 372243 rejected 0
+39 CHECK exit 0 positive 574199 rejected 0 | T: positive 574199 rejected 0
+40 CHECK exit 0 positive 624987 rejected 0 | T: positive 624987 rejected 0
+41 CHECK exit 0 positive 702125 rejected 0 | T: positive 702125 rejected 0
+42 CHECK exit 0 positive 1327112 rejected 0 | U: positive 702125 rejected 0; T: positive 624987 rejected 0
+43 CHECK exit 0 positive 1284832 rejected 0 | T: positive 1284832 rejected 0
+44 CHECK exit 0 positive 1987300 rejected 0 | U: positive 1362313 rejected 0; T: positive 624987 rejected 0
+45 CHECK exit 0 positive 1759953 rejected 0 | U: positive 1185754 rejected 0; T: positive 574199 rejected 0
+46 chart without orders
+47 chart without orders
+48 chart without orders
+49 CHECK exit 0 positive 74778 rejected 0 | T: positive 74778 rejected 0
+50 CHECK exit 0 positive 131436 rejected 0 | T: positive 131436 rejected 0
+51 CHECK exit 0 positive 218528 rejected 0 | U: positive 131436 rejected 0; T: positive 87092 rejected 0
+52 CHECK exit 0 positive 131436 rejected 0 | T: positive 131436 rejected 0
+53 CHECK exit 0 positive 218528 rejected 0 | U: positive 131436 rejected 0; T: positive 87092 rejected 0
+54 CHECK exit 0 positive 194824 rejected 0 | T: positive 194824 rejected 0
+55 CHECK exit 0 positive 733461 rejected 0 | T: positive 733461 rejected 0
+56 CHECK exit 0 positive 933379 rejected 0 | U: positive 733461 rejected 0; T: positive 199918 rejected 0
+57 CHECK exit 0 positive 797125 rejected 0 | T: positive 797125 rejected 0
+58 CHECK exit 0 positive 997043 rejected 0 | U: positive 797125 rejected 0; T: positive 199918 rejected 0
+59 CHECK exit 0 positive 784683 rejected 0 | T: positive 784683 rejected 0
+60 CHECK exit 0 positive 902329 rejected 0 | T: positive 902329 rejected 0
+61 CHECK exit 0 positive 1055772 rejected 0 | T: positive 1055772 rejected 0
+62 CHECK exit 0 positive 1917819 rejected 0 | U: positive 1015490 rejected 0; T: positive 902329 rejected 0
+63 CHECK exit 0 positive 809545 rejected 0 | T: positive 809545 rejected 0
+64 CHECK exit 0 positive 943361 rejected 0 | T: positive 943361 rejected 0
+65 CHECK exit 0 positive 1845690 rejected 0 | U: positive 943361 rejected 0; T: positive 902329 rejected 0
+66 CHECK exit 0 positive 1594228 rejected 0 | U: positive 809545 rejected 0; T: positive 784683 rejected 0
+67 CHECK exit 0 positive 943361 rejected 0 | T: positive 943361 rejected 0
+68 CHECK exit 0 positive 960901 rejected 0 | U: positive 17540 rejected 0; T: positive 943361 rejected 0
+69 CHECK exit 0 positive 820487 rejected 0 | U: positive 10942 rejected 0; T: positive 809545 rejected 0
+70 CHECK exit 0 positive 372243 rejected 0 | T: positive 372243 rejected 0
+71 CHECK exit 0 positive 403267 rejected 0 | T: positive 403267 rejected 0
+72 CHECK exit 0 positive 481315 rejected 0 | T: positive 481315 rejected 0
+73 CHECK exit 0 positive 884582 rejected 0 | U: positive 481315 rejected 0; T: positive 403267 rejected 0
+74 CHECK exit 0 positive 772476 rejected 0 | T: positive 772476 rejected 0
+75 CHECK exit 0 positive 1232990 rejected 0 | U: positive 829723 rejected 0; T: positive 403267 rejected 0
+76 CHECK exit 0 positive 1144719 rejected 0 | U: positive 772476 rejected 0; T: positive 372243 rejected 0
+77 CHECK exit 0 positive 111070 rejected 0 | U: positive 111070 rejected 0
+78 CHECK exit 0 positive 111070 rejected 0 | U: positive 111070 rejected 0
+79 CHECK exit 0 positive 111070 rejected 0 | U: positive 111070 rejected 0
+80 CHECK exit 0 positive 111070 rejected 0 | U: positive 111070 rejected 0
+81 CHECK exit 0 positive 723997 rejected 0 | U: positive 723997 rejected 0
+82 CHECK exit 0 positive 723997 rejected 0 | U: positive 723997 rejected 0
+83 CHECK exit 0 positive 723997 rejected 0 | U: positive 723997 rejected 0
+84 CHECK exit 0 positive 723997 rejected 0 | U: positive 723997 rejected 0
+85 CHECK exit 0 positive 774782 rejected 0 | T: positive 774782 rejected 0
+86 CHECK exit 0 positive 1266010 rejected 0 | U: positive 774782 rejected 0; T: positive 491228 rejected 0
+87 CHECK exit 0 positive 1266010 rejected 0 | U: positive 774782 rejected 0; T: positive 491228 rejected 0
+88 CHECK exit 0 positive 211306 rejected 0 | U: positive 211306 rejected 0
+89 CHECK exit 0 positive 211306 rejected 0 | U: positive 211306 rejected 0
+90 CHECK exit 0 positive 211306 rejected 0 | U: positive 211306 rejected 0
+91 CHECK exit 0 positive 211306 rejected 0 | U: positive 211306 rejected 0
+92 CHECK exit 0 positive 184453 rejected 0 | U: positive 184453 rejected 0
+93 CHECK exit 0 positive 184453 rejected 0 | U: positive 184453 rejected 0
+94 CHECK exit 0 positive 184453 rejected 0 | U: positive 184453 rejected 0
+95 CHECK exit 0 positive 184453 rejected 0 | U: positive 184453 rejected 0
+96 CHECK exit 0 positive 342820 rejected 0 | U: positive 342820 rejected 0
+97 CHECK exit 0 positive 633906 rejected 0 | U: positive 342820 rejected 0; T: positive 291086 rejected 0
+98 CHECK exit 0 positive 582172 rejected 0 | U: positive 291086 rejected 0; T: positive 291086 rejected 0
 99 CHECK exit 0 positive 141634 rejected 0 | U: positive 141634 rejected 0
+100 CHECK exit 0 positive 1267185 rejected 0 | T: positive 1267185 rejected 0
+101 CHECK exit 0 positive 2051868 rejected 0 | U: positive 1267185 rejected 0; T: positive 784683 rejected 0
+102 CHECK exit 0 positive 2051868 rejected 0 | U: positive 1267185 rejected 0; T: positive 784683 rejected 0
+103 CHECK exit 0 positive 472822 rejected 0 | U: positive 54586 rejected 0; T: positive 418236 rejected 0
+104 CHECK exit 0 positive 416790 rejected 0 | U: positive 54586 rejected 0; T: positive 362204 rejected 0
+105 CHECK exit 0 positive 414566 rejected 0 | U: positive 52362 rejected 0; T: positive 362204 rejected 0
+106 CHECK exit 0 positive 362566 rejected 0 | U: positive 52362 rejected 0; T: positive 310204 rejected 0
+107 CHECK exit 0 positive 828720 rejected 0 | U: positive 56754 rejected 0; T: positive 771966 rejected 0
+108 CHECK exit 0 positive 828720 rejected 0 | U: positive 56754 rejected 0; T: positive 771966 rejected 0
+109 CHECK exit 0 positive 342820 rejected 0 | U: positive 342820 rejected 0
+110 CHECK exit 0 positive 633906 rejected 0 | U: positive 342820 rejected 0; T: positive 291086 rejected 0
+111 CHECK exit 0 positive 582172 rejected 0 | U: positive 291086 rejected 0; T: positive 291086 rejected 0
+112 CHECK exit 0 positive 771966 rejected 0 | T: positive 771966 rejected 0
 RESULT all charts accepted

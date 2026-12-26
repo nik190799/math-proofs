@@ -1,3 +1,0 @@
-levels, dmin, w, 2w, least angle(deg): ([0.0, 0.5257311121191336, 0.6180339887498949, 1.0], 0.5257311121191336, 0.057094405037465316, 0.11418881007493063, 18.0)
-['pent', '13', 'TICBO', 'cadical153', '3000'] group 10 vectors 434 SAT 0 75 s
-IMPOSSIBLE for all vectors

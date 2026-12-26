@@ -1,0 +1,4 @@
+CLOSED: chart 4 par 0.500000 1.048662 -1.047198 size 13 why C big 5
+CLOSED: chart 4 par 0.498657 0.000000 -1.048910 size 16 why C big 5
+CLOSED: chart 4 par 0.999447 0.628319 -1.884956 size 11 why C big 3
+boxes 1000 (void 16, at time limit 0), sets with >= 14 points 215, largest disc 4: 15, >=5: 21; points kept 78360 lost 178; WRONGLY CLOSED 202; sizes (>=7 in a disc: 0; charts 1:256 2:446 4:298) sizes 4:65 5:304 6:169 7:87 8:29 9:27 10:18 11:14 12:28 13:44 14:48 15:53 16:41 17:33 18:23 19:15 20:2; base in spots 321, with all points in spots 1

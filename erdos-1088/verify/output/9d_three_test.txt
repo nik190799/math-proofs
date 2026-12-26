@@ -1,0 +1,6 @@
+mirrorpair_false: refused 240 possible 0
+rot1: refused 132 possible 0
+rot2: refused 84 possible 0
+true1: refused 0 possible 132
+true1f: refused 0 possible 240
+true2: refused 0 possible 84

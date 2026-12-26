@@ -1,0 +1,1 @@
+Q discs 9 R 0.0235 N 13 glucose4 without () vectors 56040 solver calls 944 minimal 357 ALL REFUTED 67 s

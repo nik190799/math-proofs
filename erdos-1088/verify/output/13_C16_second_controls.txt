@@ -1,0 +1,24 @@
+cluster a points 4 form circ vectors 820 26 s
+cluster a points 4 form circ30 vectors 82 3 s
+cluster a points 4 form circ150 vectors 78 3 s
+cluster a points 4 form circ60 vectors 136 4 s
+cluster a points 4 form circ120 vectors 84 3 s
+cluster a points 4 form rh vectors 460 22 s
+cluster a points 4 form rh30 vectors 136 6 s
+cluster a points 4 form sq vectors 112 7 s
+cluster a points 4 form pent vectors 92 6 s
+cluster b points 3 form iso vectors 112 2 s
+cluster b points 3 form equi vectors 36 1 s
+cluster C points 4 form circ vectors 1856 45 s
+cluster C points 4 form circ30 vectors 114 4 s
+cluster C points 4 form circ150 vectors 98 3 s
+cluster C points 4 form circ60 vectors 166 6 s
+cluster C points 4 form circ120 vectors 120 4 s
+cluster C points 4 form rh vectors 910 18 s
+cluster C points 4 form rh30 vectors 166 5 s
+cluster C points 4 form sq vectors 208 6 s
+cluster C points 4 form pent vectors 128 4 s
+sizes (4, 3, 4) cadical153 left out ('mono',) SAT clauses 396218 0 s
+sizes (4, 3, 4) cadical153 left out ('monge',) SAT clauses 395858 32 s
+sizes (4, 3, 4) cadical153 left out ('tame',) SAT clauses 396104 0 s
+RESULT as expected

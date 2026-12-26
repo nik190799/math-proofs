@@ -2,9 +2,9 @@ uoff-a0 equations 93 excluded 23 clauses [13, 13, 13, 13, 13, 13, 14, 14, 13, 13
 rank 0 flats 1 terminal 0 next 13 dead 0 0 s
 rank 1 flats 13 terminal 0 next 133 dead 10 0 s
 rank 2 flats 133 terminal 16 next 811 dead 224 1 s
-rank 3 flats 811 terminal 240 next 128 dead 3420 5 s
-rank 4 flats 128 terminal 117 next 0 dead 54 6 s
-rank 5 flats 0 terminal 0 next 0 dead 0 6 s
-rank 6 flats 0 terminal 0 next 0 dead 0 6 s
-rank 7 flats 0 terminal 0 next 0 dead 0 6 s
-terminal flats 373 ; families [] ; real solutions kept 0 , certified excluded 350 7 s
+rank 3 flats 811 terminal 240 next 128 dead 3420 8 s
+rank 4 flats 128 terminal 117 next 0 dead 54 9 s
+rank 5 flats 0 terminal 0 next 0 dead 0 9 s
+rank 6 flats 0 terminal 0 next 0 dead 0 9 s
+rank 7 flats 0 terminal 0 next 0 dead 0 9 s
+terminal flats 373 ; families [] ; real solutions kept 0 , certified excluded 350 11 s

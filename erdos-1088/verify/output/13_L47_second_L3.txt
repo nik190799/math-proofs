@@ -1,0 +1,4 @@
+  nogood [2, 2, 3, 0] size 7 open 28 0
+  nogood [1, 4, 1, 0] size 6 open 9 0
+  nogood [1, 1, 4, 0] size 6 open 0 0
+L3 R 0.0235 N 11 ['T1500'] vectors 55 refuted 55 SAT 0 time-out 0 nogoods 6 solves 26 slowest 0.1 time 0
