@@ -1,0 +1,4 @@
+none boxes 25 lost 0 wrongly closed 0 outside 0 | GEO disc members 2588 pool members 6089 outside 0
+centredisc boxes 25 lost 0 wrongly closed 0 outside 539 | GEO disc members 3152 pool members 6089 outside 539
+centre boxes 25 lost 0 wrongly closed 2 outside 3830 | GEO disc members 2508 pool members 12970 outside 3830
+RESULT as expected

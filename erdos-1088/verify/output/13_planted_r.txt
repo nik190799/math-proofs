@@ -1,0 +1,14 @@
+none (boxes, points lost, wrongly closed) [(20, 0, 0)] not noticed 
+union (boxes, points lost, wrongly closed) [(20, 3, 3)] noticed 
+uncentre (boxes, points lost, wrongly closed) [(20, 0, 0)] not noticed 
+basetwo (boxes, points lost, wrongly closed) [(20, 2, 17)] noticed 
+ybox (boxes, points lost, wrongly closed) [(20, 0, 0)] not noticed 
+slice (boxes, points lost, wrongly closed) [(20, 0, 9)] noticed 
+dropf (boxes, points lost, wrongly closed) [(20, 0, 2)] noticed 
+half1 (boxes, points lost, wrongly closed) [(20, 0, 17)] noticed 
+crmid (boxes, points lost, wrongly closed) [(20, 145, 9)] noticed 
+zslack (boxes, points lost, wrongly closed) [(20, 276, 14)] noticed 
+positions followed into the boxes of a partition: unchanged exit 0 ok  geot: positions 186242 (6674 40815 27651 20708 23696 32880 33818 ) boxes 1690530 lost 0 wrong enclosures 0
+positions followed into the boxes of a partition: ybox exit 1 ok  geot: positions 186242 (6674 40815 27651 20708 23696 32880 33818 ) boxes 1657386 lost 3809 wrong enclosures 0
+positions followed into the boxes of a partition: slice exit 1 ok  geot: positions 186242 (6674 40815 27651 20708 23696 32880 33818 ) boxes 323665 lost 152008 wrong enclosures 12
+RESULT as expected

@@ -1,4 +1,4 @@
-# clauses.py: clauses for first.py (Lemma 47). Each point of S carries its disc; there is a variable for each pair of pairs of points whose distances may be equal.
+# clauses.py: clauses for first.py (Lemma 60). Each point of S carries its disc; there is a variable for each pair of pairs of points whose distances may be equal.
 # T tame, I triples in one disc repeat a distance, C4/C caps for circles (4, and 3 on an open half circle), B bisector at most 3, O direction rule: two points outside a disc
 # that both have equal distances from the same two points of the disc are seen from it in nearly the same direction (as a line).
 # Classes of distances and angles are computed here from the coordinates of the pattern; the angle tolerance TOL is set by first.py for each pattern.

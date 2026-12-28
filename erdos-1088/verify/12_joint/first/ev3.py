@@ -337,7 +337,7 @@ if LINE and KIND=='A':
         return (base,c,(str(o.D),str(q.D)))
     PD={str(o.D):o.D for o in LL}
     dp=lambda a,i:a[0].s-I(2)*B[i]*a[0].u+B[i]*B[i]
-    DP={(id(o),i):dp((o,1),i) for o in LL for i in range(n)}
+    DP={(k,i):dp((o,1),i) for k,o in enumerate(LL) for i in range(n)}   # sg[t][0] is LL[t//2]
     def eqgen(p,q): # generic equality of two distances (rat,c,rad)
         if p[2]!=q[2] and not (p[2] and q[2] and set(p[2])==set(q[2])): return False
         return p[0]==q[0] and (p[1] is None or p[1]==q[1])
@@ -351,7 +351,7 @@ if LINE and KIND=='A':
     m_=len(sg); G=[[False]*m_ for _ in sg]
     for i in range(m_):
         for j in range(i+1,m_):
-            G[i][j]=G[j][i]=all(comp([zz(i,j),rat(D2[p,q])]+[rat(DP[id(sg[t][0]),r]) for t in(i,j) for r in(p,q)]) for p,q in itertools.combinations(range(n),2))
+            G[i][j]=G[j][i]=all(comp([zz(i,j),rat(D2[p,q])]+[rat(DP[t//2,r]) for t in(i,j) for r in(p,q)]) for p,q in itertools.combinations(range(n),2))
     ntr=0;gt=0;TR={}
     def normdiff(x,y):
         a=x[0]-y[0]
@@ -366,7 +366,7 @@ if LINE and KIND=='A':
         if not(G[i][j] and G[i][k] and G[j][k]): continue
         ntr+=1; inter=None
         for p in range(n):
-            six=[zz(i,j),zz(i,k),zz(j,k)]+[rat(DP[id(sg[t][0]),p]) for t in (i,j,k)]
+            six=[zz(i,j),zz(i,k),zz(j,k)]+[rat(DP[t//2,p]) for t in (i,j,k)]
             if comp(six): continue
             u=set()
             for x,y in itertools.combinations(six,2):

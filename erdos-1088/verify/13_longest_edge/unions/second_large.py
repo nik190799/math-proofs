@@ -1,4 +1,4 @@
-# second_large.py PATTERN RADIUS N SECONDS [L39] [OPTIONS]: Lemma 47 for the two patterns with many discs, PG (5 vertices of a regular pentagon with diagonal ab, 5 crossings of
+# second_large.py PATTERN RADIUS N SECONDS [L39] [OPTIONS]: Lemma 60 for the two patterns with many discs, PG (5 vertices of a regular pentagon with diagonal ab, 5 crossings of
 # its diagonals, centre) and H (30 degrees). Rules and solve() of second.py; options for tests as there (notame noarc ... leave out a rule). The size vectors are proposed by a SAT solver (cardinality >= N) until the refuted minimal vectors exclude all of them.
 import sys, math, time
 from pysat.solvers import Solver

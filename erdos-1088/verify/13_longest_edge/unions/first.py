@@ -1,5 +1,5 @@
-# first.py PATTERNS N SECONDS RADIUS: Lemma 47 with weaker rules (clauses.py; Glucose), a further check of some of the patterns. No N points of S lie in the union of the discs of the given radius about the points of the pattern
-# (S tame, (H1), |S| >= 16, a and b in S). Patterns: pent (P), rhomb (R), T2a, T2b, L5 (fifths), L3 (thirds), Q366 (Q), star (PG), H.
+# first.py PATTERNS N SECONDS RADIUS: Lemma 60 with weaker rules (clauses.py; Glucose), a further check of some of the patterns. No N points of S lie in the union of the discs of the given radius about the points of the pattern
+# (S tame, (H1), |S| >= 15, a and b in S). Patterns: pent (P), rhomb (R), T2a, T2b, L5 (fifths), L3 (thirds), Q366 (Q), star (PG), H.
 # All size vectors with sum N (entries <= 5; no two occupied discs whose centres have distance > 1 + 2 RADIUS; a and b occupied) are listed; each contains a smaller vector found
 # unsatisfiable. A solver call that reaches its limit of conflicts counts as satisfiable. L39=1 (default): Lemma 39 (5 points and >= 4 points in two discs) is used as well.
 import sys,math,time,itertools as it

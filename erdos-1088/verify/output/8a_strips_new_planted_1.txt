@@ -1,0 +1,61 @@
+103 identity ok
+121 identity ok
+(103, 121) range of t ok
+104 identity ok
+122 identity ok
+(104, 122) range of t ok
+105 identity ok
+119 identity ok
+(105, 119) range of t FAILED
+106 identity ok
+120 identity ok
+(106, 120) range of t ok
+107 identity ok
+123 identity ok
+(107, 123) range of t ok
+108 identity ok
+124 identity ok
+(108, 124) range of t ok
+125 identity ok
+125 range ok
+126 identity ok
+126 range ok
+127 identity ok
+127 range ok
+128 identity ok
+128 range ok
+all four signs ok
+129 identity ok
+129 range ok
+130 identity ok
+130 range ok
+131 identity ok
+131 range ok
+132 identity ok
+132 range ok
+all four signs ok
+133 identity ok
+134 identity ok
+110 identity ok
+111 identity ok
+strip 6 ok
+corner ok
+135 ok
+136 ok
+137 ok
+16 ok
+spot cones ok
+17 form ok
+17 -> 138 ok
+23 form ok
+23 -> 139 ok
+140/141/18/19 form ok
+T ranges ok
+18/19 ok
+140 low ok
+141 high ok
+21 meets 141 ok
+22 meets 140, T<.018 ok
+22 meets 140, T in [.018,.09] ok
+regions of 21 and 22 in plan.json ok
+RESULT FAIL plant 1

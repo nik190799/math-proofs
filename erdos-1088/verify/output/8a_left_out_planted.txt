@@ -1,0 +1,365 @@
+-- strip_curves width .0624->.066
+chart 0: boxes 1626 (cur:1456 spo:170) not contained 236 ['cur', '1.6901486848933543', '1.6957963267948968', '0.22827578125000004', '0.22869550781250004']
+chart 1: boxes 791 (cur:791) not contained 203 ['cur', '1.3286996031946301', '1.3343472450961727', '0.54130937500000021', '0.54237988281250027']
+chart 2: boxes 743 (cur:743) not contained 190 ['cur', '1.6034375000000003', '1.6145312500000005', '-0.019999999999999996', '-0.019687499999999996']
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12831 NOT CONTAINED 629; charts used as targets: {11: 1000, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 673, 108: 673, 110: 758, 111: 758, 112: 903, 119: 900, 120: 900, 121: 916, 122: 916, 123: 924, 124: 924, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip_curves upper end .332->.334
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 762 (cur:762) not contained 39 ['cur', '1.5535156250000004', '1.5590625000000003', '-0.0010156249999999996', '-0.00093749999999999985']
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12805 NOT CONTAINED 39; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 954, 120: 954, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip_curves far part from t>=.33
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 762 (cur:762) not contained 42 ['cur', '1.5313281250000004', '1.5368750000000003', '-0.00031249999999999995', '-0.00023437499999999996']
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12805 NOT CONTAINED 42; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip_curves sign of the curve near t=1
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 2: boxes 449 (cur:449) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 11713 NOT CONTAINED 0; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 671, 108: 671, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 3, 124: 3, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip_curves 1-b -> 1-a
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 782 (cur:782) not contained 53 ['cur', '1.3230519612930876', '1.3343472450961727', '0.54987343750000018', '0.5520144531250002']
+chart 2: boxes 720 (cur:720) not contained 21 ['cur', '1.5257812500000004', '1.5368750000000003', '0.0027343750000000003', '0.0028125000000000004']
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12766 NOT CONTAINED 74; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1023, 124: 1023, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- cone CW .29->.32
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 188 (spo:188) not contained 128 ['spo', '0', '6.2500000000000002e-05', '0.0625', '0.125']
+chart 79: boxes 188 (spo:188) not contained 128 ['spo', '0', '1.5625000000000001e-05', '-0.546875', '-0.53125']
+chart 88: boxes 874 (spo:874) not contained 824 ['spo', '0', '1.5625000000000001e-05', '-0.46875', '-0.453125']
+chart 90: boxes 408 (spo:408) not contained 358 ['spo', '0', '3.9062500000000001e-06', '0.44140625', '0.4453125']
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1394 (spo:1394) not contained 117 ['spo', '0.056640625', '0.05859375', '0.44518750000000007', '0.44667968750000009']
+chart 122: boxes 1402 (spo:1402) not contained 99 ['spo', '0.060546875', '0.06103515625', '0.44779882812500011', '0.44817187500000011']
+TOTAL boxes 12085 NOT CONTAINED 1654; charts used as targets: {11: 998, 77: 403, 78: 403, 79: 403, 80: 403, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 2544, 126: 2544, 127: 2544, 128: 2544, 129: 208, 130: 208, 131: 208, 132: 208, 133: 758, 134: 758}
+-- X1 .0099->.0106
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1331 (spo:1331) not contained 292 ['spo', '0', '0.001953125', '0.44369531250000011', '0.44518750000000007']
+chart 122: boxes 1459 (spo:1459) not contained 339 ['spo', '0', '0.001953125', '0.44369531250000011', '0.44518750000000007']
+TOTAL boxes 12873 NOT CONTAINED 631; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3367, 126: 3367, 127: 3367, 128: 3367, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- X2 .0063->.0067
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12763 NOT CONTAINED 0; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- square .00099->.0011
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1353 (spo:1353) not contained 16 ['spo', '0.08544921875', '0.0859375', '0.44667968750000009', '0.4470527343750001']
+chart 122: boxes 1404 (spo:1404) not contained 16 ['spo', '0.05908203125', '0.0595703125', '0.4474257812500001', '0.44779882812500011']
+TOTAL boxes 12840 NOT CONTAINED 32; charts used as targets: {11: 998, 77: 464, 78: 464, 79: 464, 80: 464, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3581, 126: 3581, 127: 3581, 128: 3581, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- corner 4.09->4.2
+chart 0: boxes 1592 (cur:1423 spo:169) not contained 6 ['spo', '2.4638756254046861', '2.5090567606170265', '0.099000000000000005', '0.10067890625000001']
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 452 (spo:452) not contained 401 ['spo', '2.1490000000000001', '2.1508378906250001', '0.013476562500000003', '0.013671875000000002']
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12769 NOT CONTAINED 407; charts used as targets: {11: 728, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- corner t<=.1023->.1033
+chart 0: boxes 1498 (cur:1416 spo:82) not contained 51 ['spo', '1.6788534010902692', '1.6845010429918117', '0.10235781250000001', '0.10277753906250001']
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12668 NOT CONTAINED 51; charts used as targets: {11: 860, 77: 400, 78: 400, 79: 400, 80: 400, 103: 677, 104: 677, 105: 694, 106: 694, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 946, 120: 946, 121: 927, 122: 927, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- spot chart cone P2: sign of q
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 594 ['spo', '0', '3.9062500000000001e-06', '0.48046875', '0.484375']
+chart 90: boxes 594 (spo:594) not contained 594 ['spo', '0', '0.00050000000000000002', '-1', '-0.5']
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12763 NOT CONTAINED 1188; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 133: 758, 134: 758}
+-- spot chart cone P1: 5/12->4/12
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 660 (spo:660) not contained 56 ['spo', '0', '0.00012500000000000001', '0.5', '0.625']
+chart 79: boxes 660 (spo:660) not contained 56 ['spo', '0', '3.1250000000000001e-05', '-0.65625', '-0.625']
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12819 NOT CONTAINED 112; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3496, 126: 3496, 127: 3496, 128: 3496, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- C1 form in 121/122: factor .5 lost to .4
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1396 (spo:1396) not contained 277 ['spo', '0.056640625', '0.05859375', '0.44518750000000007', '0.44667968750000009']
+chart 122: boxes 1564 (spo:1564) not contained 323 ['spo', '0.060546875', '0.06103515625', '0.44779882812500011', '0.44817187500000011']
+TOTAL boxes 13043 NOT CONTAINED 600; charts used as targets: {11: 998, 77: 406, 78: 406, 79: 406, 80: 406, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3551, 126: 3551, 127: 3551, 128: 3551, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- C1 form in 0: x*2/5 -> x*1/5
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12763 NOT CONTAINED 0; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- C2 form in 0,2: pi/4->pi/5
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12763 NOT CONTAINED 0; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip 6 .0198->.0205
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 592 (st:592) not contained 230 ['st', '0', '0.00390625', '0.19921875000000006', '0.20156250000000007']
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12597 NOT CONTAINED 230; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 482, 111: 482, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 482, 134: 482}
+-- strip 6 formula: x T/2 dropped
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 1440 (st:1440) not contained 268 ['st', '0.0712890625', '0.072265625', '0.19980468750000008', '0.20039062500000008']
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 13445 NOT CONTAINED 268; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 1175, 111: 1175, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 1175, 134: 1175}
+-- strip 11 .0624->.066 (11 and 112)
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1440 (st:1440) not contained 272 ['st', '-2.146093749999999', '-2.1140624999999992', '0.071250000000000008', '0.072500000000000009']
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 774 (st:774) not contained 150 ['st', '0.46445312500000108', '0.48046875000000106', '0.11250000000000002', '0.11312500000000002']
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12926 NOT CONTAINED 422; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 665, 104: 665, 105: 661, 106: 661, 107: 685, 108: 685, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip 14 4.09->4.2
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 899 (st:899) not contained 305 ['st', '1.0475546875000004', '1.0545507812500004', '0.0017578125000000003', '0.0019531250000000005']
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 674 (st:674) not contained 0 
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12760 NOT CONTAINED 305; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 674, 108: 674, 110: 758, 111: 758, 112: 757, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1050, 124: 1050, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- strip 112 curve d/2->d
+chart 0: boxes 1593 (cur:1423 spo:170) not contained 0 
+chart 1: boxes 779 (cur:779) not contained 0 
+chart 2: boxes 720 (cur:720) not contained 0 
+chart 6: boxes 758 (st:758) not contained 0 
+chart 7: boxes 383 (spo:383) not contained 0 
+chart 8: boxes 445 (spo:445) not contained 0 
+chart 11: boxes 1377 (st:1377) not contained 0 
+chart 14: boxes 902 (st:902) not contained 0 
+chart 77: boxes 632 (spo:632) not contained 0 
+chart 79: boxes 632 (spo:632) not contained 0 
+chart 88: boxes 594 (spo:594) not contained 0 
+chart 90: boxes 594 (spo:594) not contained 0 
+chart 112: boxes 704 (st:704) not contained 160 ['st', '0.57656250000000109', '0.59257812500000118', '0.11187500000000002', '0.11250000000000002']
+chart 121: boxes 1313 (spo:1313) not contained 0 
+chart 122: boxes 1367 (spo:1367) not contained 0 
+TOTAL boxes 12793 NOT CONTAINED 160; charts used as targets: {11: 998, 77: 400, 78: 400, 79: 400, 80: 400, 103: 678, 104: 678, 105: 695, 106: 695, 107: 661, 108: 661, 110: 758, 111: 758, 112: 902, 119: 948, 120: 948, 121: 928, 122: 928, 123: 1049, 124: 1049, 125: 3544, 126: 3544, 127: 3544, 128: 3544, 129: 1188, 130: 1188, 131: 1188, 132: 1188, 133: 758, 134: 758}
+-- C2 form in 0,2: pi/4->pi/5 width .0001
+chart 2: boxes 29748 (cur:28079 spo:1669) not contained 116 ['spo', '1.5698095703125006', '1.5699829101562506', '0.0010009765625000004', '0.0010034179687500003']
+TOTAL boxes 29748 NOT CONTAINED 116; charts used as targets: {88: 701, 89: 701, 90: 701, 91: 701, 119: 11380, 120: 11380, 121: 5613, 122: 5613, 123: 11526, 124: 11526, 129: 505, 130: 505, 131: 505, 132: 505}
+-- chart 16 unchanged boxes 288 not contained 0
+-- chart 16 |v| .00099->.0011 boxes 298 not contained 190
+-- chart 16 centre pi/4->.7845 boxes 417 not contained 61
+-- chart 16 T .0099->.0145 boxes 403 not contained 100
+not noticed: ['strip_curves sign of the curve near t=1', 'X2 .0063->.0067', 'C1 form in 0: x*2/5 -> x*1/5', 'chart 16 unchanged']
+RESULT as expected

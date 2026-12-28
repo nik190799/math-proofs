@@ -1,4 +1,4 @@
-# third.py PATTERN N SOLVER [SKIP...]: Lemma 47, the other complete encoding, written from the text only; shares no code with first.py and second.py. No N points of S lie in the discs.
+# third.py PATTERN N SOLVER [SKIP...]: Lemma 60, the other complete encoding, written from the text only; shares no code with first.py and second.py. No N points of S lie in the discs.
 # One variable for each pair of distances that can be equal; all of (U1) to (U5) are given to the solver at once for each size vector; no grid of directions.
 # (U6) and "two discs whose centres have distance > 1 + 2 RADIUS are not both occupied" are used for the size vectors.
 # SOLVER: cadical153 or glucose4. SKIP: rules left out (tests): tame U2 U3 U4 U5 U6 far. RADIUS=x in the environment changes the radius (tests).

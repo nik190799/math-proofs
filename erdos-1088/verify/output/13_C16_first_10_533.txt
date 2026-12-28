@@ -1,0 +1,8 @@
+vars 2702 clauses 101324 tables [('S5', 24), ('P5', 20), ('P4', 36), ('iso', 60), ('equi', 12), ('iso', 60), ('equi', 12)] 3s
+ cube S5 iso UNSAT 1.9
+ cube S5 equi UNSAT 0.0
+ cube P5 iso UNSAT 13.7
+ cube P5 equi UNSAT 0.2
+ cube P4 iso UNSAT 0.6
+ cube P4 equi UNSAT 0.0
+RESULT (5, 3, 3) ['rng=49,66,48,76,48,76'] cadical153 UNSAT, all 6 cubes 20s

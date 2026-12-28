@@ -1,10 +1,10 @@
-# cover_check.py: check of the lists written by edge_search.cpp (Claim C15, target 12); uses none of its code.
+# cover_check.py: check of the lists written by edge_search.cpp (Claim C15, target 11); uses none of its code.
 #   python3 cover_check.py CHART FILE...      last line COVERED (exit 0), PART (exit 0: every file right, but they do not fill the region), PROBLEMS (exit 1)
-# File: "H chart L0 L1 J0 J1 12", "P <settings>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), "DONE boxes n open 0 seconds s".
-# Checked: header, settings line, (one of three, see CAPS), box count of the last line; only the letters C D N M X; every D, N, M, X box satisfies its reason (interval arithmetic,
+# File: "H chart L0 L1 J0 J1 11", "P <settings>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), "DONE boxes n open 0 seconds s".
+# Checked: header, settings line (see LINE), box count of the last line; only the letters C D N M X; every D, N, M, X box satisfies its reason (interval arithmetic,
 # mpmath, value and mean value form, subdivision); the boxes tile the job's block exactly (integers, recursion on cuts, and the volume);
-# the blocks tile [1/24,1] x (range of the second parameter), each with the whole range of the third one.
-# D: a distance > 1;  N: c or d within 1/24 of a or b;  M: |cd| < .0454 (charts 1, 2 only);  X: chart 2, al <= |be|.   No letter U.
+# the blocks tile [r0,1] with r0 <= 1/46, x (range of the second parameter), each with the whole range of the third one.
+# D: a distance > 1;  N: c or d within 1/46 of a or b;  M: |cd| < .0217 (charts 1, 2 only);  X: chart 2, al <= |be|.   No letter U.
 # chart 4: c = r e^{i al}, d = c + r e^{i psi}, al in [0,51/32], psi in [-101/32,101/32];  chart 1: c, d = r e^{i(mu +- del)}, mu, del in [0,51/32];
 # chart 2: c = r e^{i al}, d = 1 - r e^{-i be}, al in [0,51/32], be in [-101/64,101/64].
 import sys
@@ -12,12 +12,14 @@ from mpmath import iv, mpf
 iv.prec = 80; sys.setrecursionlimit(10000)
 U = 1 << 20; H = U // 32
 REG = {1: (0, 51 * H, 0, 51 * H), 2: (0, 51 * H, -101 * H // 2, 101 * H // 2), 4: (0, 51 * H, -101 * H, 101 * H)}
-# The settings line: exactly three lists of caps for the unions of Lemma 47 are accepted (Section 10.5); III is Lemma 47, and I and II follow from it.
-CAPS = {'I': '12,12,14,13,13,13,12,12,13,13,13', 'II': '12,12,14,13,13,13,12,12,13,13,13,12,12,12,12', 'III': '10,10,12,13,13,13,10,10,12,11,11,12,12,12,12'}
-CASE = {4: 'PAIRF=0 MINCD=0 ORDER=4-96u', 1: 'PAIRF=7 MINCD=0.0454 ORDER=-', 2: 'PAIRF=7 MINCD=0.0454 ORDER=-'}
-def settings(ch, k): return 'P SMALL=1 CLUS=1 DCAP=5 ETA=0.0555 SM25=121.0001 L39=0 SPOT=0 UNION=0.0235:.015:.01,%s RULE=0 %s' % (CAPS[k], CASE[ch])
-LINE = {ch: {settings(ch, k): k for k in CAPS} for ch in CASE}
-RHO2 = (1, 576); MIN2 = (454 ** 2, 10 ** 8)                             # exact fractions: squares of 1/24 and of .0454
+# The settings line: the caps for the unions of discs are those of Lemma 60.
+CAPS = '10,10,12,13,13,13,10,10,12,11,11,12,12,12,12'
+CASE = {4: 'PAIRF=0 MINCD=0 ORDER=2-96u', 1: 'PAIRF=7 MINCD=0.0217 ORDER=-', 2: 'PAIRF=7 MINCD=0.0217 ORDER=-'}
+def settings(ch, r=False): return 'P SMALL=1 CLUS=1 DCAP=6 ETA=0.0555 SM25=529.001 L39=0 SPOT=0 UNION=0.0235:.015:.01,%s RHO=0.02173913 UR=0.0111 TIER=1 VC=1%s RULE=0 %s' % (CAPS, ' R15=1:0' if r else '', CASE[ch])
+# A list written by edge_search_r.cpp has the further entry R15=1:0 (Lemma 63, nothing added to the cap).  It is accepted only for the blocks named here (chart, L0, L1, J0, J1):
+VARIANT = {(4, 600746, 611669, 524288, 557056)}                         # chart 4, slab 55, part 16 of 51
+def rules(ch, line, block): return 'standard' if line == settings(ch) else 'variant' if ch == 4 and line == settings(ch, True) and (ch,) + tuple(block) in VARIANT else None
+RHO2 = (1, 2116); MIN2 = (217 ** 2, 10 ** 8)                             # exact fractions: squares of 1/46 and of .0217
 def I(a, b): return iv.mpf([mpf(a) / U, mpf(b) / U])
 class G:                                                                # interval with interval gradient
     def __init__(s, v, g): s.v, s.g = v, g
@@ -83,8 +85,8 @@ def check(ch, f):
     T = open(f).read().split('\n'); J0, J1, K0, K1 = REG[ch]
     if len(T) < 4 or T[-1] != '': return None, 'file not complete', {}
     h = T[0].split()
-    if len(h) != 7 or h[0] != 'H' or h[1] != str(ch) or h[6] != '12': return None, 'header', {}
-    if T[1] not in LINE[ch]: return None, 'settings', {}
+    if len(h) != 7 or h[0] != 'H' or h[1] != str(ch) or h[6] != '11': return None, 'header', {}
+    if rules(ch, T[1], map(int, h[2:6])) is None: return None, 'settings', {}
     e = T[-2].split()
     if len(e) != 7 or e[0] != 'DONE' or e[1] != 'boxes' or e[3:5] != ['open', '0']: return None, 'not DONE', {}
     L0, L1, j0, j1 = map(int, h[2:6]); reg = (L0, L1, j0, j1, K0, K1); bx = []; n = {}
@@ -101,17 +103,17 @@ def check(ch, f):
     if t: return None, t, n
     for t, b in bx:
         if t != 'C' and not reason(ch, t, b): return None, 'reason not proved: %s %s' % (t, b), n
-    return reg[:4], LINE[ch][T[1]], n
+    return reg[:4], rules(ch, T[1], reg[:4]), n
 if __name__ == '__main__':
-    ch = int(sys.argv[1]); assert ch in REG; bad = 0; bl = []; tot = {}; ln = {k: 0 for k in CAPS}
+    ch = int(sys.argv[1]); assert ch in REG; bad = 0; bl = []; tot = {}; ln = {'standard': 0, 'variant': 0}
     for f in sys.argv[2:]:
         try: r, msg, n = check(ch, f)
         except (ValueError, IndexError, OSError) as x: r, msg, n = None, 'unreadable: %s' % x, {}
         for t in n: tot[t] = tot.get(t, 0) + n[t]
-        print(f, n, 'OK, settings line ' + msg if r else 'PROBLEM: ' + msg, flush=True)
+        print(f, n, 'OK, settings line: ' + msg if r else 'PROBLEM: ' + msg, flush=True)
         if r: bl.append(r); ln[msg] += 1
         else: bad += 1
-    J0, J1 = REG[ch][:2]; lo = min((b[0] for b in bl), default=U); full = bool(bl) and 24 * lo <= U and max(b[1] for b in bl) == U
+    J0, J1 = REG[ch][:2]; lo = min((b[0] for b in bl), default=U); full = bool(bl) and 46 * lo <= U and max(b[1] for b in bl) == U
     m = tiles((lo, U, J0, J1, 0, 1), [b + (0, 1) for b in sorted(set(bl))]) if full else 'range of r not filled'  # the same block twice (a job run again) is harmless
     print('chart', ch, 'settings lines:', ', '.join('%s: %d' % x for x in ln.items()))
     print('chart', ch, 'files', len(sys.argv) - 2, 'boxes', sum(tot.values()), tot, 'problems', bad, m)

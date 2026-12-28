@@ -1,4 +1,4 @@
-# second.py PATTERN RADIUS N [L39] [T<seconds>]: Lemma 47, one of the two complete encodings (CaDiCaL), written separately from first.py and third.py. One size vector at a time; a refuted vector is reduced
+# second.py PATTERN RADIUS N [L39] [T<seconds>]: Lemma 60, one of the two complete encodings (CaDiCaL), written separately from first.py and third.py. One size vector at a time; a refuted vector is reduced
 # as long as it stays refuted, and all larger vectors are skipped. Rules: see (U1) to (U6) in the text; L39 = use Lemma 39. Two rules (reflection, three points) are added only
 # when a model violates them. Options for tests: noarc notame noline norefl nocirc nobis leave out a rule.
 # Patterns: P pentagon with centre, R, T2a = (Ta), T2b = (Tb), L5, L3, K9 = (Q).

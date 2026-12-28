@@ -1,0 +1,22 @@
+none (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 0, 0)] not noticed 
+tiercap (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 36, 21)] noticed 
+D9 (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 19, 5)] noticed 
+D3 (boxes, points lost, wrongly closed) [(150, 0, 5), (150, 0, 0)] noticed 
+centre (boxes, points lost, wrongly closed) [(50, 6, 6), (50, 5, 6)] noticed 
+centredisc (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 0, 0)] not noticed 
+basetwice (boxes, points lost, wrongly closed) [(50, 57, 14), (50, 122, 34)] noticed 
+betatwice (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 0, 10)] noticed 
+pcapbase (boxes, points lost, wrongly closed) [(50, 29, 6), (50, 19, 28)] noticed 
+pcaplow (boxes, points lost, wrongly closed) [(50, 3, 17), (50, 12, 22)] noticed 
+capR (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 0, 10)] noticed 
+elimS (boxes, points lost, wrongly closed) [(50, 18, 24), (50, 22, 24)] noticed 
+ngprop (boxes, points lost, wrongly closed) [(50, 176, 50), (50, 173, 50)] noticed 
+dcap (boxes, points lost, wrongly closed) [(50, 0, 1), (50, 13, 3)] noticed 
+wrongvec (boxes, points lost, wrongly closed) [(50, 58, 37), (50, 18, 25)] noticed 
+own (boxes, points lost, wrongly closed) [(50, 0, 0), (50, 0, 0)] not noticed 
+stale (boxes, points lost, wrongly closed) [(50, 0, 1), (50, 0, 1)] noticed 
+random graphs: unchanged exit 0 ok  unit: 6000 cases, 3661 with a set, 2313 closed by elimS, 5210 vertices removed and checked, wrong 0
+random graphs: elimS exit 1 ok  unit: 6000 cases, 3685 with a set, 3379 closed by elimS, 4313 vertices removed and checked, wrong 4185
+random graphs: own exit 1 ok  unit: 6000 cases, 3691 with a set, 2833 closed by elimS, 4607 vertices removed and checked, wrong 2541
+random graphs: optown exit 1 ok  unit: 6000 cases, 3627 with a set, 4281 closed by elimS, 2637 vertices removed and checked, wrong 7421
+RESULT as expected

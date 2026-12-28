@@ -111,4 +111,27 @@
 110 CHECK exit 0 positive 633906 rejected 0 | U: positive 342820 rejected 0; T: positive 291086 rejected 0
 111 CHECK exit 0 positive 582172 rejected 0 | U: positive 291086 rejected 0; T: positive 291086 rejected 0
 112 CHECK exit 0 positive 771966 rejected 0 | T: positive 771966 rejected 0
+119 CHECK exit 0 positive 61826 rejected 0 | U: positive 61826 rejected 0
+120 CHECK exit 0 positive 61826 rejected 0 | U: positive 61826 rejected 0
+121 CHECK exit 0 positive 64410 rejected 0 | U: positive 64410 rejected 0
+122 CHECK exit 0 positive 64410 rejected 0 | U: positive 64410 rejected 0
+123 CHECK exit 0 positive 60282 rejected 0 | U: positive 60282 rejected 0
+124 CHECK exit 0 positive 60282 rejected 0 | U: positive 60282 rejected 0
+125 CHECK exit 0 positive 209436 rejected 0 | U: positive 141634 rejected 0; T: positive 67802 rejected 0
+126 CHECK exit 0 positive 209436 rejected 0 | U: positive 141634 rejected 0; T: positive 67802 rejected 0
+127 CHECK exit 0 positive 166712 rejected 0 | U: positive 111070 rejected 0; T: positive 55642 rejected 0
+128 CHECK exit 0 positive 166712 rejected 0 | U: positive 111070 rejected 0; T: positive 55642 rejected 0
+129 CHECK exit 0 positive 267020 rejected 0 | U: positive 211306 rejected 0; T: positive 55714 rejected 0
+130 CHECK exit 0 positive 267020 rejected 0 | U: positive 211306 rejected 0; T: positive 55714 rejected 0
+131 CHECK exit 0 positive 271588 rejected 0 | U: positive 211306 rejected 0; T: positive 60282 rejected 0
+132 CHECK exit 0 positive 271588 rejected 0 | U: positive 211306 rejected 0; T: positive 60282 rejected 0
+133 CHECK exit 0 positive 406198 rejected 0 | U: positive 342820 rejected 0; T: positive 63378 rejected 0
+134 CHECK exit 0 positive 406198 rejected 0 | U: positive 342820 rejected 0; T: positive 63378 rejected 0
+135 CHECK exit 0 positive 631564 rejected 0 | T: positive 631564 rejected 0
+136 CHECK exit 0 positive 1263128 rejected 0 | U: positive 631564 rejected 0; T: positive 631564 rejected 0
+137 CHECK exit 0 positive 1296210 rejected 0 | U: positive 631564 rejected 0; T: positive 664646 rejected 0
+138 CHECK exit 0 positive 580148 rejected 0 | T: positive 580148 rejected 0
+139 CHECK exit 0 positive 580148 rejected 0 | T: positive 580148 rejected 0
+140 CHECK exit 0 positive 523992 rejected 0 | T: positive 523992 rejected 0
+141 CHECK exit 0 positive 632488 rejected 0 | T: positive 632488 rejected 0
 RESULT all charts accepted

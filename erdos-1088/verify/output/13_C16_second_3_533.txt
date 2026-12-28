@@ -1,0 +1,4 @@
+cluster 0 5 136
+cluster 1 3 75
+cluster 2 3 68
+(5, 3, 3) ['46,72,46,72,48,80'] UNSAT 89

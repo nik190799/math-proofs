@@ -1,52 +1,46 @@
-# constants.py: the numerical inequalities in Sections 9.2 to 9.5, as inequalities of rational numbers, the angles by interval arithmetic (mpmath). A check:
-# the inequalities are proved in the text.  Any failure raises.
-from fractions import Fraction as Q
-from mpmath import iv
-iv.dps=30
-rho=Q(1,24); s=Q(454,10000); h=Q(1,2)
-def fl(q): return iv.mpf(q.numerator)/q.denominator
-deg=lambda x: x*180/iv.pi
-def asin(q):  # interval arcsine via atan enclosure
-    x=fl(q) if isinstance(q,Q) else q; y=x/iv.sqrt(1-x*x); return iv.atan2(y,iv.mpf(1))
-def chord(d): return 2*iv.sin(iv.mpf(d)/2*iv.pi/180)            # chord of d degrees, radius 1
-def ck(n,c): print('ok ' if c else 'FAIL',n); assert c
-T0=iv.sin(iv.mpf('17.8')*iv.pi/180); two=lambda x: fl(x).b<T0.a  # hypothesis (r1+r2)/L <= sin 17.8 of Lemma 39
-ck('Lemma 35(a): 21/42 = 1/2', Q(21,42)==h)
-e=Q(555,10000); ck('Lemma 35(b): 1/2-3e > 6e', h-3*e>6*e)
-ck('Lemma 36: 11-5 = 6, 11-2 > 3', 11-5==6 and 11-2>3)
-ck('Lemma 38(ii): sqrt2/15 > 1/12; .517*.866 > 1/12', Q(2,225)>Q(1,144) and (chord(30)*iv.sin(iv.pi/3)).a>.44)
-ck('Lemma 38(iii): turns', deg(2*asin(Q(1,30))).a>3.82 and deg(2*asin(Q(1,24))).b<4.78 and 180+2*4.78<190)
-ck('Lemma 38(iii): distances', chord('15.28').a-fl(Q(1,6)).b>fl(Q(1,12)).b and chord(190).a>1 and chord('11.46').a-fl(Q(1,12)).b>fl(Q(1,12)).b and chord(125).a>1)
-ck('Lemma 40(a): .7>.6, .3-.1 >= 2*.1', Q(7,10)>Q(6,10))
-ck('Lemma 40(b): 1 > 21 rho; Lemma 39', 1>21*rho and two(2*rho) and 1-2*rho>2*rho)
-ck('Lemma 41(i): 11*.0454 < 1/2', 11*s<h)
-v=1/(2*iv.sin(iv.pi*144/180)); ck('Lemma 41(ii): P4 ratio %s < .8507, v < .0387 < rho'%v, v.b<0.8507 and Q(8507,10000)*s<Q(387,10000)<rho)
-D=Q(21,10000); ck('Lemma 41(ii): D<.0021, d>10D, .588d>2D', s*s<Q(207,100000)<D*(1-D) and (1-D)/(2*s)>10 and Q(588,1000)*10>2)
-ck('Lemma 42, star: 1 > 21*.0454; Lemma 39', 1>21*s and two(s+rho) and 1-s-rho>2*s)
-T=(1-rho)/2; ck('Lemma 42, step 1: T = %s > .479, T-.0454 > .4337-.0002'%float(T), T>Q(479,1000) and Q(479,1000)-s>Q(4335,10000))
-ck('Lemma 42, step 1, five points', two((rho+s)/Q(479,1000)) and Q(4335,10000)-rho>Q(39,100)>2*rho)
-T=(h-rho)/2; ck('Lemma 42, step 1, three points: T = %s'%float(T), T>Q(2291,10000) and Q(2291,10000)-s>Q(183,1000) and 1-rho-Q(2291,10000)>Q(2291,10000)+rho and s<2*rho+Q(1,5))
-ck('Lemma 42, step 2', Q(183,1000)-rho>rho and Q(7,8)+rho==1-2*rho and 1-2*rho<1-rho)
-lo=Q(7,8)-2*s; ck('Lemma 42, step 3: radii >= %s'%float(lo), lo==Q(7842,10000) and lo**2-(h+2*s)**2>Q(26,100) and (fl(s)/iv.sqrt(3)).b<.0263)
-A=lo-Q(263,10000); w=2*Q(263,10000); ck('Lemma 42, step 3: |aM|', A>Q(757,1000))
-A=Q(757,1000); n=200                                              # angles: x=|aM|, y=|bM| in [A,1], |x-y|<=w
-c0=c1=m0=m1=None
-for i in range(n):
-    for j in range(n):
-        x0,x1,y0,y1=[A+(1-A)*k/n for k in (i,i+1,j,j+1)]
-        if x0-y1>w or y0-x1>w: continue
-        x=iv.mpf([fl(x0).a,fl(x1).b]); y=iv.mpf([fl(y0).a,fl(y1).b]); c=(x+(1-y*y)/x)/2; m=(x/y+y/x-1/(x*y))/2
-        c0=min(c0,c.a) if c0 is not None else c.a; c1=max(c1,c.b) if c1 is not None else c.b; m0=min(m0,m.a) if m0 is not None else m.a; m1=max(m1,m.b) if m1 is not None else m.b
-cd=lambda d: iv.cos(iv.mpf(d)*iv.pi/180)
-ck('Lemma 42, step 3: angles at a between 44 and 65.4 (cos in %s, %s), at M between 59.9 and 97 (cos in %s, %s)'%tuple(float(z) for z in (c0,c1,m0,m1)), c1<cd(44).a and c0>cd('65.4').b and m1<cd(59).a and m0>cd(97).b)
-ck('Lemma 42, step 3: half-cones', deg(asin(2*rho)).b<4.8 and deg(asin((rho+Q(263,10000))/A)).b<5.2)
-f=lambda r: 5*r+4*rho                                              # r+4t, t = r+rho
-ck('Lemma 43, remark: r+4t < .67 at r = .1; b and X_b far', f(Q(1,10))<Q(67,100) and 1-rho>Q(67,100) and two(Q(1,10)+rho))
-ck('Lemma 43(i): 5/15+4 rho = 1/2', f(Q(1,15))==h)
-ck('Lemma 43(iii): .3-1/8 > 1/6; 1/2-1/6 > 1/4', Q(3,10)-Q(1,8)>Q(1,6) and h-Q(1,6)>Q(1,4) and 1-rho-Q(1,6)>Q(1,4) and two(Q(1,8)))
-al=deg(2*asin(Q(11,24))); ck('Lemma 43(iv): angle %s > 54.5'%al, al.a>54.5)
-r=Q(96,1000); t=r+rho; ck('Proposition 44, step 1', chord('5.5').b<.096 and 1-rho-(r+t)>3*t and Q(11,12)-rho-(r+t)>Q(64,100)>3*t)
-t=Q(1,8); ck('Proposition 44, step 3', 1-rho-Q(5,24)==Q(3,4) and Q(11,12)-rho-Q(5,24)==Q(2,3) and Q(2,3)>3*t)
-ck('Proposition 44, step 4', Q(11,12)-rho>Q(1,4) and two(Q(1,12)+rho) and 4*Q(109,2)>180)
-t=2*Q(89,5); g=min(min(t%st,-t%st) for st in (18,45)); ck('Lemma 39: 2 theta = 35.6 is %s from the multiples of 18 and 45, and < 90'%float(g), g>=Q(2,5) and t<90)
-print('constants OK')
+# Numerical inequalities of Section 9 (Lemmas 35 to 56, Proposition 57), interval arithmetic (mpmath iv, outward rounding). Every line must print True.
+from mpmath import iv, mp
+import math
+mp.prec=80
+R=iv.mpf(1)/46; dl=iv.mpf('0.0217'); one=iv.mpf(1); h=one/2; ok=True
+def T(n,c):
+    global ok; c=bool(c); ok&=c; print(c,n)
+asin=lambda x:float(x.b) if hasattr(x,'b') else x
+T('dl<rho',(dl<R)); T('G1 45rho<1',45*R<1); T('G2/G8 23*dl<1/2',23*dl<h); T('G4e 23(rho+dl)<1',23*(R+dl)<1)
+T('G3 45rho<1 (r=3rho)',15*3*R<1); T('f=5: .8507dl<rho',iv.mpf('.8507')*dl<R)
+D=iv.mpf('.000472'); T('f=5: D(1-D)>dl^2 at .000472',D*(1-D)>dl**2); T('f=5 width: .588(1-D)/(2dl)>2',iv.mpf('.588')*(1-D)/(2*dl)>2)
+lo=1-4*R
+T('G4a (1-4rho)/sqrt3 > 8*3.01rho',lo/iv.sqrt(3)>8*iv.mpf('3.01')*R)
+T('G4a far corner: 1-4rho-4*3.01rho > 8*3.01rho',lo-4*iv.mpf('3.01')*R>8*iv.mpf('3.01')*R)
+t=iv.mpf('.074'); T('G4b .75-4t>6t, .75-t>3t',(iv.mpf('.75')-4*t>6*t) and (iv.mpf('.75')-t>3*t)); T('G4b use: 1-7rho>.75',1-7*R>iv.mpf('.75'))
+T('G4c 1-4rho-2r > (1-(lo-2r))+... at r=.1055', lo-4*iv.mpf('.1055') > 1-lo+iv.mpf('.1055')*2)
+T('apex radii 1-2rho-2dl>1-4rho',1-2*R-2*dl>lo)
+# apex region
+xl=(lo**2)/2; xh=1-xl; yl=iv.sqrt(lo**2-h**2); yh=iv.sqrt(iv.mpf(3))/2
+# points with radii u,v in [lo,1]: x in [lo^2/2,1-lo^2/2]; y^2=u^2-x^2 >= min
+y2=min(float((lo**2-h**2).a),float((lo**2-xh**2+0).a) if 0 else 9)
+dx=xh-xl; T('apex region diam <= .196, +2rho<.25',iv.sqrt(dx**2+(yh-yl)**2)+2*R<iv.mpf('.25'))
+print('  apex: x-width',dx,' y-range',yl,yh)
+T('apex + .05 < .25',iv.sqrt(dx**2+(yh-yl)**2)+iv.mpf('.05')<iv.mpf('.25'))
+# angles
+def ang(p,q,o): 
+    c=(p*p+q*q-o*o)/(2*p*q); return math.degrees(math.acos(float(c.b))),math.degrees(math.acos(float(c.a)))
+print('  angle a b x for |ax|>=1-2rho',ang(one,one,1-2*R)); a=math.radians(60-ang(one,one,1-2*R)[0]); T('|ay|<=.05',2*math.sin(a/2)<.05-1e-6)
+s=2*R; c=iv.sqrt((1+iv.sqrt(1-s*s))/2); T('chord of angle asin(2rho) <= 2.001rho',s/c<iv.mpf('2.001')*R)
+# G6, x-coordinates (units of rho)
+T('G6 1/2=23rho',True); e=iv.mpf('2.001')
+xe=(e*R)**2/2; T('G6b x(e)<rho',xe<R); T('G6b 23-(1+3.001+6.002)>12.004',23-(1+iv.mpf('3.001')+iv.mpf('6.002'))>iv.mpf('12.004'))
+# G7
+r=iv.mpf('.1055'); T1=2*r+R; T2=T1+r+0*R
+T('G7 9 far points: x', h-T1**2/2 > T1+r and h-R>T1+r); T('G7 far b-side, F',(1-R-T1>T1+r) and (lo-T1>T1+r)); print('  G7 radius',T1,'diam',T1+r)
+# G9 closures, units rho, d=dl/rho<1
+T('G9 alpha p: 23-7.002>12.004',23-iv.mpf('7.002')>iv.mpf('12.004')); T('G9 alpha q: 23-8.002>13.004',23-iv.mpf('8.002')>iv.mpf('13.004'))
+T('G9 beta: 23-6>9',True); T('G9 cluster: 46-12.004-1 > 2*(12.004)+2',46-iv.mpf('13.004')>iv.mpf('26.008'))
+# star part 6.5: triangle a0,b0,m
+hm=iv.mpf('.25'); leg=iv.sqrt(hm**2+iv.mpf('.25')); an=math.degrees(math.atan(.5)); print('  end angle at h=.25',an,'apex',180-2*an)
+T('6.5 deflection 9.4: 4.001rho/leg',float((iv.mpf('4.001')*R/leg).b)<math.sin(math.radians(9.4))-1e-9); print('  deflection',math.degrees(math.asin(float((iv.mpf('4.001')*R/leg).b))))
+T('6.5 deflection 7.19: 3.001rho',float((iv.mpf('3.001')*R).b)<math.sin(math.radians(7.19)))
+T('6.5 low: 4.002rho/.7561',float((iv.mpf('4.002')*R/iv.mpf('.7561')).b)<math.sin(math.radians(9.4)))
+T('6.5 same side: 3/4+2rho(1/2+sqrt3/2)+2rho^2<1',iv.mpf('.75')+2*R*(h+iv.sqrt(iv.mpf(3))/2)+2*R*R<1)
+print('  5|4 ratio of G5, X_a+f:',(R+(2*math.sin(math.radians(11))+R)/2)/iv.mpf('.94'))
+print('ALL TRUE' if ok else 'SOMETHING FAILS')

@@ -1,12 +1,12 @@
-// edge_search.cpp: the search for Claim C15: no tame set S with (H1), |S| = 16, largest distance |ab| = 1,
-// ab an edge with at most two extras, has two points c, d in F as in case (A') (chart 4) or case (B') (charts 1, 2), with 12 further points.
-// F = points p of S farther than 1/24 from a and b for which |pa|, |pb|, 1 are different.
-//   edge_search CHART K PART PARTS OUT : slab [K/96,(K+1)/96] of r (K = 4..95; ends rounded down to 2^-20), columns PART of PARTS of the second parameter.
-// OUT: "H chart L0 L1 J0 J1 12", "P <rules in force>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), then DONE or NOT_CLOSED.
-//   T = C closed;  D a distance > 1;  N c or d within 1/24 of a or b;  M |cd| < .0454 (charts 1, 2);  X al <= |be| (chart 2);  O given up.
-// Rules, all fixed here and not in the environment except ORDER / PAIRF, MINCD, which run_slab.sh sets: 45(a)-(c); cap 5 on discs of radius .0555
-// (Lemma 33, 9 points outside B(M,.1665)); FOUR (CLUS=1; not FIVE); small triples with factor 11 (SM25 = 121.0001); (R1) / (R2); normal rule;
-// UNION: caps for unions of small discs (Lemma 47).  Not used: FIVE, SMALL=2, L39, letter U, SPOT.
+// edge_search.cpp: the search for Claim C15: no tame set S with (H1), |S| = 15, largest distance |ab| = 1,
+// ab an edge with at most two extras, has two points c, d in F as in case (A') (chart 4) or case (B') (charts 1, 2), with 11 further points.
+// F = points p of S farther than 1/46 from a and b for which |pa|, |pb|, 1 are different.
+//   edge_search CHART K PART PARTS OUT : slab [K/96,(K+1)/96] of r (K = 2..95; ends rounded down to 2^-20), columns PART of PARTS of the second parameter.
+// OUT: "H chart L0 L1 J0 J1 11", "P <rules in force>", lines "T i0 i1 j0 j1 k0 k1" (unit 2^-20), then DONE or NOT_CLOSED.
+//   T = C closed;  D a distance > 1;  N c or d within 1/46 of a or b;  M |cd| < .0217 (charts 1, 2);  X al <= |be| (chart 2);  O given up.
+// run_slab.sh sets the constants by the environment (target TGT, RHO, SM, DC, UR, KLO, ORDER / PAIRF, MINCD); the values built in are weaker ones and are not used.
+// Rules: Lemma 58; Lemma 59(a) (CLUS=1; not FIVE); Lemma 59(b) for small triples with factor 23 (SM = 529.001); UNION (Lemma 60); VECTOR (Lemma 61); PLACES (Lemma 62);
+// (R1) / (R2); normal rule.  The rules in force are written to the P line.  Not used: FIVE, SMALL=2, L39, letter U, SPOT.
 // Discs about the midpoints of close base pairs (MIDD, on by default) and the last try with a limit of time for each partition of the base distances (SEC4)
 // influence only the strength of the search, so they are not in the P line.
 // Arithmetic as in Section 10.4 of the paper (Taylor models in double precision, EPS and PAD for the roundings).
@@ -16,14 +16,14 @@ using namespace std;
 typedef unsigned long long u64;
 typedef double V8 __attribute__((vector_size(64)));
 const double EPS = 0x1p-40, PAD = 0x1p-38;
-int FURTHER = 12; // |S| = 16
+int FURTHER = getenv("TGT")?atoi(getenv("TGT")):12; // number of further points
 double PHIW = 0; // chart 3: weight floor for the phi width (env PHIW); 0 = original rule
 // Exception W (charts 2, 3 only): discs of radius OMG = WNUM/2^20 about the apexes (1/2, +-sqrt(3)/2).  Pairs that are both in W may share a radius of
 // the second kind (|pa| = |qb|).  They are never exempt for the first kind.  CROWD = 0/1 (letter E in the header): the opposite run, for c, d both in W only,
 // under the extra assumption that S has 5 points in B(a,1/16) (CROWD = 0) or B(b,1/16) (CROWD = 1), so that all other points are >= 7/8 from this end.
 const int WNUM = 0, CROWD = -1;
 double OMG2 = 0;
-const int DCAP = 5;
+const int DCAP = getenv("DC") ? atoi(getenv("DC")) : 5; const double RHO = getenv("RHO") ? atof(getenv("RHO")) : 1 / 24.; const int KLO = getenv("KLO") ? atoi(getenv("KLO")) : 4; const double UCAPR = getenv("UR") ? atof(getenv("UR")) : 1; const double DSM = getenv("DSM") ? atof(getenv("DSM")) : 0;
 bool CHART4 = false; int PAIRF = getenv("PAIRF") ? atoi(getenv("PAIRF")) : 0;
 double MINCD = getenv("MINCD") ? atof(getenv("MINCD")) : 0;
 #ifdef PLANT
@@ -158,8 +158,8 @@ static bool banned(int kind, const A &v, bool bothW = false) { // bothW: the two
   return false;
 }
 
-// Rule COIN (chart 4, env ORDER, e.g. "60-96d,6-45d,45-60d": blocks (lo,hi] in units 1/96 that partition (1/24,1], d = descending, u = ascending).
-// A coincidence is a triple p, q in F, X in {a,b} with |pq| = |pX|; |pq| is its value (> 1/24, <= 1).  Case (A') says that one exists.  (c,d) is chosen
+// Rule COIN (chart 4, env ORDER, e.g. "60-96d,6-45d,45-60d": blocks (lo,hi] in units 1/96 that partition (1/46,1], d = descending, u = ascending).
+// A coincidence is a triple p, q in F, X in {a,b} with |pq| = |pX|; |pq| is its value (> 1/46, <= 1).  Case (A') says that one exists.  (c,d) is chosen
 // with its value r in the first block that has a value, and there the largest (d) or smallest (u) one.  So no coincidence has a value in an earlier block,
 // nor in (r,hi] (d) or (lo,r) (u) of the block of r.
 struct Blk { int lo, hi; bool desc; };
@@ -168,8 +168,8 @@ static vector<Blk> parse_order() {
   int l, h, n; char c;
   while (sscanf(e, "%d-%d%c%n", &l, &h, &c, &n) == 3) { v.push_back({l, h, c == 'd'}); e += n; if (*e == ',') e++; }
   int cov = 0; for (auto &b : v) for (auto &a : v) if (&a != &b && max(a.lo, b.lo) < min(a.hi, b.hi)) { puts("ERROR: ORDER overlaps"); exit(1); }
-  for (auto &b : v) { cov += b.hi - b.lo; if (b.lo < 4 || b.hi > 96 || b.lo >= b.hi) { puts("ERROR: ORDER"); exit(1); } }
-  if (cov != 92 || *e) { puts("ERROR: ORDER does not fill"); exit(1); }
+  for (auto &b : v) { cov += b.hi - b.lo; if (b.lo < KLO || b.hi > 96 || b.lo >= b.hi) { puts("ERROR: ORDER"); exit(1); } }
+  if (cov != 96 - KLO || *e) { puts("ERROR: ORDER does not fill"); exit(1); }
   return v;
 }
 const vector<Blk> ORD = parse_order();
@@ -260,8 +260,8 @@ static void init() {
   }
 }
 
-// ---------------- small triples (Lemma 46(b)): SMALL=1: a scalene triple with largest side t and vertex X has |Xa|, |Xb| <= 11t; SMALL=2 (not used): for all x but one ----------------
-const int SMALL = 1; const double SM25 = 121.0001; /* factor 11 */ double FAR2[4]; // lower bound of max(|Xa|^2,|Xb|^2) for base point X; env SMALL=0 switches the rule off
+// ---------------- small triples (Lemma 59(b)): SMALL=1: a scalene triple with largest side t and vertex X has |Xa|, |Xb| <= 11t (23t with SM = 529.001); SMALL=2 (not used): for all x but one ----------------
+const int SMALL = 1; const double SM25 = getenv("SM")?atof(getenv("SM")):121.0001; /* square of the factor */ double FAR2[4]; // lower bound of max(|Xa|^2,|Xb|^2) for base point X; env SMALL=0 switches the rule off
 static bool small3(double t2, double far2) { return SMALL && SM25 * t2 < far2; }
 // ---------------- cells ----------------
 struct Curve {
@@ -280,7 +280,7 @@ struct Cell {
   A d[4];
   bool F, U, W;
   vector<Type> ty;
-}; // piece [t-h,t+h] of curve k; F: certainly > 1/16 from a, b (more than the 1/24 that would be enough); U: may meet U
+}; // piece [t-h,t+h] of curve k; F: certainly > 1/16 from a, b (more than would be enough); U: may meet U
 static inline bool longer(const A &x, const A &y) { return !same(x, y) && x.x[0] > y.x[0]; } // x > y certainly
 static bool on(const Curve &c, const signed char *l) { return c.X < 0 ? l[c.Y] == l[c.Z] : l[c.X] == c.l; }
 const double APEX = 0.8660254037844386; // error < 2^-53, covered by EPS in the Taylor models
@@ -577,7 +577,7 @@ static bool make_caps() { // false: the base violates a cap
   }
   return true;
 }
-// UNION: at most SPM[k] points of S in the union of the discs of radius SPR about the points of pattern k (SAT; |S| >= 16)
+// UNION: at most SPM[k] points of S in the union of the discs of radius SPR about the points of pattern k (Lemma 60)
 static bool in_union(const P &p, int k);
 static bool in_disc(const P &p, const Cap &g) {
   if (g.kind == 4) return in_union(p, (int)g.u); return hi(norm2(p - P{con(g.u), con(g.v)})) < g.eta * g.eta; }
@@ -622,6 +622,21 @@ static int bound(const Bits &s, int stop) { // sum over the curves of min(cap, n
   }
   return tot;
 }
+// Lemma 64 holds for every assignment of the vertices to groups that contain them.  optown: hill climbing over the order in which the groups take their vertices.
+static const int OPT = getenv("OPT") ? atoi(getenv("OPT")) : 120, OPTD = getenv("OPTD") ? atoi(getenv("OPTD")) : 2, OPTS = getenv("OPTS") ? atoi(getenv("OPTS")) : 40; static unsigned long long RNG = 88172645463325252ull;
+static int rnd(int k) { RNG ^= RNG << 13; RNG ^= RNG >> 7; RNG ^= RNG << 17; return RNG % k; }
+static double TOPT = 0;
+static void own_by(const vector<int> &o, const Bits &s) { Bits r; for (int i = 0; i < W; i++) r[i] = s[i]; for (int g : o) for (int i = 0; i < W; i++) OW[g][i] = IN[g][i] & r[i], r[i] &= ~IN[g][i]; }
+static int optown(const Bits &s, int iters, int stop) { // OW is changed only if the bound for s gets smaller; afterwards OW is a partition of s
+  int G = CG.size(), cur = bound(s, 99); if (cur < stop || !iters) return cur; double t0 = now();
+  static thread_local vector<Bits> sv; vector<Bits> best(OW, OW + G); vector<pair<int, int>> w; int curb = cur;
+  for (int g = 0; g < G; g++) { int c = 0; for (int i = 0; i < W; i++) c += __builtin_popcountll(s[i] & IN[g][i]); if (c) w.push_back({-(c * 10 / max(1, cp[g])), g}); }
+  sort(w.begin(), w.end()); vector<int> o; for (auto &z : w) o.push_back(z.second); if (o.size() < 2) return cur;
+  own_by(o, s); int b = bound(s, 99); if (b < curb) curb = b, best.assign(OW, OW + G);
+  for (int it = 0; it < iters && curb >= stop; it++) { vector<int> p = o; int i = rnd(p.size()), j = rnd(3) ? rnd(min<int>(p.size(), 8)) : rnd(p.size()), g = p[i]; p.erase(p.begin() + i); p.insert(p.begin() + j, g);
+    own_by(p, s); int c = bound(s, 99); if (c <= b) { b = c; o = p; if (c < curb) curb = c, best.assign(OW, OW + G); } }
+  for (int g = 0; g < G; g++) OW[g] = best[g]; TOPT += now() - t0; return curb;
+}
 static void take(int v, const Bits &s, Bits &t) {
   for (int i = 0; i < W; i++) t[i] = s[i] & AD[v][i];
   for (u64 m = gm[v]; m; m &= m - 1) {
@@ -650,7 +665,7 @@ static bool eliminate(Bits &s, int need, int rounds) { // removes vertices that 
   return bound(s, need) < need;
 }
 const int SPOT = 0; bool SPON = false; vector<char> INS; // SPON: a, b, c, d are certainly in the spots; INS[v]: vertex v is
-// spot patterns: 0,1 pentagon and reflection; 2 (R); 3 T2a, 4,5 T2b and reflection, 6 L5, 7 L3, 8 Q, 9, 10 PG and reflection, 11-14 H and its images (Lemma 47)
+// spot patterns: 0,1 pentagon and reflection; 2 (R); 3 T2a, 4,5 T2b and reflection, 6 L5, 7 L3, 8 Q, 9, 10 PG and reflection, 11-14 H and its images (Lemma 60)
 const double H3 = .8660254037844386;
 const double QA = .3169872981077807, QB = .18301270189221932; // (3 - sqrt 3)/4, (sqrt 3 - 1)/4
 const vector<vector<array<double, 2>>> SPQ = {
@@ -679,20 +694,52 @@ static bool in_spots(const P &p, int g) { // certainly in a disc of radius .015?
 }
 const double SPR = .0235; const int UNI = 1;
 const int NUN = 15, SPM[NUN] = {10, 10, 12, 13, 13, 13, 10, 10, 12, 11, 11, 12, 12, 12, 12}; // same order as SPQ
+struct UCap { double R; int K; vector<array<double, 2>> M; }; static vector<UCap> UP; // caps of unions found by the vector check: |S in the union| <= K
 static bool in_union(const P &p, int k) {
-  const double R = k < 2 ? .015 : k > 8 ? .01 : SPR; // pentagon: radius .015; PG and H .01
+  if (k >= NUN) { const UCap &u = UP[k - NUN]; for (auto &q : u.M) if (hi(norm2(p - P{con(q[0]), con(q[1])})) < u.R * u.R * .9999) return true; return false; }
+  const double R = min(UCAPR, k < 2 ? .015 : k > 8 ? .01 : SPR); // pentagon: radius .015; PG and H .01
   for (auto &q : SPQ[k]) if (hi(norm2(p - P{con(q[0]), con(q[1])})) < R * R * .9999) return true;
   return false;
 }
-vector<int> STK; const bool DUMP = getenv("DUMP") != 0;
+vector<int> STK; const bool DUMP = getenv("DUMP") != 0; const int VC = getenv("VC") ? atoi(getenv("VC")) : 1;
 static void dump(bool full);
+static bool ng_prop(Bits &s); static bool ask(); 
+// elimS: as eliminate, but the assignment of Lemma 64 is chosen anew for each vertex (its steps of optown); deep = 1: with an elimination inside.
+static const int ST1 = getenv("ST1") ? atoi(getenv("ST1")) : 6, ST2N = getenv("ST2N") ? atoi(getenv("ST2N")) : 0, STL = getenv("STL") ? atoi(getenv("STL")) : 3; static double TST = 0;
+static bool elimS(Bits &s, int need, int its, bool deep, int rounds) { // true: there is no admissible set of size need in s
+  double t0 = now(); struct Z { double t0; ~Z() { TST += now() - t0; } } zz{t0}; size_t G = CG.size(); vector<Bits> sv(OW, OW + G); Bits t;
+  while (rounds--) { int rem = 0, tot = 0;
+    for (int v = 0; v < n; v++) if (s[v >> 6] >> (v & 63) & 1) { tot++;
+      take(v, s, t); bool dead = bound(t, need - 1) < need - 1 || optown(t, its, need - 1) < need - 1; if (!dead && deep) dead = eliminate(t, need - 1, 1) && now() <= TEND;
+      for (size_t g = 0; g < G; g++) OW[g] = sv[g];
+      give(v); if (dead) s[v >> 6] &= ~(1ull << (v & 63)), rem++;
+      if (!(v & 7) && now() > TEND) return false; }
+    if (rem == tot) return true;
+    if (optown(s, 60, need) < need) return true;
+    for (size_t g = 0; g < G; g++) sv[g] = OW[g];
+    if (eliminate(s, need, 1000)) return true;
+    if (rem * 20 < tot) break; }
+  return false;
+}
+static vector<int> *DCI; static vector<const Type *> *DCT; static vector<Cell> *DC;
+static bool search2(Bits s, int need);
 static bool search(Bits s, int need) { // false: no admissible set of size need
-  if (need <= 0) { if (DUMP) dump(true); return true; }
+  if (VC && ng_prop(s)) return false;
+  if (need <= 0) { if (VC && ask()) return false; if (DUMP) dump(true); return true; }
   if (++nodes > NODES || now() > TEND) {
     LIMIT = true;
     return true;
   }
   if (eliminate(s, need, 2)) return false;
+  if (OPTS && (int)STK.size() <= OPTD) { vector<Bits> sv(OW, OW + CG.size()); optown(s, OPTS, need); bool r = search2(s, need); for (size_t g = 0; g < sv.size(); g++) OW[g] = sv[g]; return r; }
+  return search2(s, need);
+}
+static bool search2(Bits s, int need) {
+  if ((int)STK.size() <= OPTD && eliminate(s, need, 2)) return false;
+  static const long SMP = getenv("SMP") ? atol(getenv("SMP")) : 0; if (SMP && nodes % SMP == 0) { // sample of the partial sets that stay alive
+    printf("ALIVE need %d bound %d chosen", need, bound(s, 99)); for (int v : STK) { const P &p = (*DC)[(*DCI)[v]].p; printf(" (%.3f,%.3f)", p.x.x[0], p.y.x[0]); }
+    map<pair<int, int>, pair<int, Bits>> q; for (int v = 0; v < n; v++) if (s[v >> 6] >> (v & 63) & 1) { const P &p = (*DC)[(*DCI)[v]].p; auto &z = q[{(int)lround(p.x.x[0] * 40), (int)lround(p.y.x[0] * 40)}]; if (!z.first) z.second.fill(0); z.first++; z.second[v >> 6] |= 1ull << (v & 63); }
+    printf(" | left"); for (auto &z : q) printf(" (%.3f,%.3f):%d/%d", z.first.first / 40., z.first.second / 40., z.second.first, bound(z.second.second, 99)); puts(""); }
   int bg = -1, bc = INT_MAX;
   for (size_t g = 0; g < CG.size(); g++)
     if (cp[g] > 0) {
@@ -731,19 +778,19 @@ static bool searchS(Bits s, int need) { // as search; with SPON only sets with a
   return RULE == 12; // planted
 }
 
-// Every disc of radius < 1/18 contains at most 5 points of S.  First the fixed discs are taken, then up to 12 discs about cells with many vertices.
+// Caps of discs: Lemma 58(d).  First the fixed discs are taken, then up to 12 discs about cells with many vertices.
 // Every vertex is owned by one curve or disc; any partition of the vertices gives a valid bound, so the choice affects only the strength.
 const double ETA = .0555;
 const double FIXED[13][2] = {{.5, 0},    {.5, .2887}, {.5, -.2887}, {.5, .19},   {.5, -.19}, {.5, .1}, {.5, -.1},
                              {.5, .134}, {.5, -.134}, {.5, .866},   {.5, -.866}, {0, 0},     {1, 0}};
 const int NFIXED = 13;
-// MIDD: discs of radius ETA about the midpoints of the base pairs X, Y with |XY| < 2 ETA (centre values of the box); cap 5 as for every disc (Lemma 45(d)).
+// MIDD: discs of radius ETA about the midpoints of the base pairs X, Y with |XY| < 2 ETA (centre values of the box); cap 5 as for every disc (Lemma 58(d)).
 int MIDD = getenv("MIDD") ? atoi(getenv("MIDD")) : 1; vector<pair<double,double>> MIDC;
 bool OWN = true, DEAD = false;
 const double BIG = 0;
-// ---------------- clusters (Lemma 46(a), (b)), env CLUS = 0 switches the rules off ----------------
+// ---------------- clusters (Lemma 59(a)), env CLUS = 0 switches the rules off ----------------
 // FOUR: if the disc B(M,eta) has >= 4 points of S, z, w in S are outside B(M,3eta) and |zw| > 2eta, then | |zM|-|wM| | <= 2eta or | |zM|-|zw| | <= eta
-//       or | |wM|-|zw| | <= eta.   FIVE (Lemma 46(b)): if it has 5 points, then | |zM|-|wM| | <= 2eta for all z, w in S outside B(M,3eta).
+//       or | |wM|-|zw| | <= eta.   FIVE (not used): if it has 5 points, then | |zM|-|wM| | <= 2eta for all z, w in S outside B(M,3eta).
 const int CLUS = 1 /* bit 1: FOUR, bit 2: FIVE (not proved at 16 for this radius) */; int MAXLEAF = 400, NBR = 3;
 struct Iv { double l, h; };
 static Iv root(const A &a) { return {sqrt(max(0., lo(a))) - 1e-12, sqrt(max(0., hi(a))) + 1e-12}; }
@@ -760,10 +807,10 @@ static bool viol5(Iv zM, Iv wM, double e) {
 }
 int TM[64], BC[64]; Bits R4[64], R5[64]; // TM: largest number of points of S in disc k; BC: base points in it; R4, R5: vertices that are impossible if it has >= 4, 5 points
 static int disc_max(const Cap &g, Iv bM[4]) {
-  int t = DCAP;
+  int t = g.cap;
   P M{con(g.u), con(g.v)};
   for (int X = 0; X < 4; X++) bM[X] = root(norm2(B[X] - M));
-  if (!DCAP) {
+  if (!g.cap) {
     int h = 0; for (int X = 0; X < 4; X++) h += bM[X].l > 3 * g.eta * (1 + 1e-9);
     t = h >= 4 ? 7 : h >= 2 ? 8 : h == 1 ? 9 : 99;
     if (RULE == 11) t = 2; // planted
@@ -776,18 +823,24 @@ static int disc_max(const Cap &g, Iv bM[4]) {
     }
   return t;
 }
+static const int TIER = getenv("TIER") ? atoi(getenv("TIER")) : 1; static const double TQ[3] = {17, 9, 3};
+struct TD { double u, v; int t; }; // centre, tier (cap 5 + t)
+static double dfar(double u, double v) { double m = 0; for (int X = 0; X < 4; X++) m = max(m, sqrt(max(0., lo(norm2(B[X] - P{con(u), con(v)}))))); return m; }
 static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &all, int need) {
   int cur = bound(all, 99);
   static vector<Bits> save;
   MIDC.clear();
   if (MIDD) for (int s = 0; s < 6; s++) { double x = B[SX[s]].x.x[0] - B[SY[s]].x.x[0], y = B[SX[s]].y.x[0] - B[SY[s]].y.x[0]; if (x * x + y * y < 4 * ETA * ETA) MIDC.push_back({(B[SX[s]].x.x[0] + B[SY[s]].x.x[0]) / 2, (B[SX[s]].y.x[0] + B[SY[s]].y.x[0]) / 2}); }
-  const int NF = NFIXED + (int)MIDC.size();
+  vector<TD> TL; if (TIER) { for (int t = 0; t < 3; t++) { for (int X = 0; X < 4; X++) TL.push_back({B[X].x.x[0], B[X].y.x[0], t}); TL.push_back({.5, 0, t}); } for (auto &m : MIDC) for (int t = 0; t < 2; t++) TL.push_back({m.first, m.second, t}); }
+  const int NT = TL.size(), NF = NFIXED + (int)MIDC.size() + NT; double lu = 0, lv = 0; bool again = false;
   for (int round = 0; round < NF + 12 && cur >= need && CG.size() < 60; round++) {
     int best = 0;
     Cap g{3, 0, 0, DCAP, 0, 0, ETA};
     vector<char> done(C.size());
     bool fixed = round < NF;
-    if (fixed && round >= NFIXED) {
+    if (fixed && round >= NF - NT) { const TD &t = TL[round - NF + NT]; g.u = t.u, g.v = t.v, g.cap = 5 + t.t, g.eta = min(.34, dfar(t.u, t.v) / TQ[t.t]) * .9999; }
+    else if (again) g.u = lu, g.v = lv, g.cap = 5, g.eta = dfar(lu, lv) / 17 * .9999, again = false, best = 99;
+    else if (fixed && round >= NFIXED) {
       g.u = MIDC[round - NFIXED].first;
       g.v = MIDC[round - NFIXED].second;
     } else if (fixed) {
@@ -795,7 +848,7 @@ static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &
       g.v = FIXED[round][1];
     } else {
       for (auto &z : CG)
-        if (z.kind == 3)
+        if (z.kind == 3 && z.eta < .12)
           for (size_t i = 0; i < C.size(); i++)
             if (hypot(C[i].p.x.x[0] - z.u, C[i].p.y.x[0] - z.v) < z.eta) done[i] = 1;
       for (size_t i = 0; i < C.size(); i++)
@@ -811,7 +864,9 @@ static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &
         }
     }
     if (!fixed && best <= 5) return;
-    if (BIG) g.eta = min(BIG, max(hypot(g.u, g.v), hypot(g.u - 1, g.v)) / 9 * .9999); // Lemma 35: radius < max(|Ma|,|Mb|)/9
+    if (!fixed && best != 99 && TIER && DCAP > 5) again = true, lu = g.u, lv = g.v, g.eta = max(ETA, dfar(lu, lv) / 9 * .9999);
+    if (fixed) { int cnt = 0, bs = 0; for (int X = 0; X < 4; X++) bs += in_disc(B[X], g); if (bs <= 3) { for (size_t i = 0; i < C.size() && cnt <= g.cap - bs; i++) if (st[i + 1] > st[i] && in_disc(C[i].p, g)) cnt += st[i + 1] - st[i]; if (cnt <= g.cap - bs && cnt <= max(0, 3 - bs)) continue; } }
+    if (BIG) g.eta = min(BIG, max(hypot(g.u, g.v), hypot(g.u - 1, g.v)) / 9 * .9999); // radius < max(|Ma|,|Mb|)/9
     int k = CG.size();
     Iv bM[4];
     TM[k] = disc_max(g, bM);
@@ -842,7 +897,7 @@ static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &
     for (int h = 0; h < k; h++)
       for (int i = 0; i < W; i++) OW[h][i] &= ~IN[k][i];
     int b = bound(all, 99);
-    if (fixed && OWN ? false : b >= cur) {
+    if (fixed && OWN && !(round >= NF - NT && TL[round - NF + NT].t) ? false : b >= cur) {
       for (int h = 0; h < k; h++) OW[h] = save[h];
       OW[k].fill(0);
     } // the disc owns nothing; its cap is still used in take()
@@ -855,11 +910,11 @@ static void add_discs(const vector<Cell> &C, const vector<int> &st, const Bits &
 static void add_unions(const vector<Cell> &C, const vector<int> &st, const Bits &all) {
   if (!UNI) return;
   int cur = bound(all, 99);
-  for (int q = 0; q < NUN && CG.size() < 63; q++) {
+  for (int q = NUN + (int)UP.size() - 1; q >= 0 && CG.size() < 63; q--) { const int SP = q < NUN ? SPM[q] : UP[q - NUN].K; // new ones first
     int k = CG.size(), cnt = 0; Cap g{4, 0, 0, 0, (double)q, 0, 0};
     BC[k] = 0; TM[k] = 0; for (int X = 0; X < 4; X++) BC[k] += in_union(B[X], q);
-    g.cap = max(0, SPM[q] - (RULE == 13 ? 7 : 0) - BC[k]);
-    if (SPM[q] < BC[k]) continue;
+    g.cap = max(0, SP - (RULE == 13 ? 7 : 0) - BC[k]);
+    if (SP < BC[k]) { DEAD = q >= NUN; if (DEAD) return; continue; }
     IN[k].fill(0); R4[k].fill(0); R5[k].fill(0);
     for (size_t i = 0; i < C.size(); i++) if (st[i + 1] > st[i] && in_union(C[i].p, q)) for (int v = st[i]; v < st[i + 1]; v++) IN[k][v >> 6] |= 1ull << (v & 63), cnt++;
     if (cnt <= g.cap) continue;
@@ -908,7 +963,7 @@ static void leaves(const vector<int> &D, size_t i, Bits s, int need, bool srch, 
   }
   cp[k] = old;
 }
-static vector<int> *DCI; static vector<const Type *> *DCT; static vector<Cell> *DC;
+
 static void dump(bool) {
   printf("SET of %zu; base:", STK.size());
   for (int i = 0; i < 4; i++) printf(" (%.6f,%.6f)", B[i].x.x[0], B[i].y.x[0]);
@@ -922,6 +977,222 @@ static void dump(bool) {
   }
   fflush(stdout);
 }
+// ---------------- vector check (Lemma 61) ----------------
+struct Nogood { double R; vector<array<double, 2>> M; vector<int> v; long hits = 0; vector<int> id; };
+struct DInfo { array<double, 2> M; double R; long lev = -1; int base = 0, cnt = 0; Bits b; }; static vector<DInfo> DT; static map<array<double, 3>, int> DID; static long LEVNO = 0; // the discs of the pool, each looked at once for one set of cells
+
+static vector<Nogood> NGP; static set<vector<double>> NGS; static FILE *NGF = 0;
+static bool add_ng(const Nogood &g, bool save) { // no doubles; also the images under y -> -y, x -> 1-x (the statement is about any S)
+  bool nw = false; static const int IMN = getenv("NOIM") ? 1 : 4; for (int im = 0; im < IMN; im++) { Nogood h = g; for (auto &m : h.M) { if (im & 1) m[1] = m[1] == 0 ? 0 : -m[1]; if (im & 2) m[0] = 1 - m[0]; }
+    vector<array<double, 3>> z; for (size_t i = 0; i < h.v.size(); i++) z.push_back({round(h.M[i][0] * 1e6), round(h.M[i][1] * 1e6), (double)h.v[i]}); sort(z.begin(), z.end());
+    vector<double> k{h.R}; for (auto &q : z) k.insert(k.end(), q.begin(), q.end()); if (!NGS.insert(k).second) continue;
+    h.id.clear(); for (auto &m : h.M) { array<double, 3> k{h.R, m[0], m[1]}; auto it = DID.find(k); if (it == DID.end()) { it = DID.insert({k, (int)DT.size()}).first; DT.emplace_back(); DT.back().M = m; DT.back().R = h.R; } h.id.push_back(it->second); }
+    NGP.push_back(h); if (im == 0) nw = true; }
+  if (nw && save && NGF) { fprintf(NGF, "%g %zu", g.R, g.v.size()); for (size_t i = 0; i < g.v.size(); i++) fprintf(NGF, " %.9f %.9f %d", g.M[i][0], g.M[i][1], g.v[i]); fputc('\n', NGF); fflush(NGF); }
+  return nw; }
+struct Act { int k; vector<int> need; vector<Bits> in; }; // need = v - base points; in = vertices certainly in the disc
+static vector<Act> ACT; static FILE *TO = 0, *FROM = 0; static long NASK = 0, NREF = 0, NOPEN = 0; static double TASK = 0;
+static bool in_d(const P &p, const array<double, 2> &M, double R) { return hi(norm2(p - P{con(M[0]), con(M[1])})) < R * R * .9999; }
+static map<pair<int, int>, vector<int>> VG; // vertices by squares of side .0111
+static void new_level() { LEVNO++; VG.clear(); for (int v = 0; v < n; v++) { const P &p = (*DC)[(*DCI)[v]].p; VG[{(int)floor(p.x.x[0] / .0111), (int)floor(p.y.x[0] / .0111)}].push_back(v); } }
+static const DInfo &dinfo(int d) { DInfo &z = DT[d]; if (z.lev == LEVNO) return z; z.lev = LEVNO; z.base = z.cnt = 0; z.b.fill(0); for (int X = 0; X < 4; X++) z.base += in_d(B[X], z.M, z.R);
+  if (z.R > .0111) { for (int v = 0; v < n; v++) if (in_d((*DC)[(*DCI)[v]].p, z.M, z.R)) z.b[v >> 6] |= 1ull << (v & 63), z.cnt++; return z; }
+  int a = floor(z.M[0] / .0111), c = floor(z.M[1] / .0111); // R < .0111: a centre in the disc is in one of nine squares
+  for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { auto it = VG.find({a + i, c + j}); if (it != VG.end()) for (int v : it->second) if (in_d((*DC)[(*DCI)[v]].p, z.M, z.R)) z.b[v >> 6] |= 1ull << (v & 63), z.cnt++; }
+  return z; }
+static void activate(int k) { // the refuted vector k in the present box, for the present cells
+  const Nogood &g = NGP[k]; for (size_t i = 0; i < g.v.size(); i++) { const DInfo &d = dinfo(g.id[i]); if (d.cnt < g.v[i] - d.base) return; }
+  Act a; a.k = k; for (size_t i = 0; i < g.v.size(); i++) { const DInfo &d = dinfo(g.id[i]); int need = g.v[i] - d.base; if (need > 0) a.need.push_back(need), a.in.push_back(d.b); }
+  ACT.push_back(a);
+}
+static bool ng_prop(Bits &s) { // true: the chosen vertices fill a refuted vector; else leaves out the vertices that would
+  for (auto &a : ACT) {
+    int def = 0, at = -1;
+    for (size_t i = 0; i < a.need.size() && def < 2; i++) {
+      int c = a.need[i]; for (int v : STK) c -= a.in[i][v >> 6] >> (v & 63) & 1;
+      if (c > 0) def += c, at = i;
+    }
+    if (def == 0) { NGP[a.k].hits++; return true; }
+    if (def == 1) for (int j = 0; j < W; j++) s[j] &= ~a.in[at][j];
+  }
+  return false;
+}
+static double spread(const P &p) { return hypot(rad(p.x), rad(p.y)); }
+static double wall() { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
+static void start_server() {
+  int p[2], q[2]; if (pipe(p) || pipe(q)) exit(3);
+  if (!fork()) { dup2(p[0], 0); dup2(q[1], 1); close(p[1]); close(q[0]); execlp("python3", "python3", getenv("VSRV") ? getenv("VSRV") : "vsrv.py", (char *)0); _exit(1); }
+  close(p[0]); close(q[1]); TO = fdopen(p[1], "w"); FROM = fdopen(q[0], "r");
+}
+
+static bool ask() { // true: the set in STK is refuted, the refuted vector is in the pool
+  static const bool NOASK = getenv("NOASK") != 0; if (NOASK) return false; if (!TO) start_server();
+  double t = wall(); NASK++;
+  fprintf(TO, "%zu", STK.size() + 4);
+  for (int X = 0; X < 4; X++) fprintf(TO, " %.9f %.9f %.3e", B[X].x.x[0], B[X].y.x[0], spread(B[X]));
+  for (int v : STK) { const P &p = (*DC)[(*DCI)[v]].p; fprintf(TO, " %.9f %.9f %.3e", p.x.x[0], p.y.x[0], spread(p)); }
+  fprintf(TO, "\n"); fflush(TO);
+  int m = 0; if (fscanf(FROM, "%d", &m) != 1) { fprintf(stderr, "server died\n"); exit(3); }
+  size_t old = ACT.size(); bool good = false;
+  for (int z = 0; z < m; z++) {
+    Nogood g; int k; if (fscanf(FROM, "%lf %d", &g.R, &k) != 2) exit(3);
+    for (int i = 0; i < k; i++) { double x, y; int c; if (fscanf(FROM, "%lf %lf %d", &x, &y, &c) != 3) exit(3); g.M.push_back({x, y}); g.v.push_back(c); }
+    { size_t o = NGP.size(); add_ng(g, true); while (o < NGP.size()) activate(o++); }
+  }
+  int nu = 0; if (fscanf(FROM, "%d", &nu) != 1) exit(3);
+  while (nu--) { UCap u; int k; if (fscanf(FROM, "%lf %d %d", &u.R, &u.K, &k) != 3) exit(3); while (k--) { double x, y; if (fscanf(FROM, "%lf %lf", &x, &y) != 2) exit(3); u.M.push_back({x, y}); } UP.push_back(u); }
+  TASK += wall() - t;
+  for (size_t j = old; j < ACT.size(); j++) { // does one of them really forbid STK?
+    bool f = true; for (size_t i = 0; i < ACT[j].need.size(); i++) { int c = ACT[j].need[i]; for (int v : STK) c -= ACT[j].in[i][v >> 6] >> (v & 63) & 1; if (c > 0) f = false; }
+    good |= f;
+  }
+  (good ? NREF : NOPEN)++;
+  return good;
+}
+static long NCAPASK = 0;
+static void read_caps() { int nu = 0; if (fscanf(FROM, "%d", &nu) != 1) exit(3);
+  while (nu--) { UCap u; int k; if (fscanf(FROM, "%lf %d %d", &u.R, &u.K, &k) != 3) exit(3); while (k--) { double x, y; if (fscanf(FROM, "%lf %lf", &x, &y) != 2) exit(3); u.M.push_back({x, y}); } UP.push_back(u); } }
+static void ask_cap(const Bits &s) { // after a time limit: base points + the place with the most vertices (strength only; the answer is a refuted union)
+  if (!VC || !getenv("VLIM")) return;
+  double bx = 0, by = 0; int best = 0; map<pair<int, int>, vector<int>> q;
+  for (int v = 0; v < n; v++) if (s[v >> 6] >> (v & 63) & 1) { const P &p = (*DC)[(*DCI)[v]].p; q[{(int)lround(p.x.x[0] * 100), (int)lround(p.y.x[0] * 100)}].push_back(v); }
+  for (auto &z : q) { const P &p = (*DC)[(*DCI)[z.second[z.second.size() / 2]]].p; bool nb = false;
+    for (int X = 0; X < 4; X++) nb |= hypot(p.x.x[0] - B[X].x.x[0], p.y.x[0] - B[X].y.x[0]) < .02;
+    if (!nb && (int)z.second.size() > best) best = z.second.size(), bx = p.x.x[0], by = p.y.x[0]; }
+  if (best < 4) return;
+  P c{con(bx), con(by)};
+  for (size_t u = 0; u < UP.size(); u++) { bool in = in_union(c, NUN + u); for (int X = 0; X < 4; X++) in = in && in_union(B[X], NUN + u); if (in) return; }
+  if (!TO) start_server();
+  double t = wall(); NCAPASK++; fprintf(TO, "-5");
+  for (int X = 0; X < 4; X++) fprintf(TO, " %.9f %.9f %.3e", B[X].x.x[0], B[X].y.x[0], spread(B[X]));
+  fprintf(TO, " %.9f %.9f 1e-4\n", bx, by); fflush(TO); read_caps(); TASK += wall() - t;
+}
+// ---------------- place rule (Lemma 62) ----------------
+static const int PL = getenv("PL") ? atoi(getenv("PL")) : 1, PLK = getenv("PLK") ? atoi(getenv("PLK")) : 22; static const double PLW = getenv("PLW") ? atof(getenv("PLW")) : .004;
+static const long PLN = getenv("PLN") ? atol(getenv("PLN")) : 2000000; static const int PLA = getenv("PLA") ? atoi(getenv("PLA")) : 150; static const double PBX = getenv("PBX") ? atof(getenv("PBX")) : 9; static long PTRY = 0, PCL = 0, POPEN = 0, PNOG = 0, PBIG = 0, PASK = 0; static double PCPU = 0;
+struct Places { double R; vector<array<double, 2>> M; vector<vector<int>> cell; vector<int> beta; };
+static bool group(const vector<const P *> &q, double R, Places &pl) { // q: centres of the cells that carry vertices; 4 base points come first
+  int N = q.size(); vector<int> f(N); iota(f.begin(), f.end(), 0); function<int(int)> F = [&](int i) { return f[i] == i ? i : f[i] = F(f[i]); };
+  for (int i = 0; i < N; i++) for (int j = 0; j < i; j++) if (F(i) != F(j) && hypot(q[i]->x.x[0] - q[j]->x.x[0], q[i]->y.x[0] - q[j]->y.x[0]) < .7 * R) f[F(i)] = F(j);
+  while (true) {
+    map<int, vector<int>> C; for (int i = 0; i < N; i++) C[F(i)].push_back(i);
+    pl = Places(); pl.R = R; vector<int> rep;
+    for (auto &z : C) {
+      double a = 9, b = -9, c = 9, d = -9; for (int i : z.second) { double e = spread(*q[i]), x = q[i]->x.x[0], y = q[i]->y.x[0]; a = min(a, x - e), b = max(b, x + e), c = min(c, y - e), d = max(d, y + e); }
+      array<double, 2> m{(a + b) / 2, (c + d) / 2}, m0 = m; for (int t = 0; t < 2; t++) m[t] = round(m[t] / (R / 5)) * (R / 5);
+      for (int X = 0; X < 2; X++) for (int i : z.second) if (i == X) m = {(double)X, 0};
+      bool ok = false; for (int t = 0; t < 2 && !ok; t++) { if (t) m = m0; ok = true; for (int i : z.second) if (!in_d(*q[i], m, R)) { ok = false; break; } }
+      if (!ok) return false;
+      if (m[1] == 0) m[1] = 0; pl.M.push_back(m); pl.cell.push_back(z.second); int bt = 0; for (int i : z.second) bt += i < 4; pl.beta.push_back(bt); rep.push_back(z.first);
+    }
+    bool mg = false; int K = pl.M.size(); if (K > PLK) return false;
+    for (int i = 0; i < K && !mg; i++) for (int j = 0; j < i && !mg; j++) if (hypot(pl.M[i][0] - pl.M[j][0], pl.M[i][1] - pl.M[j][1]) < 2.05 * R) f[F(rep[i])] = F(rep[j]), mg = true;
+    if (!mg) return true;
+  }
+}
+static bool ASKOK2();
+static bool place_rule(const Bits &s, int need, const vector<Cell> &C, const vector<int> &st) { // true: no admissible set of size need inside s
+  double c0 = now(); struct Tm { double c0; ~Tm() { PCPU += now() - c0; } } tm{c0}; PTRY++;
+  vector<const P *> q; vector<int> id; for (int X = 0; X < 4; X++) q.push_back(&B[X]), id.push_back(-1);
+  for (size_t i = 0; i < C.size(); i++) { bool k = false; for (int v = st[i]; v < st[i + 1]; v++) k |= s[v >> 6] >> (v & 63) & 1; if (k) q.push_back(&C[i].p), id.push_back(i); }
+  static const double RS[4] = {.0108, .005, .0025, .001};
+  for (double R : RS) {
+    Places pl; if (!group(q, R, pl)) continue;
+    int K = pl.M.size(); vector<Bits> b(K); vector<int> ka(K); vector<vector<int>> kk(K, vector<int>(K, 99));
+    for (int i = 0; i < K; i++) { b[i].fill(0); for (int c : pl.cell[i]) if (c >= 4) for (int v = st[id[c]]; v < st[id[c] + 1]; v++) if (s[v >> 6] >> (v & 63) & 1) b[i][v >> 6] |= 1ull << (v & 63);
+      ka[i] = min(5 - pl.beta[i], bound(b[i], 99)); if (ka[i] < 0) return true; }
+    for (int i = 0; i < K; i++) for (int j = 0; j < i; j++) { Bits t; for (int z = 0; z < W; z++) t[z] = b[i][z] | b[j][z]; kk[i][j] = kk[j][i] = bound(t, 99); }
+    vector<int> od; for (int i = 0; i < K; i++) if (ka[i] > 0) od.push_back(i); sort(od.begin(), od.end(), [&](int x, int y) { return ka[x] > ka[y]; });
+    vector<int> suf(od.size() + 1, 0); for (int i = (int)od.size() - 1; i >= 0; i--) suf[i] = suf[i + 1] + ka[od[i]];
+    if (suf[0] < need) return true;
+    struct L { vector<int> need; vector<vector<int>> in; }; vector<L> ng; vector<vector<int>> by(K); // the pool, as conditions on the numbers of the places
+    size_t seen = 0; bool alw = false;
+    auto load = [&]() { for (; seen < NGP.size(); seen++) { const Nogood &g = NGP[seen]; L l; bool ok = true; for (size_t j = 0; j < g.v.size() && ok; j++) { const DInfo &d = dinfo(g.id[j]); ok = d.cnt >= g.v[j] - d.base; } if (!ok) continue;
+        for (size_t j = 0; j < g.v.size() && ok; j++) { int nd = g.v[j]; vector<int> in; int mx = 0;
+          for (int i = 0; i < K; i++) { double e = hypot(pl.M[i][0] - g.M[j][0], pl.M[i][1] - g.M[j][1]); if (e > g.R + R) continue;
+            bool all = true; for (int c : pl.cell[i]) { bool y = in_d(*q[c], g.M[j], g.R); if (c < 4) nd -= y; else all &= y; } if (all && ka[i]) in.push_back(i), mx += ka[i]; }
+          if (nd <= 0) continue; if (mx < nd) ok = false; else l.need.push_back(nd), l.in.push_back(in); }
+        if (ok) { set<int> z; for (auto &x : l.in) z.insert(x.begin(), x.end()); for (int i : z) by[i].push_back(ng.size()); if (z.empty()) alw = true; ng.push_back(l); } } };
+    load(); vector<int> nv(K, 0), fd; long cnt = 0; bool big = false;
+    auto cov = [&](int at) { if (alw) return true; for (int li : by[at]) { auto &l = ng[li]; bool f = true; for (size_t j = 0; j < l.need.size() && f; j++) { int c = 0; for (int i : l.in[j]) c += nv[i]; f = c >= l.need[j]; } if (f) return true; } return false; };
+    function<bool(size_t, int)> rec = [&](size_t i, int left) { // true: a vector that is not covered (or the limit)
+      if (++cnt > PLN || (!(cnt & 1023) && now() > TEND + 1)) { big = true; return true; }
+      if (alw || (i && nv[od[i - 1]] && cov(od[i - 1]))) return false; if (!left) { fd = nv; return true; } if (i == od.size() || suf[i] < left) return false;
+      for (int k = min(left, ka[od[i]]); k >= 0; k--) { bool ok = true; for (size_t h = 0; h < i && ok; h++) if (nv[od[h]] && k) ok = nv[od[h]] + k <= kk[od[h]][od[i]];
+        if (!ok) continue; nv[od[i]] = k; if (rec(i + 1, left - k)) return true; nv[od[i]] = 0; }
+      return false; };
+    bool open = false; int asks = 0; 
+    while (true) {
+      fill(nv.begin(), nv.end(), 0); if (!rec(0, need)) break; if (big) { PBIG++; open = true; break; }
+      if (++asks > PLA || !ASKOK2()) { open = true; break; }
+      if (!TO) start_server(); double t = wall(); PASK++; int kp = 0; for (int i = 0; i < K; i++) kp += fd[i] + pl.beta[i] > 0;
+      fprintf(TO, "v %g %d", R, kp); for (int i = 0; i < K; i++) if (fd[i] + pl.beta[i] > 0) fprintf(TO, " %.9f %.9f %d", pl.M[i][0], pl.M[i][1], fd[i] + pl.beta[i]); fputc('\n', TO); fflush(TO);
+      int m = 0; if (fscanf(FROM, "%d", &m) != 1) exit(3);
+      for (int z = 0; z < m; z++) { Nogood g; int k; if (fscanf(FROM, "%lf %d", &g.R, &k) != 2) exit(3); for (int i = 0; i < k; i++) { double x, y; int c; if (fscanf(FROM, "%lf %lf %d", &x, &y, &c) != 3) exit(3); g.M.push_back({x, y}); g.v.push_back(c); } PNOG += add_ng(g, true); }
+      TASK += wall() - t; if (!m) { open = true; if (getenv("TRACE")) { printf("OPENV R %g need %d:", R, need); for (int i = 0; i < K; i++) printf(" (%.4f,%.4f)%d+%d/%d", pl.M[i][0], pl.M[i][1], fd[i], pl.beta[i], ka[i]); puts(""); } break; }
+      load(); nv = fd; bool cv = false; for (int i : od) cv = cv || cov(i); if (!cv) { open = true; break; } // cannot happen; safe
+    }
+    if (getenv("TRACE")) { int nn = 0; for (int i = 0; i < W; i++) nn += __builtin_popcountll(s[i]); printf("  place R %g K %d ka", R, K); for (int i : od) printf(" (%.3f,%.3f)%d", pl.M[i][0], pl.M[i][1], ka[i]); printf(" n %d ng %zu asks %d nodes %ld big %d open %d cpu %.2f\n", nn, ng.size(), asks, cnt, big, open, now() - c0); }
+    if (!open) { PCL++; return true; }
+    POPEN++; 
+  }
+  return false;
+}
+// ---------------- cap of the union of places (Lemma 62): the vertices of a few small discs, at most N of them together ----------------
+static const int PC = getenv("PC") ? atoi(getenv("PC")) : 1, PCK = getenv("PCK") ? atoi(getenv("PCK")) : 14, PCA = getenv("PCA") ? atoi(getenv("PCA")) : 60; static long CCL = 0, CTRY = 0, CGOOD = 0, CASK = 0; static set<string> KSAT; static map<string, vector<Nogood>> KREF;
+static bool ASKOK = true, PLON = true; static const double PBP = getenv("PBP") ? atof(getenv("PBP")) : .003; // place rules only for boxes with sides <= PBP
+ static long QLEFT = 0; static const long PBQ = getenv("PBQ") ? atol(getenv("PBQ")) : 60; // questions for one box 
+static const double ASKR = getenv("ASKR") ? atof(getenv("ASKR")) : .0111; static double SIDE; static const double BQF = getenv("BQF") ? atof(getenv("BQF")) : .75;
+static bool ask_vec(double R, const vector<array<double, 2>> &M, const vector<int> &v) { // true: refuted; clauses go to the pool
+  string q; char z[90]; int kp = 0; for (int c : v) kp += c > 0; snprintf(z, 90, "v %g %d", R, kp); q = z; for (size_t i = 0; i < v.size(); i++) if (v[i] > 0) snprintf(z, 90, " %.9f %.9f %d", M[i][0], M[i][1], v[i]), q += z;
+  if (KSAT.count(q) || !ASKOK || R > ASKR || SIDE > R * BQF || --QLEFT < 0) return false; if (!TO) start_server(); double t = wall(); fprintf(TO, "%s\n", q.c_str()); fflush(TO); CASK++;
+  int m = 0; if (fscanf(FROM, "%d", &m) != 1) exit(3);
+  for (int y = 0; y < m; y++) { Nogood g; int k; if (fscanf(FROM, "%lf %d", &g.R, &k) != 2) exit(3); for (int i = 0; i < k; i++) { double a, b; int c; if (fscanf(FROM, "%lf %lf %d", &a, &b, &c) != 3) exit(3); g.M.push_back({a, b}); g.v.push_back(c); } PNOG += add_ng(g, true); }
+  TASK += wall() - t; if (!m) KSAT.insert(q); return m > 0;
+}
+// SIDE: longest side of the box
+static int capR(const array<double, 2> &m, double R) { double D = max(hypot(m[0], m[1]), hypot(m[0] - 1, m[1])) - 1e-7; return R < 1 / 90. || 17 * R < D ? 5 : 9 * R < D ? 6 : 3 * R < D ? 7 : 99; } // Lemma 58(d)
+static bool place_cap(const Bits &s, int need, const vector<Cell> &C, const vector<int> &st, double R, int mode, bool &full) { // mode 1: questions allowed; full: the discs hold at least 9/10 of the vertices // adds a group to CG if a useful cap is found; true: added
+  if (CG.size() >= 63) return false; double c0 = now(); CTRY++;
+  struct V { double x, y; int c, w; }; vector<V> z; for (size_t i = 0; i < C.size(); i++) { int k = 0; for (int v = st[i]; v < st[i + 1]; v++) k += s[v >> 6] >> (v & 63) & 1; if (k) z.push_back({C[i].p.x.x[0], C[i].p.y.x[0], (int)i, k}); }
+  vector<array<double, 2>> M; vector<int> beta; vector<vector<int>> cl; vector<char> used(z.size());
+  auto place = [&](array<double, 2> m) { for (auto &o : M) if (hypot(o[0] - m[0], o[1] - m[1]) < 2.05 * R) return false;
+    int bt = 0; for (int X = 0; X < 4; X++) bt += in_d(B[X], m, R); vector<int> c; for (size_t j = 0; j < z.size(); j++) if (!used[j] && fabs(z[j].x - m[0]) < R && fabs(z[j].y - m[1]) < R && in_d(C[z[j].c].p, m, R)) c.push_back(j);
+    if (c.empty() && !bt) return false; for (int j : c) used[j] = 1; M.push_back(m); beta.push_back(bt); cl.push_back(c); return true; };
+  auto snap = [&](double x, double y) { array<double, 2> m{round(x / (R / 5)) * (R / 5), round(y / (R / 5)) * (R / 5)}; if (m[1] == 0) m[1] = 0; return m; };
+  place({0, 0}); place({1, 0}); for (int X = 2; X < 4; X++) place(snap(B[X].x.x[0], B[X].y.x[0]));
+  while ((int)M.size() < PCK) { double b = 0; array<double, 2> bm{0, 0}; 
+    for (size_t i = 0; i < z.size(); i++) if (!used[i]) { array<double, 2> m = snap(z[i].x, z[i].y); bool ok = true; for (auto &o : M) ok = ok && hypot(o[0] - m[0], o[1] - m[1]) >= 2.05 * R; if (!ok) continue;
+      double w = 0; for (size_t j = 0; j < z.size(); j++) if (!used[j]) { double e = hypot(z[j].x - m[0], z[j].y - m[1]); if (e < .9 * R) w += z[j].w * (1 - .3 * e / R); } if (w > b) b = w, bm = m; }
+    if (b < 2.5 || !place(bm)) break; }
+  int K = M.size(); vector<Bits> b(K); vector<int> ka(K), id; Bits un; un.fill(0); int cnt = 0;
+  for (int i = 0; i < K; i++) { b[i].fill(0); for (int j : cl[i]) for (int v = st[z[j].c]; v < st[z[j].c + 1]; v++) if (s[v >> 6] >> (v & 63) & 1) b[i][v >> 6] |= 1ull << (v & 63), cnt++; for (int j = 0; j < W; j++) un[j] |= b[i][j]; ka[i] = max(0, min(capR(M[i], R) - beta[i], bound(b[i], 99))); }
+  { int al = 0; for (auto &q : z) al += q.w; static const double FQ = getenv("FQ") ? atof(getenv("FQ")) : .9; full = cnt >= FQ * al; } int tot = min(need, bound(un, 99)); if (tot < 3) return false; struct QS { bool old; ~QS() { ASKOK = old; } } qs{ASKOK}; ASKOK = ASKOK && mode && full;
+  vector<vector<int>> kk(K, vector<int>(K)); for (int i = 0; i < K; i++) for (int j = 0; j < i; j++) { Bits t; for (int y = 0; y < W; y++) t[y] = b[i][y] | b[j][y]; kk[i][j] = kk[j][i] = bound(t, 99); }
+  vector<int> od; for (int i = 0; i < K; i++) if (ka[i] > 0) od.push_back(i); sort(od.begin(), od.end(), [&](int x, int y) { return ka[x] > ka[y]; });
+  vector<int> suf(od.size() + 1, 0); for (int i = (int)od.size() - 1; i >= 0; i--) suf[i] = suf[i + 1] + ka[od[i]];
+  struct L { vector<int> need; vector<vector<int>> in; }; vector<L> ng; vector<vector<int>> by(K); bool alw = false; size_t seen = 0;
+  auto load = [&]() { for (; seen < NGP.size(); seen++) { const Nogood &g = NGP[seen]; L l; bool ok = true; for (size_t j = 0; j < g.v.size() && ok; j++) { const DInfo &d = dinfo(g.id[j]); ok = d.cnt >= g.v[j] - d.base; } if (!ok) continue;
+      for (size_t j = 0; j < g.v.size() && ok; j++) { int nd = g.v[j], mx = 0; vector<int> in; for (int X = 0; X < 4; X++) nd -= in_d(B[X], g.M[j], g.R);
+        if (nd > 0) for (int i = 0; i < K; i++) if (ka[i] && hypot(M[i][0] - g.M[j][0], M[i][1] - g.M[j][1]) < g.R + R) { bool all = true; for (int c : cl[i]) if (!in_d(C[z[c].c].p, g.M[j], g.R)) { all = false; break; } if (all) in.push_back(i), mx += ka[i]; }
+        if (nd <= 0) continue; if (mx < nd) ok = false; else l.need.push_back(nd), l.in.push_back(in); }
+      if (ok) { set<int> y; for (auto &x : l.in) y.insert(x.begin(), x.end()); for (int i : y) by[i].push_back(ng.size()); if (y.empty()) alw = true; ng.push_back(l); } } };
+  load(); vector<int> nv(K, 0); long nn = 0; int N = min(tot, suf[0]), asks = 0; bool stop = false;
+  auto cov = [&](int at) { if (alw) return true; for (int li : by[at]) { auto &l = ng[li]; bool f = true; for (size_t j = 0; j < l.need.size() && f; j++) { int c = 0; for (int i : l.in[j]) c += nv[i]; f = c >= l.need[j]; } if (f) return true; } return false; };
+  function<bool(size_t, int)> rec = [&](size_t i, int left) { if (++nn > PLN / 4) return true; if (alw || (i && nv[od[i - 1]] && cov(od[i - 1]))) return false; if (!left) return true; if (i == od.size() || suf[i] < left) return false;
+    for (int k = min(left, ka[od[i]]); k >= 0; k--) { bool ok = true; for (size_t h = 0; h < i && ok; h++) if (nv[od[h]] && k) ok = nv[od[h]] + k <= kk[od[h]][od[i]]; if (!ok) continue; nv[od[i]] = k; if (rec(i + 1, left - k)) return true; nv[od[i]] = 0; } return false; };
+  const int N0 = N;
+  while (N > 0 && !stop) { fill(nv.begin(), nv.end(), 0); nn = 0; if (!rec(0, N)) { N--; continue; } if (nn > PLN / 4 || ++asks > PCA) { stop = true; break; }
+    vector<int> v(K); for (int i = 0; i < K; i++) v[i] = nv[i] + beta[i]; if (!ask_vec(R, M, v)) stop = true; else { load(); bool c = false; for (int i : od) c = c || cov(i); if (!c) stop = true; } }
+  if (getenv("TRACE")) printf("  pcap R %g K %d verts %d cap %d of %d (kappa %d) asks %d cpu %.2f\n", R, K, cnt, N, N0, suf[0], asks, now() - c0);
+  if (N >= N0) return false;
+  int k = CG.size(); int cur = bound(s, 99); vector<Bits> save(OW, OW + k); Cap g{5, 0, 0, N, 0, 0, 0}; CG.push_back(g); cp[k] = N; TM[k] = BC[k] = 0; R4[k].fill(0); R5[k].fill(0); IN[k] = OW[k] = un; CGOOD++;
+  for (int h = 0; h < k; h++) for (int i = 0; i < W; i++) OW[h][i] &= ~un[i];
+  if (bound(s, 99) >= cur) { for (int h = 0; h < k; h++) OW[h] = save[h]; OW[k].fill(0); }
+  for (int v = 0; v < n; v++) if (un[v >> 6] >> (v & 63) & 1) gm[v] |= 1ull << k;
+  return true;
+}
+static bool ASKOK2() { return ASKOK && SIDE <= PBX && --QLEFT >= 0; }
 char FAIL='?'; bool PERLAB = false; // PERLAB: the limit of time TEND is set again for each partition of the base distances (last try; strength only)
 int NBIG = getenv("NBIG") ? atoi(getenv("NBIG")) : 1000;
 double W0 = .1; // first length of the cells
@@ -946,7 +1217,7 @@ static bool impossible(int need, double wmin) {
       const Curve &u = CU[k];
       A L = LV[u.X < 0 ? bl[u.Y][u.Z] : u.l];
       double l = lo(L);
-      if (l < .001) return false;
+      if (l < .0004) return false;
       double r = u.X < 0 ? 1.0001 / sqrt(l) : 3.1416, m = ceil(2 * r * sqrt(hi(L)) / w); // bisector: |p - midpoint| <= 1; circle: angle in [-pi,pi]
       for (int i = 0; i < m; i++) {
         Cell y;
@@ -1017,11 +1288,14 @@ static bool impossible(int need, double wmin) {
       OW[own][v >> 6] |= bit;
     }
     for (size_t g = 0; g < G0; g++) cp[g] = CG[g].cap;
+    DCI = &ci; DCT = &ct; DC = &C; ACT.clear(); STK.clear();
+    if (VC) { new_level(); for (size_t k = 0; k < NGP.size(); k++) activate(k); if (ng_prop(s)) return true; }
     DEAD = false;
     add_discs(C, st, s, need);
     if (DEAD) return true;
     add_unions(C, st, s);
-    if (DUMP) printf("  bound %d\n", bound(s, 99));
+    if (DEAD) return true;
+    if (DUMP) printf("  bound %d", bound(s, 99)); if (OPT) optown(s, OPT, need); if (DUMP) printf("  opt %d t %.3f\n", bound(s, 99), TOPT);
     vector<int> D;
     LEV++;
     bool skip = false;
@@ -1029,10 +1303,12 @@ static bool impossible(int need, double wmin) {
       long n0 = 0, n1 = 0;
       for (int i = 0; i < W; i++) n0 += __builtin_popcountll(s[i]);
       if (eliminate(s, need, 1000)) return true;
+      if (OPT) while (true) { int c = 0, d = 0, b0 = bound(s, 99); for (int i = 0; i < W; i++) c += __builtin_popcountll(s[i]); if (optown(s, OPT, need) >= b0) break; if (eliminate(s, need, 1000)) return true; for (int i = 0; i < W; i++) d += __builtin_popcountll(s[i]); if (d > .98 * c) break; }
       for (int i = 0; i < W; i++) n1 += __builtin_popcountll(s[i]);
       if (now() > TEND) return false;
       if (w > wmin && (LEV < BL || n1 < FR * n0)) skip = true;
     }
+    if (ST1 && LEV >= STL) { int c = 0; for (int i = 0; i < W; i++) c += __builtin_popcountll(s[i]); if (elimS(s, need, ST1, c < ST2N, 3)) return true; if (DUMP) { int d = 0; for (int i = 0; i < W; i++) d += __builtin_popcountll(s[i]); printf("  elimS %d -> %d bound %d t %.2f\n", c, d, bound(s, 99), TST); } if (now() > TEND) return false; }
     if (CLUS && !skip) {
       vector<pair<int, int>> o;
       for (size_t g = G0; g < CG.size(); g++)
@@ -1053,6 +1329,10 @@ static bool impossible(int need, double wmin) {
     if (!some && now() <= TEND) return true;
     s = out;
     if (now() > TEND) return false;
+    if (PL && PLON && (w <= PLW || w <= wmin) && place_rule(s, need, C, st)) return true;
+    if (PC) { bool ch = false; static const vector<double> RL = [] { vector<double> v; const char *e = getenv("RL"); string z = e ? e : ".0555,.028,.0108,.005"; stringstream q(z); double x; char c; while (q >> x) { v.push_back(x); q >> c; } return v; }(); bool asked = false; double rs = 9; for (double r : RL) if (r > 1.3 * SIDE) rs = min(rs, max(r, .0108)); // questions with the radius rs that fits the box, larger ones only at the last length
+      for (int i = (int)RL.size() - 1; i >= 0; i--) { double r = RL[i]; if (!(r > .0111 ? SIDE <= r && w < .9 * r : SIDE <= r && w < 1.5 * r)) continue; bool full = false; int md = !asked && r >= rs * .999 && (r < rs * 1.001 || w <= wmin); ch |= place_cap(s, need, C, st, r, md, full); if (md && full) asked = true; } if (ch && eliminate(s, need, 1000)) { CCL++; return true; } if (ch && getenv("TRACE")) printf("  after caps bound %d\n", bound(s, 99)); }
+    if (now() > TEND) return false;
     if (w <= wmin || n > NBIG) { // with many vertices the search is tried at once; if it finds a set, the cells are halved further
       nodes = 0;
       LIMIT = false;
@@ -1064,7 +1344,8 @@ static bool impossible(int need, double wmin) {
           for (int X = 0; X < 4; X++) SPON = SPON && in_spots(B[X], sg);
           if (SPON) { INS.assign(n, 0); for (int v = 0; v < n; v++) INS[v] = in_spots(C[ci[v]].p, sg); }
         }
-      if (DUMP) { // where are the vertices?
+      if (DUMP) { for (size_t g = 0; g < CG.size(); g++) { Bits o; int c = 0, c2 = 0; for (int i = 0; i < W; i++) c += __builtin_popcountll(o[i] = s[i] & OW[g][i]), c2 += __builtin_popcountll(s[i] & IN[g][i]); vector<Bits> sv; if (c) { Bits t = s; for (int i = 0; i < W; i++) t[i] = o[i]; int b = bound(t, 99); printf("  G%zu kind %d X%d Y%d u %.4f %.4f eta %.4f cap %d own %d in %d contributes %d\n", g, CG[g].kind, CG[g].X, CG[g].Y, CG[g].u, CG[g].v, CG[g].eta, cp[g], c, c2, b); } }
+
         map<pair<int, int>, int> q; for (int v = 0; v < n; v++) if (s[v >> 6] >> (v & 63) & 1) q[{(int)lround(C[ci[v]].p.x.x[0] * 100), (int)lround(C[ci[v]].p.y.x[0] * 100)}]++;
         for (auto &z : q) printf("  at %.2f %.2f: %d\n", z.first.first / 100., z.first.second / 100., z.second);
       }
@@ -1073,7 +1354,7 @@ static bool impossible(int need, double wmin) {
       bool fnd = FND;
       if (DUMP) printf("search: %s nodes %ld n %d cells %d bound %d\n", LIMIT ? "LIMIT" : fnd ? "FOUND" : "none", nodes, n, m, bound(s, 99)), fflush(stdout);
       if (!fnd) return true;
-      if (w <= wmin || now() > TEND) { FAIL = LIMIT ? 'L' : 'F'; return false; }
+      if (w <= wmin || now() > TEND) { FAIL = LIMIT ? 'L' : 'F'; if (LIMIT) ask_cap(s); return false; }
     }
     vector<Cell> Z; // halve the cells that still carry a vertex
     for (int i = 0; i < m; i++) {
@@ -1095,7 +1376,7 @@ static bool impossible(int need, double wmin) {
 
 // ---------------- charts: positions of (c,d); all parameters are integers times 2^-20 ----------------
 // chart 1:  r, mu, del:  c = r(cos,sin)(mu+del), d = r(cos,sin)(mu-del);  bis(c,d) is the line at the angle mu through a.
-//     r in [1/24,1], mu in [0,51/32] (reflection in ab), del in [0,51/32] (exchange of c and d);  51/32 > pi/2.
+//     r in [1/46,1], mu in [0,51/32] (reflection in ab), del in [0,51/32] (exchange of c and d);  51/32 > pi/2.
 // chart 2:  r, al, be:  c = r(cos al, sin al), d = (1 - r cos be, r sin be);  al >= |be| (reflections, exchange of c and d).
 // chart 3 (|cd| <= 1/32):  y, ph, del:  c = (1/2+u,y), d = c + del(cos ph, sin ph), u = del(del - cos ph + 2y sin ph)/(2 - 2 del cos ph) from |ca| = |db|;
 //     y in [-1/32,.875], ph in [0,101/32], del in [0,1/32];  101/32 > pi.
@@ -1182,10 +1463,10 @@ static bool set_base(const Box &b, bool mu0) { // false: outside the region
       return false;
     } // a distance > 1
   for (int i = 1; i < 5; i++)
-    if (hi(VAL[i]) < 1 / 576.) {
+    if (hi(VAL[i]) < RHO * RHO) {
       WHY = 'N';
       return false;
-    } // c or d within 1/24 of a or b
+    } // c or d within RHO of a or b
   if (WNUM && CHART > 1) {
     bool in = hi(apex2(B[2], 1)) < OMG2 && hi(apex2(B[3], 1)) < OMG2;
     if (CROWD < 0 && in) {
@@ -1201,7 +1482,7 @@ static bool set_base(const Box &b, bool mu0) { // false: outside the region
     WHY = 'M';
     return false;
   } // |cd| < MINCD: by hand
-  if (CHART == 2 && hi(VAL[5]) < 1 / 1024.) {
+  if (false) {
     WHY = 'S';
     return false;
   } // |cd| < 1/32: chart 3
@@ -1292,19 +1573,49 @@ static bool closed0(const Box &b, int need, double seconds) {
 
 static bool closed(const Box &b, int need, double seconds) { try { return closed0(b, need, seconds); } catch (RangeErr &) { return false; } } // out of range: not closed
 
-// edge_search CHART K PART PARTS OUT.  Environment: ORDER or PAIRF, MINCD (rules, written to the P line); WMIN, SECS, SEC2, SEC3, SEC4, NODES, MINW, MAXO, RESUME, MIDD, NBR, PRE, BL, FR,
+// edge_search CHART K PART PARTS OUT.  Environment: ORDER or PAIRF, MINCD (rules, written to the P line); WMIN, SECS, SEC2, SEC3, SEC4, NODES, MINW, MAXO, MIDD, NBR, PRE, BL, FR,
 // NBIG (strength and limits only, no influence on correctness).  -DBOXES: reads boxes from stdin instead, see below.
-static bool try_box(const Box &b, double sec, double &used) { // both ownership rules are valid; often only the second one closes
-  double t0 = now(); OWN = true; bool cl = closed(b, FURTHER, sec);
-  if (!cl) { OWN = false; cl = closed(b, FURTHER, sec); OWN = true; }
+static const bool ASK1 = getenv("ASK1") != 0, NOASK2 = getenv("NOASK") != 0;
+static bool outside(const Box &b) { try { return !set_base(b, false); } catch (RangeErr &) { return false; } }
+static const int SHAVE = getenv("SHAVE") ? atoi(getenv("SHAVE")) : 1;
+static bool shave(const Box &b, Box &off, Box &rest) { // the largest slice (k/8 of a side, integer cut) that is outside the region
+  if (!SHAVE || outside(b)) return false; double bs = 0;
+  for (int i = 0; i < 3; i++) for (int e = 0; e < 2; e++) for (int k = 7; k > bs * 8 && k > 0; k--) {
+    long L = b.a[2 * i + 1] - b.a[2 * i], c = L * k / 8; if (c < 1 || c >= L) continue; Box o = b, r = b;
+    if (e) o.a[2 * i] = r.a[2 * i + 1] = b.a[2 * i + 1] - c; else o.a[2 * i + 1] = r.a[2 * i] = b.a[2 * i] + c;
+    if (outside(o)) { bs = k / 8.; off = o; rest = r; break; } }
+  return bs > 0;
+}
+static bool try_box(const Box &b, double sec, double &used) { // both ownership rules are valid; questions to the SAT server only if both fail (small boxes)
+  double t0 = now(), g = 0; for (int i = 0; i < 6; i += 2) g = max(g, (b.a[i + 1] - b.a[i]) / ONE);
+  SIDE = g; PLON = g <= PBP; QLEFT = PBQ; bool cl = false; for (int ps = 0; ps < (PC && !NOASK2 && g <= ASKR * BQF ? 2 : 1) && !cl; ps++) { ASKOK = ps || ASK1; OWN = true; cl = closed(b, FURTHER, sec); if (!cl && !OPT) { OWN = false; cl = closed(b, FURTHER, sec); OWN = true; } }
   used = now() - t0; return cl;
 }
 static double env(const char *n, double d) { return getenv(n) ? atof(getenv(n)) : d; }
+#ifdef UNIT // random graphs with random groups and caps: elimS, optown, search against brute force
+static int UG, uc[64]; static bool umem[64][64], uad[64][64];
+static bool ubr(int v, int need, vector<int> &ch, int forced, u64 al) { if (need <= 0) return forced < 0 || find(ch.begin(), ch.end(), forced) != ch.end(); if (n - v < need) return false;
+  if (al >> v & 1) { bool ok = true; for (int x : ch) ok = ok && uad[x][v]; for (int g = 0; g < UG && ok; g++) if (umem[g][v]) { int c = 1; for (int x : ch) c += umem[g][x]; ok = c <= uc[g]; }
+    if (ok) { ch.push_back(v); bool r = ubr(v + 1, need - 1, ch, forced, al); ch.pop_back(); if (r) return true; } }
+  return v != forced && ubr(v + 1, need, ch, forced, al); }
+static bool uex(int need, int forced, u64 al) { vector<int> ch; return ubr(0, need, ch, forced, al); }
+int main() { init(); long bad = 0, T = 0, yes = 0, rm = 0, cl = 0; for (int it = 0; it < 6000; it++) { n = 6 + rnd(13); W = n / 64 + 1; UG = 2 + rnd(6); int need = 2 + rnd(5), den = 30 + rnd(65); CG.assign(UG, Cap{0, 0, 0, 0, 0, 0, 0}); Bits s; s.fill(0); STK.clear(); ACT.clear(); TEND = now() + 100; NODES = 1000000000; nodes = 0; LIMIT = false;
+    for (int g = 0; g < 64; g++) OW[g].fill(0), IN[g].fill(0); for (int v = 0; v < n; v++) AD[v].fill(0), gm[v] = 0, s[0] |= 1ull << v;
+    for (int v = 0; v < n; v++) for (int w = 0; w < v; w++) if ((uad[v][w] = uad[w][v] = rnd(100) < den)) AD[v][0] |= 1ull << w, AD[w][0] |= 1ull << v;
+    for (int g = 0; g < UG; g++) { cp[g] = CG[g].cap = uc[g] = 1 + rnd(4); for (int v = 0; v < n; v++) umem[g][v] = rnd(100) < 35; }
+    for (int v = 0; v < n; v++) { bool a = false; for (int g = 0; g < UG; g++) a |= umem[g][v]; if (!a) umem[rnd(UG)][v] = true; int first = -1; for (int g = 0; g < UG; g++) if (umem[g][v]) { IN[g][0] |= 1ull << v; gm[v] |= 1ull << g; if (first < 0) first = g; } OW[first][0] |= 1ull << v; }
+    bool ex = uex(need, -1, s[0]); yes += ex; T++; optown(s, 30, need); if (bound(s, 99) < need && ex) bad++, puts("optown");
+    Bits z = s; bool c = elimS(z, need, 6, it & 1, 3); cl += c; if (c && ex) bad++, puts("elimS"); if (!c) for (int v = 0; v < n; v++) if (!(z[0] >> v & 1)) { rm++; if (uex(need, v, s[0])) bad++, puts("elimS vertex"); }
+    bool f = search(s, need); if (f != ex) bad++, printf("search %d %d\n", f, ex); for (int g = 0; g < UG; g++) if (cp[g] != uc[g]) bad++, puts("cp"); }
+  printf("unit: %ld cases, %ld with a set, %ld closed by elimS, %ld vertices removed and checked, wrong %ld\n", T, yes, cl, rm, bad); return bad > 0; }
+#define main main0
+#endif
 int main(int argc, char **argv) {
 #ifndef BOXES
   if (argc != 6) { puts("usage: edge_search CHART K PART PARTS OUT"); return 2; }
 #endif
-  init(); CHART = atoi(argv[1]); if (CHART != 1 && CHART != 2 && CHART != 4) { puts("chart 4, 1 or 2"); return 2; }
+  if (const char *fn = getenv("POOL")) { if (FILE *f = fopen(fn, "r")) { Nogood g; int k; while (fscanf(f, "%lf %d", &g.R, &k) == 2) { g.M.clear(); g.v.clear(); bool ok = true; while (k-- && ok) { double x, y; int c; ok = fscanf(f, "%lf %lf %d", &x, &y, &c) == 3; g.M.push_back({x, y}); g.v.push_back(c); } if (!ok) break; add_ng(g, false); } fclose(f); } NGF = fopen(fn, "a"); }
+  setvbuf(stdout, NULL, _IOLBF, 0); init(); CHART = atoi(argv[1]); if (CHART != 1 && CHART != 2 && CHART != 4) { puts("chart 4, 1 or 2"); return 2; }
   if ((CHART == 4) != (getenv("ORDER") != 0) || (CHART == 4) == (PAIRF == 7)) { puts("ORDER belongs to chart 4, PAIRF=7 to charts 1 and 2"); return 2; }
   const double S1 = env("SECS", .25), S2 = env("SEC2", 1), S3 = env("SEC3", 10), MINW = env("MINW", 6e-6); NODES = (long)env("NODES", 1e8); const double S4 = env("SEC4", 300); const long MAXO = (long)env("MAXO", 8);
   const long H = U20 / 32, NJ = 51, K0 = CHART == 4 ? -101 * H : CHART == 2 ? -101 * H / 2 : 0, K1 = CHART == 4 ? 101 * H : CHART == 2 ? 101 * H / 2 : 51 * H;
@@ -1313,30 +1624,32 @@ int main(int argc, char **argv) {
   double cap = atof(argv[2]); Box q;
   while (scanf("%ld %ld %ld %ld %ld %ld", q.a, q.a + 1, q.a + 2, q.a + 3, q.a + 4, q.a + 5) == 6) {
     double t1 = now(), done = 0; long lv = 0, tries = 0, gu = 0; char first = 0; st.assign(1, q); bool li = getenv("LIST");
-    auto leaf = [&](char t, const Box &b) { if (li) printf("%c %ld %ld %ld %ld %ld %ld\n", t, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5]); }; // LIST: the closed boxes, for a list to be used with RESUME
+    auto leaf = [&](char t, const Box &b) { if (li) printf("%c %ld %ld %ld %ld %ld %ld\n", t, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5]); };
     auto vol = [&](const Box &b) { double z = 1; for (int i = 0; i < 6; i += 2) z *= double(b.a[i + 1] - b.a[i]) / (q.a[i + 1] - q.a[i]); return z; };
     while (!st.empty() && now() - t1 < cap) {
-      Box b = st.back(); st.pop_back(); tries++; double big = 0; for (int i = 0; i < 6; i += 2) big = max(big, (b.a[i + 1] - b.a[i]) / ONE);
+      Box b = st.back(); st.pop_back(); { Box o, r; if (shave(b, o, r)) { outside(o); leaf(WHY, o); done += vol(o); st.push_back(r); continue; } } tries++; double big = 0; for (int i = 0; i < 6; i += 2) big = max(big, (b.a[i + 1] - b.a[i]) / ONE);
       bool x = CHART == 2 && (b.a[4] >= b.a[3] || -b.a[5] >= b.a[3]);
       if (x || try_box(b, big < .0005 ? S3 : big < .004 ? S2 : S1, used)) { if (!first) first = x ? 'X' : WHY; leaf(x ? 'X' : WHY, b); done += vol(b); lv++; continue; }
       if (!first) first = '-';
+      if (getenv("TRACE")) printf("FAILED %c used %.2f sides %ld %ld %ld at %ld %ld %ld asks %ld open %ld\n", FAIL, used, b.a[1]-b.a[0], b.a[3]-b.a[2], b.a[5]-b.a[4], b.a[0], b.a[2], b.a[4], NASK, NOPEN);
       double r = b.a[1] / ONE, w[3] = {(b.a[1] - b.a[0]) / ONE, (b.a[3] - b.a[2]) / ONE * r, (b.a[5] - b.a[4]) / ONE * r}; int i = max_element(w, w + 3) - w;
       if (w[i] < MINW) { PERLAB = true; bool ok4 = try_box(b, S4, used); PERLAB = false; if (ok4) { leaf(WHY, b); done += vol(b); lv++; } else gu++; continue; } // last try as in the slab mode
       long m = (b.a[2 * i] + b.a[2 * i + 1]) / 2; Box c = b; c.a[2 * i + 1] = m; b.a[2 * i] = m; st.push_back(b); st.push_back(c);
     }
+    printf("cap try %ld good %ld closed %ld ask %ld ; ", CTRY, CGOOD, CCL, CASK); CTRY = CGOOD = CCL = CASK = 0; printf("place try %ld closed %ld opn %ld big %ld ask %ld new %ld cpu %.1f ; ", PTRY, PCL, POPEN, PBIG, PASK, PNOG, PCPU); PTRY = PCL = POPEN = PBIG = PASK = PNOG = 0; PCPU = 0; printf("asks %ld refuted %ld open %ld pool %zu caps %zu capasks %ld wait %.1f | ", NASK, NREF, NOPEN, NGP.size(), UP.size(), NCAPASK, TASK); NASK = NREF = NOPEN = 0; TASK = 0;
     printf("%.3f %.5f leaves %ld tries %ld giveup %ld first %c box %ld %ld %ld %ld %ld %ld\n", now() - t1, done, lv, tries, gu, first, q.a[0], q.a[1], q.a[2], q.a[3], q.a[4], q.a[5]); fflush(stdout);
   }
   return 0;
 #else
-  long K = atol(argv[2]), PA = atol(argv[3]), NP = atol(argv[4]), L0 = U20 * K / KD, L1 = U20 * (K + 1) / KD; // rounded down: 4/96 -> 43690/2^20 < 1/24
-  if (K < 4 || K > 95 || NP < 1 || PA < 0 || PA >= NP) { puts("K = 4..95, 0 <= PART < PARTS"); return 2; }
+  long K = atol(argv[2]), PA = atol(argv[3]), NP = atol(argv[4]), L0 = U20 * K / KD, L1 = U20 * (K + 1) / KD; // rounded down: 2/96 -> 21845/2^20 < 1/46
+  if (K < KLO || K > 95 || NP < 1 || PA < 0 || PA >= NP) { puts("K = 4..95, 0 <= PART < PARTS"); return 2; }
   long JA = NJ * PA / NP * H, JB = NJ * (PA + 1) / NP * H;
   FILE *out = fopen(argv[5], "w"); if (!out) return 2;
   setvbuf(out, NULL, _IOLBF, 0);
   fprintf(out, "H %d %ld %ld %ld %ld %d\n", CHART, L0, L1, JA, JB, FURTHER);
   fprintf(out, "P SMALL=%d CLUS=%d DCAP=%d ETA=%g SM25=%.10g L39=%d SPOT=%d UNION=%g:.015:.01", SMALL, CLUS, DCAP, ETA, SM25, L39, SPOT, SPR);
   for (int i = 0; i < NUN; i++) fprintf(out, ",%d", SPM[i]);
-  fprintf(out, " RULE=%d PAIRF=%d MINCD=%.10g ORDER=%s\n", RULE, PAIRF, MINCD, getenv("ORDER") ? getenv("ORDER") : "-"); // the rules in force; the checker compares this line
+  fprintf(out, " RHO=%.10g UR=%.10g TIER=%d VC=%d", RHO, UCAPR, TIER, VC); fprintf(out, " RULE=%d PAIRF=%d MINCD=%.10g ORDER=%s\n", RULE, PAIRF, MINCD, getenv("ORDER") ? getenv("ORDER") : "-"); // the rules in force; the checker compares this line
   auto line = [&](char t, const Box &b) { fprintf(out, "%c %ld %ld %ld %ld %ld %ld\n", t, b.a[0], b.a[1], b.a[2], b.a[3], b.a[4], b.a[5]); };
   for (long j = JA; j < JB; j += H) for (long k = K0; k < K1; k += H) st.push_back({{L0, L1, j, j + H, k, min(K1, k + H)}});
   // RESUME=FILE: an unfinished list of the same job.  Its first two lines must be the ones just written.  The boxes of the list come in the order of this loop, so they are taken over one by one;
@@ -1357,6 +1670,9 @@ int main(int argc, char **argv) {
       known = true;
     }
     if (CHART == 2 && (b.a[4] >= b.a[3] || -b.a[5] >= b.a[3])) { line('X', b); continue; }
+    { Box o, r; if (shave(b, o, r)) { // the slice is written at once; in a resumed run it is the next box of the list
+      if (known) { bool eq = true; for (int i = 0; i < 6; i++) eq &= old[no1].second.a[i] == o.a[i]; if (!eq) { puts("RESUME: the list does not fit (slice)"); return 2; } no1++; }
+      outside(o); nc++; line(WHY, o); st.push_back(r); continue; } }
     double big = 0; for (int i = 0; i < 6; i += 2) big = max(big, (b.a[i + 1] - b.a[i]) / ONE);
     if (!known && try_box(b, big < .0005 ? S3 : big < .004 ? S2 : S1, used)) { nc++; line(WHY, b); continue; }
     double r = b.a[1] / ONE, w[3] = {(b.a[1] - b.a[0]) / ONE, (b.a[3] - b.a[2]) / ONE * r, (b.a[5] - b.a[4]) / ONE * r};

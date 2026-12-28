@@ -1,0 +1,3 @@
+vars 2373 clauses 64111 tables [('circ', 232), ('circ30', 30), ('circ60', 20), ('circ120', 36), ('circ150', 30), ('rh', 52), ('rh30', 20), ('sq', 24), ('pent', 20), ('iso', 64), ('equi', 12), ('iso', 56), ('equi', 18)] 4s
+ cube circ iso SAT 1.1
+RESULT (4, 3, 3) [] cadical153 SAT 5s

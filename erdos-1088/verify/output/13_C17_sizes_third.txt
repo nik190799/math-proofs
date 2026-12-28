@@ -1,0 +1,22 @@
+level 0 boxes 31250 left 280
+level 1 boxes 2240 left 660
+level 2 boxes 5280 left 1924
+level 3 boxes 15392 left 6242
+level 4 boxes 49936 left 26280
+cross.py keys 2742 equal 2742 cross too strong 0 cross weaker 0 None
+level 0 boxes 31250 left 264
+level 1 boxes 2112 left 580
+level 2 boxes 4640 left 1542
+level 3 boxes 12336 left 4926
+plant1: row (6,3,2,4) dropped keys 2552 equal 2199 cross too strong 353 cross weaker 0 [(2, 5, 3, 3)]
+level 0 boxes 31250 left 266
+level 1 boxes 2128 left 600
+level 2 boxes 4800 left 1704
+level 3 boxes 13632 left 5598
+plant2: M flag needs equality keys 2580 equal 2492 cross too strong 88 cross weaker 0 [(3, 3, 1, 5), (3, 3, 2, 4)]
+level 0 boxes 31250 left 280
+level 1 boxes 2240 left 636
+level 2 boxes 5088 left 1638
+level 3 boxes 13104 left 5096
+plant3: n<=4 keys 2630 equal 2290 cross too strong 340 cross weaker 0 [(2, 5, 3, 3)]
+RESULT as expected

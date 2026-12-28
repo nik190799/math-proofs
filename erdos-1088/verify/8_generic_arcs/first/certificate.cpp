@@ -79,7 +79,7 @@ struct Val{ vector<array<signed char,2>> disc,num; array<signed char,2> D4[4][4]
 Val*curV=0,*recV=0; int Ea=0,Eb=0;
 template<int N,int M> void base(Ev<N,M>&e,I L,I T){ const I U0=L; typedef J<N,M> X; e.L=L;e.T=T; fill(e.sf.begin(),e.sf.end(),0); X uj(L);if(N>0)uj.c[1][0]=I(1); X tj(T); if(M>0)tj.c[0][1]=I(1); X t=(ex==2)?tj*tj:tj; X Lj=uj; X uq=Q==2?uj*uj:uj;
  if(CH==1)t=uj*uj*t; if(CH==2){Lj=uj*tj;t=uj*uj;} if(CH==3)Lj=X(LC0)+(Q==2?tj*tj:tj)*uj; if(CH==4){Lj=X(LC0)+X(I(LS))*uq; t=uj*tj; if(ex==2)t=t*t;}
- if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t); if(LA==6)Lj=Lj-X(LC0)*t*jinv(X(I(1))+t); if(LA==5){X xx=mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=X(I(2))*(X(I(2)*inv(I(5)))*xx-X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);} if(LA==4){Lj=X(LC0)-mono(uj,EP[0])*mono(tj,EP[1]); t=X(I(-2))*(mono(uj,EP[0])*mono(tj,EP[1])*X(inv(I(3)))+X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);}} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
+ if(CH==9){Lj=X(LC0)+X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); t=mono(uj,EP[2])*mono(tj,EP[3]); if(LA==1)Lj=Lj+X(LC0)*t; if(LA==3)Lj=Lj+X(LC0)*t*X(I(.5))*jinv(X(I(1))-t*X(I(.5))); if(LA==2)Lj=Lj+X(LC0)*t*jinv(X(I(1))-t); if(LA==6)Lj=Lj-X(LC0)*t*jinv(X(I(1))+t); if(LA==7){ static const D SX=getenv("SX")?atof(getenv("SX")):1; X xx=X(I(SX))*mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=(X(I(2*LS))*mono(uj,EP[2])*mono(tj,EP[3])-X(I(4)*inv(I(3)))*xx)*jinv(Lj);} if(LA==5){ static const D SX=getenv("SX")?atof(getenv("SX")):1; X xx=X(I(SX))*mono(uj,EP[0])*mono(tj,EP[1]); Lj=X(LC0)+xx; t=X(I(2))*(X(I(2)*inv(I(5)))*xx-X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);} if(LA==8){ static const D UQ=getenv("UQ")?atof(getenv("UQ")):.25; Lj=X(LC0)-X(LC0*I(UQ))*t-X(I(LS))*mono(uj,EP[0])*mono(tj,EP[1]); } /* L=pi-(UQ pi)d-LS*U^a T^b, d=U^c T^e: blow-up of (x/d,d)=(UQ pi,0) */ if(LA==4){Lj=X(LC0)-mono(uj,EP[0])*mono(tj,EP[1]); t=X(I(-2))*(mono(uj,EP[0])*mono(tj,EP[1])*X(inv(I(3)))+X(I(LS))*mono(uj,EP[2])*mono(tj,EP[3]))*jinv(Lj);}} if(CH==5){t=uj*t;} if(CH==6){Lj=uj*tj;t=uj;}
  if(CH)L=Lj.c[0][0];
 #ifdef FP
  setang(L,LC0,getenv("LCV")?3:(CH==9||CH==3||CH==4)?(getenv("PI")?2:1):0);
@@ -255,14 +255,33 @@ int disp(D l0,D l1,D t0,D t1){ if(CH)return disp2(l0,l1,t0,t1); bool tT=TT.n&&te
 // evaluated; it is printed with the bad boxes, and driver.py proves in rational arithmetic that it lies in the images of the charts that cover the strip.
 // 6: |a/x| <= .0198, x = pi-L, a = L(1-t)/2-pi/3 (charts 109 to 111). 11: x/d within .0624 of the curve |p1p2| = 1 or |p1p3| = 1 (103 to 106).
 // 14: |x| <= 4.09 d, d <= .1023 (112). 112: x/d within .0624 of the curve |p1p3| = 1 (107, 108).
+// strip_curves (sym only, STRIPS=1): boxes near the curves L(1-t) = 2pi/3 and L(1+t) = 2pi/3, left to the charts 103 to 108 and 119 to 124.
+bool strip_curves(D l0,D l1,D t0,D t1){ if((CH&&CH!=7)||ex!=1)return false; static const I P(M_PI,nextafter(M_PI,4)); static const D W=getenv("SW")?atof(getenv("SW")):.0624;
+ D a=te+sg*t0,b=te+sg*t1; if(a>b)swap(a,b); a-=1e-15;b+=1e-15; I t(a,b),c=I(2)*P*inv(I(3)); auto near=[&](I q,D w){return l0>=q.h-w&&l1<=q.lo()+w;};
+ if(a>0&&b<=.332&&(near(c*inv(I(1)+t),W*a)||near(c*inv(I(1)-t),W*a)))return true;
+ return a>=.335&&b<1&&near(c*inv(I(1)+t),W*(1-b)); }
 bool strip(D l0,D l1,D t0,D t1){ static const int E=getenv("EXC")?atoi(getenv("EXC")):0; static const I P(M_PI,nextafter(M_PI,4)); if(!E||t0<0)return false;
  if(E==6){ I x=I(l0,l1)*I(l0,l1),tt=I(t0,t1),r=P*tt*I(.5)-inv(I(3))-x*tt*I(.5); return r.h<=.0198&&r.lo()>=-.0198; }
  if(E==14){ I x=I(l0,l1)-P*inv(I(3)); return t1<=.1023&&x.h<=4.09*t0*.999999&&x.lo()>=-4.09*t0*.999999; }
  I d=I(t0,t1)*I(t0,t1); auto near=[&](I c){return l0>=c.h-.0624&&l1<=c.lo()+.0624;};
  if(E==112)return near(P*inv(I(6))*inv(I(1)-d*I(.5)));
  return E==11&&(near(LC0*inv(I(1)-d))||near(-(LC0*inv(I(1)+d)))); }
-void rec(D l0,D l1,D t0,D t1,int dep){ if(strip(l0,l1,t0,t1)){bad.push_back({l0,l1,t0,t1,-1.});return;} int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
- if(l1-l0<minw&&t1-t0<minw){bad.push_back({l0,l1,t0,t1,(D)c});if(bad.size()%50==1)fprintf(stderr,"bad %zu L[%.6f,%.6f] T[%.6f,%.6f] c%d evals %ld\n",bad.size(),l0,l1,t0,t1,c,evals);return;}
+// strip_spots (sym only, STRIPS=1): boxes left to the charts that follow the unit-chord curves through a spot. a = L(1-t)/2-pi/3 (C1, |p1p2|=1) or L(1+t)/2-pi/3 (C2, |p1p3|=1).
+// P1=(5pi/6,1/5) on C1: cone |a|<=CW|x|, 0<|x|<=X1 (charts 125 to 128); P2=(pi/2,1/3) on C2: the same with X2 (129 to 132); spot squares |x|,|d|<=.00099 (77 to 80, 88 to 91);
+// corner (2pi/3,0): chart 11; chart 16 near x/d = pi/4: charts 135 to 137. left_out.py checks that these charts cover every box left out.
+bool strip_spots(D l0,D l1,D t0,D t1){ static const I P(M_PI,nextafter(M_PI,4)); static const D CW=.29,X1=getenv("X1")?atof(getenv("X1")):.0099,X2=getenv("X2")?atof(getenv("X2")):.0063;
+ auto small=[&](I r){return r.h<=CW&&r.lo()>=-CW;}; const I th=inv(I(3)),ff=inv(I(5));
+ if(CH==9&&EP[0]==1&&EP[1]==0&&EP[2]==1&&EP[3]==1&&LA==0&&(te==1./3||te==1./5)&&l0>=0){ I d=I(sg)*I(l0,l1)*I(t0,t1),q=I(LS*sg)*I(t0,t1); // x=LS U, d=sg U T, d/x=q
+   return te==1./3?small(I(2)*th+P*I(.25)*q+d*I(.5)):small(I(2)*ff-I(5)*P*inv(I(12))*q-d*I(.5)); }
+ if(CH==9&&te==1&&LA==0&&EP[0]==1&&EP[1]==2&&getenv("PI")&&getenv("STRIPS")){ I c=I(l0,l1)-P*I(.25); return t0>=0&&t1<=.0099&&c.h<=.00099&&c.lo()>=-.00099; } // chart 16 near x/d=pi/4: charts 135 to 137
+ I L,t; I U(l0,l1),T(t0,t1); if(CH==7){ L=U; t=(te==1./3?th:te==1./5?ff:I(te))+I(sg)*T; } else if(CH==9&&LA==2&&te==0){ t=T*T; L=LC0*inv(I(1)-t)+I(LS)*U*U*t; } else return false;
+ static const bool only=getenv("STRIPS"); if(!only)return false;
+ if(CH==7&&te==0){ I x=L-LC0; if(t1<=.1023&&t0>0&&x.h<=4.09*t0*.999999&&x.lo()>=-4.09*t0*.999999)return true; } // corner (2pi/3,0): x=dU, d=T^2 (chart 11 with 103 to 106)
+ for(int c=1;c<3;c++){ I x=L-(c==1?I(5)*P*inv(I(6)):P*I(.5)),d=t-(c==1?ff:th); auto in=[&](I v,D w){return v.h<=w&&v.lo()>=-w;}; if(in(x,.00099)&&in(d,.00099))return true;
+   if(x.z()||!in(x,c==1?X1:X2))continue; I a=(CH==9&&c==1)?I(LS*.5)*U*U*t*(I(1)-t):(c==1?x*I(2)*ff-I(5)*P*inv(I(12))*d-x*d*I(.5):x*I(2)*th+P*I(.25)*d+x*d*I(.5)); if(small(a*inv(x)))return true; }
+ return false; }
+static const bool STR=getenv("STRIPS")!=0; long nstrip=0; void rec(D l0,D l1,D t0,D t1,int dep){ if(STR&&(strip_curves(l0,l1,t0,t1)||strip_spots(l0,l1,t0,t1))){nstrip++;return;} if(strip(l0,l1,t0,t1)){bad.push_back({l0,l1,t0,t1,-1.});return;} int c=disp(l0,l1,t0,t1); if(c<=K){leaves++;worst=max(worst,c);return;}
+ static const D RW=getenv("RW")?atof(getenv("RW")):0; if((l1-l0<minw&&t1-t0<minw)||(l1-l0<=RW*(LMX-LMN)&&t1-t0<=RW*(TM1-TM0))){bad.push_back({l0,l1,t0,t1,(D)c});if(bad.size()%50==1)fprintf(stderr,"bad %zu L[%.6f,%.6f] T[%.6f,%.6f] c%d evals %ld\n",bad.size(),l0,l1,t0,t1,c,evals);return;}
  bool sp=(CH?(l1-l0)/(LMX-LMN):(l1-l0)/3)>(t1-t0)/(TM1-TM0)*1.0; if(sp){D m=(l0+l1)/2;rec(l0,m,t0,t1,dep+1);rec(m,l1,t0,t1,dep+1);} 
  else {D m=(t0+t1)/2; if(t0<0&&t1>0&&TT.n&&t1-t0>2*minw){ // keep the edge line inside, not on a border
      rec(l0,l1,t0,t0/2,dep+1);rec(l0,l1,t0/2,t1/2,dep+1);rec(l0,l1,t1/2,t1,dep+1);return;} rec(l0,l1,t0,m,dep+1);rec(l0,l1,m,t1,dep+1);} }
@@ -292,7 +311,8 @@ if(getenv("CH")){CH=atoi(getenv("CH"));} if(getenv("Q"))Q=atoi(getenv("Q")); if(
  if(!CH&&TM0<=0&&TM1>=0&&te>=0&&ex>0&&string(av[2])!="0.0"){TT.init(NN);for(int r=0;r<8;r++){ if(ex==2)record<1,8>(TT,U(max(L0,.05),L1),0,0,1); else record<1,5>(TT,U(max(L0,.05),L1),0,0,1);} int h[12]={0};for(auto v:TT.f)h[v+1]++; for(int i=0;i<12;i++)fprintf(stderr,"%d ",h[i]);fprintf(stderr,"disc val");for(auto&v:TT.v.disc)fprintf(stderr," %d",v[1]);fprintf(stderr,"\n");}
  if(getenv("TAB")){ FILE*h=fopen(getenv("TAB"),"rb"); assert(h); size_t g=0,w=0; auto rd=[&](void*p,size_t c){g+=fread(p,1,c,h);w+=c;}; for(Tab*t:{&TL,&TT}){ int n; rd(&n,4); assert(n==t->n); if(!n)continue; rd(t->v.disc.data(),n); rd(t->v.num.data(),n); rd(t->v.D4,32); rd(t->f.data(),t->f.size()); rd(t->t.data(),t->t.size());} assert(g==w); fclose(h);}
  if(getenv("DUMP")){ FILE*h=fopen(getenv("DUMP"),"wb"); for(Tab*t:{&TL,&TT}){ int n=t->n; fwrite(&n,4,1,h); if(!n)continue; for(auto&x:t->v.disc)fwrite(&x,2,1,h); for(auto&x:t->v.num)fwrite(&x,2,1,h); fwrite(t->v.D4,2,16,h); fwrite(t->f.data(),1,t->f.size(),h); fwrite(t->t.data(),1,t->t.size(),h);} fclose(h); return 0; }
+ if(getenv("REG")){ assert(sscanf(getenv("REG"),"%lf,%lf,%lf,%lf",&L0,&L1,&TM0,&TM1)==4); LMX=L1;LMN=L0; } // only this part of the chart, with the tables of the whole chart
  for(int i=0;i<nL;i++)for(int j=0;j<nT;j++){ D a=L0+(L1-L0)*i/nL,b=i==nL-1?L1:L0+(L1-L0)*(i+1)/nL,c=TM0+(TM1-TM0)*j/nT,d=j==nT-1?TM1:TM0+(TM1-TM0)*(j+1)/nT; if(dbg){disp(a,b,c,d);continue;}
    size_t b0=bad.size(); long e0=evals,l0=leaves; auto t0=clock(); rec(a,b,c,d,0); printf("cell L[%.4f,%.4f] T[%.4f,%.4f] evals %ld leaves %ld bad %zu %.1fs\n",a,b,c,d,evals-e0,leaves-l0,bad.size()-b0,(clock()-t0)/1e6);fflush(stdout);}
-if(newt){printf("unit %ld undecided %ld slopes (T^b ~ U^a):",nunit,nund);for(auto&x:SL)printf(" %d/%d:%ld",x.first.first,x.first.second,x.second);puts("");} printf("SUM fam %d te %s sg %g ex %d L[%g,%.17g] T[%g,%g] K %d worst %d leaves %ld evals %ld bad %zu\n",fam,av[2],sg,ex,L0,L1,TM0,TM1,K,worst,leaves,evals,bad.size());
+if(newt){printf("unit %ld undecided %ld slopes (T^b ~ U^a):",nunit,nund);for(auto&x:SL)printf(" %d/%d:%ld",x.first.first,x.first.second,x.second);puts("");} printf("left to strips %ld ",nstrip); printf("SUM fam %d te %s sg %g ex %d L[%g,%.17g] T[%g,%g] K %d worst %d leaves %ld evals %ld bad %zu\n",fam,av[2],sg,ex,L0,L1,TM0,TM1,K,worst,leaves,evals,bad.size());
  for(size_t i=0;i<bad.size()&&i<(getenv("ALLBAD")?bad.size():12);i++)printf(" bad L[%.17g,%.17g] T[%.17g,%.17g] c%g\n",bad[i][0],bad[i][1],bad[i][2],bad[i][3],bad[i][4]);}

@@ -1,0 +1,3 @@
+vars 3591 clauses 116493 tables [('circ', 244), ('circ30', 28), ('circ60', 24), ('circ120', 24), ('circ150', 32), ('rh', 44), ('rh30', 24), ('sq', 24), ('pent', 20), ('circ', 248), ('circ30', 28), ('circ60', 24), ('circ120', 24), ('circ150', 32), ('rh', 44), ('rh30', 24), ('sq', 24), ('pent', 20), ('iso', 56), ('equi', 18)] 5s
+ cube circ circ SAT 0.0
+RESULT (4, 4, 3) ['notame', 'rng=26,40,26,40,100,128'] cadical153 SAT 5s

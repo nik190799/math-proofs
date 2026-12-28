@@ -22,5 +22,5 @@ static I GW[2]; static u6 GE[2]; static map<u6,u6> cache;
 static void setang(I L,I LC,int kind){ // kind 0: L generic; 1: LC=2pi/3 ; 2: LC=pi
  u6 i24=pw(24,Pm-2); auto rnd=[&](u6 l){auto it=cache.find(l); if(it!=cache.end())return it->second; mt19937_64 g(l*7+3); return cache[l]=g()%(Pm-2)+1;};
  if(kind==3&&atoi(getenv("LCV"))==120){ GW[0]=mk(mm(LC.a,i24)); GE[0]=Z144; I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; return; } // L0=pi/3, structure of kind 1
- if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); GW[1]=mk(0);GE[1]=1; if((L-LC).a){puts("LCV: L not at the spot");exit(1);} return; }
+ if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; return; } // L = L0 + x on an edge T = 0; the angles there are in Z pi/24 + Z x/24
  if(kind){ GW[0]=mk(mm(LC.a,i24)); GE[0]=kind==1?pw(Z144,2):pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; } else { GW[0]=mk(mm(L.a,i24)); GE[0]=L.a?rnd(L.a):1; GW[1]=mk(0);GE[1]=1; } }

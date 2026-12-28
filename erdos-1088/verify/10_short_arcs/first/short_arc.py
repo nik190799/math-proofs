@@ -79,9 +79,13 @@ def main():
     for name in ('cadical153','glucose4'):
         for pat in ('sym','out','in'):
             t=time.time(); r=solve((4,2,2,1),pat,name=name); ok&=not r; print('4,2,2,1',pat,name,'SAT' if r else 'UNSAT','%.1f s'%(time.time()-t),flush=True)
+    for sizes in ((4,4,4),(4,4,3),(4,4,2)):
+        for pat in ('sym','out','in'):
+            for name in (('cadical153','glucose4') if sizes==(4,4,4) else ('cadical153',)):
+                r=solve(sizes,pat,name=name); ok&=not r; print(','.join(map(str,sizes)),pat,name,'SAT' if r else 'UNSAT',flush=True)
     for sizes in ((4,3,2),(4,4,1)):
         r=solve(sizes,None); ok&=r; print('control',sizes,'SAT' if r else 'UNSAT',flush=True)
-    print('RESULT','no set with class sizes (4,2,2,1)' if ok else 'FAILED'); sys.exit(0 if ok else 1)
+    print('RESULT','no set with class sizes (4,2,2,1) or (4,4,4)' if ok else 'FAILED'); sys.exit(0 if ok else 1)
 def test():
     random.seed(5); bad=0; N=0; badsw=0; eqs=0
     for it in range(120):

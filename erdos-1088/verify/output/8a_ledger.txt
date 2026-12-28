@@ -1,0 +1,14 @@
+6 runs 1; boxes not closed: 14 in a strip 
+11 runs 1; boxes not closed: 250 in a strip 
+14 runs 1; boxes not closed: 35 in a strip, 17 in the spot square of 86, 87, 112 
+17 runs 3; boxes not closed: 1 in chart 138 
+21 runs 2; boxes not closed: 2 in charts 18, 19, 20, 140, 141 
+22 runs 2; boxes not closed: 6 in charts 18, 19, 20, 140, 141 
+23 runs 2; boxes not closed: 1 in chart 139 
+48 runs 2; boxes not closed: 4 in the spot square of 92, 93, 94, 95 
+54 runs 2; boxes not closed: 2 in the spot square of 81, 82, 83, 84 
+59 runs 2; boxes not closed: 2 in the spot square of 100, 101, 102 
+71 runs 1; boxes not closed: 1 in chart 48 
+112 runs 1; boxes not closed: 112 in a strip 
+charts used 132; with parts that are not covered: 0
+RESULT COVERED

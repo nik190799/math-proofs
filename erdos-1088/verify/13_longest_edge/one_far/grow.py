@@ -16,7 +16,7 @@ def canon(P):  # points; class sizes decreasing
     if max(map(len,g))>3: return None
     m=len(P); lab={}; al=pat(P); 
     if al is None: return None
-    q=0; col={}; pr=list(I.combinations(range(m),2)); ix={id(p):i for i,p in enumerate(P)}
+    q=0; col={}; pr=list(I.combinations(range(m),2))
     for (a,b),v in zip(pr,al): col[a,b]=col[b,a]=v
     IDX={p:i for i,p in enumerate(P)}; g.sort(key=len,reverse=True); best=None; sz=[len(c) for c in g]
     for o in I.permutations(range(len(g))):

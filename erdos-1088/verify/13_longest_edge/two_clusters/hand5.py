@@ -1,4 +1,4 @@
-# hand5.py: finite inspections in the proof of Lemma 41 (a check, floating point).  (1) S5, P5, P4: no line is the axis of two disjoint mirror pairs with the fifth point OFF the axis.  Control: a planted set (rectangle + off point) is found.
+# hand5.py: finite inspections in the proof of Lemma 44 (a check, floating point).  (1) S5, P5, P4: no line is the axis of two disjoint mirror pairs with the fifth point OFF the axis.  Control: a planted set (rectangle + off point) is found.
 # (2) circumradius of every non-collinear triple of S5, P5, P4 <= .8507 d.
 from itertools import combinations as C
 import numpy as np

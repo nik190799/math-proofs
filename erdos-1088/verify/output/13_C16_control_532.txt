@@ -1,0 +1,5 @@
+vars 1768 clauses 51597 tables [('S5', 24), ('P5', 20), ('P4', 36), ('iso', 64), ('equi', 12), ('two', 8)] 1s
+ cube S5 iso UNSAT 4.7
+ cube S5 equi UNSAT 0.0
+ cube P5 iso SAT 0.1
+RESULT (5, 3, 2) [] cadical153 SAT 6s

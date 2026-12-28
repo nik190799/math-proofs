@@ -1,0 +1,285 @@
+c2_10_0of3.txt {'X': 1406, 'C': 357} OK, settings line: standard
+c2_10_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_10_2of3.txt {'D': 321, 'X': 240, 'C': 1272} OK, settings line: standard
+c2_11_0of3.txt {'X': 1410, 'C': 359} OK, settings line: standard
+c2_11_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_11_2of3.txt {'D': 313, 'X': 240, 'C': 1269} OK, settings line: standard
+c2_12_0of3.txt {'X': 1405, 'C': 358} OK, settings line: standard
+c2_12_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_12_2of3.txt {'D': 417, 'X': 241, 'C': 1268} OK, settings line: standard
+c2_13_0of3.txt {'X': 1404, 'C': 354} OK, settings line: standard
+c2_13_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_13_2of3.txt {'D': 601, 'X': 240, 'C': 1265} OK, settings line: standard
+c2_14_0of3.txt {'X': 1402, 'C': 353} OK, settings line: standard
+c2_14_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_14_2of3.txt {'D': 315, 'X': 240, 'C': 1170} OK, settings line: standard
+c2_15_0of3.txt {'X': 1400, 'C': 347} OK, settings line: standard
+c2_15_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_15_2of3.txt {'D': 419, 'X': 241, 'C': 1168} OK, settings line: standard
+c2_16_0of3.txt {'X': 1398, 'C': 342} OK, settings line: standard
+c2_16_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_16_2of3.txt {'D': 422, 'X': 240, 'C': 1167} OK, settings line: standard
+c2_17_0of3.txt {'X': 1398, 'C': 343} OK, settings line: standard
+c2_17_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_17_2of3.txt {'D': 501, 'X': 240, 'C': 1163} OK, settings line: standard
+c2_18_0of3.txt {'X': 1398, 'C': 343} OK, settings line: standard
+c2_18_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_18_2of3.txt {'D': 512, 'X': 240, 'C': 1160} OK, settings line: standard
+c2_19_0of3.txt {'X': 1398, 'C': 342} OK, settings line: standard
+c2_19_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_19_2of3.txt {'D': 697, 'X': 240, 'C': 1159} OK, settings line: standard
+c2_20_0of3.txt {'X': 1398, 'C': 342} OK, settings line: standard
+c2_20_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_20_2of3.txt {'D': 425, 'X': 240, 'C': 1067} OK, settings line: standard
+c2_21_0of3.txt {'X': 1398, 'C': 342} OK, settings line: standard
+c2_21_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_21_2of3.txt {'D': 594, 'X': 240, 'C': 1063} OK, settings line: standard
+c2_22_0of3.txt {'X': 1398, 'C': 336} OK, settings line: standard
+c2_22_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_22_2of3.txt {'D': 529, 'X': 240, 'C': 1063} OK, settings line: standard
+c2_23_0of3.txt {'X': 1399, 'C': 336} OK, settings line: standard
+c2_23_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_23_2of3.txt {'D': 605, 'X': 240, 'C': 1058} OK, settings line: standard
+c2_24_0of3.txt {'X': 1400, 'C': 339} OK, settings line: standard
+c2_24_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_24_2of3.txt {'D': 599, 'X': 240, 'C': 1053} OK, settings line: standard
+c2_25_0of3.txt {'X': 1398, 'C': 336} OK, settings line: standard
+c2_25_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_25_2of3.txt {'D': 791, 'X': 240, 'C': 1053} OK, settings line: standard
+c2_26_0of3.txt {'X': 1398, 'C': 342} OK, settings line: standard
+c2_26_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_26_2of3.txt {'D': 536, 'X': 240, 'C': 964} OK, settings line: standard
+c2_27_0of3.txt {'X': 1401, 'C': 343} OK, settings line: standard
+c2_27_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_27_2of3.txt {'D': 693, 'X': 240, 'C': 959} OK, settings line: standard
+c2_28_0of3.txt {'X': 1402, 'C': 342} OK, settings line: standard
+c2_28_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_28_2of3.txt {'D': 637, 'X': 240, 'C': 959} OK, settings line: standard
+c2_29_0of3.txt {'X': 1402, 'C': 342} OK, settings line: standard
+c2_29_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_29_2of3.txt {'D': 707, 'X': 241, 'C': 952} OK, settings line: standard
+c2_2_0of3.txt {'X': 1394, 'N': 53, 'C': 391} OK, settings line: standard
+c2_2_1of3.txt {'X': 816, 'N': 112, 'C': 1020} OK, settings line: standard
+c2_2_2of3.txt {'D': 394, 'N': 433, 'C': 2030, 'X': 244} OK, settings line: standard
+c2_30_0of3.txt {'X': 1402, 'C': 342} OK, settings line: standard
+c2_30_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_30_2of3.txt {'D': 706, 'X': 240, 'C': 947} OK, settings line: standard
+c2_31_0of3.txt {'X': 1399, 'C': 338} OK, settings line: standard
+c2_31_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_31_2of3.txt {'D': 811, 'X': 240, 'C': 946} OK, settings line: standard
+c2_32_0of3.txt {'X': 1396, 'C': 329} OK, settings line: standard
+c2_32_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_32_2of3.txt {'D': 645, 'X': 241, 'C': 860} OK, settings line: standard
+c2_33_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_33_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_33_2of3.txt {'D': 720, 'X': 240, 'C': 855} OK, settings line: standard
+c2_34_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_34_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_34_2of3.txt {'D': 725, 'X': 240, 'C': 851} OK, settings line: standard
+c2_35_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_35_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_35_2of3.txt {'D': 815, 'X': 241, 'C': 847} OK, settings line: standard
+c2_36_0of3.txt {'X': 1397, 'C': 336} OK, settings line: standard
+c2_36_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_36_2of3.txt {'D': 737, 'X': 240, 'C': 841} OK, settings line: standard
+c2_37_0of3.txt {'X': 1397, 'C': 328} OK, settings line: standard
+c2_37_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_37_2of3.txt {'D': 894, 'X': 240, 'C': 836} OK, settings line: standard
+c2_38_0of3.txt {'X': 1394, 'C': 324} OK, settings line: standard
+c2_38_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_38_2of3.txt {'D': 763, 'X': 240, 'C': 756} OK, settings line: standard
+c2_39_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_39_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_39_2of3.txt {'D': 832, 'X': 240, 'C': 751} OK, settings line: standard
+c2_3_0of3.txt {'X': 1394, 'C': 338} OK, settings line: standard
+c2_3_1of3.txt {'X': 816, 'C': 912} OK, settings line: standard
+c2_3_2of3.txt {'D': 281, 'C': 1570, 'X': 241} OK, settings line: standard
+c2_40_0of3.txt {'X': 1397, 'C': 327} OK, settings line: standard
+c2_40_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_40_2of3.txt {'D': 835, 'X': 240, 'C': 745} OK, settings line: standard
+c2_41_0of3.txt {'X': 1395, 'C': 328} OK, settings line: standard
+c2_41_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_41_2of3.txt {'D': 987, 'X': 240, 'C': 738} OK, settings line: standard
+c2_42_0of3.txt {'X': 1396, 'C': 328} OK, settings line: standard
+c2_42_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_42_2of3.txt {'D': 928, 'X': 240, 'C': 735} OK, settings line: standard
+c2_43_0of3.txt {'X': 1395, 'C': 325} OK, settings line: standard
+c2_43_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_43_2of3.txt {'D': 1070, 'X': 241, 'C': 727} OK, settings line: standard
+c2_44_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_44_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_44_2of3.txt {'D': 928, 'X': 240, 'C': 649} OK, settings line: standard
+c2_45_0of3.txt {'X': 1400, 'C': 338} OK, settings line: standard
+c2_45_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_45_2of3.txt {'D': 933, 'X': 240, 'C': 643} OK, settings line: standard
+c2_46_0of3.txt {'X': 1410, 'C': 351, 'M': 2} OK, settings line: standard
+c2_46_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_46_2of3.txt {'D': 1023, 'X': 241, 'C': 638} OK, settings line: standard
+c2_47_0of3.txt {'X': 1414, 'C': 354, 'M': 40} OK, settings line: standard
+c2_47_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_47_2of3.txt {'D': 955, 'X': 240, 'C': 631} OK, settings line: standard
+c2_48_0of3.txt {'X': 1416, 'C': 381, 'M': 86} OK, settings line: standard
+c2_48_1of3.txt {'X': 816, 'C': 901, 'D': 5} OK, settings line: standard
+c2_48_2of3.txt {'D': 1029, 'X': 240, 'C': 624} OK, settings line: standard
+c2_49_0of3.txt {'X': 1416, 'C': 354, 'M': 64} OK, settings line: standard
+c2_49_1of3.txt {'X': 816, 'C': 900, 'D': 3} OK, settings line: standard
+c2_49_2of3.txt {'D': 1238, 'X': 240, 'C': 617} OK, settings line: standard
+c2_4_0of3.txt {'X': 1394, 'C': 324} OK, settings line: standard
+c2_4_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_4_2of3.txt {'D': 341, 'C': 1435, 'X': 240} OK, settings line: standard
+c2_50_0of3.txt {'X': 1427, 'C': 397, 'M': 61} OK, settings line: standard
+c2_50_1of3.txt {'X': 816, 'C': 899, 'D': 3} OK, settings line: standard
+c2_50_2of3.txt {'D': 1039, 'X': 240, 'C': 544} OK, settings line: standard
+c2_51_0of3.txt {'X': 1418, 'C': 382, 'M': 48} OK, settings line: standard
+c2_51_1of3.txt {'X': 817, 'C': 898, 'D': 9} OK, settings line: standard
+c2_51_2of3.txt {'D': 1036, 'X': 240, 'C': 538} OK, settings line: standard
+c2_52_0of3.txt {'X': 1414, 'C': 366, 'M': 42} OK, settings line: standard
+c2_52_1of3.txt {'X': 816, 'C': 897, 'D': 15} OK, settings line: standard
+c2_52_2of3.txt {'D': 1041, 'X': 240, 'C': 531} OK, settings line: standard
+c2_53_0of3.txt {'X': 1414, 'C': 361, 'M': 40} OK, settings line: standard
+c2_53_1of3.txt {'X': 816, 'C': 896, 'D': 20} OK, settings line: standard
+c2_53_2of3.txt {'D': 1109, 'X': 240, 'C': 525} OK, settings line: standard
+c2_54_0of3.txt {'X': 1409, 'M': 38, 'C': 379} OK, settings line: standard
+c2_54_1of3.txt {'X': 817, 'C': 905, 'D': 12, 'M': 1} OK, settings line: standard
+c2_54_2of3.txt {'D': 1180, 'X': 240, 'C': 520} OK, settings line: standard
+c2_55_0of3.txt {'X': 1415, 'M': 24, 'C': 390} OK, settings line: standard
+c2_55_1of3.txt {'X': 822, 'C': 933, 'D': 28, 'M': 22} OK, settings line: standard
+c2_55_2of3.txt {'D': 1052, 'X': 240, 'C': 450} OK, settings line: standard
+c2_56_0of3.txt {'X': 1399, 'M': 3, 'C': 330} OK, settings line: standard
+c2_56_1of3.txt {'X': 822, 'C': 905, 'D': 29, 'M': 21} OK, settings line: standard
+c2_56_2of3.txt {'D': 1123, 'X': 240, 'C': 445} OK, settings line: standard
+c2_57_0of3.txt {'X': 1395, 'C': 323} OK, settings line: standard
+c2_57_1of3.txt {'X': 822, 'C': 893, 'D': 34, 'M': 17} OK, settings line: standard
+c2_57_2of3.txt {'D': 1185, 'X': 240, 'C': 440} OK, settings line: standard
+c2_58_0of3.txt {'X': 1396, 'C': 331} OK, settings line: standard
+c2_58_1of3.txt {'X': 821, 'C': 887, 'D': 41, 'M': 25} OK, settings line: standard
+c2_58_2of3.txt {'D': 1132, 'X': 242, 'C': 439} OK, settings line: standard
+c2_59_0of3.txt {'X': 1397, 'C': 334} OK, settings line: standard
+c2_59_1of3.txt {'X': 819, 'C': 882, 'D': 42, 'M': 31} OK, settings line: standard
+c2_59_2of3.txt {'D': 1207, 'X': 241, 'C': 436} OK, settings line: standard
+c2_5_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_5_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_5_2of3.txt {'D': 237, 'C': 1423, 'X': 245} OK, settings line: standard
+c2_60_0of3.txt {'X': 1394, 'C': 325} OK, settings line: standard
+c2_60_1of3.txt {'X': 821, 'C': 878, 'D': 45, 'M': 15} OK, settings line: standard
+c2_60_2of3.txt {'D': 1374, 'X': 240, 'C': 424} OK, settings line: standard
+c2_61_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_61_1of3.txt {'X': 820, 'C': 872, 'D': 60, 'M': 12} OK, settings line: standard
+c2_61_2of3.txt {'D': 1133, 'X': 240, 'C': 359} OK, settings line: standard
+c2_62_0of3.txt {'X': 1395, 'C': 324} OK, settings line: standard
+c2_62_1of3.txt {'X': 819, 'C': 867, 'D': 68, 'M': 23} OK, settings line: standard
+c2_62_2of3.txt {'D': 1202, 'X': 240, 'C': 355} OK, settings line: standard
+c2_63_0of3.txt {'X': 1397, 'C': 330} OK, settings line: standard
+c2_63_1of3.txt {'X': 820, 'C': 860, 'D': 61, 'M': 17} OK, settings line: standard
+c2_63_2of3.txt {'D': 1213, 'X': 240, 'C': 351} OK, settings line: standard
+c2_64_0of3.txt {'X': 1398, 'C': 331} OK, settings line: standard
+c2_64_1of3.txt {'X': 820, 'C': 856, 'D': 74, 'M': 12} OK, settings line: standard
+c2_64_2of3.txt {'D': 1263, 'X': 240, 'C': 346} OK, settings line: standard
+c2_65_0of3.txt {'X': 1398, 'C': 330} OK, settings line: standard
+c2_65_1of3.txt {'X': 820, 'C': 849, 'D': 78, 'M': 13} OK, settings line: standard
+c2_65_2of3.txt {'D': 1269, 'X': 240, 'C': 342} OK, settings line: standard
+c2_66_0of3.txt {'X': 1398, 'C': 330} OK, settings line: standard
+c2_66_1of3.txt {'X': 820, 'C': 845, 'D': 86, 'M': 10} OK, settings line: standard
+c2_66_2of3.txt {'D': 1450, 'X': 240, 'C': 339} OK, settings line: standard
+c2_67_0of3.txt {'X': 1398, 'C': 330} OK, settings line: standard
+c2_67_1of3.txt {'X': 822, 'C': 850, 'D': 97, 'M': 15} OK, settings line: standard
+c2_67_2of3.txt {'D': 1277, 'X': 240, 'C': 278} OK, settings line: standard
+c2_68_0of3.txt {'X': 1398, 'C': 329} OK, settings line: standard
+c2_68_1of3.txt {'X': 819, 'C': 830, 'D': 116, 'M': 11} OK, settings line: standard
+c2_68_2of3.txt {'D': 1275, 'X': 240, 'C': 274} OK, settings line: standard
+c2_69_0of3.txt {'X': 1398, 'C': 329} OK, settings line: standard
+c2_69_1of3.txt {'X': 818, 'C': 820, 'D': 124, 'M': 6} OK, settings line: standard
+c2_69_2of3.txt {'D': 1333, 'X': 240, 'C': 271} OK, settings line: standard
+c2_6_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_6_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_6_2of3.txt {'D': 338, 'C': 1402, 'X': 249} OK, settings line: standard
+c2_70_0of3.txt {'X': 1398, 'C': 328} OK, settings line: standard
+c2_70_1of3.txt {'X': 820, 'C': 812, 'D': 130, 'M': 17} OK, settings line: standard
+c2_70_2of3.txt {'D': 1340, 'X': 240, 'C': 268} OK, settings line: standard
+c2_71_0of3.txt {'X': 1398, 'C': 330} OK, settings line: standard
+c2_71_1of3.txt {'X': 818, 'C': 806, 'D': 142, 'M': 4} OK, settings line: standard
+c2_71_2of3.txt {'D': 1386, 'X': 240, 'C': 263} OK, settings line: standard
+c2_72_0of3.txt {'X': 1398, 'C': 329} OK, settings line: standard
+c2_72_1of3.txt {'X': 818, 'C': 793, 'D': 148, 'M': 11} OK, settings line: standard
+c2_72_2of3.txt {'D': 1283, 'X': 240, 'C': 208} OK, settings line: standard
+c2_73_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_73_1of3.txt {'X': 820, 'C': 786, 'D': 158, 'M': 15} OK, settings line: standard
+c2_73_2of3.txt {'D': 1343, 'X': 240, 'C': 206} OK, settings line: standard
+c2_74_0of3.txt {'X': 1397, 'C': 328} OK, settings line: standard
+c2_74_1of3.txt {'X': 818, 'C': 775, 'D': 166, 'M': 15} OK, settings line: standard
+c2_74_2of3.txt {'D': 1342, 'X': 240, 'C': 203} OK, settings line: standard
+c2_75_0of3.txt {'X': 1397, 'C': 328} OK, settings line: standard
+c2_75_1of3.txt {'X': 819, 'C': 764, 'D': 184, 'M': 5} OK, settings line: standard
+c2_75_2of3.txt {'D': 1389, 'X': 240, 'C': 199} OK, settings line: standard
+c2_76_0of3.txt {'X': 1397, 'C': 330} OK, settings line: standard
+c2_76_1of3.txt {'X': 818, 'C': 753, 'D': 190, 'M': 8} OK, settings line: standard
+c2_76_2of3.txt {'D': 1447, 'X': 240, 'C': 197} OK, settings line: standard
+c2_77_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_77_1of3.txt {'X': 819, 'C': 742, 'D': 204, 'M': 19} OK, settings line: standard
+c2_77_2of3.txt {'D': 1442, 'X': 240, 'C': 194} OK, settings line: standard
+c2_78_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_78_1of3.txt {'X': 819, 'C': 728, 'D': 225, 'M': 5} OK, settings line: standard
+c2_78_2of3.txt {'D': 1344, 'X': 240, 'C': 143} OK, settings line: standard
+c2_79_0of3.txt {'X': 1397, 'C': 328} OK, settings line: standard
+c2_79_1of3.txt {'X': 819, 'C': 717, 'D': 243, 'M': 10} OK, settings line: standard
+c2_79_2of3.txt {'D': 1394, 'X': 240, 'C': 141} OK, settings line: standard
+c2_7_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_7_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_7_2of3.txt {'D': 513, 'C': 1391, 'X': 248} OK, settings line: standard
+c2_80_0of3.txt {'X': 1397, 'C': 328} OK, settings line: standard
+c2_80_1of3.txt {'X': 818, 'C': 703, 'D': 259, 'M': 8} OK, settings line: standard
+c2_80_2of3.txt {'D': 1444, 'X': 240, 'C': 139} OK, settings line: standard
+c2_81_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_81_1of3.txt {'X': 819, 'C': 688, 'D': 266, 'M': 23} OK, settings line: standard
+c2_81_2of3.txt {'D': 1397, 'X': 240, 'C': 137} OK, settings line: standard
+c2_82_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_82_1of3.txt {'X': 818, 'C': 677, 'D': 299, 'M': 20} OK, settings line: standard
+c2_82_2of3.txt {'D': 1493, 'X': 240, 'C': 135} OK, settings line: standard
+c2_83_0of3.txt {'X': 1397, 'C': 329} OK, settings line: standard
+c2_83_1of3.txt {'X': 818, 'C': 657, 'D': 302, 'M': 4} OK, settings line: standard
+c2_83_2of3.txt {'D': 1401, 'X': 240, 'C': 89} OK, settings line: standard
+c2_84_0of3.txt {'X': 1397, 'C': 330, 'D': 4} OK, settings line: standard
+c2_84_1of3.txt {'X': 818, 'C': 643, 'D': 323, 'M': 12} OK, settings line: standard
+c2_84_2of3.txt {'D': 1439, 'X': 240, 'C': 87} OK, settings line: standard
+c2_85_0of3.txt {'X': 1398, 'C': 325, 'D': 8} OK, settings line: standard
+c2_85_1of3.txt {'X': 819, 'C': 627, 'D': 331, 'M': 3} OK, settings line: standard
+c2_85_2of3.txt {'D': 1444, 'X': 240, 'C': 86} OK, settings line: standard
+c2_86_0of3.txt {'X': 1397, 'C': 324, 'D': 19} OK, settings line: standard
+c2_86_1of3.txt {'X': 821, 'C': 611, 'D': 351, 'M': 14} OK, settings line: standard
+c2_86_2of3.txt {'D': 1484, 'X': 240, 'C': 84} OK, settings line: standard
+c2_87_0of3.txt {'X': 1395, 'C': 316, 'D': 22} OK, settings line: standard
+c2_87_1of3.txt {'X': 819, 'C': 597, 'D': 368, 'M': 5} OK, settings line: standard
+c2_87_2of3.txt {'D': 1481, 'X': 240, 'C': 82} OK, settings line: standard
+c2_88_0of3.txt {'X': 1395, 'C': 309, 'D': 33} OK, settings line: standard
+c2_88_1of3.txt {'X': 821, 'C': 584, 'D': 380, 'M': 15} OK, settings line: standard
+c2_88_2of3.txt {'D': 1610, 'X': 240, 'C': 83} OK, settings line: standard
+c2_89_0of3.txt {'X': 1397, 'C': 305, 'D': 44} OK, settings line: standard
+c2_89_1of3.txt {'X': 821, 'C': 583, 'D': 385, 'M': 18} OK, settings line: standard
+c2_89_2of3.txt {'D': 1480, 'X': 240, 'C': 42} OK, settings line: standard
+c2_8_0of3.txt {'X': 1394, 'C': 323} OK, settings line: standard
+c2_8_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_8_2of3.txt {'D': 320, 'X': 244, 'C': 1283} OK, settings line: standard
+c2_90_0of3.txt {'X': 1399, 'C': 302, 'D': 59} OK, settings line: standard
+c2_90_1of3.txt {'X': 826, 'C': 600, 'D': 411, 'M': 23} OK, settings line: standard
+c2_90_2of3.txt {'D': 1529, 'X': 240, 'C': 45} OK, settings line: standard
+c2_91_0of3.txt {'X': 1401, 'C': 305, 'D': 76} OK, settings line: standard
+c2_91_1of3.txt {'X': 827, 'C': 614, 'M': 26, 'D': 431} OK, settings line: standard
+c2_91_2of3.txt {'D': 1481, 'X': 240, 'C': 43} OK, settings line: standard
+c2_92_0of3.txt {'X': 1405, 'C': 322, 'D': 97} OK, settings line: standard
+c2_92_1of3.txt {'X': 828, 'D': 446, 'C': 651, 'M': 43} OK, settings line: standard
+c2_92_2of3.txt {'D': 1517, 'X': 240, 'C': 43} OK, settings line: standard
+c2_93_0of3.txt {'X': 1410, 'C': 446, 'D': 107, 'N': 2} OK, settings line: standard
+c2_93_1of3.txt {'X': 828, 'D': 463, 'C': 841, 'M': 63} OK, settings line: standard
+c2_93_2of3.txt {'D': 1555, 'X': 240, 'C': 43} OK, settings line: standard
+c2_94_0of3.txt {'X': 1415, 'C': 3179, 'N': 3746, 'D': 147} OK, settings line: standard
+c2_94_1of3.txt {'X': 828, 'D': 590, 'M': 108, 'C': 3601, 'N': 3799} OK, settings line: standard
+c2_94_2of3.txt {'D': 1477, 'X': 240} OK, settings line: standard
+c2_95_0of3.txt {'X': 1438, 'C': 1713, 'N': 1270, 'D': 503} OK, settings line: standard
+c2_95_1of3.txt {'X': 826, 'D': 838, 'M': 46, 'C': 1342, 'N': 788} OK, settings line: standard
+c2_95_2of3.txt {'D': 1477, 'X': 240} OK, settings line: standard
+c2_9_0of3.txt {'X': 1394, 'C': 327} OK, settings line: standard
+c2_9_1of3.txt {'X': 816, 'C': 901} OK, settings line: standard
+c2_9_2of3.txt {'D': 322, 'X': 241, 'C': 1280} OK, settings line: standard
+chart 2 settings lines: standard: 282, variant: 0
+chart 2 files 282 boxes 524414 {'X': 231119, 'C': 179185, 'D': 102668, 'N': 10203, 'M': 1239} problems 0 
+COVERED

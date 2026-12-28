@@ -10,7 +10,7 @@ def load(fn):
         if n==0: R.append(None); continue
         o=[]
         for m,sh in((n,(n//2,2)),(n,(n//2,2)),(32,(16,2)),(n*n*130,(n,n,130)),(n*32,(n,32))): o.append(b[p:p+m].reshape(sh).astype(int)); p+=m
-        R.append(o)
+        R.append([x.astype(np.int16) for x in o])
     assert p==len(b); return R
 s6=[2,3,0,1,4,5,7,6,8,11,12,9,10]; s4=[0,2,1,3,4,6,5,10,12,11,7,9,8]
 SW=np.array([13*g+(s6 if g<6 else s4)[i] for g in range(10) for i in range(13)])

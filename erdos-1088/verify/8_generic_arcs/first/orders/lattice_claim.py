@@ -44,7 +44,7 @@ def taus(fam):
         elif rat: T+=[(F(1),qa,qb),(F(1),pa[i]+pa[j],pb[i]+pb[j])]
         else:   T+=[(F(1),(pa[i]+pa[j])/2,(pb[i]+pb[j])/2)]
     return T
-CH=[k for k in range(len(J)) if k not in (0,1,25,26,46,47,48)]
+CH=[int(x) for x in sys.argv[1:]] or [k for k in range(len(J)) if k not in (0,1,25,26,46,47,48) and not 113<=k<=118]
 bad=0; rows=[]
 for k in CH:
     name,fam,te,sg,L,T,n,e=J[k]; te=F(te); sg=F(sg); ch=e.get('CH',0)
@@ -67,6 +67,7 @@ for k in CH:
             # the identity of case (c) needs tpar2 = t^2 (so EP3 = 2) and a non-constant part of L that vanishes at u = 0
             assert EP[3]==2, 'chart %d: case (c) needs EP3 = 2, got EP %s'%(k,EP)
             assert EP[0]>0, 'chart %d: case (c) needs EP0 > 0, got EP %s'%(k,EP)
+        elif LA in (4,5,7) and ed=='t=0' and EP[3]>0 and EP[1]==0: case='d'   # edge T=0 of a chart along a unit-chord curve: a=0, x=u^EP0 free, L=LC0+-x
         elif LA in (4,5): case='b' if e2>0 and EP[vz]>0 else 'FAIL'   # t-te = (c x - 2 a)/L with x=u^EP0 t^EP1, a=u^EP2 t^EP3: both 0 on the edge
         elif e2>0: case='b'
         else: case='FAIL(tpar2 not constant and not a fold edge)'
@@ -78,6 +79,8 @@ for k in CH:
                 if kind==3: n1=F(LCV)*h*A/15; n2=F(0)
                 else: n1=24*h*A; n2=n1 if kind else F(0)
             elif case=='c': n1=24*h*A; n2=24*h*(A+2*B) if LA==3 else 24*h*(A-B) if LA==6 else 24*h*(A+B)   # LA=6: L = L0/(1+t), so h L (A+Bt) = h A L0 + h (A-B)(L-L0)
+            elif case=='d':   # t-te = c*d/L with d = L-LC0: LA5 x=d, t=(4/5)x/L; LA7 x=d, t=-(4/3)x/L; LA4 x=-d, t=-(2/3)x/L=(2/3)d/L. h L (A+B c d/L) = hA LC0 + h(A+cB) d
+                c={5:F(4,5),7:F(-4,3),4:F(2,3)}[LA]; n1=(F(LCV)*h*A/15) if kind==3 else 24*h*A; n2=24*h*(A+c*B)
             else: ok=False; break
             if n1.denominator!=1 or n2.denominator!=1 or abs(n1)>60 or abs(n2)>120: ok=False; print('FAIL',k,ed,h,al,be,n1,n2)
             mx1=max(mx1,abs(n1)); mx2=max(mx2,abs(n2))

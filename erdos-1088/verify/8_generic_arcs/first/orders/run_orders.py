@@ -11,7 +11,7 @@
 # Output: LOGDIR/run_s0.txt (one line per run, with the DEGREPORT line: degree and length bounds) and LOGDIR/sq_K.txt.
 import json,subprocess,os,sys,time,hashlib
 HERE=os.path.dirname(os.path.abspath(__file__)); UP=os.path.join(HERE,'..')
-W,TABS,LOG=[os.path.abspath(x) for x in sys.argv[1:4]]; CH=[int(x) for x in sys.argv[4:]] or list(range(len(json.load(open(os.path.join(UP,'charts.json'))))))
+W,TABS,LOG=[os.path.abspath(x) for x in sys.argv[1:4]]; CH=[int(x) for x in sys.argv[4:]] or sorted(int(k) for k in json.load(open(os.path.join(UP,'plan.json'))))
 RUNS=int(os.environ.get('RUNS','5')); SQX=os.environ.get('SQX','0')
 J=json.load(open(os.path.join(UP,'charts.json')))
 for f in range(3): subprocess.run(['cp',os.path.join(UP,'names%d.txt'%f),W],check=True)
@@ -19,7 +19,13 @@ SHA=dict(reversed(l.split()) for l in open(os.path.join(HERE,'stored_tables.sha2
 NT12=set(range(61,70)); NU12={62,65,66}      # truncation: more Taylor coefficients on these charts (Appendix A.7)
 os.makedirs(LOG,exist_ok=True); h=open(os.path.join(LOG,'run_s0.txt'),'a'); fail=0
 def env(e,**x): return {**os.environ,**{a:str(b) for a,b in e.items()},**{a:str(b) for a,b in x.items()}}
+DONE={}
+if os.environ.get('RESUME') and os.path.exists(os.path.join(LOG,'run_s0.txt')):   # RESUME=1: charts that were accepted in this log are not run again
+  for l in open(os.path.join(LOG,'run_s0.txt')):
+    w=l.split()
+    if len(w)>4 and w[1]=='CHECK': DONE[int(w[0])]=w[3]=='0'
 for k in CH:
+  if DONE.get(k): print(k,'accepted before'); continue
   name,f,te,sg,L,T,n,e=J[k]; tab=os.path.join(TABS,'tab_%d'%k)
   raw=open(tab,'rb').read(); sh=hashlib.sha256(raw).hexdigest()
   if raw==bytes(8): print(k,'chart without orders'); continue
@@ -42,5 +48,7 @@ for k in CH:
   c=subprocess.run([sys.executable,os.path.join(HERE,'check.py'),tab,A]+runs,capture_output=True,text=True,
                    env=env({},MINRUNS=RUNS))   # check.py fails if it is given fewer than MINRUNS run dumps
   h.write('%d CHECK rc %d runs %d %s\n'%(k,c.returncode,len(runs),(c.stdout+c.stderr).strip()[-300:])); h.flush()
-  print(k,'CHECK exit',c.returncode,c.stdout.strip()[:200]); fail|=c.returncode
+  print(k,'CHECK exit',c.returncode,c.stdout.strip()[:200]); sys.stdout.flush(); fail|=c.returncode
+  if os.environ.get('CLEAN'):   # CLEAN=1: the dumps of this chart are deleted (they are needed only by plantall.sh)
+    for q in [A]+runs: os.remove(q)
 print('RESULT', 'all charts accepted' if not fail else 'FAILED'); sys.exit(fail)

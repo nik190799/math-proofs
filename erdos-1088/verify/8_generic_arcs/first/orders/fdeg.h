@@ -101,6 +101,6 @@ static void setang(I L,I LC,int kind){
  u6 i24=pw(24,Pm-2); auto rnd=[&](u6 l){auto it=cache.find(l); if(it!=cache.end())return it->second; u6 v; if(getenv("RANDE")){do v=urnd()%Pm; while(v==0);} else {mt19937_64 g(l*7+3); v=g()%(Pm-2)+1;} return cache[l]=v;};
  GEV[0]=GEV[1]=false;
  if(kind==3&&atoi(getenv("LCV"))==120){ GW[0]=mk(mm(LC.a,i24)); GE[0]=Z144; I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; GEV[1]=d.a!=0; if(EFID<0)EFID=newF(2,0); return; } // L0=pi/3, structure of kind 1
- if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); GW[1]=mk(0);GE[1]=1; if((L-LC).a){puts("LCV: L not at the spot");exit(1);} return; }
+ if(kind==3){ u6 q=atoi(getenv("LCV")); GW[0]=mk(mm(mm(LC.a,15),pw(q,Pm-2))); GE[0]=pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; GEV[1]=d.a!=0; if(EFID<0)EFID=newF(2,0); return; } // as in field.h: L = L0 + x on an edge T = 0 at a spot, angles in Z 15L0/q + Z x/24, E = e^{ix/24} random
  if(kind){ GW[0]=mk(mm(LC.a,i24)); GE[0]=kind==1?pw(Z144,2):pw(Z144,3); I d=L-LC; GW[1]=mk(mm(d.a,i24)); GE[1]=d.a?rnd(d.a):1; GEV[1]=d.a!=0; } else { GW[0]=mk(mm(L.a,i24)); GE[0]=L.a?rnd(L.a):1; GEV[0]=L.a!=0; GW[1]=mk(0);GE[1]=1; }
  if(EFID<0)EFID=newF(2,0); }

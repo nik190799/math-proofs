@@ -1,0 +1,1 @@
+boxes 200 (void 178, at time limit 0), sets with >= 14 points 68, largest disc 4: 87, >=5: 113; points kept 39700 lost 0; WRONGLY CLOSED 0; sizes (>=7 in a disc: 0; charts 1:44 2:39 4:117) sizes 4:14 5:22 6:27 7:17 8:3 9:15 11:4 12:3 13:27 14:38 15:21 16:8 17:1; base in spots 277, with all points in spots 4; oracle vec 4424 yes 4074, sets 1137 yes 798, caps 4762 closed by caps 0

@@ -1,5 +1,5 @@
-# compare_patterns.py: the patterns, radii and caps written in edge_search.cpp (table SPQ, in_union, SPM) are those of Lemma 47 (patterns of third.py and their images under the
-# reflections in ab and in x = 1/2), and the caps are those of the settings line III of cover_check.py. Prints the correspondence; last line OK.
+# compare_patterns.py: the patterns, radii and caps written in edge_search.cpp (table SPQ, in_union, SPM) are those of Lemma 60 (patterns of third.py and their images under the
+# reflections in ab and in x = 1/2), and the caps are those of the settings line of cover_check.py. Prints the correspondence; last line OK.
 import os, re, sys, math
 here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here, here+'/..']; sys.dont_write_bytecode = True
 import third, cover_check
@@ -8,7 +8,7 @@ t = open(here+'/../edge_search.cpp').read(); num = {'H3': math.sqrt(3)/2, 'QA': 
 b = t[t.index('SPQ = {')+7:]; b = b[:b.index('\n};')]; b = re.sub(r'//.*', '', b)
 S = eval('['+re.sub(r'(\d)\.(?=[,}\s])', r'\1.0', b).replace('{', '(').replace('}', ')')+']', {'__builtins__': {}}, num); S = [list(x) for x in S]
 M = list(map(int, re.search(r'SPM\[NUN\] = \{([^}]*)\}', t)[1].split(','))); assert len(M) == len(S) == int(re.search(r'NUN = (\d+)', t)[1])
-assert 'k < 2 ? .015 : k > 8 ? .01 : SPR' in t and 'SPR = .0235' in t; ok = ','.join(map(str, M)) == cover_check.CAPS['III']; seen = {}
+assert 'k < 2 ? .015 : k > 8 ? .01 : SPR' in t and 'SPR = .0235' in t; ok = ','.join(map(str, M)) == cover_check.CAPS; seen = {}
 for k, Z in enumerate(S):
     R = .015 if k < 2 else .01 if k > 8 else .0235; hit = []
     for nm, (C, R0) in third.PAT.items():

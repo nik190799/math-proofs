@@ -118,6 +118,10 @@ if __name__=='__main__':
     for name in ('cadical153','glucose4'):
         for pat in ('sym','out','in'):
             r,t=run((4,2,2,1),pat,name); ok&=not r; print('4,2,2,1',pat,name,'SAT' if r else 'UNSAT','%.1f s'%t,flush=True)
+    for sizes in ((4,4,4),(4,4,3),(4,4,2)):
+        for pat in ('sym','out','in'):
+            for name in (('cadical153','glucose4') if sizes==(4,4,4) else ('cadical153',)):
+                r,t=run(sizes,pat,name); ok&=not r; print(','.join(map(str,sizes)),pat,name,'SAT' if r else 'UNSAT',flush=True)
     for sizes in ((4,3,2),(4,4,1)):
         r,t=run(sizes,'',"cadical153"); ok&=r; print('control',sizes,'SAT' if r else 'UNSAT',flush=True)
-    print('RESULT','no set with class sizes (4,2,2,1)' if ok else 'FAILED'); sys.exit(0 if ok else 1)
+    print('RESULT','no set with class sizes (4,2,2,1) or (4,4,4)' if ok else 'FAILED'); sys.exit(0 if ok else 1)

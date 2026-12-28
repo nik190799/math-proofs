@@ -1,0 +1,13 @@
+  nogood [0, 0, 1, 1, 1, 2, 0, 0, 0] size 5 open 13227 0
+  nogood [0, 1, 1, 0, 0, 2, 2, 0, 0] size 6 open 9514 1
+  nogood [1, 1, 0, 3, 0, 3, 0, 0, 0] size 8 open 2750 2
+  nogood [3, 0, 0, 3, 0, 2, 0, 1, 0] size 9 open 1025 3
+  nogood [1, 0, 0, 1, 0, 0, 0, 3, 3] size 8 open 943 4
+  nogood [0, 0, 0, 3, 2, 0, 0, 2, 0] size 7 open 789 4
+  nogood [1, 4, 0, 0, 0, 1, 0, 0, 0] size 6 open 321 16
+  nogood [3, 0, 0, 4, 0, 0, 0, 2, 1] size 10 open 158 17
+  nogood [0, 0, 0, 4, 1, 0, 0, 0, 1] size 6 open 71 18
+  nogood [0, 0, 0, 4, 0, 0, 3, 0, 3] size 10 open 30 19
+  nogood [4, 0, 0, 4, 2, 0, 0, 0, 0] size 10 open 13 27
+  nogood [1, 1, 5, 3, 0, 0, 0, 0, 0] size 10 open 3 32
+K9 R 0.0235 N 13 ['T1500'] vectors 15488 refuted 15488 SAT 0 time-out 0 nogoods 230 solves 621 slowest 2.1 time 34

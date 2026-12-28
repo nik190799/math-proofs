@@ -53,7 +53,7 @@ for f in range(3): shutil.copy(H+'names%d.txt'%f,W)
 subprocess.check_call(('g++ -O2 -march=native -ffp-contract=off -frounding-math -std=c++17 -w '+'-DNT=12 -DNU=12').split()+[W+'/edges.cpp','-o',W+'/edges'])
 nt=ne=nb=0
 TAB=os.path.abspath(sys.argv[2])
-for k in [int(x) for x in sys.argv[3:]] or range(len(J)):
+for k in [int(x) for x in sys.argv[3:]] or [int(x) for x in sorted(json.load(open(H+'plan.json')),key=int)]:
     n_,f,te,sg,L,T,n,e=J[k]
     try: r=subprocess.run([str(x) for x in [W+'/edges',f,te,sg,1,L[0],L[1],T[0],T[1],10,1e-5,1,1]],cwd=W,env={**os.environ,**{a:str(v) for a,v in e.items()},'TAB':'%s/tab_%d'%(TAB,k),'SKIPN':' '.join(map(str,LOWER.get(k,[])))},stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,timeout=600)
     except subprocess.TimeoutExpired: print(k,n_,'TIMEOUT',flush=True); nb+=1; continue

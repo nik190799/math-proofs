@@ -1,9 +1,21 @@
-4,2,2,1 sym cadical153 UNSAT 5.6 s
-4,2,2,1 out cadical153 UNSAT 9.3 s
-4,2,2,1 in cadical153 UNSAT 8.9 s
-4,2,2,1 sym glucose4 UNSAT 3.8 s
-4,2,2,1 out glucose4 UNSAT 8.3 s
-4,2,2,1 in glucose4 UNSAT 7.0 s
+4,2,2,1 sym cadical153 UNSAT 1.7 s
+4,2,2,1 out cadical153 UNSAT 2.3 s
+4,2,2,1 in cadical153 UNSAT 2.4 s
+4,2,2,1 sym glucose4 UNSAT 1.0 s
+4,2,2,1 out glucose4 UNSAT 2.3 s
+4,2,2,1 in glucose4 UNSAT 2.0 s
+4,4,4 sym cadical153 UNSAT
+4,4,4 sym glucose4 UNSAT
+4,4,4 out cadical153 UNSAT
+4,4,4 out glucose4 UNSAT
+4,4,4 in cadical153 UNSAT
+4,4,4 in glucose4 UNSAT
+4,4,3 sym cadical153 UNSAT
+4,4,3 out cadical153 UNSAT
+4,4,3 in cadical153 UNSAT
+4,4,2 sym cadical153 UNSAT
+4,4,2 out cadical153 UNSAT
+4,4,2 in cadical153 UNSAT
 control (4, 3, 2) SAT
 control (4, 4, 1) SAT
-RESULT no set with class sizes (4,2,2,1)
+RESULT no set with class sizes (4,2,2,1) or (4,4,4)
