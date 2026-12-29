@@ -99,13 +99,12 @@ The proof is partly by computer, in exact arithmetic. It gives no explicit n or 
 
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 5, as n grows:
 
-- **R_k(C₂ₙ) ≤ (2k − 33/25)·n + o(n)**, and for 5 ≤ k ≤ 18 the smaller bound **(k − 1 + √(k² − k + 1))·n + o(n)**. The best bound we
+- **R_k(C₂ₙ) ≤ (2k − 3/2)·n + o(n)**, and for k ≥ 49 the smaller bound **(2k − 3/2 − 1/√k)·n + o(n)**. The best bound we
   found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n, so the exact factor stays open
-- **for five colours R₅(C₂ₙ) < 8.3354·n for all large n.** The conjectured factor is 8. This proof uses the four-colour value above, which
-  rests on a computer check
+- **for five colours R₅(C₂ₙ) ≤ 8.2·n + o(n).** The conjectured factor is 8. This proof is partly by computer, in exact arithmetic
 
-The same bounds hold for paths with 2n points. The proofs are by hand, with some exact arithmetic by computer. They give no explicit n.
-No human expert has read them yet, and our search for earlier results was short.
+The same bounds hold for paths with 2n points. The proof for every k is by hand, with some exact arithmetic by computer. They give no
+explicit n. No human expert has read them yet. We found no earlier claim of these bounds, but not every place could be searched.
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
@@ -176,9 +175,16 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   [make-four-lengths.sh](make-four-lengths.sh) makes the certificates with
   [code/cycles_four_lengths_search.cpp](code/cycles_four_lengths_search.cpp), and
   [code/cycles_four_lengths_check.cpp](code/cycles_four_lengths_check.cpp) checks them
-- [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md): long even loops with five or more colours, by hand, with
+- [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md): long even loops with five or more colours, the factor
+  2k − 3/2, by hand, with exact arithmetic by [code/cycles_five_or_more_colours_2.py](code/cycles_five_or_more_colours_2.py)
+- [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md): the factor 8.2 for five colours, by hand and by computer.
+  [make-five-colours.sh](make-five-colours.sh) makes the certificates with
+  [code/cycles_five_colours_search.cpp](code/cycles_five_colours_search.cpp);
+  [code/cycles_five_colours_check.cpp](code/cycles_five_colours_check.cpp) and
+  [code/cycles_five_colours_check2.cpp](code/cycles_five_colours_check2.cpp) check them
+- [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md): older and weaker factors for five or more colours, by hand, with
   exact arithmetic for k ≤ 37 by [code/cycles_five_or_more_colours.py](code/cycles_five_or_more_colours.py)
-- [proof-cycles-five-colours.md](proof-cycles-five-colours.md): a smaller factor for five colours, by hand and with the four-colour value;
+- [proof-cycles-five-colours.md](proof-cycles-five-colours.md): an older factor for five colours, by hand and with the four-colour value;
   numbers checked by [code/cycles_five_colours.py](code/cycles_five_colours.py)
 - [proof-cycles-even-colours.md](proof-cycles-even-colours.md): an older and weaker bound for a fixed number of colours, by hand; steps
   tested by [code/cycles_even_colours.py](code/cycles_even_colours.py)

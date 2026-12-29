@@ -1,5 +1,7 @@
 # Long even cycles in five colours: R₅(C₂ₙ) < 8.3354n for large n
 
+*A smaller factor, 8.2, is on the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md). Its proof uses a larger computer check. We keep the proof below because it is mostly by hand.*
+
 ## 1. Result
 
 R_k(C_{2n}) is the least N such that every colouring of the edges of the complete graph K_N with k colours contains a cycle C_{2n} with 2n edges, all of one colour. P_m is the path with m points.
