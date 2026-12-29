@@ -130,6 +130,12 @@ Jenssen and Skokan proved this for all sufficiently large l, without saying how 
   2·(a + b + 2c) + o(c), so it does not depend on l. Partly by computer, in exact arithmetic; the certificates are made and checked by
   [make-three-even-one-odd.sh](make-three-even-one-odd.sh). We found no earlier result with three even lengths and one odd length that grow
   together. Proof: [proof-cycles-three-even-one-odd.md](proof-cycles-three-even-one-odd.md)
+- **four even loops of the same length 2n and one odd loop**: 12n + o(n) for the odd length 2l + 1 with l ≤ n, when l grows with n. More
+  precisely, for every ε > 0 the number is at most (12 + ε)·n when n is large and l lies between a constant C(ε) and n; it is at
+  least 12n − 11 for all n ≥ 2 and l ≥ 1. The constant depends on ε, so nothing is claimed for a fixed l. The upper bound is
+  partly by computer, in exact arithmetic: 26 certificates with 108 million nodes, accepted by two separately written programs.
+  They are made and checked by [make-four-even-one-odd.sh](make-four-even-one-odd.sh) (about 420 hours of processor time). We found no
+  earlier result for this case. Proof: [proof-cycles-four-even-one-odd.md](proof-cycles-four-even-one-odd.md)
 - for shorter loops, R_k(C₂ₗ₊₁) ≤ (1 + ε)·2ᵏ·((k − 1)(2l − 1) + 1) + 1 for l ≥ 4·2^(k/2)/√ε, and
   R_k(C₂ₗ₊₁) ≤ e·k!·((k − 1)(2l − 1) + 1) + 1 for all k ≥ 2 and l ≥ 3
 
@@ -189,6 +195,11 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
 - [proof-cycles-several-even.md](proof-cycles-several-even.md): three or more even loops of one length and several odd ones. The value
   for three even loops uses the certificate [data/cycles-several-even-certificate.json](data/cycles-several-even-certificate.json), checked by
   [code/cycles_several_even_certificate.py](code/cycles_several_even_certificate.py); other steps tested by [code/cycles_several_even.py](code/cycles_several_even.py)
+- [proof-cycles-four-even-one-odd.md](proof-cycles-four-even-one-odd.md): four even loops of one length and one odd loop, by hand and by
+  computer. [make-four-even-one-odd.sh](make-four-even-one-odd.sh) makes the certificates with
+  [code/cycles_four_even_one_odd_search.cpp](code/cycles_four_even_one_odd_search.cpp); two programs check them,
+  [code/cycles_four_even_one_odd_check.cpp](code/cycles_four_even_one_odd_check.cpp) and
+  [code/cycles_four_even_one_odd_check2.cpp](code/cycles_four_even_one_odd_check2.cpp)
 - [proof-cycles-odd.md](proof-cycles-odd.md): the bounds for shorter odd loops, by hand; small cases tested by
   [code/cycles_odd.py](code/cycles_odd.py)
 - [paper.pdf](paper.pdf): the six small cases in one paper, without the general bounds
