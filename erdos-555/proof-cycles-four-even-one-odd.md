@@ -40,7 +40,7 @@ The passage from connected matchings to cycles is a method of T. Łuczak. For ev
 
 A set of points *covers* a graph if it meets all edges. A set that covers a cycle $C_{2n}$ has at least $n$ points, because every point lies on two of the $2n$ edges.
 
-Take disjoint sets $X_1,\dots,X_6$ of $n-1$ points each. "$X_1\to X_4\cup X_6$" means all edges between $X_1$ and $X_4\cup X_6$.
+Take disjoint sets $X_1,\dots,X_6$ of $n-1$ points each. Here $X_1\to X_4\cup X_6$ means all edges between $X_1$ and $X_4\cup X_6$.
 
 | colour | edges between the sets | edges inside |
 |---|---|---|
@@ -57,7 +57,7 @@ Take two disjoint copies of it, and give colour o to all edges between the copie
 
 **Ordinary types.** Let a finite number of colours be given. An *ordinary type* $x$ gives every colour $i$ a *label* and a *value* $x_i$, which is 0, 1/2 or 1. A value 1 is a *hub* of the type, 1/2 a *half*, 0 a *zero*. Two types $x,y$ are *compatible through* $i$ if they have the same label in $i$ and $x_i+y_i\ge 1$. Labels of different colours have nothing to do with each other. A finite set of ordinary types is *legal* if any two different types of it are compatible through some colour, and every type of it has a value $\ge 1/2$ (so it is compatible with itself). If the types have weights $w_x\ge 0$, the *load* of a label of colour $i$ is the sum of $w_x x_i$ over the types with this label. Let $F_s$ be the supremum of $\sum w_x$ over all legal sets for $s$ colours and all weights such that every load is at most 1.
 
-*$F_s$ is finite:* $F_s\le 2s$. Every ordered pair $(x,y)$ of types, also $(x,x)$, is compatible through some colour $i$, and there $1\le x_i+y_i$. So $(\sum w_x)^2$ is at most the sum over all colours $i$ and all labels $K$ of colour $i$ of $\sum w_xw_y(x_i+y_i)$ over the pairs $x,y$ with label $K$. This is $2\,\mathrm{load}(K)$ times the weight of the types with label $K$. For one colour these terms add up to at most $2\sum w_x$. ∎
+We have a simple bound: $F_s\le 2s$. Every ordered pair $(x,y)$ of types, also $(x,x)$, is compatible through some colour $i$, and there $1\le x_i+y_i$. So $(\sum w_x)^2$ is at most the sum over all colours $i$ and all labels $K$ of colour $i$ of $\sum w_xw_y(x_i+y_i)$ over the pairs $x,y$ with label $K$. This is $2\,\mathrm{load}(K)$ times the weight of the types with label $K$. For one colour these terms add up to at most $2\sum w_x$. ∎
 
 **Lemma 0.** If the $s$-colour Ramsey number of $C_{2n}$ is at most $(\beta+o(1))n$, then $F_s\le\beta$.
 
@@ -123,7 +123,7 @@ We get no bound for the bipartite components of $\Gamma_o$, and we do not need o
 - If the component of $\Gamma_o$ that contains $A$ is bipartite, the word is the number 0 or 1 of $A$ in the 2-colouring. Then $A$ is a point type.
 - If this component is not bipartite, the word is ∗, the label in o is the component, and the value is the value of its cover at $A$.
 
-*Two different clusters of $U$ whose words are not separated have compatible types.* They form a good pair with exactly one colour $i$. If $i$ is even, they have the same label in $i$, and the values add up to at least 1. If $i=o$, they lie in the same component of $\Gamma_o$. If this component were bipartite, they would have different numbers in its 2-colouring, and their words would be separated. So it is not bipartite, both are star types with the same label in o, and the values in o add up to at least 1.
+Two different clusters of $U$ whose words are not separated have compatible types. They form a good pair with exactly one colour $i$. If $i$ is even, they have the same label in $i$, and the values add up to at least 1. If $i=o$, they lie in the same component of $\Gamma_o$. If this component were bipartite, they would have different numbers in its 2-colouring, and their words would be separated. So it is not bipartite, both are star types with the same label in o, and the values in o add up to at least 1.
 
 This holds also if the two clusters have the same type. So two clusters whose types have only zeros have separated words, and at most two clusters have such types. Leave them out. The other clusters give a legal set of types with words, if every type gets the number of its clusters as weight. The sum of the weights is at least $p-2$. By (3) and $mq\ge(1-\zeta)N$ the loads in an even colour are at most
 
@@ -207,7 +207,7 @@ The star classes in the list are not needed for this step. They only make the la
 
 **Nodes.** Each of the statements (a) is shown by a tree. At a node of the tree there is a list $\Phi$ of types that are assumed to be in $P$, the root type first. The labels of the types in $\Phi$ have names. A *pattern* is of the kind "point" or "star" and gives every even colour, and for the kind "star" also the colour o, a value and a label. The label is either a name or the sign ∗ for "some label without a name". Every type of $P$ has exactly one pattern. The node has a list $A$ of patterns, and the following holds:
 
-(6) *if $P$ is minimal, contains $\Phi$ and satisfies the assumptions of the root and of the branches above, then every type of $P$ has a pattern in $A$.*
+(6) if $P$ is minimal, contains $\Phi$ and satisfies the assumptions of the root and of the branches above, then every type of $P$ has a pattern in $A$.
 
 A node is *closed* if no such $P$ exists.
 
