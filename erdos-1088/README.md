@@ -18,6 +18,11 @@ Earlier versions proved the upper bounds [30](https://doi.org/10.5281/zenodo.255
 ([repository](https://github.com/yspennstate/rainbow-distance-cube-certificates), Zenodo record 24733737).
 The proof here uses the same covering idea for one of its steps.
 
+## More than four points
+
+[all-n/](all-n/all-n.md): bounds for n points instead of four. n² − n + 1 ≤ f₂(n) for every n ≥ 3, f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, and 26 ≤ f₂(5) ≤ 210.
+This part has its own [programs](all-n/verify/).
+
 ## How the proof goes
 
 Six points of a set without such a quadruple can have one of 561,432 patterns of equal distances. Exact algebra shows for each of 536,090 of them that it is
