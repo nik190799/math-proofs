@@ -1,2 +1,0 @@
-sets 120 equalities 1012 violating 0 after swap (control) 120
-RESULT ok

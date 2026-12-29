@@ -1,4 +1,0 @@
-The list c4_55_16of51.txt (chart 4, slab 55, part 16 of 51) was made with edge_search_r.cpp, SHA-256 60bbe5b9d3f5f19d5b3198f3a62799acf0831c28baa70b45e6c22e196945ccf7,
-started by run_slab.sh with VARIANT=1, that is, with the environment given there for this case (R15=1 PSUB=12 SECS=1 SEC2=2 SEC3=4).
-All other lists: edge_search.cpp, SHA-256 954b0ea7e6de28de349e42e519bf50ebbb2c6b448d56e627c19802e4f710bf89, run_slab.sh without VARIANT.
-Compiled with g++ 13.3 -O3 -march=x86-64-v3 -ffp-contract=off.

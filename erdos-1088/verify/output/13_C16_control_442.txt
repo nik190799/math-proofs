@@ -1,3 +1,0 @@
-vars 2625 clauses 64702 tables [('circ', 232), ('circ30', 30), ('circ60', 20), ('circ120', 36), ('circ150', 30), ('rh', 52), ('rh30', 20), ('sq', 24), ('pent', 20), ('circ', 232), ('circ30', 30), ('circ60', 20), ('circ120', 36), ('circ150', 30), ('rh', 52), ('rh30', 20), ('sq', 24), ('pent', 20), ('two', 8)] 4s
- cube circ circ SAT 0.5
-RESULT (4, 4, 2) [] cadical153 SAT 4s

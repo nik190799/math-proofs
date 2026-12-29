@@ -1,6 +1,0 @@
-{'tables': 150, 'verified': 1, 'sat': 0, 'trivial': 0, 'bad': 0} 1s
-{'tables': 150, 'verified': 41, 'sat': 0, 'trivial': 0, 'bad': 0} 13s
-{'tables': 150, 'verified': 81, 'sat': 0, 'trivial': 0, 'bad': 0} 35s
-{'tables': 150, 'verified': 121, 'sat': 0, 'trivial': 0, 'bad': 0} 44s
-n 7 k 7 {'tables': 150, 'verified': 150, 'sat': 0, 'trivial': 0, 'bad': 0} 56s []
-Lemma 33 (7,7): VERIFIED

@@ -1,2 +1,0 @@
-kind A 388 max short 0.10053332138850007 min others 0.9140923717216977 vectors not covered []
-kind B 377 with a size<3: 0 dist to (side x3, diag): 0.04680029977387512

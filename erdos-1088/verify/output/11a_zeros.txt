@@ -1,3 +1,0 @@
-part 0 checked {'seen': 133969, 'K': 119190, 'Q': 7620, 'V': 582, 'S': 1942, 'E': 14084} not zero at every conjugate/sign {} max|l0| 16 max|E0| 1024 time 239
-sides with a failed claim: []
-RESULT OK sides left to the second program: []

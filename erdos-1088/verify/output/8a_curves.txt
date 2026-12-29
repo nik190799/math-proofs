@@ -1,3 +1,0 @@
-68 edge U=0, K = 9 CLOSED zero discriminants 8 | left to strips 0 SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 9 worst 9 leaves 10 evals 37 bad 0 
-69 edge U=0, K = 9 CLOSED zero discriminants 8 | left to strips 0 SUM fam 2 te 0 sg 1 ex 1 L[0,0] T[0,0.320001] K 9 worst 9 leaves 10 evals 37 bad 0 
-RESULT both edges closed

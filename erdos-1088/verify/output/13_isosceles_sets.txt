@@ -1,1 +1,0 @@
-three points of S5, P5 or P4 have a circumradius smaller than the diameter of the set (or are collinear): OK

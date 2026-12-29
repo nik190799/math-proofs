@@ -1,9 +1,0 @@
-level 0 boxes 31250 left 280
-level 1 boxes 2240 left 660
-level 2 boxes 5280 left 1924
-level 3 boxes 15392 left 6242
-level 4 boxes 49936 left 26280
-MODES ((0, 1), (0, 1))
-kind A: boxes 9314 short distance <= 0.1085, the others >= 0.8844, one of the four size vectors in each entry: True
-kind B: boxes 16966 all sizes >= 3: True
-RESULT as in Claim C17 1s

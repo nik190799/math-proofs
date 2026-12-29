@@ -1,1 +1,0 @@
-boxes 24 WRONGLY CLOSED 0; chart1/size1:22+0 chart1/size2:2+0 cuts 2880

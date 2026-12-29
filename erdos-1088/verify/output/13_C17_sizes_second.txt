@@ -1,9 +1,0 @@
-level 0 boxes 31250 left 280
-level 1 boxes 2240 left 660
-level 2 boxes 5280 left 1924
-level 3 boxes 15392 left 6242
-flag keys met in the cover 2668
-flag pairs 213
-side compared 5964 missing in cross.py 0
-keys where cross.py is too strong 0 different 0
-RESULT ok

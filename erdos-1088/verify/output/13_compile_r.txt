@@ -1,4 +1,0 @@
-edge_search_r.cpp: In function 'V8 absv(V8)':
-edge_search_r.cpp:41:18: note: the ABI for passing parameters with 64-byte alignment has changed in GCC 4.6
-   41 | static inline V8 absv(V8 x) { return x < 0 ? -x : x; }
-      |                  ^~~~

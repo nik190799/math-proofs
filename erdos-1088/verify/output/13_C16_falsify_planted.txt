@@ -1,1 +1,0 @@
-falsifier (4, 4, 3) ['swapU', 'falsify'] violating samples 8 of 60 8s
