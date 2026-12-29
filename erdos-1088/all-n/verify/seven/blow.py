@@ -1,68 +1,44 @@
-# blow-up at the seven degenerate corners: writes chart files chart_*.txt : (a,b)=(x0,y0)+r*(dx,dy), direction (s,m) or (m,s), -1<=m<=1, 0<r<=R
+# Blow-ups for Lemma 15 (b). Reads curves.txt (symmetric.py) and writes the 24 chart files that are listed with their parameter ranges in charts.txt.
+# First step: at each of the 8 corners (a0,b0) the coordinates (a,b)=(a0,b0)+r(s,m) (chart x) or (a0,b0)+r(m,s) (chart y), s=+1 or -1 (letters p, m).
+# Second step, for the charts 0yp and 6xm: at a point (r,m)=(0,m0) the coordinates (r,m-m0)=(R,sRt) (x) or (Rt,sR) (y), 0<t<1.
+# Every polynomial is multiplied by a constant that makes it integral and divided by the largest possible power of the new radius.
+import os,sys,hashlib; HERE=os.path.dirname(os.path.abspath(__file__))
 from math import comb
-L=open('curves.txt').read().split('\n'); np_,nq=map(int,L[0].split()); pol=[]
-for l in L[1:np_+1]:
-    v=list(map(int,l.split()))[1:]; pol.append([tuple(v[i:i+4]) for i in range(0,len(v),4)])
-tail='\n'.join(L[np_+1:])
-corners=[(0,0,1,['a>0','b>a']),(0,1,2,['a>0']),(0,1,1,['a>0','b<1']),(1,1,3,['b>a']),(1,1,2,['b>a']),(1,2,2,['b<1']),(1,1,1,['b>a','b<1'])]
-names=[]
-for k,(p,q,n,cons) in enumerate(corners):
-    # integer Taylor coefficients: f(p/n+X,q/n+Y)*n^3
+def need(c,m):
+    if not c: sys.exit('NOT CLOSED: '+m)
+need(hashlib.sha256(open('curves.txt','rb').read()).hexdigest()=='03947d3e1b3951b378ab72257fe16a8d05199b0387806a86758147d90784d231','curves.txt')
+def read(name):
+    L=open(name).read().split('\n'); n=int(L[0].split()[0]); P=[]
+    for l in L[1:n+1]:
+        v=list(map(int,l.split()))[1:]; P.append([tuple(v[i:i+4]) for i in range(0,len(v),4)])
+    return P,L[0],'\n'.join(L[n+1:])
+def shift(P,p,q,n,deg):      # integer Taylor coefficients of n^deg*f(p/n+X,q/n+Y)
     T=[]
-    for f in pol:
+    for f in P:
         c={}
         for i,j,_,co in f:
+            need(i+j<=deg,'degree')
             for u in range(i+1):
-                for v in range(j+1):
-                    c[u,v]=c.get((u,v),0)+co*comb(i,u)*comb(j,v)*p**(i-u)*q**(j-v)*n**(3-(i-u)-(j-v))
-        c={m:x for m,x in c.items() if x}; lo=min(u+v for u,v in c); T.append((lo,c))
+                for v in range(j+1): c[u,v]=c.get((u,v),0)+co*comb(i,u)*comb(j,v)*p**(i-u)*q**(j-v)*n**(deg-(i-u)-(j-v))
+        T.append({m:x for m,x in c.items() if x})
+    return T
+def write(name,T,ch,sx,sy,head,tail):   # chart x: X=sx*r, Y=sy*r*m;  chart y: X=sx*r*m, Y=sy*r
+    with open(name,'w') as h:
+        h.write(head+'\n')
+        for c in T:
+            lo=min(u+v for u,v in c); e={}
+            for (u,v),x in c.items(): k=(u+v-lo,v if ch=='x' else u); e[k]=e.get(k,0)+x*sx**u*sy**v
+            e={k:x for k,x in sorted(e.items()) if x}; h.write("%d "%len(e)+" ".join("%d %d 0 %d"%(i,j,x) for (i,j),x in e.items())+"\n")
+        h.write(tail)
+names=[l.split()[0] for l in open(HERE+'/charts.txt').read().split('\n')[1:] if l]
+P,head,tail=read('curves.txt'); done=[]
+for k,(p,q,n) in enumerate([(0,0,1),(0,1,2),(0,1,1),(1,1,3),(1,1,2),(1,2,2),(1,1,1),(1,2,3)]):
+    T=shift(P,p,q,n,3)
     for ch in 'xy':
         for s in(1,-1):
-            # admissible m interval inside [-1,1]
-            lo,hi=-1,1; ok=True
-            for t in cons:
-                # dx,dy=(s,m) for x, (m,s) for y
-                if ch=='x': 
-                    if t=='a>0': ok&=s>0
-                    if t=='b>a': lo=max(lo,s)
-                    if t=='b<1': hi=min(hi,0)
-                else:
-                    if t=='a>0': lo=max(lo,0)
-                    if t=='b>a': hi=min(hi,s)
-                    if t=='b<1': ok&=s<0
-            if not ok or lo>=hi: continue
-            name='chart_%d%s%s.txt'%(k,ch,'p' if s>0 else 'm'); names.append((name,lo,hi))
-            with open(name,'w') as h:
-                h.write("%d %d\n"%(np_,nq))
-                for l0,c in T:
-                    e={}
-                    for (u,v),x in c.items():
-                        key=(u+v-l0, v if ch=='x' else u); e[key]=e.get(key,0)+x*(s**(u if ch=='x' else v))
-                    h.write("%d "%len(e)+" ".join("%d %d 0 %d"%(i,j,x) for (i,j),x in e.items())+"\n")
-                h.write(tail)
-
-# chart 0yp is (a,b)=(r*m,r), 0<m<1; blow up again at (r,m)=(0,0) and (0,1): (r,m-m0)=(R,s*R*t) and (R*t,s*R), 0<t<1, s=+1 or -1
-L=open('chart_0yp.txt').read().split('\n'); pol=[]
-for l in L[1:np_+1]:
-    v=list(map(int,l.split()))[1:]; pol.append([tuple(v[i:i+4]) for i in range(0,len(v),4)])
-out=[]
-for m0,s in((0,1),(1,-1)):
-    for ch in 'xy':
-        name='chart_0yp_%d%s.txt'%(m0,ch); out.append((name,0,1))
-        with open(name,'w') as h:
-            h.write("%d %d\n"%(np_,nq))
-            for f in pol:
-                c={}
-                for i,j,_,co in f:
-                    for v in range(j+1):
-                        if m0==0 and v<j: continue
-                        c[i,v]=c.get((i,v),0)+co*comb(j,v)
-                c={k:x for k,x in c.items() if x}; lo=min(u+v for u,v in c); e={}
-                for (u,v),x in c.items():
-                    key=(u+v-lo, v if ch=='x' else u); e[key]=e.get(key,0)+x*s**v
-                h.write("%d "%len(e)+" ".join("%d %d 0 %d"%(i,j,x) for (i,j),x in e.items())+"\n")
-            h.write(tail)
-q=0.00390625
-rows=[(n,a,b) if n!='chart_0yp.txt' else (n,q,1-q) for n,a,b in names]+out
-open('charts.txt','w').write('curves.txt\n'+''.join('%s 0 0.00390625 %r %r\n'%(n,a,b) for n,a,b in rows))
-print(len(rows),"charts")
+            name='chart_%d%s%s.txt'%(k,ch,'p' if s>0 else 'm')
+            if name in names: done.append(name); write(name,T,ch,s if ch=='x' else 1,s if ch=='y' else 1,head,tail)
+for base,m0,s,out in(('chart_0yp',0,1,'chart_0yp_0'),('chart_0yp',1,-1,'chart_0yp_1'),('chart_6xm',-1,1,'chart_6xm_0')):
+    Q,head,tail=read(base+'.txt'); T=shift(Q,0,m0,1,9)
+    for ch in 'xy': name=out+ch+'.txt'; done.append(name); write(name,T,ch,1,s,head,tail)
+need(sorted(done)==sorted(names) and len(names)==24,'list of charts'); print(len(done),'charts')

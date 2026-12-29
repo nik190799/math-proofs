@@ -2,7 +2,7 @@
 
     sh run_all.sh results
 
-needs Python 3 with the package sympy and g++ with C++17, takes about four minutes with four processes and ends with `ALL CLOSED`. Most programs read files that earlier ones have written to the current folder; the programs in `seven/` check some of these only by counts, so use them on files freshly written by `run_all.sh`.
+needs Python 3 with the package sympy and g++ with C++17, uses at most four processes, takes about six minutes on four cores that are partly busy, with 11 minutes of computing in all, and ends with `ALL CLOSED` only if every one of the 48 parts closes; otherwise it names the parts that failed and ends with exit code 1. Most programs read files that earlier ones have written to the current folder. The programs for n = 5 accept only the files that the earlier programs write, by their SHA-256 sums, or compare them with a second list or count.
 
 | file | what it checks |
 |---|---|
@@ -13,16 +13,20 @@ needs Python 3 with the package sympy and g++ with C++17, takes about four minut
 | `five/line2.py` | the same by a second program; with argument 4 also Lemma 9 |
 | `five/line_bruteforce.py` | brute-force test of the list for integer sets up to span 18 |
 | `five/off_line.py`, `five/off_line2.py` | Lemma 11, two programs |
-| `seven/circle.py` | Lemma 12: at most 20 points on a circle |
 | `seven/isolated.py`, `seven/seven_circ.cpp` | Lemma 13: {0,…,6} on a line |
 | `seven/seven_types.py`, `seven/seven_join.py` | Lemma 14: the other sets of 7 points on a line |
-| `seven/symmetric.py`, `seven/blow.py`, `seven/box.cpp`, `seven/lines.py`, `seven/lines205.txt` | Lemma 15: {0,±a,±b,±c} |
+| `seven/symmetric.py`, `seven/blow.py`, `seven/box.cpp`, `seven/charts.txt` | Lemma 15 (b): {0,±a,±b,±c} |
+| `seven/lines.py`, `seven/lines205.txt` | Lemma 15 (a): the 254 lines of ratios |
+| `seven/irrational.py` | Lemmas 14 and 15: exact number of places at the irrational ratios where the count of `seven_types.py` or `lines.py` is too large |
+| `seven/sha256.h` | SHA-256 of a file, for the two C++ programs |
 | `seven/test_places.py` | test of the output of `symmetric.py` at 273 integer ratios (`seven/test_ratios.txt`) |
-| `five/models.cpp`, `five/models_count.cpp` | Lemma 17: the list of models, and a direct count |
-| `five/lin.cpp` | the structures of kinds (B) and (C) |
-| `five/verify.py`, `five/cert.json` | the certificate, in integers |
+| `seven/test_charts.py` | exact test of the 24 charts that `blow.py` writes |
+| `five/models.cpp`, `five/models_count.cpp` | Lemma 21: the list of models, and a direct count |
+| `five/certificate.py`, `five/cert.json` | the certificate, in integers: 4.8703·i + 4.0025·d ≥ 1 |
+| `five/final_inequality.py` | the end of the proof, in fractions: 4.8703·i + 4.0025·d < 1 for N = 167 |
+| `five/test_counts.py` | test of Lemmas 16 to 19 on 27 sets; prints how often each case occurred and fails if one does not occur |
+| `five/test_halves.py` | test of Lemmas 19, 20, 22 and of the formulas (5) and (6), in the same way |
 
-**Format of the certificate.** All numbers are integers; `lam`, `mu`, `L` and `nu` are scaled by 2^16. `L["k,t"]` belongs to the t-th type of the first
-s = 2k points; its rows are the structures on s + e points and its columns the squares, both types and structures numbered in the order in which `models.cpp` meets
-them. `nu` lists pairs (g, value), where g is a structure of kind (B) or (C), numbered in the order in which `lin.cpp` meets it. `t2_1000` = 272 and `t3_1000` = 359
-are the two thresholds times 1000. `verify.py` and `off_line.py` accept only the lists that `models.cpp`, `lin.cpp` and `line.cpp` write, by their SHA-256 sums.
+**Format of the certificate.** All numbers are integers; `lam`, `mu` and `L` are scaled by 2^16. `L["k,t"]` belongs to the t-th type of the first s = 2k points; its rows are the structures on s + e points and its columns the squares, both types and structures numbered in the order in which `models.cpp` meets them.
+
+**Format of `charts.txt`.** One row for the triangle 0 < a < b < 1 and one for each chart: file, range of r, range of m (for the first row the ranges of a and b), SHA-256 of the file.

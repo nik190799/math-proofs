@@ -15,16 +15,15 @@ def analyse(P):
             ds=[b-a for a,b in I.combinations(R,2)]
             Rs.append((m,frozenset((r,d) for r in R for d in ds)))
     if not Rs: return None
-    R1=min(Rs,key=lambda z:len(z[0])+len(z[1]))
     full=[];pts=set()
+    Rs=[(m,c,{r for r,_ in c},{d*d for _,d in c}) for m,c in Rs]; R1=min(Rs,key=lambda z:len(z[0])+len(z[1]))
+    seen={}
     def ok(h,y2): # y2>0
-        for m,c in Rs:
-            if h in m: continue
-            rs={r for r,_ in c}
-            if any((lambda s:(s in S))( (h-r)**2+y2) for r in rs for S in [sq[c]]): continue
-            return False
-        return True
-    sq={c:{d*d for _,d in c} for _,c in Rs}
+        if (h,y2) not in seen: seen[h,y2]=test(h,y2)
+        return seen[h,y2]
+    def test(h,y2):
+        v={r:(h-r)**2+y2 for r in P}      # squared distances to the points on the line
+        return all(h in m or any(v[r] in S for r in rs) for m,_,rs,S in Rs)
     for h in R1[0]:
         rest=[z for z in Rs if h not in z[0]]
         if not rest: full.append(('L',h)); continue
@@ -82,7 +81,6 @@ def ev(p,r):
 def divs(n):
     n=abs(n); return [d for d in range(1,isqrt(n)+1) if n%d==0]+[n//d for d in range(1,isqrt(n)+1) if n%d==0]
 cache={}
-rat=[]
 TS=[F(1009+17*i,1013+31*i*i) for i in range(9)]
 def factors(p):
     p=prim(p)
@@ -122,6 +120,9 @@ def poly(c1,c2,c3):
     a,b,c=cs
     return sub(mul(sub(b[1],a[1]),sub(pw(c),pw(a))),mul(sub(c[1],a[1]),sub(pw(b),pw(a))))
 def family(P,extra=4):
+    # P: points a+b*tau as pairs (a,b). Result: the special sets of integers (ratios at which two distances coincide); the number of curves common to all good fours;
+    # the number of places (up to reflection) at every ratio; the irreducible polynomial f with the most further places at its roots, and that number; all these numbers
+    # for the f of degree > 1; the largest exact number of places at a rational ratio without coincidences.
     m=len(P); dif={(i,j):norm((P[j][0]-P[i][0],P[j][1]-P[i][1])) for i in range(m) for j in range(i+1,m)}
     ds=sorted(set(dif.values())); deg=set()
     for a,b in I.combinations(ds,2):
@@ -191,8 +192,7 @@ def family(P,extra=4):
             if len(fu)>len(full): sys.exit("NOT CLOSED: extra common curve")
     gen=len(genp)
     b=max(cnt.items(),key=lambda z:z[1]) if cnt else (None,0)
-    rat.append(2*big)
-    return zs,len(full),gen,b
+    return zs,len(full),gen,b,dict(cnt),2*big
 
 if __name__=="__main__":
     if hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()!='0079d0f1792daf301d4dda9545dc3187fabb2494b5b1893a41ea63f1aa650738': sys.exit("REFUSED: not the output of  line 8")
@@ -213,9 +213,9 @@ if __name__=="__main__":
     for P in ints: worst=max(worst,total(P))
     print("integer sets: at most",worst,"points in all"); wf=0
     for l in fams:
-        P=param(*parse(l)); zs,full,gen,b=family(P)
+        P=param(*parse(l)); zs,full,gen,b,_,q=family(P)
         if full: sys.exit("NOT CLOSED: common curve")
-        wf=max(wf,8+rat[-1],8+2*(gen+b[1]))
+        wf=max(wf,8+q,8+2*(gen+b[1]))
         for z in zs: worst=max(worst,total(list(z)))
     print("one-parameter types: at most",wf,"points in all; with their special members",max(wf,worst))
     if max(worst,wf)>111: sys.exit("NOT CLOSED")

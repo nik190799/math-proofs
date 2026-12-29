@@ -7,6 +7,9 @@ def need(c,m):
 import itertools as I, sympy as sp
 from math import gcd
 from off_line import analyse
+import hashlib
+for f,h in (('curves.txt','03947d3e1b3951b378ab72257fe16a8d05199b0387806a86758147d90784d231'),('places.txt','444571ac2eb6b9516645bf8c4b099a2b18a520dbb54d6616eb775b298036b31d'),
+            ('deglines.txt','3b9ef8c74c8a8c67bbe9797a4fa647779898abd0c1f063e8b001c97b9d32ae64')): need(hashlib.sha256(open(f,'rb').read()).hexdigest()==h,f)
 L=open('curves.txt').read().split('\n'); np_,nq=map(int,L[0].split()); pol=[]
 for l in L[1:np_+1]:
     v=list(map(int,l.split()))[1:]; pol.append([v[i:i+4] for i in range(0,len(v),4)])
@@ -41,4 +44,4 @@ for r in list(I.combinations(range(1,25),3))+[tuple(map(int,w.split(','))) for w
     x=len(real-gen); ex+=x; nx+=x>0; mx=max(mx,2*len(p))
 need(ex>0,'no extra place met')
 print(n,"ratios: most places",mx,"; places other than the 16 generic ones:",ex,"at",nx,"ratios, all predicted")
-print('CLOSED: test')
+need(n==273 and ex==30,'counts'); print('CLOSED: test')

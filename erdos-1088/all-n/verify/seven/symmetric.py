@@ -2,10 +2,10 @@
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE+'/../five')
 def need(c,m):
     if not c: sys.exit('NOT CLOSED: '+m)
-import itertools as I, sympy as sp, time
+import itertools as I, sympy as sp
 from collections import defaultdict,Counter
 A,B,D=sp.symbols('a b d'); R3=sp.ring('a,b,d',sp.ZZ); ring,a,b,d=R3
-z=ring(0); P=[z,2*a,-2*a,2*b,-2*b,2*d,-2*d]; t0=time.time()
+z=ring(0); P=[z,2*a,-2*a,2*b,-2*b,2*d,-2*d]
 def nm(p): return p if p.LC>0 else -p
 Rs=[]
 for R in I.combinations(P,4):
@@ -47,7 +47,7 @@ for x,y in I.combinations(set(ds),2):
     for q in(x-y,x+y): deg.add(nm(q.primitive()[1]))
 for x in set(ds): deg.add(nm(x.primitive()[1]))
 gen=[];lin=Counter();nl=defaultdict(set);res={}
-for o in pairs:
+for o in sorted(pairs,key=lambda o:tuple(map(key,o))):
     c1,c2=o; conds=[]
     for R in Rs:
         if c1 in R or c2 in R: continue
@@ -59,10 +59,10 @@ for o in pairs:
             if p==0: zero=True;break
             fs|=set(fac(p))
         if not zero: conds.append(fs-deg)
-        if len(conds)>=20: break
+        if len(conds)>=20: break      # the first 20 conditions are enough: fewer conditions can only leave more places
     if not conds: gen.append(o);continue
     res[o]=conds
-print("generic",len(gen),"polys",len(cache),time.time()-t0,flush=True)
+print("generic",len(gen),"polynomials",len(cache),flush=True)
 L=set(f for cs in res.values() for F in cs for f in F if sum(f.LM)==1); print("linear factors",len(L))
 
 # exact list of the generic places (u, w=u^2+v^2) as rational functions of a,b,d
@@ -89,11 +89,12 @@ for o,cs in res.items():
     nl=[sorted(f for f in F if sum(f.LM)>1 or str(f) not in OLD) for F in cs]
     if all(nl): al[o]=nl
 pol={}
-def idx(f): return pol.setdefault(f,len(pol))
+for f in sorted({f for cs in al.values() for F in cs for f in F},key=lambda f:sorted((m,int(c)) for m,c in f.terms())): pol[f]=len(pol)
+idx=pol.get
 # drop conditions that contain another one (they are implied)
 out=[]
 for o,cs in al.items():
-    S=[frozenset(idx(f) for f in F) for F in cs]; S=sorted(set(S),key=len); T=[]
+    S=[frozenset(idx(f) for f in F) for F in cs]; S=sorted(set(S),key=lambda x:(len(x),sorted(x))); T=[]
     for x in S:
         if not any(y<=x for y in T): T.append(x)
     out.append(T)
@@ -109,7 +110,7 @@ with open('deglines.txt','w') as h:
 lf=lambda f:' '.join(str(int(f.coeff(x))) for x in(a,b,d))
 with open('places.txt','w') as h:
     for o in GO+list(al): h.write(' '.join(c[0]+' '+' '.join(map(lf,c[1:])) for c in o)+"\n")
-print("degenerate lines",len(deg)); print(time.time()-t0)
+print("degenerate lines",len(deg)); need(len(deg)==49,'degenerate lines')
 
 c=(len(Rs),len(G),len(out),len(pol)); print('counts',c); need(c==(20,16,715,15720),'counts')
 print('CLOSED: 16 generic places, 715 pairs of curves with conditions')
