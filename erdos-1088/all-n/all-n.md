@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 210 and f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, with better values for 6 ≤ n ≤ 12. The upper bounds are computer-assisted, in exact arithmetic or with every rounding upwards. The programs are in the folder [verify](verify/).
+Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 184 and f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, with better values for 6 ≤ n ≤ 12. The upper bounds are computer-assisted, in exact arithmetic or with proved bounds for the rounding errors. The programs are in the folder [verify](verify/).
 
 ## 1. Results and earlier work
 
@@ -14,13 +14,13 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 
 **Theorem 3** (computer-assisted for n ≤ 1000). f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5. For 6 ≤ n ≤ 12 the values in the table hold.
 
-**Theorem 4** (computer-assisted). f₂(5) ≤ 210.
+**Theorem 4** (computer-assisted). f₂(5) ≤ 184.
 
 | n | n² − n + 1 | f₂(n) ≥ | f₂(n) ≤ | formula of Shmalo |
 |---|---|---|---|---|
 | 3 | 7 | 7 | 7 | 18 |
 | 4 | 13 | 13 | 13 | 280 |
-| 5 | 21 | **26** | **210** | 1765 |
+| 5 | 21 | **26** | **184** | 1765 |
 | 6 | 31 | 38 (Beltran) | **1651** | 7101 |
 | 7 | 43 | 62 (Beltran) | **3937** | 21826 |
 | 8 | 57 | **85** | **8136** | 56008 |
@@ -29,7 +29,7 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 | 11 | 111 | | **42743** | 488026 |
 | 12 | 133 | | **66310** | 868176 |
 
-Bold entries are proved here. The value f₂(3) = 7 is due to Erdős, and f₂(4) = 13 is proved in [another file of this folder](../proof-13.md); neither is used below.
+Bold entries are proved here. The value f₂(3) = 7 is due to Erdős, and f₂(4) = 13 is proved in [another text of this repository](../proof-13.md); neither is used below.
 
 **Earlier work.**
 
@@ -138,7 +138,7 @@ The true value on a line is reported to be 18 instead of 41. With 18 the same pr
 
 ## 5. Proof of Theorem 4
 
-Let S be a 5-free set in the plane with |S| = 210. We derive a contradiction. This is enough, because a larger 5-free set has a 5-free subset of 210 points.
+Let S be a 5-free set in the plane with |S| = 184. We derive a contradiction. This is enough, because a larger 5-free set has a 5-free subset of 184 points.
 
 ### 5.1 Points on a line
 
@@ -158,27 +158,55 @@ Write R = {0, 2A, 2B, 2C} with unknown real numbers A, B, C and consider the poi
 
 The result: at most 111 points in all. The largest count occurs for S ∩ ℓ = {0, 1, …, 7}, where all the bisectors have one line in common; this line contains at most 11 points of S by Lemma 10, and the program's count of the other points, which is not sharp, is 92. For all other types the count is at most 94. ∎
 
-So no line contains more than β = 7 points of our S.
+So no line contains more than 7 points of our S.
 
-**Lemma 12.** A circle contains at most 22 points of S.
+**Lemma 12** (computer). A circle contains at most 20 points of a 5-free set.
 
-*Proof.* Cut the circle into two half-open half circles. On a half-open half circle the chord length increases strictly with the arc between the end points. So the points of S on it, unrolled to a line, form a 5-free set and are at most 11. ∎
+*Proof.* On a half-open half circle the chord length increases strictly with the arc between the end points. So the points of the set on it, unrolled to a line, form a 5-free set, and there are at most 11 of them. Hence a circle contains at most 22 points. Suppose it contains n points, n = 21 or 22. The complement of a half-open half circle is another one, so each contains at least n − 11 points. So any n − 11 consecutive points on the circle lie on a half-open half circle and form, unrolled, one of the 9 sets of integers with 10 points (n = 21), respectively the only one with 11 points (n = 22), up to similarity and reflection. This leaves finitely many cyclic sequences of arcs. `circle.py` finds 4 for n = 21 and 1 for n = 22, and each contains a good five-point set. ∎
 
-### 5.2 Six random points
+### 5.2 Seven points on a line
 
-Choose points of S independently and uniformly, with repetition. Call three chosen points *bad* if two of them coincide or they form an isosceles triple. Call four chosen points bad if none of the triples in them is bad and they contain two disjoint pairs with equal distance. Let i and d be the probabilities that three, respectively four, chosen points are bad. With N = 210:
+Suppose now that a line ℓ contains exactly 7 points of a 5-free set S, that no line contains more, and let P = S ∩ ℓ. A *place* is a point y off ℓ such that P + y is 5-free. All points of S∖P are places. As in Lemma 11, y is a place if and only if for every good four-point set R ⊂ P it lies on one of the 6 bisectors or 24 circles of R. The list of `line.cpp` contains for 7 points 479 sets of integers, 201 types with one free ratio, and the type {0, ±a, ±b, ±c} with two free ratios, which occurs twice in the list.
+
+**Lemma 13** (computer). If P is similar to {0, 1, …, 6}, then |S| ≤ 182.
+
+*Proof.* Let P = {0,…,6} on the x-axis. By exact computation (`isolated.py`) the places are the points off the axis on the 12 circles with centre 0 or 6 and radius 1, …, 6, the points off the axis on the 3 lines x = 5/2, 3, 7/2, and 152 *isolated* places on none of these. The three lines contain at most 21 points of S.
+
+First suppose that S has a point x on one of the 12 circles. By the symmetries of P we may assume x = j(cos t, sin t) with 1 ≤ j ≤ 6 and 0 < t < π. Let y be another point of S on one of the circles. For every good triple T ⊂ P for which T + x is good, T + x + y is not good. So y lies on one of finitely many curves determined by T and x, each of which meets the circle of y in at most two points. Such a y is counted only if no other good triple T' ⊂ P makes T' + x + y good. An isolated place is counted under the same condition. The program `seven_circ.cpp` cuts the range of t into intervals and bounds the count on each with interval arithmetic. Outside two small intervals, contained in j = 1, 0 < t < 3.2·10⁻⁵ and j = 4, 0.505348 < t < 0.505396, at most 153 points y are counted. So |S| ≤ 7 + 1 + 153 + 21 = 182.
+
+Otherwise all points of S on the circles lie in the two small intervals or their images under the symmetries of P, that is, on 8 arcs shorter than a half circle, which contain at most 11 points each. At most 16 isolated places can occur together. So |S| ≤ 7 + 21 + 88 + 16 = 132.
+
+*Rounding errors in this program.* All squared distances are at most 324 and are widened by 10⁻¹⁰, as are the arguments of the arc cosine; the rounding errors of the few operations before that are below 10⁻¹². The program divides only by numbers of absolute value above 10⁻⁶ and treats smaller denominators separately. Angles are widened by 10⁻¹³; this assumes that the C library computes cos, arccos and atan2 to that accuracy. For x close to the axis, 2j(1 − |cos t|) < 1/7, an exact rule replaces the comparison: with s = 2j(1 − |cos t|) and p = 1, …, 6 one has |x − p|² = (j−p)² + ps or (j+p)² − ps with 0 < ps < 1, so |x − 0| = j is the only one of the seven distances from x to P that is an integer, and no two of them are equal. ∎
+
+**Lemma 14** (computer). If P is not similar to {0,…,6} and not of the form {0, ±a, ±b, ±c} up to similarity, then |S| ≤ 167. The same holds for {0,2,3,4,5,6,8}, {0,3,4,5,6,7,10} and {0,2,4,5,6,8,10}.
+
+*Proof.* The places are computed as in Lemma 11, exactly. For the types with one free ratio there are at most 160 places at all ratios at which no two distances of the type coincide (`seven_types.py`); the other ratios give sets of integers. For each set of integers the places on common lines (at most 7 each) and circles (at most 20 each) and the isolated ones are added. Where this gives more than 182, the program `seven_join.py` uses that two isolated places x, y can occur together only if P + x + y is 5-free, and bounds the number of isolated places in S by the largest number compatible with one of them. In this test two squared distances count as equal if they differ by less than 10⁻⁷, which can only increase the count. ∎
+
+**Lemma 15** (computer). If P = {0, ±a, ±b, ±c} with 0 < a < b < c is not similar to {0,…,6}, then |S| ≤ 182.
+
+*Proof.* The ratios a : b : c are treated in two groups.
+
+(a) *Ratios on 254 lines.* These are the 49 lines on which two distances of P coincide or vanish, and the 205 lines in `lines205.txt`. P does not change under permutations and sign changes of a, b, c, so 22 lines are left up to symmetry, after leaving out a = 0 and a = b. On each of them P is a type with one free ratio. `lines.py` finds at most 160 places at all ratios at which no distances coincide, and among the remaining sets of integers only {0,…,6} and the three sets of Lemma 14 allow more than 174 points of S outside ℓ. So |S| ≤ 7 + 174 = 181, or P is one of these three sets and Lemma 14 applies.
+
+(b) *All other ratios.* A place lies on two curves, one from the list of a fixed good four R₀ and one from another good four that the first curve does not belong to. `symmetric.py` goes through all such pairs of curves. There are 16 intersection points, up to reflection in ℓ, that are places for every ratio. For 715 pairs the intersection is a place only if several conditions hold, each of which says that one of some given polynomials in a, b, c vanishes. The polynomials are the irreducible factors, 15,720 in all; the linear ones on the 254 lines are left out. For c = 1 the program `box.cpp` cuts the triangle 0 < a < b < 1 into boxes and shows with Taylor's formula at the centre of the box that for no ratio more than 71 pairs satisfy their conditions. Near the 7 points (0,0), (0,1/2), (0,1), (1/3,1/3), (1/2,1/2), (1/2,1), (1,1) many of the polynomials vanish together. There `blow.py` first changes the coordinates, (a,b) = (a₀,b₀) + r(±1, m) or r(m, ±1) with |m| ≤ 1 and 0 < r ≤ 1/256, and divides each polynomial by the largest possible power of r; one of the charts needs this a second time. This gives 18 charts, which `box.cpp` treats in the same way. The centres of the boxes are exact binary fractions, all variables are at most 1 in absolute value, and the sum of the absolute values of the coefficients of a polynomial is below 1000. So the rounding errors are below 10⁻¹⁰, the margin the program adds. Hence there are at most 2·(16 + 71) = 174 places, and |S| ≤ 181. ∎
+
+By Lemmas 11 and 13 to 15, no line contains more than β = 6 points of a 5-free set with 184 points.
+
+### 5.3 Six random points
+
+Choose points of S independently and uniformly, with repetition. Call three chosen points *bad* if two of them coincide or they form an isosceles triple. Call four chosen points bad if none of the triples in them is bad and they contain two disjoint pairs with equal distance. Let i and d be the probabilities that three, respectively four, chosen points are bad. With N = 184 and β = 6:
 
 (2) i ≤ (3N − 2 + 3β(N−1))/N², d ≤ 3(N−1)(N(β+1) − 2 − 4β)/N³.
 
 Indeed, N³ − N(N−1)(N−2) = 3N² − 2N triples have a repetition, and at most 6T ≤ 6β·C(N,2) ordered triples are isosceles, by Lemma 5 (a). The second bound is 24Q/N⁴ with Lemma 6 and T ≤ β·C(N,2).
 
-**Lemma 13.** Among any five chosen points there is a bad triple or a bad four.
+**Lemma 16.** Among any five chosen points there is a bad triple or a bad four.
 
 *Proof.* If two of them coincide, there is a bad triple. If not, they are five points of S and two of their pairs have the same distance. If the pairs share a point, there is a bad triple. If they are disjoint, the four points contain a bad triple or are bad. ∎
 
 A *model* is a set of triples and four-subsets of {1,…,6}, called bad, such that no bad four contains a bad triple and every five of the six numbers contain a bad triple or a bad four. Six chosen points always give a model H.
 
-**Lemma 14** (computer). Up to renaming the six numbers there are 7420 models.
+**Lemma 17** (computer). Up to renaming the six numbers there are 7420 models.
 
 `models.cpp` lists them. `models_count.cpp` checks that the renamings of the listed models are 3,666,281 different labelled models, and that a direct count of all labelled models gives the same number.
 
@@ -186,21 +214,21 @@ A *model* is a set of triples and four-subsets of {1,…,6}, called bad, such th
 
 *(A) Squares.* Let s ∈ {0,2,4} and e = (6−s)/2. Fix the first s points. The next e points and the last e points are independent and have the same distribution. For each possible structure F of s + e points let p_F be the conditional probability that the first s and the next e points have the structure F, where the e points are not distinguished. For real numbers l_F, the square (Σ l_F·p_F)² ≥ 0 is the conditional expectation of a function of the model H alone. If the first s points do not have the chosen type, the function is 0. We take expectations. The certificate uses such squares for the types of the first s points that `models.cpp` lists.
 
-*(B) Pairs.* Let p, q, u₁, u₂, u₃ be five chosen points of a given structure g that excludes p = q. This is the case if one of the triples {p,q,u_j} is not bad. For the sixth point x, the triple {p,q,x} is bad only if x is p or q, or lies on the bisector of pq, or on the circle with centre p through q, or on the circle with centre q through p. By Lemma 12 these are at most 2 + β + 21 + 21 = β + 44 points. So the probability of "structure g, and {p,q,x} is bad" is at most ((β+44)/N) times the probability of g, and (β+44)/N = 51/210 < 0.245.
+*(B) Pairs.* Let p, q, u₁, u₂, u₃ be five chosen points of a given structure g that excludes p = q. This is the case if one of the triples {p,q,u_j} is not bad. For the sixth point x, the triple {p,q,x} is bad only if x is p or q, or lies on the bisector of pq, or on the circle with centre p through q, or on the circle with centre q through p. By Lemma 12 these are at most 2 + 6 + 19 + 19 = 46 points. So the probability of "structure g, and {p,q,x} is bad" is at most 46/N times the probability of g, and 46/184 = 0.25 < 0.272.
 
-*(C) Triples.* Let a, b, c, u, v be five chosen points of a given structure in which {a,b,c} is not bad. If {a,b,c,x} is a bad four, then x lies on the circle around one of a, b, c whose radius is the distance of the other two. By Lemma 12 these are at most 66 points, and 66/210 < 0.317.
+*(C) Triples.* Let a, b, c, u, v be five chosen points of a given structure in which {a,b,c} is not bad. If {a,b,c,x} is a bad four, then x lies on the circle around one of a, b, c whose radius is the distance of the other two. By Lemma 12 these are at most 60 points, and 60/184 < 0.359.
 
-**The certificate.** For a model H let b₃(H) and b₄(H) be the numbers of its bad triples and bad fours. The file `cert_a.json` contains integers that define a function
+**The certificate.** For a model H let b₃(H) and b₄(H) be the numbers of its bad triples and bad fours. The file `cert.json` contains integers that define a function
 
 v(H) = λ₀·b₃(H)/20 + μ₀·b₄(H)/15 − (squares of kind A) − Σ_g ν_g·(t_g·[g] − [g and bad]),
 
-with ν_g ≥ 0, where [g] and [g and bad] are the proportions of the orderings of the six points of H that show the structure g, respectively g together with the bad set in (B) or (C), and t_g = 0.245 or 0.317. The program `verify.py` computes v(H) for all 7420 models in integers and finds that the minimum m is positive. The expectation of b₃/20 is i, that of b₄/15 is d, and the expectations of the other terms are at most 0. So λ₀i + μ₀d ≥ E v(H) ≥ m, that is,
+with ν_g ≥ 0, where [g] and [g and bad] are the proportions of the orderings of the six points of H that show the structure g, respectively g together with the bad set in (B) or (C), and t_g = 0.272 or 0.359. The program `verify.py` computes v(H) for all 7420 models in integers and finds that the minimum m is positive. The expectation of b₃/20 is i, that of b₄/15 is d, and the expectations of the other terms are at most 0. So λ₀i + μ₀d ≥ E v(H) ≥ m, that is,
 
-4.8415·i + 4.0101·d ≥ 1 (the exact coefficients are λ₀/m and μ₀/m).
+4.8636·i + 4.0140·d ≥ 1 (the exact coefficients are λ₀/m and μ₀/m).
 
-By (2) with N = 210 and β = 7 the left side is less than 0.9988. This contradiction proves Theorem 4. ∎
+By (2) the left side is less than 0.9987. This contradiction proves Theorem 4. ∎
 
-The same certificate with β = 11 needs no Lemma 11 and gives f₂(5) ≤ 316.
+For N = 183 the left side is above 1, so this certificate gives no more.
 
 ## 6. What was checked, and how
 
@@ -210,9 +238,13 @@ The same certificate with β = 11 needs no Lemma 11 and gives f₂(5) ≤ 316.
 | Theorem 3, n ≤ 1000, and the table | `every_n.py`, `rec.cpp` | separate programs in ordinary floating point (not included) gave the same values for n = 6 and 7 and values within one per cent for n ≥ 8 |
 | Lemma 10 | `line.cpp` | `line2.py`; `line_bruteforce.py` for all integer sets of 7 and 8 points up to span 18 |
 | Lemma 11 | `off_line.py` | `off_line2.py`, which gives the bound 98 |
-| Lemma 14 | `models.cpp` | `models_count.cpp` |
+| Lemma 17 | `models.cpp` | `models_count.cpp` |
+| Lemma 12 | `circle.py` | |
+| Lemma 13 | `isolated.py`, `seven_circ.cpp` | the same program with directed rounding, and random tests (both not included) |
+| Lemma 14 | `line.cpp`, `seven_types.py`, `seven_join.py` | the list of 7-point sets by brute force up to span 18 (`line_bruteforce.py`); separate counts for the sets of integers (not included) |
+| Lemma 15 | `symmetric.py`, `blow.py`, `box.cpp`, `lines.py` | `test_places.py`: at 273 integer ratios the exact places, 30 of them other than the 16 generic ones, are all predicted by `symmetric.py` |
 | certificate | `lin.cpp`, `verify.py` | a separate program (not included) found the same minimum |
 
-`sh run_all.sh` (Python 3 with sympy, g++) compiles and runs everything in about two minutes and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
+`sh run_all.sh` (Python 3 with sympy, g++) compiles and runs everything in about four minutes on four cores and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
 
 Worked out with the help of an AI assistant.

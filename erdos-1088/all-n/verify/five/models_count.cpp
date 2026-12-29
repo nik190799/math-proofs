@@ -1,4 +1,4 @@
-// Second check that models.cpp lists every model (Lemma 14), by a direct count of the labelled ones. Reads codes.txt. structure = bad 3-sets + bad 4-sets on 6 vertices, 4-set bad only if contains no bad 3-set, each 5-set contains a bad one.
+// Second check that models.cpp lists every model (Lemma 17), by a direct count of the labelled ones. Reads codes.txt. structure = bad 3-sets + bad 4-sets on 6 vertices, 4-set bad only if contains no bad 3-set, each 5-set contains a bad one.
 #include <bits/stdc++.h>
 using namespace std; typedef long long ll; typedef __int128 LL; typedef unsigned long long u;
 struct H{bool b[64];};           // indexed by vertex mask

@@ -1,14 +1,15 @@
-# Exact (integer) check of the certificate cert_a.json for Section 5 of the proof.
+# Exact (integer) check of the certificate cert.json (Section 5.3).
 # Inputs: models.txt (models.cpp), lin.txt, linkinds.txt, repeat.txt (lin.cpp), the certificate.
 # value(H) = lam*b3/20 + mu*b4/15 - sum <L L^T, M_H> - sum nu_g ( t_g*P(g) - P(g and x bad) );  m = min over all H.
-# m > 0 gives (lam/m) i + (mu/m) d >= 1.   Usage: python3 verify.py cert_a.json
+# m > 0 gives (lam/m) i + (mu/m) d >= 1.   Usage: python3 verify.py cert.json
 import json,sys,hashlib
 from fractions import Fraction as F
 def need(c,msg):
     if not c: print("REFUSED:",msg); sys.exit(1)
 def ints(x): return all(type(v) is int for v in x)
 def rows(name): return open(name).read().split('\n')[:-1]
-CIRCLE=22; MODELS=7420
+MODELS=7420
+CIRCLE,B,N0=20,6,184   # at most 20 points on a circle, at most 6 on a line, number of points
 C=json.load(open(sys.argv[1])); S=2**16; G={}
 need(ints([C['lam'],C['mu'],C['t2_1000'],C['t3_1000']]) and C['lam']>=0 and C['mu']>=0 and C['t2_1000']>=0 and C['t3_1000']>=0,"multipliers")
 for key,L in C['L'].items():
@@ -39,5 +40,4 @@ print("models",MODELS,"minimum %.9f"%m,"lambda %.5f mu %.5f t2 %d/1000 t3 %d/100
 def excluded(N,b):   # no set of N points with at most b on every line
     i=F(3*N-2+3*b*(N-1),N*N); d=F(3*(N-1)*(N*(b+1)-2-4*b),N**3)
     return 1000*(b+2*(CIRCLE-1)+2+0)<=T[2]*N and 1000*3*CIRCLE<=T[3]*N and lam*i+mu*d<1
-for b in (7,11): print("at most",b,"points on a line: smallest excluded N =",next(N for N in range(10,2000) if excluded(N,b)))
-need(excluded(210,7),"N = 210"); print("CLOSED: no set of 210 points with at most 7 on a line")
+need(excluded(N0,B),"N"); print("CLOSED: no set of",N0,"points with at most",B,"on a line and",CIRCLE,"on a circle")
