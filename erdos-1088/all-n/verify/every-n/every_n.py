@@ -1,4 +1,4 @@
-# Checks the finite part of Theorem 3 and the table (Section 4). Exact integers here; the recursion is rec.cpp (all roundings upwards).
+# Checks the finite part of Theorem 3 (Section 4). The functions are also used for the table (table/table.py). Exact integers here; the recursion is rec.cpp (all roundings upwards).
 # Usage: python3 every_n.py ./rec
 import subprocess,sys
 from math import comb as C, isqrt
@@ -37,30 +37,12 @@ def Tmax(N,L=None):         # Lemma 5: upper bound for the number of (apex, equa
             if cubic_ok(N,M,F(I0),s): c.append(F(I0)); break
     return min(C(N,3),int(h*min(c)))
 def Qmax(N,T): return (N*(2*T+N*(N-1))-2*N*(N-1))//8-T
-def works(N,n,L=None): T=Tmax(N,L); return rec([(N,n,T,Qmax(N,T))],300,200)[0]>0
-def least(n,L=None):
-    lo,hi=n,2*n
-    while not works(hi,n,L): lo,hi=hi,2*hi
-    while hi-lo>1:
-        m=(lo+hi)//2
-        if works(m,n,L): hi=m
-        else: lo=m
-    return hi
-def line(n):
-    N=n
-    while True:
-        T=sum(min(i-1,N-i) for i in range(1,N+1)); Q=sum(min(i-1,N-j) for i in range(1,N+1) for j in range(i+1,N+1))
-        if rec([(N,n,T,Q)],200,150)[0]: return N
-        N+=1
-J=[]
-for n in range(5,1001):
-    N=isqrt(isqrt(14**4*n**18//10**4))                          # floor(1.4 n^4.5)
-    T=Tmax(N); J.append((N,n,T,Qmax(N,T)))
-r=rec(J,60,40); bad=[j[1] for j,x in zip(J,r) if not x]
-print("n = 5..1000 at floor(1.4 n^4.5): cases",len(r),"plain",r.count(1),"with variance",r.count(2),"failed",bad)
-if bad: sys.exit("NOT CLOSED")
-l=line(6); t={6:least(6,l-1)}; print("six on a line: any",l,"points suffice")
-for n in range(7,13): t[n]=least(n)
-print("table",t)
-if t!={6:1651,7:3937,8:8136,9:15191,10:26261,11:42743,12:66310}: sys.exit("NOT CLOSED")
-print("CLOSED: table and n = 5..1000")
+if __name__=='__main__':
+    J=[]
+    for n in range(5,1001):
+        N=isqrt(isqrt(14**4*n**18//10**4))                          # floor(1.4 n^4.5)
+        T=Tmax(N); J.append((N,n,T,Qmax(N,T)))
+    r=rec(J,60,40); bad=[j[1] for j,x in zip(J,r) if not x]
+    print("n = 5..1000 at floor(1.4 n^4.5): cases",len(r),"plain",r.count(1),"with variance",r.count(2),"failed",bad)
+    if bad: sys.exit("NOT CLOSED")
+    print("CLOSED: n = 5..1000")

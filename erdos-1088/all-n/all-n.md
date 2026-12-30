@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, with better values for 6 ≤ n ≤ 12. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
+Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 667, f₂(7) ≤ 2378 and f₂(8) ≤ 7672. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
 
 ## 1. Results and earlier work
 
@@ -21,15 +21,17 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 | 3 | 7 | 7 | 7 | 18 |
 | 4 | 13 | 13 | 13 | 280 |
 | 5 | 21 | **26** | **140** | 1765 |
-| 6 | 31 | 38 (Beltran) | **1651** | 7101 |
-| 7 | 43 | 62 (Beltran) | **3937** | 21826 |
-| 8 | 57 | **85** | **8136** | 56008 |
-| 9 | 73 | **122** | **15191** | 126225 |
-| 10 | 91 | | **26261** | 257905 |
-| 11 | 111 | | **42743** | 488026 |
-| 12 | 133 | | **66310** | 868176 |
+| 6 | 31 | 38 (Beltran) | **667** | 7101 |
+| 7 | 43 | 62 (Beltran) | **2378** | 21826 |
+| 8 | 57 | **85** | **7672** | 56008 |
+| 9 | 73 | **122** | **15137** | 126225 |
+| 10 | 91 | | **26155** | 257905 |
+| 11 | 111 | | **42573** | 488026 |
+| 12 | 133 | | **66046** | 868176 |
 
 Bold entries are proved here. The value f₂(3) = 7 is due to Erdős, and f₂(4) = 13 is proved in [another text of this repository](../proof-13.md); neither is used below.
+
+Let f₁(n) be the corresponding number for points on a line. On the way we show f₁(6) = 18, a value that has been reported by others before, f₁(7) = 26 and f₁(8) ≤ 44 (Section 6).
 
 **Earlier work.**
 
@@ -80,7 +82,7 @@ For (d), if I − M ≥ 6.95N, then (I−M)³/(29N²) ≤ M²/2. ∎
 
 ## 4. Proof of Theorem 3
 
-Let G_k be the family of good k-subsets of P. For A ∈ G_k let κ(A) be the number of points v ∈ P∖A for which A + v is not good. Let b(A) be the number of v ∈ P∖A such that A + v contains two disjoint pairs with equal distance, one of which contains v. So b(A) ≤ κ(A). If v is counted by κ(A) but not by b(A), then A + v contains an isosceles triple with v. Let κ_k and b_k be the averages of κ(A) and b(A) over G_k. If κ_k < N − k, then some good k-set extends to a good (k+1)-set. So:
+Let G_k be the family of good k-subsets of P. We write A + v for A ∪ {v}, and in the same way A + B for A ∪ B. For A ∈ G_k let κ(A) be the number of points v ∈ P∖A for which A + v is not good. Let b(A) be the number of v ∈ P∖A such that A + v contains two disjoint pairs with equal distance, one of which contains v. So b(A) ≤ κ(A). If v is counted by κ(A) but not by b(A), then A + v contains an isosceles triple with v. Let κ_k and b_k be the averages of κ(A) and b(A) over G_k. If κ_k < N − k, then some good k-set extends to a good (k+1)-set. So:
 
 (1) *if κ_k < N − k for k = 2, …, n − 1, then P contains a good n-set.*
 
@@ -102,7 +104,7 @@ Now sum over A. A set C ∈ G_{k−1} is of the form A − u for D − κ(C) set
 
 Divide by |G_k|. For k = 3 the first of the three inequalities gives κ₃ ≤ 3κ₂ + b₃. ∎
 
-The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It improves the bounds in the table by about 15 to 18 per cent, and is used only there.
+The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It lowers the bounds in the table by about 10 to 18 per cent, and is used only there.
 
 **Lemma 8.** Let k ≥ 4 and D = N − k + 1. Let X = κ(C) and Y = b(C) for a random C ∈ G_{k−1}, with means μ < D and ν. Let s² be the variance of X and x = −Cov(X,Y). Then
 
@@ -132,9 +134,7 @@ From k = m on we use only κ_k ≤ (k/(k−3))·κ_{k−1}. The product of these
 
 By (1) there is a good n-set. ∎ (Theorem 3 for all n ≥ 5.)
 
-**The table.** For 7 ≤ n ≤ 12 the program finds by the same method, without Lemma 5 (a), now with Lemma 8 as well, that N points suffice for the N in the table. For n = 6 it first treats points on a line. If x₁ < … < x_N are points on a line, then x_i is the midpoint of at most min(i−1, N−i) pairs, so T ≤ Σ_i min(i−1, N−i). If four of them w < x < y < z contain two disjoint equal pairs, then x − w = z − y or y − w = z − x, which is the same condition. So x, y and w determine z, and Q ≤ Σ_{i<j} min(i−1, N−j). The recursion shows that any 41 points on a line contain a good six-point set. So Lemma 5 (a) holds with L = 40 for a 6-free set, and the recursion gives f₂(6) ≤ 1651. ∎
-
-The true value on a line is reported to be 18 instead of 41. With 18 the same program would give 1110 instead of 1651. I have not checked that value and do not use it.
+The values in the table are proved in Section 6.
 
 ## 5. Proof of Theorem 4
 
@@ -537,12 +537,205 @@ Then it computes V(H) for all models of Lemma 18. The least value is larger than
 
 The number α does not appear in the certificate: it is only one of the sums over lines. The hypothesis that a line with 6 points mirrors at most 8 pairs is needed for this certificate. With 9 pairs the inequality of Lemma 16 fails for m = 6, k = 9.
 
-## 6. What was checked, and how
+## 6. Six to twelve points
+
+In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 667 points has at most 10 points on every line, a 7-free set with 2378 points at most 21, and an 8-free set in the plane never more than 43. Then Lemma 5 (a) and the recursion of Section 4 apply. The programs are in the folder `verify/table`. Lemma 10 with its classification is used, and Lemma 9 on which it rests, but nothing else from Section 5.
+
+Two sets on a line are *similar* if a map x ↦ λx + μ with λ ≠ 0 takes one to the other; so a set is similar to its mirror image. Let f₁(n) be the least m such that any m points on a line contain a good n-set. By Lemma 10 and the set {0,…,10} we have f₁(5) = 12.
+
+### 6.1 First and last segments
+
+**Lemma 21.** Let P = {s₁ < … < s_N} be an n-free set on a line. Let p be the largest number such that {s₁,…,s_p} is (n−1)-free, and p' the largest number such that the last p' points of P form an (n−1)-free set. Suppose p, p' < N. Then N ≤ p + p' + 1. If N = p + p' + 1, then s_N = 2s_{p+1} − s₁, and every good (n−1)-subset of {s₁,…,s_{p+1}} contains s₁ and s_{p+1}.
+
+*Proof.* {s₁,…,s_{p+1}} contains a good (n−1)-set A. If s_N > max A, then A + s_N is not good. The distances of s_N from the points of A are different, because s_N lies on one side of A. So s_N − a = |b − c| for some a, b, c ∈ A, and
+
+s_N ≤ max A + (max A − min A) ≤ 2s_{p+1} − s₁.
+
+If s_N = max A, then s_N = s_{p+1} and the same holds. So W := s_N − s₁ ≤ 2(s_{p+1} − s₁). By reflection W ≤ 2(s_N − s_{N−p'}). Adding the two gives 2W ≤ 2W − 2(s_{N−p'} − s_{p+1}), so s_{N−p'} ≤ s_{p+1} and N − p' ≤ p + 1. If N = p + p' + 1, both inequalities are equalities. Then max A = s_{p+1} and min A = s₁ for every such A. ∎
+
+In particular f₁(n) ≤ 2f₁(n−1).
+
+### 6.2 The search
+
+A *type* is a finite list of vectors in ℤʳ. Its members are the images under those linear maps f: ℤʳ → ℝ that are injective on the list. For r = 1 this is one set of integers up to similarity. For r = 2 we call it a *family*; we can write its members as {u + wt} with a real parameter t. The *relations* of a set A of vectors are all d − d' and d + d', where d, d' are two differences of pairs of A. If A is *formally good*, that is, no two of its differences agree up to sign, then f(A) is good unless f vanishes on one of the relations. If f vanishes on a vector v ≠ 0, then f is a map on the quotient by v, which has rank r − 1.
+
+We look for all n-free sets P = {s₁ < … < s_N} for which {s₁,…,s_p} is (n−1)-free and a member of a given type K, and {s₁,…,s_{p+1}} contains a good (n−1)-set, which then contains s_{p+1}. Two programs do this: `classify6.cpp` for n = 6 and `classify.cpp` for any n. They write P = K + x + Y, where x is s_{p+1} and Y consists of the other need = N − p − 1 points, all larger than x. At first x is a new free coordinate. Then the programs treat *states*, that is, types Q of p + 1 points of which one is called x.
+
+**Lemma 22.** The following step finds, for a state Q of rank r ≥ 2, finitely many vectors v ≠ 0 and finitely many types with N points such that for every solution P = f(Q) + Y, where f is injective on Q, f(x) is larger than all other points of f(Q) and f(Q) contains a good (n−1)-set with x, the map f vanishes on one of the vectors v, or P is a member of one of the types.
+
+*The step.* Let G be a set of formally good (n−1)-subsets of Q that contain x. (`classify6.cpp` takes all of them. `classify.cpp` takes 400 chosen at random if there are more.) If there are none, no f(Q) contains a good (n−1)-set with x, and there is no solution. A *label* of A ∈ G is a vector a + b − c with a, b, c ∈ A, c ≠ a, c ≠ b, c ≠ x (a = b is allowed) that is not a point of Q. A label of a fixed A₀ ∈ G is *generic* if it is a label of every A ∈ G. Let R be the following list of vectors. It contains the relations of A₀. For every non-generic label l of A₀ an A ∈ G without the label l is chosen, and R contains the relations of A and the vectors l − l' for all labels l' of A. Let g be the number of generic labels. If g < need, then up to need − 1 − g non-generic labels may be left out here. If g ≥ need, nothing is left out, and in addition the program goes through the sets of generic labels, adding one label at a time to Q. When the points chosen so far contain a formally good n-set E, the relations of E are put into R and this branch is left; if N points are reached, they are printed as a type.
+
+*Proof.* Let f belong to a solution and vanish on no vector of R. If A ∈ G has its relations in R, then f(A) is good. Let y ∈ Y. As y is larger than all points of f(A), the distances of y from f(A) are different; since f(A) + y is not good, y − f(a) = f(b) − f(c) with a, b, c ∈ A. Here c ≠ x, since f(b) > f(c) and f(x) is the largest point; and c ≠ a, c ≠ b, since y ∉ f(A). As y ∉ f(Q), the vector a + b − c is not a point of Q. So y is the image of a label of A. This holds for A₀. If y = f(l) for a non-generic label l that is not left out, the same argument for the A chosen for l gives f(l) = f(l') for a label l' of A, although l − l' ∈ R. So all points of Y are images of generic labels or of labels that are left out, and different points belong to different labels. If g < need, there are at most g + (need − 1 − g) < need of them, a contradiction. If g ≥ need, Y is the image of a set of generic labels, and P is n-free. A formally good n-set E whose relations are in R would have a good image. So no branch that leads to this set of labels was left, and the program prints it. Conversely, every member of a printed type is n-free: a good n-set in f(T) is the image of a formally good n-set of T, and T contains none. ∎
+
+The program then goes on with the quotients of Q by all vectors of R; states in which two points coincide are dropped. For r = 2 it uses more. The maps f with f(x) larger than the other points of f(Q) form a cone of angle less than 180°. It is cut at all f for which f(l) = f(x) for a label l of A₀ or f(k) = f(k') for two points of K; the vectors on which these f vanish are put into R. On each of the open pieces only those labels l are used for which f(l) > f(x). For r = 1 what remains is a finite search in integers, for x above and for x below K. So both orientations of K are covered.
+
+The program has two variants. In the variant for *equality in Lemma 21* we have p = p' and N = 2p + 1. It tries each point of K as s₁. If some A ∈ G does not contain s₁, then by Lemma 21 f(A) is not good, so only the relations of this A are followed. In addition 2s_{p+1} − s₁ must be the largest point of Y. In the variant for *extensions* Q is a known set of N' points, and x is its largest point; then the good (n−1)-sets need not contain x. This finds all n-free sets of N points whose first N' points are in a known list.
+
+### 6.3 Points on a line without a good six-set
+
+**Lemma 23** (computer). Up to similarity the 6-free sets with 11 to 17 points on a line are {0,…,10} and the following. (A set of integers may be listed although it is a member of a family.)
+
+| points | sets of integers | families with one real parameter |
+|---|---|---|
+| 11 | 59,611 | 187 |
+| 12 | 17,316 | 35 |
+| 13 | 4,124 | 5 |
+| 14 | 767 | 1: {0,…,6} + {t, t+1, …, t+6} |
+| 15, 16, 17 | 99, 10, 1 | none |
+
+Here + between two sets of numbers means the union, as it does in A + y. The five families with 13 points are {0,…,6} with six of the points t, t+1, …, t+6, and {0,…,6} + {t, t+1, t+2} + {4−t, 5−t, 6−t}. The only set with 17 points is {0,…,16}.
+
+*Proof.* Let N be 11, 12 or 13, and define p and p' as in Lemma 21 for n = 6. By Lemma 10 a 5-free set on a line has at most 11 points, and {0,…,10} is the only one with 11 points. So we may suppose p, p' < N. After a reflection p ≥ p', and Lemma 21 gives p ≥ 6 for N = 11 or p = p' = 5; p ≥ 6 for N = 12; and p ≥ 7 for N = 13 or p = p' = 6. The set {s₁,…,s_{p+1}} contains a good five-point set, which must contain s_{p+1}. So K = {s₁,…,s_p} contains a good four-point set, and it is a member of one of the types that `line.cpp` lists in Lemma 10 for 5 to 11 points. `classify6.cpp` is run for all these types, in the cases p = p' in the variant for equality. `canon.py` brings the families that it prints to a normal form: every three points of the family that are affinely independent in ℤ² are tried as (0,0), (1,0), (0,1), and the smallest result is kept.
+
+A set with 14 or more points contains its first 13 points, which are in the list for 13 points. They contain a good five-point set, since a 5-free set has at most 11 points. The variant of `classify.cpp` for extensions finds the sets with 14 to 17 points. ∎
+
+**Lemma 24** (computer). f₁(6) = 18: any 18 points on a line contain a good six-point set, and {0,…,16} contains none.
+
+*Proof.* The variant for extensions finds no set with 18 points. There is a second proof, which uses only Lemmas 10 and 21. If N = 18, then p ≥ 9 after a reflection, and all 5-free sets with 9, 10 or 11 points are similar to one of 55 + 9 + 1 sets of integers. For each of them, in both orientations, and for every real position of s_{p+1}, `line18.py` shows in exact arithmetic that there are not enough points to follow. The same program finds {0,…,16} for N = 17. ∎
+
+The repository github.com/miniminer-droid/lean-formalisations (Erdős problem 530) proves f₁(5) = 12 and that 17 is not enough for six points; Beltran's text (Section 1) reports the value 18. I do not know a published proof of it.
+
+**Lemma 25.** A circle contains at most 34 points of a 6-free set.
+
+*Proof.* On a half-open half circle the chord length increases strictly with the arc between the end points. So the points of the set on it, unrolled to a line, form a 6-free set, and by Lemma 24 there are at most 17 of them. A circle is the union of two half-open half circles. ∎
+
+### 6.4 Places
+
+Let P be a set of points on a line ℓ, which we take as the x-axis. In this section a *place* of P is a point y off ℓ such that A + y is not good for every good five-point set A ⊂ P. If S is 6-free and P ⊂ S, then all points of S off ℓ are places of P. For each A, a place y has the same distance from two points of A, or its distance from a point of A is one of the ten distances of A. So it lies on one of the 10 bisectors or one of the 50 circles that belong to A. A curve that belongs to every good A ⊂ P is called *common*; a place on no common curve is called *isolated*. If P has c common curves and i isolated places and no line contains more than |P| points of S, where |P| ≤ 34, then by Lemma 25
+
+(8) |S| ≤ |P| + 34c + i.
+
+**Lemma 26** (computer). Let S be a 6-free set in the plane.
+
+(a) If a line contains 13 or more points of S, then |S| ≤ 227.
+
+(b) If no line contains more than 12 points of S and P = S ∩ ℓ has 12 points and is not similar to {0,…,11}, then |S| ≤ 666.
+
+(c) If no line contains more than 11 points of S and P = S ∩ ℓ has 11 points and is neither similar to {0,…,10} nor to one of the 26 sets in the file `critical.txt`, then |S| ≤ 666.
+
+*Proof.* In (a) let P be a set of 13 points of S on the line. In all cases P is one of the sets of Lemma 23 or a member of one of the families.
+
+*Sets of integers.* Take one good A₀ ⊂ P. For each of its 60 curves, `places.cpp` either finds that it is common, or takes a good A without this curve and tests all intersections with the 60 curves of A. The test is exact: for y = (u,v) write 2u = S/D and |y|² = Q/D with integers S, Q, D; then y lies on the bisector of a and b if (a+b)D = S, and |y − a| = d if Q − Sa + a²D = d²D. In (a) no curve is common, and there are 210 places for {0,…,12} and at most 42 for all other sets. In (b) and (c) the program counts in place of i all places that it meets, also those on common curves; this can only make the right side of (8) larger. Its largest value is 620 in (b) and 633 in (c), where the sets that are excluded are left out.
+
+*Families.* Let P = {u + wt}; the program treats t > 0, and t < 0 as the family {u − wt}. Call t *exceptional* if t = 0 or if two differences, or two sums of two points, that are formally different become equal, for differences also up to sign. There are finitely many such t, and they are rational. `exceptional.py` lists the sets of integers that belong to them. Those that have |P| different points and are 6-free are treated like the others: 78 sets in (a), 525 in (b), 3053 in (c). The largest values are again 210, 620 and 633. For every other t the good subsets of P are the formally good ones, and curves that are formally different are different. As before, a place is an intersection of a curve c₁ of A₀ with a curve of a set A that has no curve c₁. There are finitely many pairs of curves, and each pair has at most two common points. For them S, Q, D are polynomials in t, and the condition that y lies on a given curve of a set A_j is an equation of degree at most 3 in t with integer coefficients. `families.cpp` divides these polynomials by the linear factors that vanish at exceptional t. It cuts the range 0 < t ≤ 40 into intervals of length 1/4. A pair of curves is counted for an interval if each of up to 14 sets A_j has an equation that may have a root there, by Taylor's formula at the midpoint in exact integers. An interval is halved as long as the count is too large. For t > 40 the signs of the coefficients of the polynomials in t − 40 are used. No curve is common. There are at most 210 places in (a), 654 in (b) and 655 in (c).
+
+So |S| ≤ 17 + 210 = 227 in (a), as the line has at most 17 points of S by Lemma 24, and |S| ≤ 12 + 654 = 666 in (b) and |S| ≤ 11 + 655 = 666 in (c). ∎
+
+### 6.5 Points on special circles
+
+For the sets that are left we use a point of S on one of the common circles. Let P be a set of integers on the x-axis, 𝒞 a finite set of circles with centre in P and integer radius, ℒ a finite set of lines 2X = c with c an integer, and Z a finite set of points. The curves in 𝒞 and ℒ are called *special*. Let S be a 6-free set with P ⊂ S such that no line contains more than |P| points of S.
+
+Suppose that x ∈ S lies on a special circle, with centre i and radius d. We may suppose that x lies above the axis, since S may be replaced by its mirror image in the axis. The program `arcs.cpp` gives an upper bound for the number of points y of S off the axis that lie on a special curve or belong to Z. It writes
+
+x = (i + s·d(1−t²)/(1+t²), 2dt/(1+t²)), 0 < t ≤ 1, s = ±1,
+
+and cuts the range of t into *windows*, in which it computes with intervals.
+
+*Good sets with x.* For a window let 𝒯 be the good four-point sets T ⊂ P for which T + x is certainly good for all x of the window. Next to the axis the distances of x from P come close to integers, and an exact rule is used: with δ = 2dt²/(1+t²) we have
+
+|x − q|² = (i + sd − q)² − 2s(i − q)δ.
+
+Let w be the largest difference of two points of P, and suppose 2wδ < 1. Then for q ≠ i these numbers are not integers, since 0 < 2|i − q|δ < 1. For q ≠ q' the numbers |x − q|² and |x − q'|² differ by an integer plus 2s(q − q')δ, and 0 < 2|q − q'|δ < 1; so they are different. So T + x is good, except if i ∈ T and d is a distance of T.
+
+*Points on a special circle.* Let y ∈ S lie on the special circle with centre j and radius e. Take T₀ ∈ 𝒯. As T₀ + x + y is not good, y satisfies one of the equations
+
+|y−p| = |y−q|, |y−p| = |x−q|, |y−p| = |q−q'|, |y−x| = |y−p|, |y−x| = |x−p|, |y−x| = |q−q'|
+
+with points p, q, q' of T₀. T₀ is chosen such that none of these equations describes the circle itself for any x of the window. Then each of them has at most two solutions on the circle, and the program encloses them in boxes. A box is left out if some T ∈ 𝒯 makes T + x + y certainly good for all x of the window and all y of the box. A solution on the axis is left out, too, if its abscissa is known exactly. In the test of T + x + y next to the axis one more exact rule is used: if the abscissa of y is known exactly and |y − p|² is an integer, it is different from |x − q|² for all q ≠ i. The number of boxes that remain bounds the number of points y; the point x itself is counted, because it satisfies |y − p| = |x − p|. The program may try several sets T₀ and take the smallest count, and it never counts more than 34 points on a circle (Lemma 25).
+
+*Other points.* The points on a special line are treated in the same way, and never more than |P| are counted on one line. For z ∈ Z the program looks for a T ∈ 𝒯 such that T + x + z is good for all x of the window; if there is none, z is counted.
+
+A window is halved as long as the total exceeds a given limit, at most 14 times. If it still exceeds the limit, the window stays *open*.
+
+*Second pass.* If some symmetry of P, or the reflection in the axis, moves a point of S on the special circles to a point x of a window that is not open, the limit holds. Otherwise all points of S on the special circles lie on the short arcs that belong to the open windows, or on their images under the symmetries. Then the program counts again for x in these windows, and on the special circles it counts only boxes that meet one of these arcs or images. Here more sets T₀ are tried, and the windows are halved further where necessary.
+
+*Rounding.* All numbers are intervals of double precision numbers. After each operation the ends are moved outwards by |v|·2⁻⁵² + 10⁻³⁰⁰, at least one unit in the last place. Only the four operations and the square root are used. Only the coordinate ranges of the open arcs in the second pass are computed in ordinary double precision and then enlarged by 10⁻⁹ on each side.
+
+**Lemma 27** (computer). Let S be a 6-free set in the plane and P = S ∩ ℓ.
+
+(a) If no line contains more than 12 points of S and P is similar to {0,…,11}, then |S| ≤ 652.
+
+(b) If no line contains more than 11 points of S and P is similar to one of the 26 sets in `critical.txt`, then |S| ≤ 666.
+
+*Proof.* For each of these sets `special.py` computes the common curves and the isolated places exactly. Let 𝒞 and ℒ be the common circles and lines and Z the set of the isolated places. The set {0,…,11} has 18 common circles, with centres 0 and 11 and radii 1, 2, 3, 4, 5, 7, 8, 9, 11, three common lines, and 532 isolated places.
+
+*Case 1: S has no point on a common circle.* Then |S| ≤ |P| + |P|·|ℒ| + (number of isolated places in S). For most of the sets it is enough to count all isolated places; this gives at most 657. For the others let x be one isolated place in S. For every other isolated place z in S and every good four-point set T ⊂ P the set T + x + z is not good. `compatible.py` counts, for each x, the places z for which this is so. If the largest number is m, then S contains at most 1 + m isolated places. This gives |S| ≤ 70. (In this test two squared distances count as equal if they differ by less than 10⁻⁷. This can only make m larger, because the rounding errors are much smaller.) For {0,…,11} we get |S| ≤ 12 + 3·12 + 532 = 580.
+
+*Case 2: S has a point on a common circle.* `arcs.cpp` shows that S has at most 640 points off ℓ for {0,…,11} and at most 655 for the 26 sets. No window stays open. So |S| ≤ 652 and |S| ≤ 666. ∎
+
+### 6.6 The set {0,…,10}
+
+Let S be a 6-free set in the plane, no line containing more than 11 points of S, and P = S ∩ ℓ = {0,…,10}. This set has no good five-point subset, so every point off ℓ is a place. But it has 110 good four-point subsets T. Let Γ consist of the 110 circles with centre in P and radius 1, …, 10 and the 19 lines X = c/2, 1 ≤ c ≤ 19. If a point x off ℓ is on no curve of Γ, then T + x is good for all 110 sets T.
+
+**Lemma 28** (computer). At most 26 points of S off ℓ lie on no curve of Γ.
+
+*Proof.* Let x = (X,·) and y = (Y,·) be two such points. For every T the sets T + x and T + y are good, but T + x + y is not. So every T contains
+
+- (a) two points p, q, perhaps equal, with |x − p| = |y − q|, or
+- (b) a point p with |x − y| = |x − p|, or
+- (c) a point q with |x − y| = |y − q|, or
+- (d) two points with distance |x − y|.
+
+There is at most one p ∈ P as in (b) and at most one q ∈ P as in (c), because x and y are on none of the 19 lines. If both exist, then |x − p| = |y − q|, so (p,q) is a pair as in (a). If (d) occurs, neither (b) nor (c) does, because otherwise x or y would have an integer distance at most 10 from a point of P.
+
+Put M = |x|² − |y|². Then |x − p| = |y − q| is the linear equation
+
+(9) 2pX − 2qY − M = p² − q².
+
+Let E be the set of all pairs (p,q) ∈ P × P that satisfy (9). If the equation of a pair is a linear combination of the equations of pairs in E, the pair is in E, too. So E is one of finitely many sets, and its *rank*, the number of independent equations, is at most 3. For given E, (b), (c) and (d) can only help in the way described: by one point p, by one point q, by both if (p,q) ∈ E, or by one distance. The programs test whether every T can satisfy one of (a) to (d) in this way.
+
+*Rank at most 2.* `outside2.py` goes through all sets E of rank 0, 1 and 2; there are 6528 of rank 2. Only 11 of them, all of rank 2, pass the test. One is {(p,p)}; then X = Y and M = 0, and y is the mirror image of x in ℓ. In the other 10 the numbers q are all different, so two of the equations (9) determine Y and M when X is given. So there are at most two points y for given x.
+
+*Rank 3.* `outside3.py` goes through all 141,097 solutions (X,Y,M) of three independent equations (9). Those for which X or Y is one of the numbers c/2, 1 ≤ c ≤ 19, are left out. Of the others that pass the test at most two have the same X. So there are at most four such points y for given x.
+
+Altogether there are at most 1 + 10·2 + 2·2 = 25 points y besides x. ∎
+
+**Lemma 29** (computer). |S| ≤ 666.
+
+*Proof.* If S has no point on the 110 circles, then |S| ≤ 11 + 19·11 + 26 = 246. Otherwise let x ∈ S be on one of them. By the symmetries of P we may suppose that x is above the axis and that its circle has a centre i ≤ 4, or i = 5 and s = 1 in the notation of Section 6.5. These are 110 quarter circles, each given by 0 < t ≤ 1. We apply `arcs.cpp` with the 110 circles and the 19 lines as special curves, Z empty and the limit 629. In the first pass 166 windows stay open. They belong to short arcs next to points of the axis and next to a few other points, for example (5,3) and (5,4). In the second pass the largest count is 607. So at most 629 points of S lie on Γ, and |S| ≤ 11 + 26 + 629 = 666. ∎
+
+**Proposition 30.** A 6-free set S with 667 or more points has at most 10 points on every line.
+
+*Proof.* Let L be the largest number of points of S on a line. If L ≥ 13, use Lemma 26 (a). If L = 12, use Lemma 26 (b) and Lemma 27 (a). If L = 11, use Lemma 26 (c), Lemma 27 (b) and Lemma 29. ∎
+
+### 6.7 Seven points
+
+**Lemma 31** (computer). (a) Up to similarity there are exactly 1520 sets of 22 points on a line that are 7-free. All of them are similar to sets of integers; their widths are between 21 and 33.
+
+(b) There are exactly 176, 14 and 1 such sets with 23, 24 and 25 points, and none with 26 points. So f₁(7) = 26; the only set with 25 points is {0,…,24}.
+
+(c) Let P be one of the 1520 sets, on a line ℓ. For every point y off ℓ there is a good six-point set A ⊂ P such that A + y is good.
+
+*Proof.* (a) Let P = {s₁ < … < s₂₂} be 7-free and define p and p' as in Lemma 21 for n = 7. By Lemma 24 both are at most 17, so 22 ≤ p + p' + 1, and after a reflection p ≥ 11. {s₁,…,s_{p+1}} contains a good six-point set, which must contain s_{p+1}. So K = {s₁,…,s_p} contains a good five-point set. Hence it is not {0,…,10}, and it is one of the 81,928 sets of integers or a member of one of the 228 families of Lemma 23. For each of them `classify.cpp` is run with n = 7 and N = 22. It finds 1520 sets of integers and no family.
+
+(b) The first 22 points of a 7-free set with more than 22 points are one of the 1520 sets or its mirror image, and they contain a good six-point set by Lemma 24. The variant of `classify.cpp` for extensions gives the numbers. The set {0,…,24} is 7-free, since the program finds it.
+
+(c) If A + y is not good, then y lies on one of the 15 bisectors of pairs of A or on one of the 90 circles with centre in A whose radius is one of the 15 distances of A. `places_n.cpp` works like `places.cpp`: it takes one good A₀, and for each of its 105 curves a good A without this curve, which exists in all cases, and tests all intersections with the 105 curves of A exactly. No point y off ℓ passes the test for all good sets A that are used. (If P has 3000 or more good six-point sets, 400 of them, chosen at random, are used. This can only make the number of points larger.) ∎
+
+**Proposition 32.** A 7-free set S in the plane with 22 or more points on a line has at most 25 points.
+
+*Proof.* Let P consist of 22 points of S on the line ℓ. By Lemma 31 (c) S has no point off ℓ, and by Lemma 31 (b) |S| ≤ 25. ∎
+
+### 6.8 Eight points
+
+**Lemma 33** (computer). f₁(8) ≤ 44: any 44 points on a line contain a good eight-point set.
+
+*Proof.* Let P = {s₁ < … < s₄₄} be 8-free and define p and p' for n = 8. By Lemma 31 (b) both are at most 25, so 44 ≤ p + p' + 1, and after a reflection p ≥ 22. So K = {s₁,…,s_p} is one of the 1520 + 176 + 14 + 1 = 1711 sets of Lemma 31, in one of its two orientations, and {s₁,…,s_{p+1}} contains a good seven-point set. `classify.cpp` with n = 8 and N = 44 finds no such P. ∎
+
+This is probably not sharp. The set {0,…,33} is 8-free, because it is known that 8 different integers with 28 different distances span at least 34. So 35 ≤ f₁(8) ≤ 44.
+
+### 6.9 The values of the table
+
+Let N be the number in the table for n, and suppose that S is an n-free set with N points. By Proposition 30, Proposition 32 and Lemma 33 no line contains more than L points of S, where L = 10, 21, 43 for n = 6, 7, 8. `table.py` computes an upper bound for T in exact arithmetic: from Lemma 5 (a) with this L, (b) and (c) for n = 6, 7, 8, and from Lemma 5 (b) and (c) for n = 9, …, 12. It gets an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (Table and Theorem 3.)
+
+With one point less the program, with these settings, does not reach this conclusion in any of the seven cases; finer cells would lower some of the values for n ≥ 9 slightly.
+
+## 7. What was checked, and how
 
 | statement | program | second check |
 |---|---|---|
 | sets of 25, 84, 121 points | `ring25.py`, `lattice.cpp` | separately written searches (not included) |
-| Theorem 3, n ≤ 1000, and the table | `every_n.py`, `rec.cpp` | separate programs in ordinary floating point (not included) gave the same values for n = 6 and 7 and values within one per cent for n ≥ 8 |
+| Theorem 3, n ≤ 1000 | `every_n.py`, `rec.cpp` | separate programs in ordinary floating point (not included), compared for 6 ≤ n ≤ 12 without the bounds for points on a line: values within one per cent |
 | Lemma 10 | `line.cpp` | `line2.py`; `line_bruteforce.py` for all integer sets of 7 and 8 points up to span 18 |
 | Lemma 11 | `off_line.py` | `off_line2.py`, which gives the bound 98 |
 | Lemma 12 | `circle.py` | none |
@@ -565,9 +758,24 @@ The number α does not appear in the certificate: it is only one of the sums ove
 | Lemmas 19 and 20 | proved in the text; the conditions of Lemma 20 in `certificate.py` | `second.py` states the inequalities again and checks the conditions again; `test_sets.py` counts both sides on the eight sets |
 | certificate: inequality of Lemma 16, θ, least value of V | `certificate.py`, `colourings.cpp` | `second.py`, `second.cpp`; the two least values agree to more than 11 digits |
 | the list of rooted inequalities in words | `facts.py`, `facts.txt` | |
+| Lemma 23, 11 to 13 points | `classify6.cpp`, `canon.py` | `exhaustive.cpp`: all sets of integers of width at most 64; random 6-free sets; separate programs (not included) for all sets of integers of width at most 105, 110 and 126 for 11, 12 and 13 points |
+| Lemma 23, 14 to 17 points | `classify.cpp` | a separate program (not included) for all sets of integers of width at most 100 |
+| Lemma 24 | `classify.cpp` | `line18.py` |
+| Lemma 26, sets of integers | `places.cpp`, `exceptional.py` | a separate program (not included) for the 26 sets of `critical.txt` and for samples of the other sets |
+| Lemma 26, families | `families.cpp` | none; samples of values t with a separate program (not included) |
+| Lemma 27 | `special.py`, `compatible.py`, `arcs.cpp` | none; `arcs.cpp` was compared with a separate count (not included) at some thousand single points x |
+| Lemma 28 | `outside2.py`, `outside3.py` | a separate program (not included), which goes through the values of X in another way and allows at most 24 points |
+| Lemma 29 | `arcs.cpp` | none; compared as for Lemma 27 |
+| Lemma 31 (a) | `classify.cpp` | `second_line.cpp` with `second_generic.py` for all sets of integers K and all real s_{p+1}; `exhaustive.cpp` for all sets of integers of widths 21 to 34; none for the families K |
+| Lemma 31 (b) | `classify.cpp` | a separate program (not included) gave the same sets |
+| Lemma 31 (c) | `places_n.cpp` | a separate program (not included) gave the same result |
+| Lemma 33 | `classify.cpp` | `second_line.cpp`, a complete second proof from the list of 1711 sets |
+| the table | `table.py`, `every_n.py`, `rec.cpp` | `table_second.py`: another program for the recursion; for n ≥ 9 the bound for T comes from `every_n.py` in both |
 
-**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp`, `every_n.py` and `rec.cpp` are not included. An error in one of them could remain unnoticed. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
+**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `every_n.py` are not included. An error in one of them could remain unnoticed. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
 
-`sh run_all.sh` (Python 3 with sympy, g++) compiles and runs everything in about 75 minutes with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
+In Section 6 the following rests on one program. (1) The runs of `classify6.cpp` and `classify.cpp` for starting sets K that have a free ratio: the exhaustive searches cover only sets of integers up to a certain width. (2) The families with 11, 12 and 13 points at all real t that are not exceptional: only `families.cpp`. (3) The interval program `arcs.cpp` for {0,…,10}, {0,…,11} and the sets in `critical.txt`. In this program the second exact rule next to the axis, that |y − p|² = |x − q|² is impossible for q ≠ i if |y − p|² is an integer, is confirmed only by the argument in the text: a version of the program with the rule applied wrongly, also for q = i, was not noticed by the tests. The bound 666 in Lemmas 26, 27 and 29 is exactly what is needed for f₂(6) ≤ 667 and leaves no reserve.
+
+`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about two and a half hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
 
 Worked out with the help of an AI assistant.
