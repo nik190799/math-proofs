@@ -2,7 +2,7 @@
 
 Worked out with the help of an AI assistant. No human expert has read this proof yet.
 
-*A smaller factor, 2k-3/2 for every k ≥ 5, is on the page [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md). We keep the proof below because it is a different one.*
+*Smaller factors for every k ≥ 5 are on the pages [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md) and [proof-cycles-five-or-more-colours-3.md](proof-cycles-five-or-more-colours-3.md). We keep the proof below because it is a different one.*
 
 ## 1. Results
 

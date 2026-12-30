@@ -1,6 +1,6 @@
 # Long even cycles in k colours: an upper bound below (2k-1)n
 
-*The bound on this page has been replaced by better ones. For k ≥ 5 see [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md), with the factor 2k-3/2, and for k = 5 also [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md), with the factor 8.2. For k = 4 the asymptotic value 6n+o(n) is on the page [proof-cycles-four-colours.md](proof-cycles-four-colours.md). The proof below is correct as far as we know, and we keep it because it is a different one.*
+*The bound on this page has been replaced by better ones. For k ≥ 5 see [proof-cycles-five-or-more-colours-3.md](proof-cycles-five-or-more-colours-3.md), with the factor 2k-1.52 and a better one for large k, and for k = 5 also [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md), with the factor 8.2. For k = 4 the asymptotic value 6n+o(n) is on the page [proof-cycles-four-colours.md](proof-cycles-four-colours.md). The proof below is correct as far as we know, and we keep it because it is a different one.*
 
 ## 1. Results
 

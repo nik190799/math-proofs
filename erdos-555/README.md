@@ -99,7 +99,7 @@ The proof is partly by computer, in exact arithmetic. It gives no explicit n or 
 
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 5, as n grows:
 
-- **R_k(C₂ₙ) ≤ (2k − 3/2)·n + o(n)**, and for k ≥ 49 the smaller bound **(2k − 3/2 − 1/√k)·n + o(n)**. The best bound we
+- **R_k(C₂ₙ) ≤ (2k − 1.52)·n + o(n)**, for k ≥ 24 also **(2k − 7/4 + 7.5/k)·n + o(n)**, and for k ≥ 49 also (2k − 3/2 − 1/√k)·n + o(n). The best bound we
   found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n, so the exact factor stays open
 - **for five colours R₅(C₂ₙ) ≤ 8.2·n + o(n).** The conjectured factor is 8. This proof is partly by computer, in exact arithmetic
 
@@ -175,7 +175,10 @@ bounds for short loops go in one direction only: upper bounds for length 4, lowe
   [make-four-lengths.sh](make-four-lengths.sh) makes the certificates with
   [code/cycles_four_lengths_search.cpp](code/cycles_four_lengths_search.cpp), and
   [code/cycles_four_lengths_check.cpp](code/cycles_four_lengths_check.cpp) checks them
-- [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md): long even loops with five or more colours, the factor
+- [proof-cycles-five-or-more-colours-3.md](proof-cycles-five-or-more-colours-3.md): long even loops with five or more colours, the factors
+  2k − 1.52 and 2k − 7/4 + 7.5/k, by hand, with exact arithmetic by
+  [code/cycles_five_or_more_colours_3.py](code/cycles_five_or_more_colours_3.py)
+- [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md): an earlier step, with the factor
   2k − 3/2, by hand, with exact arithmetic by [code/cycles_five_or_more_colours_2.py](code/cycles_five_or_more_colours_2.py)
 - [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md): the factor 8.2 for five colours, by hand and by computer.
   [make-five-colours.sh](make-five-colours.sh) makes the certificates with

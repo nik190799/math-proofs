@@ -2,6 +2,8 @@
 
 Worked out with the help of an AI assistant. No human expert has read this proof.
 
+*Smaller factors, for every k from 5 to 48 and every k ≥ 62, are on the page [proof-cycles-five-or-more-colours-3.md](proof-cycles-five-or-more-colours-3.md). That page uses the tools of this one.*
+
 ## 1. Results
 
 $R_k(C_{2n})$ is the least $N$ such that every colouring of the edges of the complete graph $K_N$ with $k$ colours contains a cycle $C_{2n}$ with $2n$ edges, all of one colour. Here $k$ is fixed and $n$ is large.
