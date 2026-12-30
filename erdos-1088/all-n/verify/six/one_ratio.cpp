@@ -1,5 +1,5 @@
 // Types with one free ratio t, P = a + b t: exact cover of all real t by one-sided neighbourhoods of rational numbers (exact.h). usage: one_ratio I M  (the types number I, I+M, I+2M, ... of six_one.txt)
-// t runs over [-1,1], then 1/t does (P = a t + b). An interval [u,v] is settled if t=u+s or t=v-s, 0<s<=v-u, gives the bound 158 for all s; otherwise it is cut at the simplest rational number of its
+// t runs over [-1,1], then 1/t does (P = a t + b). An interval [u,v] is settled if t=u+s or t=v-s, 0<s<=v-u, gives the bound 139 for all s; otherwise it is cut at the simplest rational number of its
 // middle half, and that ratio is tested exactly. At ratios where two distances of the type coincide the set may instead be one of the sets of integers of six_sets.txt or {0,...,5}.
 #include "exact.h"
 #include "../seven/sha256.h"

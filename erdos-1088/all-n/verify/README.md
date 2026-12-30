@@ -2,7 +2,7 @@
 
     sh run_all.sh results
 
-needs Python 3 with the package sympy and g++ with C++17 (with `__float128`), uses at most four processes, takes about 23 minutes on four cores, with 82 minutes of computing in all, and ends with `ALL CLOSED` and exit code 0 only if every one of the 130 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results five` (everything but the groups that follow), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9) or `gaps` (Lemma S9). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
+needs Python 3 with the package sympy and g++ with C++17 (with `__float128`), uses at most four processes, or fewer with `JOBS=2 sh run_all.sh results`, takes about 75 minutes with two processes (measured while other programs were running), and ends with `ALL CLOSED` and exit code 0 only if every one of the 136 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results five` (everything but the groups that follow), `colour` (Sections 5.4 to 5.8), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9) or `gaps` (Lemma S9). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The numbers of parts are 13, 9, 36, 58 and 20. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
 
 | file | what it checks |
 |---|---|
@@ -21,31 +21,34 @@ needs Python 3 with the package sympy and g++ with C++17 (with `__float128`), us
 | `seven/irrational.py` | Lemmas 14 and 15: exact number of places at the irrational ratios where the count of `seven_types.py` or `lines.py` is too large |
 | `seven/sha256.h` | SHA-256 of a file, for the C++ programs |
 | `seven/test_places.py` | test of the output of `symmetric.py` at 273 integer ratios (`seven/test_ratios.txt`) |
-| `seven/test_charts.py` | exact test of the 24 charts that `blow.py` writes |
+| `seven/test_charts.py` | exact test of the 28 charts that `blow.py` writes |
 | `six/types_six.py` | Lemma S1: the list of six-point sets on a line |
 | `six/types_second.py`, `six/test_types.py` | the same list by a second program; test for sets of integers up to span 24 |
 | `six/exact.h`, `six/sets.cpp` | Lemma S3: the sets of integers, exact arithmetic |
 | `six/sets_second.py` | Lemma S3 by a second program |
 | `six/one_ratio.cpp` | Lemma S4: the types with one free ratio, uses `exact.h` |
 | `six/two_ratios.py` | Lemma S5: places, items and polynomials for the types with two free ratios |
-| `six/centres.txt`, `six/centres.py` | Lemma S5: the 507 irrational centres, their check, and their residues modulo 12 primes |
+| `six/centres.txt`, `six/centres.py` | Lemma S5: the 943 irrational centres, their check, and their residues modulo 12 primes |
 | `six/blow_up.cpp` | Lemma S5: boxes and blow-ups |
 | `six/special_ratios.cpp` | Lemma S5: the ratios at the centres |
 | `six/interval.h` | interval arithmetic and the bound of Lemma S6 |
-| `six/curves_input.py`, `six/curves.cpp` | Lemma S7: the 18 sets with many common curves |
+| `six/curves_input.py`, `six/curves.cpp` | Lemma S7: the 22 sets with many common curves |
 | `six/test_arcs.py` | test of parts (d) and (f) of the proof of Lemma S7 |
 | `equal-gaps/plane.cpp` | Lemma S9, Step 1: the open places |
-| `equal-gaps/linear.h`, `equal-gaps/solver.h`, `equal-gaps/near.cpp` | Lemma S9, Steps 2 and 3 |
-| `equal-gaps/near_second.cpp` | Step 2 by a second program |
+| `equal-gaps/linear.h`, `equal-gaps/solver.h`, `equal-gaps/nodes.h` | Lemma S9: linear algebra modulo a prime, systems of equations for points in boxes, the list of nodes |
+| `equal-gaps/near.cpp` | Step 2: at most 8 pairs without a far pair |
+| `equal-gaps/near_high.cpp`, `equal-gaps/near_high_second.py` | Step 3 and the number 4 in Step 7, two programs |
 | `equal-gaps/vertical.cpp`, `equal-gaps/vertical_second.py` | Step 4, two programs |
-| `equal-gaps/far_solver.h`, `equal-gaps/far.cpp`, `equal-gaps/horizontal.py` | Step 5 |
+| `equal-gaps/far_solver.h`, `equal-gaps/side_high.cpp` | Step 5 (a) |
+| `equal-gaps/far.cpp`, `equal-gaps/horizontal.py` | Step 6, `far.cpp` uses `far_solver.h` |
 | `equal-gaps/sampler.h`, `equal-gaps/test_solver.cpp`, `equal-gaps/test_far.cpp`, `equal-gaps/test_planted.cpp` | tests of the two solvers on configurations found numerically; they print the numbers of cases and fail if there are too few |
-| `five/models.cpp`, `five/models_count.cpp` | Lemma 21: the list of models, and a direct count |
-| `five/certificate.py`, `five/cert.json` | the certificate, in integers: 4.8703·i + 4.0025·d ≥ 1 |
-| `five/final_inequality.py` | the end of the proof, in fractions: Lemma 23 and 4.8703·i + 4.0025·d < 1 for N = 159 |
-| `five/test_counts.py` | test of Lemmas 16 to 19 on 27 sets; prints how often each case occurred and fails if one does not occur |
-| `five/test_halves.py` | test of Lemmas 19, 20, 22 and of the formulas (5) and (6), in the same way |
+| `equal-gaps/test_near.cpp` | numerical search for sets of mirrored pairs that contradict Lemma S9 |
+| `colour/cert.json` | the certificate |
+| `colour/certificate.py`, `colour/colourings.cpp` | Sections 5.5 to 5.8: the inequality of Lemma 16, the conditions of Lemma 20, all models, θ < V(H); four parts |
+| `colour/second.py`, `colour/second.cpp` | the same by a second program, with all partitions of the 15 pairs up to renaming; two parts and a sum |
+| `colour/facts.py`, `colour/facts.txt` | the 356 rooted inequalities in words |
+| `colour/test_sets.py` | test of the sums (2) to (5), of Lemmas 19 and 20 and of the squares on eight sets with 11 to 25 points |
 
-**Format of the certificate.** All numbers are integers; `lam`, `mu` and `L` are scaled by 2^16. `L["k,t"]` belongs to the t-th type of the first s = 2k points; its rows are the structures on s + e points and its columns the squares, both types and structures numbered in the order in which `models.cpp` meets them.
+**Format of the certificate.** The number of points is `N`, the largest number of pairs that a line with 6 points mirrors is `K6`, and `a0` is a₀. `line` contains p, u, v of Lemma 16. The multipliers in `facts` and `rooted` are scaled by 2^`unit_bits`. In `facts` they belong to the inequalities (F1) to (F9) after both sides are divided by 6, (28/5)·D/(N−2), 8·(28/5)²·D/(N−2)², 30, 30, 5, 5, 40 and 4, in this order, with D as in Section 5.6. An entry of `rooted` is [pattern, condition, condition, c, multiplier]; the pattern gives the colours of the pairs 12, 13, …, 23, …; a condition is 8i + j for *line (i,j)*, 64 + 16i + q for *circle (i,q)*, −1 for none, and here the points are numbered from 0. In `squares`, each function g has the entries `code` (the patterns), `states` (for each pattern a list of pairs [row, factor]) and `L`; the value g of a pattern is the sum of the rows of `L` times the factors, divided by 2^`L_bits`. The codes 0, 1, 2 of `triple` mean three different distances, exactly two equal ones, three equal ones. The code of a pattern of four points a, b, c, d (roots a, b) is the sequence of the colours of ab, ac, ad, bc, bd, cd, numbered from 0 in the order of their first appearance, read in base 6. The code of a pattern with four roots has four decimal digits, the colours of p₁v, …, p₄v: 0 to 5 are colours of the pattern of the roots, the digits 6, 7, … are new colours in the order of their first appearance.
 
 **Format of `charts.txt`.** One row for the triangle 0 < a < b < 1 and one for each chart: file, range of r, range of m (for the first row the ranges of a and b), SHA-256 of the file.

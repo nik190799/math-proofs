@@ -1,6 +1,7 @@
-# Second, exact and separately written treatment of the 111 sets of integers that sets.cpp settles by classes: places and common curves with rational numbers, and the largest set of pairwise
+# Second, exact and separately written treatment of the 107 sets of integers that sets.cpp settles by classes: places and common curves with rational numbers, and the largest set of pairwise
 # compatible places by an exact clique search (or, where the search is cut off, a colouring). Compares with sets.log. For two places the squared distance is rational or different from all others.
 import itertools as I,sys,re
+GOAL=139
 from fractions import Fraction as F
 from math import isqrt
 def root(a):
@@ -63,7 +64,7 @@ if __name__=='__main__':
         m=re.match(r'([\d,]+) common curves hold (\d+), places (\d+), bound (\d+)$',l)
         if not m: continue
         P=list(map(int,m.group(1).split(','))); com,pl=setup(P); caps=sum(6 if c[0]=='L' else 20 for c in com); w,ex=clique(graph(P,pl)); b=6+caps+w; n+=1; exact+=ex; top=max(top,b)
-        if caps!=int(m.group(2)) or 2*len(pl)!=int(m.group(3)) or b>158 or (ex and b>int(m.group(4))): print('NOT CLOSED:',l,caps,len(pl),b); sys.exit(1)
+        if caps!=int(m.group(2)) or 2*len(pl)!=int(m.group(3)) or b>GOAL or (ex and b>int(m.group(4))): print('NOT CLOSED:',l,caps,len(pl),b); sys.exit(1)
     print('sets',n,', exact clique searches',exact,', largest bound',top)
-    if n!=111 or exact<1: sys.exit('NOT CLOSED: number of sets')
+    if n!=107 or exact<1: sys.exit('NOT CLOSED: number of sets')
     print('CLOSED: the same places and common curves, |S| <=',top)

@@ -2,7 +2,7 @@
 // All statements hold for every s with 0<s<=EPS (for constant polynomials: exactly). build() finds all places above the line and all curves common to all good fours;
 // test() bounds |S| by 6 + (capacity of the common curves) + (number of classes of pairwise incompatible places).
 #include <bits/stdc++.h>
-using namespace std; typedef double D; typedef __int128 Z; const int GOAL=158;
+using namespace std; typedef double D; typedef __int128 Z; const int GOAL=139;
 static bool OV; static long overflows=0; static D EPS=1;
 inline Z mu(Z a,Z b){Z r;if(__builtin_mul_overflow(a,b,&r))OV=true;return r;} inline Z ad(Z a,Z b){Z r;if(__builtin_add_overflow(a,b,&r))OV=true;return r;}
 struct Po{int n=0;Z c[14];};                       // n = number of coefficients, the last one is not 0
@@ -61,7 +61,10 @@ struct Six{ Po P[6]; int nd=0; Po dl[15],d2[15]; int di[6][6]; vector<array<int,
  // The points of S off the common curves are pairwise compatible signed places (place, side). Greedy classes of pairwise incompatible signed places: each holds at most one point of S.
  int classes(){int n=pl.size();vector<vector<char>>g(n,vector<char>(T.size()));for(int i=0;i<n;i++)for(size_t z=0;z<T.size();z++)g[i][z]=goodfour(pl[i],T[z]);
   vector<Set>A(n),B(n);for(int i=0;i<n;i++){B[i].set(i);for(int j=0;j<i;j++){int m=together(pl[i],pl[j],g[i],g[j]);if(m&1)A[i].set(j),A[j].set(i);if(m&2)B[i].set(j),B[j].set(i);}}
-  struct C{Set u,l;};vector<C>col;for(int i=0;i<n;i++)for(int s=0;s<2;s++){size_t q=0;for(;q<col.size();q++){auto&x=s?col[q].l:col[q].u;auto&y=s?col[q].u:col[q].l;if((x&A[i]).none()&&(y&B[i]).none())break;}if(q==col.size())col.push_back({});(s?col[q].l:col[q].u).set(i);}
-  return col.size();}
+  // first fit; if the bound is still above GOAL, up to 200 more rounds in which whole classes are taken in another order (this never gives more classes)
+  struct C{Set u,l;vector<int>m;};vector<C>col;vector<int>ord(2*n);iota(ord.begin(),ord.end(),0);unsigned rnd=1;size_t best=1<<30;
+  for(int round=0;round<200;round++){col.clear();for(int e:ord){int i=e/2,s=e%2;size_t q=0;for(;q<col.size();q++){auto&x=s?col[q].l:col[q].u;auto&y=s?col[q].u:col[q].l;if((x&A[i]).none()&&(y&B[i]).none())break;}if(q==col.size())col.push_back({});(s?col[q].l:col[q].u).set(i);col[q].m.push_back(e);}
+   best=min(best,col.size());if(6+caps+(int)best<=GOAL||6+caps>GOAL)break;for(size_t q=col.size();q>1;q--){rnd=rnd*1103515245u+12345u;swap(col[q-1],col[(rnd>>16)%q]);}ord.clear();for(auto&c:col)for(int e:c.m)ord.push_back(e);}
+  return best;}
  bool test(){bound=6+caps+2*(int)pl.size();if(bound>GOAL)bound=6+caps+classes();if(bound>GOAL)why="bound";return bound<=GOAL;}
 };

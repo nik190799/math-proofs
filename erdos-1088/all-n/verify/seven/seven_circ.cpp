@@ -16,7 +16,7 @@ I c(D x){return{x,x};} bool meet(I a,I b){return a.l<=b.h&&b.l<=a.h;}
 I Cos(I t){ if(t.h-t.l>=2*PI)return{-1,1}; D a=cos(t.l),b=cos(t.h); I r{min(a,b),max(a,b)}; 
   if(floor(t.h/(2*PI))!=floor(t.l/(2*PI)))r.h=1; if(floor((t.h-PI)/(2*PI))!=floor((t.l-PI)/(2*PI)))r.l=-1; return{r.l-1e-13,r.h+1e-13};}
 I Sin(I t){return Cos({t.l-PI/2-1e-14,t.h-PI/2+1e-14});}
-struct Tr{int p[3];int d[3];}; vector<Tr> T; const int GOAL=129,MD=16; vector<pair<D,D>> ISO; long boxes=0; struct Arc{int j;D a,b;}; vector<Arc> ARC; bool FILT=false;
+struct Tr{int p[3];int d[3];}; vector<Tr> T; const int GOAL=110,MD=16; vector<pair<D,D>> ISO; long boxes=0; struct Arc{int j;D a,b;}; vector<Arc> ARC; bool FILT=false;
 bool inarc(int cy,int k,I f){ // may the point of the circle C(cy,k) with angle f lie on one of the open arcs or their mirror images?
   for(auto&A:ARC)if(A.j==k)for(int sg=-1;sg<2;sg+=2){D a=cy==0?A.a:PI-A.b,b=cy==0?A.b:PI-A.a;if(sg<0){D q=a;a=-b;b=-q;}for(int m=-3;m<4;m++)if(f.l<=b+2*PI*m+1e-9&&f.h>=a+2*PI*m-1e-9)return true;}return false;}
 bool other=false; int worst=0; D minw=9;
@@ -79,5 +79,5 @@ int main(){ if(sha256("iso.txt")!="16a05fe4b1a02482c68c1cb16de367e28f19bceeab1e9
     vector<Tr> g; for(auto&t:T)if(!selfbad(x,t))g.push_back(t); int tot=0;string s;
     for(int cy=0;cy<7;cy+=6)for(int k=1;k<7;k++){int na=0;for(auto&B:ARC)na+=B.j==k;int best=20;if(!na)continue;for(auto&t:g){int n=cand(j,th,x,cy,k,t,99);if(n>=0)best=min(best,n);}tot+=best;s+=" C("+to_string(cy)+","+to_string(k)+"):"+to_string(best);}
     printf("arc j=%d [%.9f,%.9f]: at most %d other points on the open arcs;%s\n",j,A.a,A.b,tot,s.c_str()); top=max(top,tot);}
-    int b1=7+1+GOAL+21,b2=7+21+16+1+top; if(ARC.empty())b2=0; printf("a point of S off the open arcs: |S| <= %d; all on the open arcs: |S| <= %d\n",b1,b2); other=max(b1,b2)>158;printf("%s: |S| <= %d\n",other?"NOT CLOSED":"CLOSED",max(b1,b2));} else puts("NOT CLOSED");
+    int b1=7+1+GOAL+21,b2=7+21+16+1+top; if(ARC.empty())b2=0; printf("a point of S off the open arcs: |S| <= %d; all on the open arcs: |S| <= %d\n",b1,b2); other=max(b1,b2)>139;printf("%s: |S| <= %d\n",other?"NOT CLOSED":"CLOSED",max(b1,b2));} else puts("NOT CLOSED");
   return other; }

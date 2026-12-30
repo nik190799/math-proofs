@@ -1,0 +1,356 @@
+  1 [circle] 5 points, equal distances: 12=13=14=23=25 | |v p3| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.2777
+  2 [line] 5 points, equal distances: 12=34; 13=24; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0110
+  3 [circle] 5 points, equal distances: 12=13; 14=15; 25=34 | |v p1| = |p2p5| | at most 20 = 20 | multiplier 0.0008
+  4 [circle] 5 points, equal distances: 12=13; 15=24=34 | |v p4| = |p1p2| | at most 20 = 20 | multiplier 0.0023
+  5 [circle] 3 points, equal distances: 12=13=23 | |v p1| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.1124
+  6 [line] 5 points, equal distances: 12=13=24; 14=35; 23=45 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.1576
+  7 [line and circle] 5 points, equal distances: 12=13; 15=24; 25=35 | v on the bisector of p1p5 and |v p1| = |p3p4| | at most 2 = 2 | multiplier 0.0174
+  8 [line] 5 points, equal distances: 12=13; 15=24; 25=35 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.0123
+  9 [two lines] 5 points, equal distances: 12=13; 14=24; 23=34 | v on the bisector of p1p3 and v on the bisector of p1p4 | at most 1 = 1 | multiplier 0.1700
+ 10 [circle] 4 points, equal distances: 12=13=14=23 | |v p2| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.1336
+ 11 [line] 5 points, equal distances: 12=13; 14=24; 23=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0061
+ 12 [two circles] 5 points, equal distances: 12=13=14; 25=35 | |v p4| = |p2p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.3551
+ 13 [circle] 5 points, equal distances: 12=13; 15=24; 25=35 | |v p1| = |p3p4| | at most 20 = 20 | multiplier 0.0070
+ 14 [circle] 5 points, equal distances: 12=13; 24=25; 34=35 | |v p5| = |p1p2| | at most 20 = 20 | multiplier 0.0027
+ 15 [circle] 5 points, equal distances: 12=13; 14=23=24; 15=45 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0143
+ 16 [two circles] 5 points, equal distances: 12=13; 15=24; 34=35 | |v p2| = |p3p4| and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0951
+ 17 [two circles] 5 points, equal distances: 12=13; 24=45 | |v p1| = |p1p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0005
+ 18 [line] 5 points, equal distances: 14=23; 15=24; 25=34 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.6639
+ 19 [line] 5 points, equal distances: 12=13; 24=45 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 0.0008
+ 20 [circle] 5 points, equal distances: 12=13=24=35 | |v p4| = |p1p5| | at most 20 = 20 | multiplier 0.0021
+ 21 [line] 4 points, equal distances: 12=34; 13=24; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0731
+ 22 [two circles] 5 points, equal distances: 12=13; 14=24; 15=34; 23=45 | |v p1| = |p3p5| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 1.2841
+ 23 [circle] 5 points, equal distances: 12=13=14=23; 15=25; 24=35 | |v p3| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0823
+ 24 [two circles] 5 points, equal distances: 12=13; 15=24; 34=35 | |v p2| = |p3p4| and |v p5| = |p1p5| | at most 2 = 2 | multiplier 0.2752
+ 25 [line] 5 points, equal distances: 12=13; 25=34 | v on the bisector of p2p5 | at most 6 = 6 | multiplier 0.0016
+ 26 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 34=35 | v on the bisector of p1p4 and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0301
+ 27 [line] 4 points, equal distances: 12=13; 14=24; 23=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0204
+ 28 [two lines] 4 points, equal distances: 12=13; 14=24; 23=34 | v on the bisector of p1p3 and v on the bisector of p1p4 | at most 1 = 1 | multiplier 0.0959
+ 29 [line] 5 points, equal distances: 12=13; 14=23=24; 34=35 | v on the bisector of p1p4 | at most 6 = 6 | multiplier 0.0131
+ 30 [line] 5 points, equal distances: 12=13; 14=15; 24=25 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0549
+ 31 [two circles] 5 points, equal distances: 12=13=14=23; 25=34 | |v p2| = |p1p2| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.2120
+ 32 [circle] 5 points, equal distances: 12=13; 14=24; 15=34; 23=45 | |v p4| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0015
+ 33 [two circles] 5 points, equal distances: 12=13=24; 35=45 | |v p3| = |p1p4| and |v p4| = |p2p3| | at most 2 = 2 | multiplier 0.0061
+ 34 [line] 5 points, equal distances: 12=13=45 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0014
+ 35 [line] 4 points, equal distances: 12=13; 24=34 | v on the bisector of p1p4 | at most 6 = 6 | multiplier 0.0114
+ 36 [circle] 4 points, equal distances: 12=13=23; 14=24 | |v p3| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.2487
+ 37 [line] 5 points, equal distances: 12=13; 14=24 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0456
+ 38 [line and circle] 5 points, equal distances: 12=13=24; 14=35; 23=45 | v on the bisector of p3p4 and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0283
+ 39 [line] 5 points, equal distances: 12=13; 14=24; 34=35 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.1662
+ 40 [two circles] 5 points, equal distances: 12=13; 15=24; 23=45 | |v p3| = |p1p2| and |v p4| = |p3p5| | at most 2 = 2 | multiplier 0.0133
+ 41 [line] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 1.1498
+ 42 [line] 4 points, equal distances: 12=13; 14=24 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0170
+ 43 [two circles] 5 points, equal distances: 14=23; 15=24 | |v p2| = |p3p4| and |v p4| = |p2p5| | at most 2 = 2 | multiplier 2.0483
+ 44 [line and circle] 5 points, equal distances: 12=13; 14=24; 23=45 | v on the bisector of p3p4 and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0248
+ 45 [line] 5 points, equal distances: 12=13; 24=25 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0011
+ 46 [circle] 5 points, equal distances: 12=13; 15=24; 25=34 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0174
+ 47 [two circles] 5 points, equal distances: 12=13=14=23; 25=35 | |v p2| = |p1p2| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0570
+ 48 [line] 5 points, equal distances: 12=13; 14=24; 23=45 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0116
+ 49 [line] 5 points, equal distances: 12=13; 23=45 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0006
+ 50 [line and circle] 5 points, equal distances: 12=13=24; 14=15; 23=34 | v on the bisector of p1p3 and |v p4| = |p3p5| | at most 2 = 2 | multiplier 0.0679
+ 51 [line and circle] 5 points, equal distances: 12=13; 15=24=34 | v on the bisector of p4p5 and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0529
+ 52 [line] 5 points, equal distances: 12=13=24; 14=15=35; 25=34 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0441
+ 53 [line] 5 points, equal distances: 12=13=24; 14=15; 23=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0274
+ 54 [line] 4 points, equal distances: 12=13; 14=23=24 | v on the bisector of p1p4 | at most 6 = 6 | multiplier 0.1361
+ 55 [two circles] 5 points, equal distances: 12=13=14; 25=35 | |v p2| = |p3p4| and |v p4| = |p2p5| | at most 2 = 2 | multiplier 0.0184
+ 56 [two lines] 5 points, equal distances: 12=13; 14=15 | v on the bisector of p2p4 and v on the bisector of p3p5 | at most 1 = 1 | multiplier 0.0013
+ 57 [circle] 5 points, equal distances: 12=13=45; 14=25; 15=24 | |v p3| = |p3p4| | at most 20 - 1 labelled = 19 | multiplier 0.0010
+ 58 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | |v p2| = |p2p3| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 1.2756
+ 59 [two circles] 5 points, equal distances: 12=13; 14=23=24; 15=45 | |v p1| = |p3p5| and |v p3| = |p3p4| | at most 2 = 2 | multiplier 0.0320
+ 60 [two circles] 5 points, equal distances: 12=13; 14=23=24; 15=45 | |v p1| = |p3p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.1163
+ 61 [line and circle] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | v on the bisector of p2p3 and |v p1| = |p1p2| | at most 2 = 2 | multiplier 0.3208
+ 62 [two circles] 5 points, equal distances: 12=13; 24=25; 34=35 | |v p4| = |p2p3| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0093
+ 63 [circle] 5 points, equal distances: 12=13=24 | |v p3| = |p3p4| | at most 20 - 1 labelled = 19 | multiplier 0.0002
+ 64 [two lines] 5 points, equal distances: 12=13; 14=15; 25=34 | v on the bisector of p2p4 and v on the bisector of p3p5 | at most 1 = 1 | multiplier 0.0031
+ 65 [circle] 5 points, equal distances: 12=13=24; 14=35; 23=45 | |v p3| = |p1p5| | at most 20 = 20 | multiplier 0.0057
+ 66 [circle] 5 points, equal distances: 12=13=14=23; 25=35 | |v p2| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0304
+ 67 [two circles] 5 points, equal distances: 12=13; 14=23=24; 15=35 | |v p1| = |p4p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0257
+ 68 [two lines] 5 points, equal distances: 12=13=24; 35=45 | v on the bisector of p1p2 and v on the bisector of p1p5 | at most 1 = 1 | multiplier 0.0095
+ 69 [line] 5 points, equal distances: 12=13; 15=24; 25=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.8341
+ 70 [two circles] 5 points, equal distances: 12=13; 15=24 | |v p1| = |p1p4| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0012
+ 71 [two circles] 5 points, equal distances: 12=13=24; 15=34; 23=45 | |v p3| = |p1p5| and |v p5| = |p1p4| | at most 2 = 2 | multiplier 0.9868
+ 72 [circle] 5 points, equal distances: 12=13=14=23; 25=35 | |v p3| = |p1p5| | at most 20 = 20 | multiplier 0.0138
+ 73 [line] 5 points, equal distances: 12=13; 14=15; 23=24 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.1209
+ 74 [line and circle] 5 points, equal distances: 12=13=23=45 | v on the bisector of p4p5 and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0068
+ 75 [line] 5 points, equal distances: 12=13=23=45 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0045
+ 76 [circle] 5 points, equal distances: 12=13=23=45 | |v p4| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0064
+ 77 [line] 5 points, equal distances: 13=24; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0113
+ 78 [circle] 4 points, equal distances: 12=13=23 | |v p4| = |p1p2| | at most 20 = 20 | multiplier 0.0008
+ 79 [line] 4 points, equal distances: 13=24; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0007
+ 80 [line] 5 points, equal distances: 12=13; 15=24; 23=45 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.7377
+ 81 [circle] 5 points, equal distances: 12=13=23 | |v p4| = |p1p2| | at most 20 = 20 | multiplier 0.0162
+ 82 [two circles] 5 points, equal distances: 12=13=24; 14=35 | |v p2| = |p4p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.4790
+ 83 [two circles] 5 points, equal distances: 12=13=24; 14=15; 25=45 | |v p1| = |p3p5| and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.1069
+ 84 [two circles] 5 points, equal distances: 14=23; 15=24 | |v p1| = |p2p5| and |v p2| = |p1p3| | at most 2 = 2 | multiplier 0.5205
+ 85 [line and circle] 5 points, equal distances: 12=13; 14=35; 15=24 | v on the bisector of p4p5 and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.6530
+ 86 [line] 5 points, equal distances: 12=13; 14=35; 15=24 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.1540
+ 87 [two circles] 5 points, equal distances: 12=13=14; 23=25 | |v p4| = |p3p4| and |v p5| = |p2p4| | at most 2 = 2 | multiplier 0.0106
+ 88 [circle] 5 points, equal distances: 12=13=24; 14=35 | |v p2| = |p4p5| | at most 20 = 20 | multiplier 0.0074
+ 89 [circle] 5 points, equal distances: 12=13=14; 25=35 | |v p5| = |p2p5| | at most 20 - 2 labelled = 18 | multiplier 0.0083
+ 90 [circle] 5 points, equal distances: 12=13=14; 23=25 | |v p5| = |p2p4| | at most 20 = 20 | multiplier 0.0019
+ 91 [line and circle] 5 points, equal distances: 12=13=24=35 | v on the bisector of p4p5 and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0061
+ 92 [circle] 5 points, equal distances: 12=13; 14=23=24; 34=35 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0081
+ 93 [circle] 5 points, equal distances: 12=13=14=25; 15=23=35 | |v p3| = |p2p4| | at most 20 = 20 | multiplier 0.2280
+ 94 [two circles] 5 points, equal distances: 12=13; 15=24; 25=34 | |v p1| = |p3p5| and |v p3| = |p1p4| | at most 2 = 2 | multiplier 0.0145
+ 95 [circle] 5 points, equal distances: 12=13=24=35; 14=45 | |v p3| = |p3p4| | at most 20 - 1 labelled = 19 | multiplier 0.0310
+ 96 [line] 5 points, equal distances: 12=13; 14=15; 25=34 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0987
+ 97 [circle] 5 points, equal distances: 12=13=24; 14=15; 25=45 | |v p2| = |p2p5| | at most 20 - 1 labelled = 19 | multiplier 0.0172
+ 98 [line] 5 points, equal distances: 12=13=24=35 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0032
+ 99 [circle] 5 points, equal distances: 12=13=24; 14=15; 25=45 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0113
+100 [two circles] 5 points, equal distances: 14=23; 15=24 | |v p2| = |p4p5| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.9774
+101 [line and circle] 5 points, equal distances: 12=13=14=23; 24=34 | v on the bisector of p1p3 and |v p2| = |p1p2| | at most 2 = 2 | multiplier 0.0775
+102 [circle] 5 points, equal distances: 12=13=14; 23=25 | |v p4| = |p3p4| | at most 20 - 1 labelled = 19 | multiplier 0.0048
+103 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | |v p1| = |p1p4| and |v p3| = |p3p4| | at most 2 - 1 labelled = 1 | multiplier 0.1179
+104 [line] 4 points, equal distances: 12=13=24; 14=23 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0330
+105 [line] 5 points, equal distances: 12=13=14=23; 24=34 | v on the bisector of p1p3 | at most 6 - 1 labelled = 5 | multiplier 0.0433
+106 [line] 5 points, equal distances: 14=23; 15=24; 25=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.7377
+107 [line and circle] 5 points, equal distances: 12=13; 14=24; 35=45 | v on the bisector of p2p5 and |v p1| = |p3p5| | at most 2 = 2 | multiplier 0.0967
+108 [two circles] 5 points, equal distances: 12=13=24; 14=15; 23=34 | |v p1| = |p3p5| and |v p4| = |p2p3| | at most 2 = 2 | multiplier 0.0467
+109 [circle] 4 points, equal distances: 12=13; 14=24; 23=34 | |v p1| = |p1p4| | at most 20 - 1 labelled = 19 | multiplier 0.0011
+110 [two circles] 5 points, equal distances: 12=13=14; 25=35 | |v p1| = |p4p5| and |v p5| = |p2p5| | at most 2 = 2 | multiplier 0.0378
+111 [two circles] 5 points, equal distances: 12=13; 14=23=24; 35=45 | |v p3| = |p1p2| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0383
+112 [line] 5 points, equal distances: 13=25; 14=23; 15=24 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.2890
+113 [line] 5 points, equal distances: 12=13; 14=24; 35=45 | v on the bisector of p2p5 | at most 6 = 6 | multiplier 0.0059
+114 [two lines] 5 points, equal distances: 13=25; 14=23; 15=24 | v on the bisector of p3p4 and v on the bisector of p3p5 | at most 1 = 1 | multiplier 0.2745
+115 [two circles] 5 points, equal distances: 12=13=24; 14=35 | |v p2| = |p4p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0205
+116 [circle] 5 points, equal distances: 12=13; 23=45; 24=35; 25=34 | |v p4| = |p2p3| | at most 20 - 1 labelled = 19 | multiplier 0.0006
+117 [line and circle] 5 points, equal distances: 13=25; 14=23; 15=24 | v on the bisector of p3p4 and |v p3| = |p1p2| | at most 2 = 2 | multiplier 0.0188
+118 [line] 5 points, equal distances: 12=13; 25=34 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.1048
+119 [circle] 5 points, equal distances: 12=13=14; 25=35 | |v p1| = |p2p5| | at most 20 = 20 | multiplier 0.1601
+120 [two circles] 5 points, equal distances: 12=13; 15=24; 35=45 | |v p2| = |p2p5| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0030
+121 [circle] 5 points, equal distances: 12=13=14=23; 24=34 | |v p2| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0177
+122 [two circles] 5 points, equal distances: 12=13; 14=23=24; 34=35 | |v p1| = |p4p5| and |v p3| = |p1p2| | at most 2 = 2 | multiplier 0.0862
+123 [line and circle] 5 points, equal distances: 12=13; 14=35; 15=24; 25=34 | v on the bisector of p1p2 and |v p1| = |p4p5| | at most 2 = 2 | multiplier 2.2684
+124 [circle] 5 points, equal distances: 12=13=45 | |v p2| = |p2p3| | at most 20 - 1 labelled = 19 | multiplier 0.0001
+125 [two circles] 5 points, equal distances: 12=13; 15=24; 34=45 | |v p1| = |p3p5| and |v p4| = |p2p3| | at most 2 = 2 | multiplier 0.3816
+126 [line and circle] 5 points, equal distances: 12=13; 14=15; 24=25 | v on the bisector of p1p3 and |v p1| = |p2p3| | at most 2 = 2 | multiplier 0.0225
+127 [circle] 4 points, equal distances: 12=13=14=23 | |v p1| = |p1p2| | at most 20 - 3 labelled = 17 | multiplier 0.2906
+128 [line and circle] 3 points, equal distances: 12=13=23 | v on the bisector of p2p3 and |v p1| = |p1p2| | at most 2 = 2 | multiplier 0.0026
+129 [line and circle] 4 points, equal distances: 12=13=14=23; 24=34 | v on the bisector of p1p3 and |v p2| = |p1p2| | at most 2 = 2 | multiplier 0.0072
+130 [two circles] 5 points, equal distances: 12=13; 14=24; 34=35 | |v p3| = |p3p4| and |v p4| = |p4p5| | at most 2 - 1 labelled = 1 | multiplier 0.0133
+131 [line] 5 points, equal distances: 12=13=24; 14=23; 35=45 | v on the bisector of p3p4 | at most 6 - 1 labelled = 5 | multiplier 0.0558
+132 [circle] 4 points, equal distances: 12=13; 14=23=24 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0005
+133 [circle] 5 points, equal distances: 12=13=24; 14=35 | |v p4| = |p3p4| | at most 20 - 1 labelled = 19 | multiplier 0.0357
+134 [line and circle] 5 points, equal distances: 12=13=24; 15=34; 23=45 | v on the bisector of p3p4 and |v p3| = |p2p5| | at most 2 = 2 | multiplier 0.0571
+135 [line and circle] 5 points, equal distances: 12=13; 14=24=35 | v on the bisector of p3p4 and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.2100
+136 [line and circle] 5 points, equal distances: 12=13; 15=24; 25=34 | v on the bisector of p3p4 and |v p1| = |p3p5| | at most 2 = 2 | multiplier 0.0145
+137 [circle] 5 points, equal distances: 12=13=24=35 | |v p1| = |p4p5| | at most 20 = 20 | multiplier 0.0017
+138 [circle] 5 points, equal distances: 13=24; 14=23 | |v p2| = |p3p4| | at most 20 = 20 | multiplier 0.0162
+139 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 35=45 | v on the bisector of p1p3 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0383
+140 [circle] 5 points, equal distances: 12=13; 14=24; 15=34; 23=45 | |v p3| = |p1p4| | at most 20 = 20 | multiplier 0.0048
+141 [line] 5 points, equal distances: 12=13=45; 15=24; 25=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0177
+142 [two circles] 5 points, equal distances: 12=13=35; 14=23=24 | |v p4| = |p1p5| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 0.0149
+143 [line] 5 points, equal distances: 12=13; 14=23=24; 35=45 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0197
+144 [line] 5 points, equal distances: 12=13; 15=24; 23=45 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.0110
+145 [line] 5 points, equal distances: 12=13=45; 14=25; 15=24 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0315
+146 [two circles] 5 points, equal distances: 12=13=14=35; 23=24 | |v p4| = |p1p5| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 0.0370
+147 [two circles] 5 points, equal distances: 12=13; 15=24; 25=34 | |v p1| = |p1p5| and |v p4| = |p2p5| | at most 2 = 2 | multiplier 0.0175
+148 [circle] 5 points, equal distances: 12=13=14=23; 25=35 | |v p1| = |p1p2| | at most 20 - 3 labelled = 17 | multiplier 0.0088
+149 [circle] 5 points, equal distances: 12=13; 14=23=24; 35=45 | |v p2| = |p2p5| | at most 20 - 1 labelled = 19 | multiplier 0.0132
+150 [circle] 5 points, equal distances: 12=13; 15=24; 23=45 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0034
+151 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 15=35 | v on the bisector of p3p4 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0246
+152 [line] 5 points, equal distances: 12=13; 14=23=24; 15=35 | v on the bisector of p3p4 | at most 6 - 1 labelled = 5 | multiplier 0.0187
+153 [circle] 4 points, equal distances: 12=13; 14=23 | |v p4| = |p1p4| | at most 20 - 1 labelled = 19 | multiplier 0.3241
+154 [circle] 5 points, equal distances: 12=13; 14=23=45 | |v p4| = |p1p4| | at most 20 - 2 labelled = 18 | multiplier 0.0964
+155 [circle] 5 points, equal distances: 12=13=14=35; 23=24 | |v p4| = |p1p5| | at most 20 = 20 | multiplier 0.0112
+156 [two circles] 5 points, equal distances: 12=13=14; 23=25=35 | |v p4| = |p2p3| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0229
+157 [two circles] 5 points, equal distances: 12=13=24=35 | |v p1| = |p4p5| and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0076
+158 [two circles] 5 points, equal distances: 12=13; 14=23=24 | |v p1| = |p4p5| and |v p3| = |p1p2| | at most 2 = 2 | multiplier 0.0043
+159 [circle] 5 points, equal distances: 12=13; 14=23=24; 15=35 | |v p2| = |p2p5| | at most 20 - 1 labelled = 19 | multiplier 0.0054
+160 [circle] 5 points, equal distances: 12=13=23; 14=24=35 | |v p4| = |p1p4| | at most 20 - 2 labelled = 18 | multiplier 0.0123
+161 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | |v p2| = |p1p5| and |v p5| = |p1p4| | at most 2 = 2 | multiplier 0.5554
+162 [line] 5 points, equal distances: 12=13=14=15=23; 24=25 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0223
+163 [line and circle] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p1p3 and |v p2| = |p2p3| | at most 2 = 2 | multiplier 0.0301
+164 [line] 5 points, equal distances: 12=13; 25=34 | v on the bisector of p2p4 | at most 6 = 6 | multiplier 0.0019
+165 [line] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.3065
+166 [line] 5 points, equal distances: 12=13=24; 14=15=35; 25=34 | v on the bisector of p2p5 | at most 6 = 6 | multiplier 0.0098
+167 [line] 5 points, equal distances: 12=13; 14=15; 25=34 | v on the bisector of p2p4 | at most 6 = 6 | multiplier 0.0044
+168 [two circles] 5 points, equal distances: 14=23; 15=24 | |v p3| = |p1p5| and |v p4| = |p2p5| | at most 2 = 2 | multiplier 0.9785
+169 [circle] 5 points, equal distances: 12=13; 14=23=24 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0010
+170 [line] 5 points, equal distances: 12=13=24 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0010
+171 [line and circle] 5 points, equal distances: 12=13; 14=24; 15=34; 25=35 | v on the bisector of p1p5 and |v p2| = |p4p5| | at most 2 = 2 | multiplier 0.0420
+172 [two circles] 5 points, equal distances: 12=13=24; 14=35 | |v p4| = |p2p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.6323
+173 [line and circle] 5 points, equal distances: 12=13; 14=24; 23=45 | v on the bisector of p3p5 and |v p2| = |p1p5| | at most 2 = 2 | multiplier 0.0161
+174 [line] 5 points, equal distances: 12=13; 14=24; 15=34; 25=35 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.0373
+175 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 25=34 | |v p1| = |p1p2| and |v p2| = |p2p3| | at most 2 - 1 labelled = 1 | multiplier 1.3503
+176 [line] 5 points, equal distances: 12=13; 14=24; 23=45 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 0.0104
+177 [line] 5 points, equal distances: 12=13=45 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0023
+178 [line] 5 points, equal distances: 12=13=23=45 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.0179
+179 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 34=35 | v on the bisector of p1p3 and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0968
+180 [line] 5 points, equal distances: 12=13=23=45 | v on the bisector of p1p4 | at most 6 = 6 | multiplier 0.0037
+181 [line and circle] 5 points, equal distances: 12=13; 14=15; 23=24 | v on the bisector of p4p5 and |v p4| = |p1p4| | at most 2 - 1 labelled = 1 | multiplier 0.0213
+182 [line] 5 points, equal distances: 12=13; 14=23=24; 34=35 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0316
+183 [circle] 5 points, equal distances: 12=13; 15=24; 34=35 | |v p3| = |p1p5| | at most 20 = 20 | multiplier 0.0002
+184 [two circles] 5 points, equal distances: 14=23; 15=24; 25=34 | |v p2| = |p1p3| and |v p4| = |p1p4| | at most 2 = 2 | multiplier 0.4756
+185 [line] 5 points, equal distances: 12=13=14; 23=25 | v on the bisector of p3p4 | at most 6 - 1 labelled = 5 | multiplier 0.0074
+186 [circle] 5 points, equal distances: 12=13; 14=24; 15=25 | |v p4| = |p1p5| | at most 20 = 20 | multiplier 0.1926
+187 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 15=34 | v on the bisector of p1p4 and |v p1| = |p2p5| | at most 2 = 2 | multiplier 0.0170
+188 [two circles] 5 points, equal distances: 14=23; 15=24 | |v p1| = |p1p2| and |v p3| = |p3p4| | at most 2 = 2 | multiplier 0.0060
+189 [two circles] 5 points, equal distances: 12=13=14=23; 25=35 | |v p1| = |p1p2| and |v p2| = |p2p4| | at most 2 - 1 labelled = 1 | multiplier 0.0417
+190 [two lines] 5 points, equal distances: 14=23 | v on the bisector of p1p4 and v on the bisector of p2p3 | at most 1 = 1 | multiplier 0.0367
+191 [line and circle] 5 points, equal distances: 12=13=24; 14=35; 23=45 | v on the bisector of p2p3 and |v p1| = |p1p2| | at most 2 = 2 | multiplier 0.0360
+192 [line and circle] 5 points, equal distances: 12=13=14=23 | v on the bisector of p1p2 and |v p5| = |p3p5| | at most 2 - 1 labelled = 1 | multiplier 0.0198
+193 [line] 5 points, equal distances: 12=13=14=23; 15=24=25 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 0.0229
+194 [two circles] 5 points, equal distances: 12=13=14=23=25 | |v p2| = |p3p4| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0346
+195 [two circles] 5 points, equal distances: 12=13=24; 14=35; 23=45 | |v p1| = |p1p5| and |v p2| = |p2p5| | at most 2 - 1 labelled = 1 | multiplier 0.0196
+196 [two circles] 5 points, equal distances: 12=13; 14=23=45 | |v p4| = |p1p4| and |v p5| = |p1p5| | at most 2 - 1 labelled = 1 | multiplier 0.6029
+197 [line and circle] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | v on the bisector of p2p3 and |v p2| = |p1p2| | at most 2 - 1 labelled = 1 | multiplier 0.3387
+198 [line] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0112
+199 [circle] 5 points, equal distances: 12=13=24; 35=45 | |v p5| = |p3p5| | at most 20 - 2 labelled = 18 | multiplier 0.0020
+200 [circle] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | |v p2| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0006
+201 [two circles] 5 points, equal distances: 12=13=24; 15=34; 25=35 | |v p4| = |p1p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0383
+202 [line] 5 points, equal distances: 12=13; 14=15; 24=25 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.0065
+203 [line] 5 points, equal distances: 12=13; 14=35; 15=24 | v on the bisector of p2p3 | at most 6 - 1 labelled = 5 | multiplier 0.2457
+204 [line] 5 points, equal distances: 13=24; 14=23; 15=34 | v on the bisector of p2p5 | at most 6 = 6 | multiplier 0.7114
+205 [two circles] 5 points, equal distances: 12=13; 15=24; 35=45 | |v p1| = |p3p4| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.2329
+206 [two circles] 5 points, equal distances: 12=13=14; 23=25 | |v p3| = |p4p5| and |v p4| = |p2p3| | at most 2 = 2 | multiplier 1.0517
+207 [circle] 5 points, equal distances: 12=13=24; 15=34; 25=35 | |v p4| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0128
+208 [circle] 5 points, equal distances: 12=13=24; 15=34; 25=35 | |v p5| = |p1p2| | at most 20 = 20 | multiplier 0.0156
+209 [two circles] 5 points, equal distances: 12=13; 14=24; 23=45 | |v p1| = |p3p5| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0766
+210 [two circles] 5 points, equal distances: 12=13=24; 15=34 | |v p2| = |p3p5| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0189
+211 [line] 5 points, equal distances: 12=13; 15=24; 25=34 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 0.0338
+212 [circle] 5 points, equal distances: 12=13=14; 23=25 | |v p3| = |p4p5| | at most 20 = 20 | multiplier 0.0024
+213 [two circles] 5 points, equal distances: 12=13=24=35; 14=23 | |v p3| = |p3p4| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0308
+214 [circle] 5 points, equal distances: 12=13; 14=15; 24=25 | |v p1| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0021
+215 [circle] 5 points, equal distances: 12=13; 14=24; 23=45 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0072
+216 [two circles] 5 points, equal distances: 12=13; 14=24; 15=35; 23=25 | |v p1| = |p1p5| and |v p2| = |p4p5| | at most 2 = 2 | multiplier 0.1576
+217 [circle] 5 points, equal distances: 12=13=24=34 | |v p5| = |p2p3| | at most 20 = 20 | multiplier 0.0076
+218 [two circles] 5 points, equal distances: 12=13; 14=24=35 | |v p3| = |p2p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0088
+219 [two circles] 5 points, equal distances: 12=13; 14=24; 15=34 | |v p4| = |p2p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.2779
+220 [circle] 5 points, equal distances: 12=13=24; 15=34 | |v p4| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0205
+221 [circle] 5 points, equal distances: 12=13; 14=15; 24=25 | |v p2| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0026
+222 [two circles] 5 points, equal distances: 12=13=14=25; 23=35 | |v p2| = |p3p4| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0445
+223 [circle] 4 points, equal distances: 12=13; 14=23=24 | |v p1| = |p3p4| | at most 20 = 20 | multiplier 0.0006
+224 [circle] 5 points, equal distances: 12=13; 15=24=34 | |v p5| = |p1p4| | at most 20 = 20 | multiplier 0.0009
+225 [two circles] 5 points, equal distances: 12=13; 14=23=24; 34=35 | |v p1| = |p3p4| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.0306
+226 [line] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0014
+227 [two circles] 5 points, equal distances: 12=13; 23=45 | |v p2| = |p1p4| and |v p3| = |p1p5| | at most 2 = 2 | multiplier 0.0005
+228 [line and circle] 5 points, equal distances: 12=13; 14=15; 24=25 | v on the bisector of p2p3 and |v p2| = |p1p2| | at most 2 - 1 labelled = 1 | multiplier 0.0133
+229 [two circles] 5 points, equal distances: 12=13=24; 14=15; 23=34 | |v p3| = |p1p4| and |v p4| = |p3p5| | at most 2 = 2 | multiplier 0.0986
+230 [two circles] 5 points, equal distances: 12=13=35; 14=23=24 | |v p1| = |p3p4| and |v p2| = |p1p2| | at most 2 = 2 | multiplier 0.0222
+231 [line and circle] 5 points, equal distances: 12=13=14=23; 24=45 | v on the bisector of p1p2 and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0451
+232 [line] 5 points, equal distances: 12=13; 15=24 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0015
+233 [line] 5 points, equal distances: 12=13=14=23; 24=45 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.0230
+234 [two circles] 5 points, equal distances: 12=13=24; 35=45 | |v p3| = |p3p4| and |v p5| = |p3p5| | at most 2 - 1 labelled = 1 | multiplier 0.0151
+235 [two circles] 5 points, equal distances: 12=13; 14=15; 24=25 | |v p1| = |p1p2| and |v p3| = |p2p3| | at most 2 - 1 labelled = 1 | multiplier 0.0088
+236 [two circles] 5 points, equal distances: 12=13; 14=24; 23=25 | |v p4| = |p3p4| and |v p5| = |p1p5| | at most 2 = 2 | multiplier 0.0508
+237 [two circles] 5 points, equal distances: 12=13; 25=34 | |v p1| = |p2p5| and |v p2| = |p2p4| | at most 2 = 2 | multiplier 0.0010
+238 [two circles] 5 points, equal distances: 12=13=24; 14=15 | |v p3| = |p1p2| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 0.0179
+239 [line and circle] 5 points, equal distances: 12=13; 14=15; 24=25 | v on the bisector of p2p3 and |v p1| = |p1p2| | at most 2 = 2 | multiplier 0.0104
+240 [two circles] 5 points, equal distances: 12=13=24; 35=45 | |v p1| = |p2p5| and |v p5| = |p3p5| | at most 2 = 2 | multiplier 0.0199
+241 [line and circle] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p4p5 and |v p2| = |p1p2| | at most 2 = 2 | multiplier 0.0128
+242 [line and circle] 5 points, equal distances: 12=13=24; 15=34; 23=45 | v on the bisector of p1p5 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0341
+243 [two lines] 5 points, equal distances: 12=13; 14=15; 23=24 | v on the bisector of p1p4 and v on the bisector of p3p5 | at most 1 = 1 | multiplier 0.0091
+244 [two circles] 5 points, equal distances: 12=13; 14=24=35 | |v p3| = |p2p5| and |v p4| = |p1p4| | at most 2 = 2 | multiplier 0.0048
+245 [two lines] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p1p2 and v on the bisector of p1p4 | at most 1 = 1 | multiplier 0.0021
+246 [circle] 4 points, equal distances: 12=13=14 | |v p2| = |p3p4| | at most 20 = 20 | multiplier 0.0001
+247 [line and circle] 5 points, equal distances: 12=13; 15=24=34 | v on the bisector of p3p5 and |v p2| = |p1p5| | at most 2 = 2 | multiplier 0.0202
+248 [line] 5 points, equal distances: 12=13=24; 15=34; 23=45 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.0124
+249 [line and circle] 5 points, equal distances: 12=13; 14=15; 23=24 | v on the bisector of p1p4 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0054
+250 [circle] 5 points, equal distances: 12=13; 25=34 | |v p1| = |p2p5| | at most 20 = 20 | multiplier 0.0001
+251 [line] 5 points, equal distances: 12=13=14 | v on the bisector of p2p5 | at most 6 = 6 | multiplier 0.0078
+252 [two circles] 5 points, equal distances: 12=13; 25=34 | |v p1| = |p2p5| and |v p4| = |p2p4| | at most 2 = 2 | multiplier 0.0019
+253 [line and circle] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p1p5 and |v p2| = |p3p5| | at most 2 = 2 | multiplier 0.1732
+254 [two circles] 5 points, equal distances: 12=13=24; 34=35 | |v p2| = |p3p4| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.9681
+255 [line and circle] 5 points, equal distances: 12=13=14=23 | v on the bisector of p1p2 and |v p3| = |p3p5| | at most 2 = 2 | multiplier 0.0285
+256 [two circles] 5 points, equal distances: 12=13; 14=24; 35=45 | |v p1| = |p1p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0058
+257 [line] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0009
+258 [circle] 5 points, equal distances: 12=13=14; 25=34 | |v p3| = |p2p4| | at most 20 = 20 | multiplier 0.0009
+259 [line] 5 points, equal distances: 12=13=45; 14=25; 15=24 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0029
+260 [line and circle] 5 points, equal distances: 14=23; 15=24 | v on the bisector of p3p4 and |v p3| = |p4p5| | at most 2 = 2 | multiplier 0.0803
+261 [line] 5 points, equal distances: 12=13; 15=24; 34=35 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0611
+262 [line and circle] 5 points, equal distances: 12=13; 23=45 | v on the bisector of p2p3 and |v p2| = |p1p2| | at most 2 - 1 labelled = 1 | multiplier 0.0081
+263 [line] 5 points, equal distances: 12=13; 14=15; 23=24 | v on the bisector of p1p4 | at most 6 = 6 | multiplier 0.0394
+264 [line] 5 points, equal distances: 12=13=14=23 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.0131
+265 [line] 5 points, equal distances: 12=13=23; 14=15; 24=34 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0228
+266 [line] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p1p5 | at most 6 = 6 | multiplier 0.0288
+267 [line] 5 points, equal distances: 12=13; 15=24=34 | v on the bisector of p3p5 | at most 6 = 6 | multiplier 0.0051
+268 [two circles] 5 points, equal distances: 12=13; 14=23=24 | |v p1| = |p3p4| and |v p2| = |p3p5| | at most 2 = 2 | multiplier 0.0099
+269 [two circles] 5 points, equal distances: 12=13; 25=34 | |v p4| = |p2p4| and |v p5| = |p3p5| | at most 2 = 2 | multiplier 0.0008
+270 [line] 3 points, equal distances: 12=13=23 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.1086
+271 [two circles] 5 points, equal distances: 12=13; 23=45 | |v p3| = |p1p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0090
+272 [circle] 5 points, equal distances: 12=13; 14=24=35 | |v p3| = |p2p5| | at most 20 = 20 | multiplier 0.0006
+273 [line] 4 points, equal distances: 12=13=23 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.0012
+274 [two lines] 5 points, equal distances: 12=13; 24=45 | v on the bisector of p1p3 and v on the bisector of p4p5 | at most 1 = 1 | multiplier 0.1626
+275 [line and circle] 5 points, equal distances: 12=13; 24=25 | v on the bisector of p3p5 and |v p1| = |p1p4| | at most 2 = 2 | multiplier 0.0009
+276 [circle] 5 points, equal distances: 12=13; 14=15; 24=25 | |v p3| = |p1p2| | at most 20 - 1 labelled = 19 | multiplier 0.0020
+277 [line and circle] 5 points, equal distances: 12=13; 14=23=24; 15=34 | v on the bisector of p1p3 and |v p1| = |p4p5| | at most 2 = 2 | multiplier 0.0813
+278 [circle] 5 points, equal distances: 12=13=24=34; 25=35 | |v p5| = |p1p2| | at most 20 = 20 | multiplier 0.0064
+279 [line] 5 points, equal distances: 12=13; 14=23=24; 15=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.0840
+280 [two circles] 5 points, equal distances: 12=13=14; 23=24; 25=35 | |v p4| = |p2p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0223
+281 [circle] 5 points, equal distances: 12=13; 14=23=24; 15=34 | |v p1| = |p4p5| | at most 20 = 20 | multiplier 0.0037
+282 [line and circle] 5 points, equal distances: 12=13; 15=24; 23=45 | v on the bisector of p3p4 and |v p1| = |p1p5| | at most 2 = 2 | multiplier 0.0835
+283 [circle] 5 points, equal distances: 12=13=14; 23=24; 25=35 | |v p4| = |p2p5| | at most 20 = 20 | multiplier 0.0155
+284 [line] 5 points, equal distances: 12=13; 15=24; 23=45 | v on the bisector of p3p4 | at most 6 = 6 | multiplier 0.0324
+285 [line] 5 points, equal distances: 12=13; 15=24; 23=45; 25=34 | v on the bisector of p1p3 | at most 6 = 6 | multiplier 0.1779
+286 [circle] 5 points, equal distances: 12=13=23 | |v p5| = |p1p2| | at most 20 = 20 | multiplier 0.0162
+287 [circle] 5 points, equal distances: 12=13=45; 14=25; 15=24 | |v p3| = |p2p3| | at most 20 - 1 labelled = 19 | multiplier 0.0008
+288 [circle] 5 points, equal distances: 12=13; 14=24; 15=34; 23=35 | |v p4| = |p2p5| | at most 20 = 20 | multiplier 0.0145
+289 [circle] 5 points, equal distances: 12=13; 23=45; 25=34 | |v p1| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0026
+290 [circle] 5 points, equal distances: 12=13; 15=24; 23=45 | |v p1| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0045
+291 [circle] 5 points, equal distances: 12=13; 15=24; 23=45 | |v p3| = |p2p5| | at most 20 = 20 | multiplier 0.0032
+292 [two circles] 5 points, equal distances: 12=13=14=35; 23=24 | |v p1| = |p4p5| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 0.1129
+293 [two circles] 5 points, equal distances: 12=13=24; 23=35 | |v p3| = |p1p4| and |v p4| = |p1p2| | at most 2 = 2 | multiplier 0.0686
+294 [two circles] 5 points, equal distances: 12=13; 14=24; 15=34 | |v p2| = |p4p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.2099
+295 [line and circle] 5 points, equal distances: 12=13=24; 14=15; 23=45 | v on the bisector of p2p4 and |v p2| = |p1p4| | at most 2 = 2 | multiplier 0.0417
+296 [line] 5 points, equal distances: 12=13=24; 14=15; 23=45 | v on the bisector of p2p4 | at most 6 = 6 | multiplier 0.0362
+297 [two circles] 5 points, equal distances: 12=13=24; 15=34; 23=45 | |v p1| = |p3p5| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.8753
+298 [circle] 5 points, equal distances: 12=13=14=25; 15=23=35 | |v p2| = |p3p4| | at most 20 = 20 | multiplier 0.0172
+299 [line] 5 points, equal distances: 12=13=14; 23=25 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0734
+300 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 25=34 | |v p2| = |p1p4| and |v p5| = |p1p5| | at most 2 = 2 | multiplier 0.0046
+301 [two circles] 5 points, equal distances: 12=13=24=34; 25=35 | |v p1| = |p4p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0114
+302 [line] 5 points, equal distances: 12=35; 13=24; 14=23; 15=34 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0456
+303 [two circles] 5 points, equal distances: 12=13; 15=24=34 | |v p4| = |p1p5| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.4524
+304 [two circles] 5 points, equal distances: 12=34; 13=24; 14=23 | |v p1| = |p2p5| and |v p2| = |p1p5| | at most 2 = 2 | multiplier 0.0007
+305 [two circles] 4 points, equal distances: 12=13=23 | |v p1| = |p2p4| and |v p2| = |p3p4| | at most 2 = 2 | multiplier 0.0020
+306 [two circles] 5 points, equal distances: 13=24; 14=23; 15=34 | |v p1| = |p1p4| and |v p3| = |p1p5| | at most 2 - 1 labelled = 1 | multiplier 1.1793
+307 [two circles] 5 points, equal distances: 12=13=24; 15=34 | |v p4| = |p2p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.3276
+308 [circle] 5 points, equal distances: 12=13=23; 14=35; 15=24; 25=34 | |v p4| = |p1p2| | at most 20 = 20 | multiplier 0.0175
+309 [line and circle] 5 points, equal distances: 14=23; 15=24; 25=34 | v on the bisector of p1p2 and |v p4| = |p2p5| | at most 2 = 2 | multiplier 0.0084
+310 [line] 5 points, equal distances: 12=13; 23=45; 24=35; 25=34 | v on the bisector of p2p4 | at most 6 = 6 | multiplier 0.0064
+311 [two circles] 5 points, equal distances: 13=24; 14=23 | |v p2| = |p3p4| and |v p5| = |p1p5| | at most 2 = 2 | multiplier 0.2896
+312 [circle] 5 points, equal distances: 12=13=24; 15=34; 23=45 | |v p4| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0144
+313 [two circles] 5 points, equal distances: 12=13=23=45 | |v p1| = |p2p4| and |v p2| = |p3p4| | at most 2 = 2 | multiplier 0.0862
+314 [circle] 5 points, equal distances: 12=13; 14=23=24 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0006
+315 [line] 5 points, equal distances: 14=23; 15=24; 25=34 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0046
+316 [two circles] 5 points, equal distances: 12=13=35; 14=23=24 | |v p2| = |p1p5| and |v p3| = |p1p4| | at most 2 = 2 | multiplier 0.0222
+317 [line] 5 points, equal distances: 12=35; 13=24; 14=23; 15=34 | v on the bisector of p2p4 | at most 6 = 6 | multiplier 0.2025
+318 [line and circle] 5 points, equal distances: 12=13; 14=24; 15=35 | v on the bisector of p4p5 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0098
+319 [line] 5 points, equal distances: 12=13; 14=24; 15=35 | v on the bisector of p4p5 | at most 6 = 6 | multiplier 0.0969
+320 [two circles] 5 points, equal distances: 12=13; 23=45; 25=34 | |v p4| = |p3p5| and |v p5| = |p2p4| | at most 2 = 2 | multiplier 0.0103
+321 [circle] 5 points, equal distances: 12=13; 14=24; 15=35 | |v p2| = |p2p5| | at most 20 - 1 labelled = 19 | multiplier 0.0079
+322 [two circles] 5 points, equal distances: 13=24; 14=23; 15=34 | |v p1| = |p3p5| and |v p3| = |p1p2| | at most 2 = 2 | multiplier 1.1026
+323 [line] 5 points, equal distances: 12=13=24=34; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0008
+324 [circle] 5 points, equal distances: 12=13; 23=45; 25=34 | |v p4| = |p3p5| | at most 20 = 20 | multiplier 0.0030
+325 [circle] 5 points, equal distances: 12=13; 15=24; 25=35 | |v p2| = |p3p4| | at most 20 = 20 | multiplier 0.0051
+326 [two circles] 5 points, equal distances: 12=13; 14=25; 15=24; 34=45 | |v p1| = |p3p5| and |v p4| = |p2p3| | at most 2 = 2 | multiplier 0.0287
+327 [circle] 5 points, equal distances: 13=24; 14=23; 15=34 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0016
+328 [two circles] 5 points, equal distances: 12=13=24; 14=23=35 | |v p4| = |p1p4| and |v p5| = |p1p2| | at most 2 = 2 | multiplier 0.0195
+329 [two circles] 5 points, equal distances: 12=13=24; 15=34 | |v p2| = |p4p5| and |v p5| = |p2p3| | at most 2 = 2 | multiplier 0.2193
+330 [circle] 5 points, equal distances: 12=13=23; 15=24 | |v p3| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0365
+331 [circle] 5 points, equal distances: 12=13=24; 15=34; 23=45 | |v p2| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0515
+332 [circle] 5 points, equal distances: 12=13; 14=23=24=35 | |v p1| = |p1p2| | at most 20 - 2 labelled = 18 | multiplier 0.0145
+333 [circle] 5 points, equal distances: 12=13=24; 14=23=35 | |v p4| = |p1p4| | at most 20 - 1 labelled = 19 | multiplier 0.0069
+334 [circle] 5 points, equal distances: 12=13; 14=25; 15=24; 34=45 | |v p1| = |p3p5| | at most 20 = 20 | multiplier 0.0045
+335 [circle] 5 points, equal distances: 12=13=24; 14=23=35 | |v p5| = |p1p2| | at most 20 = 20 | multiplier 0.0088
+336 [circle] 5 points, equal distances: 12=13=24; 15=34 | |v p2| = |p4p5| | at most 20 = 20 | multiplier 0.0035
+337 [line and circle] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p2p4 and |v p2| = |p1p4| | at most 2 = 2 | multiplier 0.0340
+338 [line] 5 points, equal distances: 12=13=24; 14=15; 25=45 | v on the bisector of p2p4 | at most 6 - 1 labelled = 5 | multiplier 0.0163
+339 [line] 4 points, equal distances: 12=13=24=34; 14=23 | v on the bisector of p1p2 | at most 6 = 6 | multiplier 0.0006
+340 [two circles] 5 points, equal distances: 12=13; 14=35; 15=24; 23=45 | |v p1| = |p1p4| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0060
+341 [two circles] 5 points, equal distances: 12=13; 14=15; 23=24 | |v p1| = |p2p5| and |v p2| = |p4p5| | at most 2 = 2 | multiplier 0.0322
+342 [line and circle] 5 points, equal distances: 12=13=14=23; 24=25 | v on the bisector of p3p4 and |v p2| = |p3p5| | at most 2 = 2 | multiplier 0.0437
+343 [two circles] 5 points, equal distances: 12=13; 14=23=24; 15=45 | |v p3| = |p1p2| and |v p5| = |p3p4| | at most 2 = 2 | multiplier 0.2471
+344 [line] 5 points, equal distances: 12=13=14=23; 24=25 | v on the bisector of p3p4 | at most 6 - 1 labelled = 5 | multiplier 0.0221
+345 [two lines] 5 points, equal distances: 12=13=14=25; 23=35 | v on the bisector of p1p5 and v on the bisector of p2p4 | at most 1 = 1 | multiplier 0.0448
+346 [circle] 5 points, equal distances: 12=13; 14=24; 35=45 | |v p2| = |p3p5| | at most 20 = 20 | multiplier 0.0012
+347 [line] 5 points, equal distances: 12=13=14=25; 23=35 | v on the bisector of p1p5 | at most 6 - 1 labelled = 5 | multiplier 0.0226
+348 [two circles] 5 points, equal distances: 12=13; 14=24; 15=34 | |v p1| = |p3p5| and |v p4| = |p1p5| | at most 2 = 2 | multiplier 0.2875
+349 [line and circle] 5 points, equal distances: 12=13; 14=24; 34=35 | v on the bisector of p1p3 and |v p2| = |p2p5| | at most 2 = 2 | multiplier 0.0106
+350 [line and circle] 5 points, equal distances: 12=13=35; 14=23=24 | v on the bisector of p1p2 and |v p3| = |p1p4| | at most 2 = 2 | multiplier 0.0222
+351 [two circles] 5 points, equal distances: 12=13; 14=24; 23=35 | |v p2| = |p4p5| and |v p4| = |p3p4| | at most 2 = 2 | multiplier 0.0208
+352 [line and circle] 5 points, equal distances: 12=13; 15=24; 25=35 | v on the bisector of p1p4 and |v p1| = |p2p5| | at most 2 = 2 | multiplier 0.0286
+353 [circle] 5 points, equal distances: 12=13=14; 15=23=25 | |v p3| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0149
+354 [line] 5 points, equal distances: 12=13=35; 14=23=24 | v on the bisector of p1p2 | at most 6 - 1 labelled = 5 | multiplier 0.0099
+355 [two circles] 5 points, equal distances: 12=13; 14=23=24; 15=34 | |v p1| = |p1p2| and |v p3| = |p2p5| | at most 2 = 2 | multiplier 0.0235
+356 [circle] 5 points, equal distances: 12=13=14; 25=35 | |v p1| = |p1p5| | at most 20 - 1 labelled = 19 | multiplier 0.0066

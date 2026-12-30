@@ -3,7 +3,7 @@
 // pairwise incompatible signed places), as in exact.h.
 #include "interval.h"
 #include "../seven/sha256.h"
-typedef bitset<1024> Set; const int GOAL=158;
+typedef bitset<1024> Set; const int GOAL=139;
 struct Places:Core{ vector<Q>pl; int caps;                 // pl: boxes, each of which holds at most one point of S above the line
  bool find(){
   vector<K>Ks;for(auto&r:R){vector<B>q;for(int i:r)q.push_back({P[i],c(0)});vector<vector<I>>d(4,vector<I>(4));for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[i][j]=PD[r[i]][r[j]];Ks.push_back(curves(q,d,{r[0],r[1],r[2],r[3]}));}
@@ -22,9 +22,9 @@ struct Places:Core{ vector<Q>pl; int caps;                 // pl: boxes, each of
   return 6+caps+col.size();}
 };
 int main(int ac,char**av){ if(ac!=2||sha256("six_two.txt")!="94e3ee2b3f2c2452e1ba8232b589038cecb13c444fa9d3d13bb0a29abdaedaee"){puts("REFUSED: input");return 1;} int N=atoi(av[1]);if(N<0||N>3){puts("REFUSED: type");return 1;}
- fesetround(FE_UPWARD);string l;long long A[6][3];{ifstream f("six_two.txt");for(int i=0;i<=N;i++)getline(f,l);stringstream q(l);for(auto&r:A)for(auto&x:r)q>>x;} int n=0,ok=0,top=0;const int want[4]={1,0,281,259};
- for(int ch=0;ch<3;ch++){string nm="points_"+to_string(N)+"_"+to_string(ch),sum;ifstream f(nm+".txt"),g(nm+".sum");if(!f||!(g>>sum)||sum!=sha256(nm+".txt")){puts("REFUSED: points");return 1;}D x,y;while(f>>x>>y){Places K;const D h=1e-14;I X[3];X[ch]=c(1);X[(ch+1)%3]=iv(x-h,x+h);X[(ch+2)%3]=iv(y-h,y+h);
+ fesetround(FE_UPWARD);string l;long long A[6][3];{ifstream f("six_two.txt");for(int i=0;i<=N;i++)getline(f,l);stringstream q(l);for(auto&r:A)for(auto&x:r)q>>x;} int n=0,ok=0,top=0,want=0;
+ for(int ch=0;ch<3;ch++){string nm="points_"+to_string(N)+"_"+to_string(ch),sum;ifstream f(nm+".txt"),g(nm+".sum");int here=0,m0=n;if(!f||!(g>>sum>>here)||sum!=sha256(nm+".txt")){puts("REFUSED: points");return 1;}D x,y;while(f>>x>>y){Places K;const D h=1e-14;I X[3];X[ch]=c(1);X[(ch+1)%3]=iv(x-h,x+h);X[(ch+2)%3]=iv(y-h,y+h);
    auto form=[&](const long long*a,const long long*b){I r=c(0);for(int k=0;k<3;k++)r=r+c(a[k]-b[k])*X[k];return r;};const long long o[3]={0,0,0};
    for(int i=0;i<6;i++){for(int k=0;k<3;k++)K.L[i][k]=A[i][k];K.P[i]=form(A[i],o);}K.set();for(int i=0;i<6;i++)for(int j=0;j<6;j++)K.PD[i][j]=sq(form(A[i],A[j]));
-   n++;int b=K.find()?K.bound():9999;if(b<=GOAL)ok++,top=max(top,b);else printf("open: chart %d (%.12f,%.12f) bound %d\n",ch,x,y,b);}}
- bool c=n==ok&&n==want[N];printf("%s: type %d, special ratios %d, with |S| <= %d proved %d\n",c?"CLOSED":"NOT CLOSED",N,n,top,ok);return !c;}
+   n++;int b=K.find()?K.bound():9999;if(b<=GOAL)ok++,top=max(top,b);else printf("open: chart %d (%.12f,%.12f) bound %d\n",ch,x,y,b);}want+=here;if(n-m0!=here){puts("REFUSED: number of points");return 1;}}
+ bool c=n==ok&&n==want;printf("%s: type %d, special ratios %d, with |S| <= %d proved %d\n",c?"CLOSED":"NOT CLOSED",N,n,top,ok);return !c;}

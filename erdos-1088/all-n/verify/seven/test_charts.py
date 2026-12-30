@@ -1,4 +1,4 @@
-# Test of blow.py for all 24 charts, by exact symbolic computation: every polynomial of a chart, times a monomial in the new coordinates, is a constant multiple of the polynomial
+# Test of blow.py for all 28 charts, by exact symbolic computation: every polynomial of a chart, times a monomial in the new coordinates, is a constant multiple of the polynomial
 # of curves.txt at the point (a,b) that the chart describes. Also the largest coefficient sum (below 1400 is used in the text). Run in the folder with curves.txt and the charts.
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__))
 def need(c,m):
@@ -28,9 +28,10 @@ def maps(name):
     base,suf=n[:9],n[10:]; ch=suf[-1]
     R,Q=(r,rt) if ch=='x' else (rt,r)      # x: radius=r, m-m0=+-r*t ; y: m-m0=+-r, radius=r*t
     if base=='chart_0yp': m0,s=((0,1),(1,-1))[int(suf[0])]
-    else: m0,s=-1,1
+    elif base=='chart_6xm': m0,s=((-1,1),(0,-1))[int(suf[0])]
+    else: m0,s=0,-1
     return first(base,R,lin(m0,Q,s))
-f0,tail=read('curves.txt'); mx=0; me=0; names=[l.split()[0] for l in open(HERE+'/charts.txt')][1:]; need(len(f0)==15720 and len(names)==24,'counts')
+f0,tail=read('curves.txt'); mx=0; me=0; names=[l.split()[0] for l in open(HERE+'/charts.txt')][1:]; need(len(f0)==15720 and len(names)==28,'counts')
 for n in names:
     g,t2=read(n); need(t2==tail and len(g)==len(f0),'list '+n); A,B=maps(n); pa=[{(0,0):1}]; pb=[{(0,0):1}]
     for i in range(8): pa.append(mul(pa[-1],A)); pb.append(mul(pb[-1],B))
@@ -46,4 +47,4 @@ for n in names:
         q={F(e.get((k[0]+d[0],k[1]+d[1]),0))/v for k,v in h.items()}; need(len(q)==1 and len(e)==len(h) and q.pop()!=0,'polynomial in '+n)
         ms=max(ms,sum(map(abs,h.values()))); me=max(me,max(max(k) for k in h))
     mx=max(mx,ms); print(n,'identity for',len(g),'polynomials, largest coefficient sum',ms,flush=True)
-need(mx<1400 and me<8,'coefficient sum or exponent'); print('CLOSED: all 24 charts are right; coefficient sums at most',mx,'exponents at most',me)
+need(mx<1400 and me<8,'coefficient sum or exponent'); print('CLOSED: all 28 charts are right; coefficient sums at most',mx,'exponents at most',me)

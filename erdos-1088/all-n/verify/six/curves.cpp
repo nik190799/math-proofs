@@ -1,15 +1,15 @@
-// Sets of integers P with six points, where many circles or lines are common to all good fours (curves_input.txt): if the line of P mirrors 13 pairs of S, then |S| <= 158.
-// Every common curve is cut into short pieces. A piece (or isolated place) is "heavy" if the bound for |S|, given a mirrored pair {p,p'} with p in it, is not <= 158. So all mirrored pairs lie in heavy
+// Sets of integers P with six points, where many circles or lines are common to all good fours (curves_input.txt): if the line of P mirrors 9 pairs of S, then |S| <= 139.
+// Every common curve is cut into short pieces. A piece (or isolated place) is "heavy" if the bound for |S|, given a mirrored pair {p,p'} with p in it, is not <= 139. So all mirrored pairs lie in heavy
 // pieces. Each heavy piece has a weight, an upper bound for the number of mirrored pairs in it; a graph says which pieces may occur together. The search shows that no admissible set of
-// pieces has weight 13. usage: curves K     (K = 0,...,17, the number of the set) ; writes arcs_K.txt, the ratios that remain possible for two arcs next to the line and the pairs of far pieces
+// pieces has weight 9. usage: curves K     (K = 0,...,21, the number of the set) ; writes arcs_K.txt, the ratios that remain possible for two arcs next to the line and the pairs of far pieces
 // that remain possible, which test_arcs.py reads
 #include "interval.h"
 #include "../seven/sha256.h"
-const int GOAL=158,NK=13; const D MW=4e-5;   // MW: smallest pieces
+const int GOAL=139,NK=9; const D MW=4e-5;   // MW: smallest pieces
 // w: weight, g: number of the curve; ar=1, 2: arc next to the point x0 of the line on a circle (centre c, radius r; parameter h=|x-x0|), or on a line x=x0 (h=y^2), 0<h<=H
-struct Nd{Q q;int w,g;string nm;int ar=0;D x0=0,c=0,r=0,H=0;};
-int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="5bf83e24a6b47fbf544edee4e21995d34c80cf234574afbbb16a43f42755cee6"){puts("REFUSED: input");return 1;}
- const int which=atoi(av[1]);if(which<0||which>17){puts("REFUSED: number of the set");return 1;} fesetround(FE_UPWARD);ifstream in("curves_input.txt");ofstream arcs("arcs_"+to_string(which)+".txt");string s;Core K;vector<pair<int,int>>C;vector<int>Ln;vector<array<D,4>>Is;string nm;int proved=0,nt=0;
+struct Nd{Q q;int w,g;string nm;int ar=0;D x0=0,c=0,r=0,H=0;int whole=-1;/* pieces with the same number >=0 come from one piece with at most one point of S */};
+int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="b18a4173f1f8c59668ffed612268eebdf4d238813d2b5582242f59309a2ff394"){puts("REFUSED: input");return 1;}
+ const int which=atoi(av[1]);if(which<0||which>21){puts("REFUSED: number of the set");return 1;} fesetround(FE_UPWARD);ifstream in("curves_input.txt");ofstream arcs("arcs_"+to_string(which)+".txt");string s;Core K;vector<pair<int,int>>C;vector<int>Ln;vector<array<D,4>>Is;string nm;int proved=0,nt=0;
  while(getline(in,s)){stringstream q(s);string t;q>>t;
   if(t=="P"){C.clear();Ln.clear();Is.clear();nm="";for(int i=0;i<6;i++){int x;q>>x;K.P[i]=c(x);K.L[i][0]=x;nm+=(i?",":"")+to_string(x/2);}K.set();}
   if(t=="C"){int a,b;q>>a>>b;C.push_back({a,b});} if(t=="L"){int a;q>>a;Ln.push_back(a);} if(t=="I"){array<D,4>a;q>>a[0]>>a[1]>>a[2]>>a[3];Is.push_back(a);}
@@ -20,13 +20,13 @@ int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="5bf83e24a6b47f
    set<pair<D,D>>sp;D xl=lo(p.z.x),xh=p.z.x.h,yl=lo(p.z.y),yh=p.z.y.h; auto addp=[&](D x,D y2){if(x>=xl&&x<=xh&&sqrt(y2)>=yl*(1-1e-15)&&sqrt(y2)<=yh*(1+1e-15))sp.insert({x,y2});};
    for(int i=0;i<6;i++){D q=K.P[i].h;for(int k=0;k<6;k++)for(int l=0;l<k;l++){D e=K.PD[k][l].h; if(t0<0){D x=xl,y2=e-(x-q)*(x-q);if(y2>0)addp(x,y2);}else if(q!=a){D num=d2-e+q*q-a*a,den=2*(q-a),x=num/den;if(x*den==num&&fmod(x*1024,1)==0){D y2=d2-(x-a)*(x-a);if(y2>0)addp(x,y2);}}}
     if(t0>=0)for(int k=0;k<i;k++){D x=(q+K.P[k].h)/2;D y2=d2-(x-a)*(x-a);if(y2>0)addp(x,y2);}}
-   if(sp.size()!=1)return false; auto[x0,Y0]=*sp.begin(); Q z;z.z={c(x0),sqr(c(Y0))};for(int i=0;i<6;i++)z.d[i]=sq(c(x0)-K.P[i])+c(Y0); int b=K.bound(z,GOAL);snprintf(buf,300,"%s:P0(%.6g,%.6g)w1",N.c_str(),x0/2,sqrt(Y0)/2);if(b>GOAL)H.push_back({z,1,g,buf});
+   if(sp.size()!=1)return false; const size_t from=H.size();const bool single=K.oneArc(p,t0); auto[x0,Y0]=*sp.begin(); Q z;z.z={c(x0),sqr(c(Y0))};for(int i=0;i<6;i++)z.d[i]=sq(c(x0)-K.P[i])+c(Y0); int b=K.bound(z,GOAL);snprintf(buf,300,"%s:P0(%.6g,%.6g)w1",N.c_str(),x0/2,sqrt(Y0)/2);if(b>GOAL)H.push_back({z,1,g,buf});
    for(int s=-1;s<2;s+=2){ // half arcs, cut into pieces towards p0
     vector<pair<D,D>>st;if(t0>=0)st.push_back(s>0?make_pair(x0,xh):make_pair(xl,x0));else{D y0=sqrt(Y0);st.push_back(s>0?make_pair(nextafter(y0,0.),yh):make_pair(yl,nextafter(y0,INF)));}
     Q h;if(st[0].second<=st[0].first)continue; I r=iv(st[0].first,st[0].second);
     if(t0>=0){h.z.x=r;h.z.y=sqr(c(d2)-sq(r-c(a)));h=K.mk(h.z);for(int i=0;i<6;i++){I zz=K.P[i]-c(a);h.d[i]=c(d2)+sq(zz)-c(2)*zz*(r-c(a));}h.ax=t0;}else{h.z={c(x0),r};h=K.mk(h.z);h.ax=99;}
     for(int i=0;i<6;i++)h.lim[i]=(x0-K.P[i].h)*(x0-K.P[i].h)+Y0; if(K.bound(h,GOAL)<=GOAL)continue; int w=K.oneArc(h,t0)?1:t0<0?3:10;snprintf(buf,300,"%s:half%+d(%.6g,%.6g)w%d",N.c_str(),s,x0/2,sqrt(Y0)/2,w);H.push_back({h,w,g,buf});}
-   return true;};
+   if(single)for(size_t i=from;i<H.size();i++)H[i].whole=from;return true;};
   auto proc=[&](function<Q(D,D)>mkp,string N,int t0,int g){vector<pair<D,D>>st,O;for(int i=0;i<64;i++)st.push_back({i/64.,(i+1)/64.});
    while(!st.empty()){auto[a,b]=st.back();st.pop_back();boxes++;Q p=mkp(a,b);if(K.bound(p,GOAL)<=GOAL)continue;if(b-a<MW&&!(t0<0&&b==1&&b-a>1e-4)){O.push_back({a,b});continue;}D m=a+(b-a)*0.5;st.push_back({a,m});st.push_back({m,b});}
    sort(O.begin(),O.end());for(size_t i=0;i<O.size();){size_t j=i;while(j+1<O.size()&&O[j+1].first<=O[j].second)j++;Q p=mkp(O[i].first,O[j].second);
@@ -39,6 +39,9 @@ int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="5bf83e24a6b47f
   for(int a:Ln){int g=ng++;cap[g]=3;auto f=[&](D u0,D u1){Q p;D W=lo(K.P[5]-K.P[0]);p.z.x=c(a);D l=u0*W/(1-u0*(1-1e-15));l=nextafter(l,-1.);if(l<0)l=0;D h=u1>=1?1e300:u1*W/(1-u1);h=nextafter(h,INF);p.z.y=iv(max(0.0,l*(1-1e-14)),h*(1+1e-14));p=K.mk(p.z);if(u0==0&&p.z.y.h<0.1){p.ax=99;for(int i=0;i<6;i++)p.lim[i]=((D)a-K.P[i].h)*((D)a-K.P[i].h);} /* y>0: the limit values are never attained */ return p;};snprintf(buf,300,"L(%.1f)",a/2.);proc(f,buf,-1,g);}
   int n=H.size();vector<vector<char>>A(n,vector<char>(n));for(int i=0;i<n;i++){K.ex.clear();K.TG.clear();for(auto&t:K.T)if(K.good4(H[i].q,t))K.TG.push_back(t);for(int j=0;j<n;j++)A[i][j]=i!=j&&K.alive(H[i].q,H[j].q);}for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(!A[j][i])A[i][j]=0;
   {auto ptn=[&](const Nd&z){return z.nm.find("ISO")==0||z.nm.find(":P0(")!=string::npos;};for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j&&ptn(H[i])&&ptn(H[j])&&meet(H[i].q.z.x,H[j].q.z.x)&&meet(H[i].q.z.y,H[j].q.z.y))A[i][j]=0;} // the same exact point listed twice
+  for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(H[i].whole>=0&&H[i].whole==H[j].whole)A[i][j]=0;
+  // two pieces in a common small box that holds at most one point of S above the line (interval.h, one()): different pairs cannot lie in them
+  {K.pp=nullptr;K.ex.clear();long k=0;for(int i=0;i<n;i++)for(int j=0;j<i;j++)if(A[i][j]){B h={hull(H[i].q.z.x,H[j].q.z.x),hull(H[i].q.z.y,H[j].q.z.y)};if(wid(h.x)>0.5||wid(h.y)>0.5)continue;Q q=K.mk(h);if(K.one(q)||K.one(q,true))A[i][j]=A[j][i]=0,k++;}printf("pairs of pieces in a box for one point %ld\n",k);}
   // two arcs next to points of the line: the squared distances to P are exactly linear in the parameter h of the arc; the ratio h_p/h_q runs over [0,1], then h_q/h_p does. Returns the possible ratios.
   auto ratio=[&](int a,int b)->vector<array<D,3>>{vector<array<D,3>>res;bool self=a==b;K.ex.clear();for(int ch=0;ch<(self?1:2);ch++){const Nd&A=ch?H[b]:H[a],&Bn=ch?H[a]:H[b]; vector<array<int,3>>G;for(auto&t:K.T)if(K.good4(A.q,t)&&K.good4(Bn.q,t))G.push_back(t);
     auto beta=[&](const Nd&z,int k){if(z.ar==2)return 1.0;D s=z.x0>z.c?1:-1;return (z.x0-s*z.r-K.P[k].h)*(-s)*2;}; // d/dh |p-P_k|^2 : |p-P_k|^2=r^2+(P_k-c)^2-2(P_k-c)(x-c), x=x0-s h => +2 s (P_k-c)
@@ -66,7 +69,7 @@ int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="5bf83e24a6b47f
      for(int i=0;i<6;i++)for(int j=0;j<6;j++)if(m(i)<m(j)&&m(i)+m(j)==2*m0){bool ok=true;for(auto&t:G){bool u=false,v=false;for(int z:t){if(m(z)==m(i))u=true;if(m(z)==m(j))v=true;}if(!(u&&v)){ok=false;break;}}if(ok)return true;}return false;};
    for(int i=0;i<n;i++)if(isfar(H[i])){bool z=farfar(H[i],H[i]);arcs<<"far "<<H[i].nm<<" | "<<H[i].nm<<" : "<<z<<"\n";if(!z&&H[i].w>1){H[i].w=1;k1++;}}
    for(int i=0;i<n;i++)if(isfar(H[i]))for(int j=0;j<n;j++)if(i!=j&&A[i][j]&&(j<i||!isfar(H[j]))){k0++;bool ff=isfar(H[j]),z=ff?farfar(H[i],H[j]):farnear(H[i],H[j]);if(ff)arcs<<"far "<<H[i].nm<<" | "<<H[j].nm<<" : "<<z<<"\n";if(!z)A[i][j]=A[j][i]=0,k1++;}
-   if(k0)printf("pairs with a far piece %d, excluded %d\n",k0,k1);}
+   if(k0)printf("pairs with a far piece %d, exclusions and reduced weights %d\n",k0,k1);}
   auto wt=[&](const vector<int>&a,const vector<int>&b){map<int,int>z;for(int i:a)z[H[i].g]+=H[i].w;for(int i:b)z[H[i].g]+=H[i].w;int s=0;for(auto&x:z)s+=min(x.second,cap[x.first]);return s;};
   long nodes=0;int found=0;vector<int>R,wit;int maxw=0; bool over=false;
   function<void(vector<int>)>go=[&](vector<int>U){if(found||over)return;if(++nodes>300000){over=true;return;}
@@ -75,4 +78,4 @@ int main(int ac,char**av){ if(ac!=2||sha256("curves_input.txt")!="5bf83e24a6b47f
      vector<vector<int>>col;for(int v:U){size_t q=0;for(;q<col.size();q++){bool f=true;for(int u:col[q])if(A[u][v])f=false;if(f)break;}if(q==col.size())col.push_back({});col[q].push_back(v);}int s=wt(R,{});for(auto&z:col){int m=0;for(int v:z)m=max(m,H[v].w);s+=m;}if(s<NK)return;
      int v=col.back()[0];vector<int>U2;for(int u:U)if(A[u][v])U2.push_back(u);R.push_back(v);go(U2);R.pop_back();U.erase(find(U.begin(),U.end(),v));}};
   vector<int>U(n);iota(U.begin(),U.end(),0);go(U);bool ok=!found&&!over;proved=ok;printf("P = %s: heavy pieces %d of %ld, search nodes %ld, largest weight met %d%s\n",nm.c_str(),n,boxes,nodes,maxw,over?", search cut off":"");if(found){printf("not excluded:");for(int i:wit)printf(" %s",H[i].nm.c_str());puts("");}}
- bool c=nt==18&&proved==1;printf("%s: 13 mirrored pairs %s\n",c?"CLOSED":"NOT CLOSED",c?"give |S| <= 158":"not excluded");return !c;}
+ bool c=nt==22&&proved==1;printf("%s: %d mirrored pairs %s %d\n",c?"CLOSED":"NOT CLOSED",NK,c?"give |S| <=":"are not excluded for |S| >",GOAL);return !c;}

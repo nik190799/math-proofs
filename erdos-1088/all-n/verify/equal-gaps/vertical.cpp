@@ -17,10 +17,10 @@ static void grow(Cf c,int a,int ti,set<Cf>&out){int b=c.t.size()-1; // choose eq
    vector<Rw>cand;for(int i:T){for(int j:T){Rw w=rowC(a,i,b,j);int s=c.s.st(w);if(s==1){ok=true;break;}if(s==0)cand.push_back(w);}if(ok)break;}if(ok)continue;
    for(auto&w:cand){Cf d=c;if(d.s.add(w)<0||!cons(d))continue;grow(d,a,ti+1,out);}return;}
  out.insert(c);}
-int main(){init();vector<Cf>L;const size_t want[7]={0,10,118,179,210,111,0};bool ok=true;for(int t=0;t<10;t++){Cf c;c.t={t};if(t)c.s.add(rowL(0,t));L.push_back(c);}
+int main(){init();vector<Cf>L;const size_t want[7]={0,10,118,179,210,111,0};bool ok=true;FILE*o=fopen("vertical.txt","w");/* the systems: number of points, then class m and abscissa of each point; for one point the classes only */for(int t=0;t<10;t++){fprintf(o,"1 %d 0\n",t);Cf c;c.t={t};if(t)c.s.add(rowL(0,t));L.push_back(c);}
  for(int n=2;n<=MX;n++){set<Cf>out;for(auto&c:L)for(int t=c.t.back();t<10;t++){Cf d=c;d.t.push_back(t);if(t)d.s.add(rowL(n-1,t));if(!cons(d))continue;grow(d,0,0,out);}
-  L.assign(out.begin(),out.end());printf("points %d: systems %zu\n",n,L.size());if(L.size()!=want[n])ok=false;
+  L.assign(out.begin(),out.end());for(auto&c:L){fprintf(o,"%d",n);for(int a=0;a<n;a++){Rw w{};w[2*a]=PR-1;Rw v=c.s.red(w);U q=v[2*MX];D x=1e9;for(int k=0;k<2*MX;k++)if(v[k])ok=false;for(int d=1;d<=5000;d++){U t=mul(q,d);D z=t<PR/2?(D)t:-(D)(PR-t);if(fabs(z)<1e6){x=z/d;break;}}fprintf(o," %d %.6f",c.t[a],x);}fprintf(o,"\n");}printf("points %d: systems %zu\n",n,L.size());if(L.size()!=want[n])ok=false;
   if(n==2){D low=1e9,high=-1e9;int free=0;for(auto&c:L)for(int a=0;a<2;a++){Rw w{};w[2*a]=PR-1;Rw v=c.s.red(w);for(int k=0;k<2*MX;k++)if(v[k]){free++;break;}    // the value of x: the fraction with small numerator and denominator is unique
     U q=v[2*MX];D x=1e9;for(int d=1;d<=5000;d++){U t=mul(q,d);D z=t<PR/2?(D)t:-(D)(PR-t);if(fabs(z)<1e6){x=z/d;break;}}low=min(low,x);high=max(high,x);}
    printf("  coordinates x not determined %d; all x lie in [%.4f,%.4f]\n",free,low,high);if(free||low!=-2.5||high!=7.5)ok=false;}}
- printf("%s: at most 5 such pairs\n",ok?"CLOSED":"NOT CLOSED");return !ok;}
+ fclose(o); printf("%s: at most 5 such pairs\n",ok?"CLOSED":"NOT CLOSED");return !ok;}

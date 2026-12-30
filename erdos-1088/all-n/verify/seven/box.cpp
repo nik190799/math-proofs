@@ -1,9 +1,9 @@
 // ratios a:b:1, 0<a<b<1, on none of the treated lines: bound the number of extra places (pairs) by bisection.
 // A pair can occur in a box only if each of its conditions has a polynomial that may vanish in the box (Taylor bound at the centre).
-// The squares of radius 1/256 round the 8 corners are covered by the charts of blow.py. usage: box charts.txt ROW     (row 0 = the triangle 0<a<b<1, rows 1 to 24 = the charts)
+// The squares of radius 1/256 round the 8 corners are covered by the charts of blow.py. usage: box charts.txt ROW     (row 0 = the triangle 0<a<b<1, rows 1 to 28 = the charts)
 #include <bits/stdc++.h>
 #include "sha256.h"
-using namespace std; typedef double D; const int N=8; struct P{D c[N][N];}; vector<P> po; vector<vector<vector<int>>> pr; const int GOAL=59,MD=18; long nb=0; int worst=0;
+using namespace std; typedef double D; const int N=8; struct P{D c[N][N];}; vector<P> po; vector<vector<vector<int>>> pr; const int GOAL=50,MD=18; long nb=0; int worst=0;
 vector<int> st; vector<D> open_; 
 bool may(const P&p,D x,D y,D h,D k){ // half widths h,k
   static D B[N][N]; if(!B[0][0])for(int u=0;u<N;u++)for(int v=0;v<=u;v++)B[u][v]=(v==0||v==u)?1:B[u-1][v-1]+B[u-1][v];
@@ -21,8 +21,8 @@ void rec(D x,D y,D h,D hk,const vector<Q>&in,int dep){
   for(int i=-1;i<2;i+=2)for(int j=-1;j<2;j+=2)rec(x+i*h/2,y+j*hk/2,h/2,hk/2,o,dep+1); }
 int refuse(const char*w){printf("REFUSED: %s\n",w);return 1;}
 int main(int n,char**v){ if(n!=3)return refuse("arguments"); int row=atoi(v[2]); struct L{string f,h;D a,b,c,d;}; vector<L> l;
-  if(sha256(v[1])!="7360f7ab65bccf2d7bd1c5e7ba1a8c65be2e9a9479300845e8c117d8a5ed2632")return refuse("list of charts");
-  {ifstream f(v[1]);L z;while(f>>z.f>>z.a>>z.b>>z.c>>z.d>>z.h)l.push_back(z);} if(l.size()!=25||row<0||row>24)return refuse("row"); L z=l[row]; chart=row>0;
+  if(sha256(v[1])!="bbc6037c9bd85848cc12d8006f895fd212f12cdc9b69fafcf1a28af2dc375849")return refuse("list of charts");
+  {ifstream f(v[1]);L z;while(f>>z.f>>z.a>>z.b>>z.c>>z.d>>z.h)l.push_back(z);} if(l.size()!=29||row<0||row>28)return refuse("row"); L z=l[row]; chart=row>0;
   if(sha256(z.f)!=z.h)return refuse("not the file that symmetric.py or blow.py writes");
   ifstream f(z.f);int np,nq;f>>np>>nq;D top=0;for(int i=0;i<np;i++){P p;memset(&p,0,sizeof p);int t;f>>t;D s=0;while(t--){int a,b,d,c;f>>a>>b>>d>>c;if(a>=N||b>=N)return refuse("degree");p.c[a][b]+=c;s+=abs(c);}top=max(top,s);po.push_back(p);}
   vector<Q> all;for(int i=0;i<nq;i++){int t;f>>t;Q q;q.id=i;while(t--){int m;f>>m;vector<int>g(m);for(int&x:g)f>>x;q.c.push_back(g);}all.push_back(q);} st.assign(np,-1);

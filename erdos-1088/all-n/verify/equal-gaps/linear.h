@@ -49,8 +49,21 @@ static vector<pair<int,int>> dopt(const Nd&p,const Nd&q,I e,I f){int a=0,b=0;vec
  for(int k=1;k<6;k++)put({(D)k,(D)k},CD[k]);for(int i=0;i<6;i++)put(p.d[i],CK[i]),put(q.d[i],CK[i]);
  set<pair<int,int>>S;for(int m=0;m<(1<<w.size());m++){int x=a,y=b;for(size_t i=0;i<w.size();i++)(m>>i&1?x:y)|=w[i];S.insert({x,y});}
  vector<pair<int,int>>O;for(auto&s:S){bool dom=false;for(auto&t:S)if(t!=s&&(s.first&~t.first)==0&&(s.second&~t.second)==0)dom=true;if(!dom)O.push_back(s);}return O;}
+// The same, sharper: let |pq| be one of the terms k, |p-i|, |q-i| (number a) and |pq'| another one (number b). Then (x_p-x_q)^2+y_p^2+y_q^2=(a^2+b^2)/2 and 4 y_p y_q=b^2-a^2, where the squares of
+// y_p or y_q that occur on both sides are cancelled before the intervals are compared. For every such pair of terms the masks of all terms that fit to it are put together.
+static I sqi(D l,D h){D m=l>0?l:h<0?-h:0.,M=max(fabs(l),fabs(h));return{m*m,M*M};}
+static vector<pair<int,int>> dopt2(const Nd&p,const Nd&q,I e,I f){struct Tm{int w,mask;I x,v;};/* w: 0 number, 1 |p-i|, 2 |q-i|; x: its square without y^2 */vector<Tm>V;
+ for(int k=1;k<6;k++)V.push_back({0,CD[k],{(D)k*k,(D)k*k},{(D)k,(D)k}});for(int i=0;i<6;i++)V.push_back({1,CK[i],sqi(p.b.x0-i,p.b.x1-i),p.d[i]}),V.push_back({2,CK[i],sqi(q.b.x0-i,q.b.x1-i),q.d[i]});
+ I yp=sqi(p.b.y0,p.b.y1),yq=sqi(q.b.y0,q.b.y1),dx=sqi(p.b.x0-q.b.x1,p.b.x1-q.b.x0),pr{4*p.b.y0*q.b.y0,4*p.b.y1*q.b.y1};auto add=[](I a,D c,I b){return c>=0?I{a.l+c*b.l,a.h+c*b.h}:I{a.l+c*b.h,a.h+c*b.l};};
+ const int n=V.size();vector<char>E(n),F(n);for(int i=0;i<n;i++)E[i]=meet(e,V[i].v),F[i]=meet(f,V[i].v);auto fit=[&](int a,int b){if(a==b||!E[a]||!F[b])return false;auto&A=V[a],&B=V[b];D np=(A.w==1)+(B.w==1),nq=(A.w==2)+(B.w==2);
+  I s=add(add({(A.x.l+B.x.l)/2,(A.x.h+B.x.h)/2},np/2-1,yp),nq/2-1,yq);s.l-=1e-9*(1+yp.h+yq.h);s.h+=1e-9*(1+yp.h+yq.h);if(!meet(s,dx))return false;
+  I d=add(add({B.x.l-A.x.h,B.x.h-A.x.l},(B.w==1)-(A.w==1),yp),(B.w==2)-(A.w==2),yq);d.l-=1e-9*(1+yp.h+yq.h);d.h+=1e-9*(1+yp.h+yq.h);return meet(d,pr);};
+ set<pair<int,int>>S;int a=0,b=0;for(int i=0;i<n;i++){if(E[i])a|=V[i].mask;if(F[i])b|=V[i].mask;}S.insert({a,0});S.insert({0,b});
+ vector<vector<char>>G(n,vector<char>(n));for(int i=0;i<n;i++)for(int j=0;j<n;j++)G[i][j]=fit(i,j);
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(G[i][j]){int x=0,y=0;for(int k=0;k<n;k++){if(G[k][j])x|=V[k].mask;if(G[i][k])y|=V[k].mask;}S.insert({x,y});}
+ vector<pair<int,int>>O;for(auto&s:S){bool dom=false;for(auto&t:S)if(t!=s&&(s.first&~t.first)==0&&(s.second&~t.second)==0)dom=true;if(!dom)O.push_back(s);}return O;}
 static U ceq(const Nd&p,const Nd&q){U C=0;for(int i=0;i<6;i++)for(int j=0;j<6;j++)if(meet(p.d[i],q.d[j]))C|=1ULL<<(6*i+j);return C;}
-static bool pairok(const Nd&p,const Nd&q){U C=ceq(p,q);AXP=p.ax;AXQ=q.ax;for(auto&o:dopt(p,q,dist(p.b,q.b,1),dist(p.b,q.b,-1)))if(typok(p.A,q.A,p.t,q.t,C,o.first,o.second))return true;return false;}
+static bool pairok(const Nd&p,const Nd&q){U C=ceq(p,q);AXP=p.ax;AXQ=q.ax;for(auto&o:dopt2(p,q,dist(p.b,q.b,1),dist(p.b,q.b,-1)))if(typok(p.A,q.A,p.t,q.t,C,o.first,o.second))return true;return false;}
 static bool eqpp(const Nd&n,int a,int b){return n.t>>(30+a+b-1)&1;} // |p-a|=|p-b| iff p is on x=(a+b)/2
 // three outside points and P_a,P_b : false if surely good for some a,b and signs
 static bool tripok(const Nd&p,const Nd&q,const Nd&r){const Nd*N[3]={&p,&q,&r};

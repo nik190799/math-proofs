@@ -5,6 +5,8 @@ typedef array<U,9> R9; // up to 4 points: x0,u0,...,x3,u3,const
 struct Sys{int n=0;R9 r[8];int pv[8];R9 red(R9 v)const{for(int k=0;k<n;k++)if(v[pv[k]]){U f=v[pv[k]];for(int c=0;c<9;c++)if(r[k][c])v[c]=sub(v[c],mul(f,r[k][c]));}return v;}
  int add(const R9&w){R9 v=red(w);int c=0;while(c<8&&!v[c])c++;if(c==8)return v[8]?-1:0;U f=inv(v[c]);for(auto&x:v)x=mul(x,f);for(int k=0;k<n;k++)if(r[k][c]){U g=r[k][c];for(int d=0;d<9;d++)r[k][d]=sub(r[k][d],mul(g,v[d]));}r[n]=v;pv[n++]=c;return 1;}
  int st(const R9&w)const{R9 v=red(w);for(int c=0;c<8;c++)if(v[c])return 0;return v[8]?-1:1;}}; // 1 identity, -1 contradiction, 0 open
+// rational a/b with |a|,b<2^30 from its residue modulo 2^61-1; false if there is none (see far_solver.h)
+static bool rat(U v,D&x){__int128 r0=PR,r1=v,t0=0,t1=1;while(r1>=(1LL<<30)){__int128 q=r0/r1,t=r0-q*r1;r0=r1;r1=t;t=t0-q*t1;t0=t1;t1=t;}if(t1==0||t1>=(1LL<<30)||t1<=-(1LL<<30))return false;x=(D)(long)r1/(D)(long)t1;return true;}
 static R9 dif(const R9&a,const R9&b){R9 c;for(int i=0;i<9;i++)c[i]=sub(a[i],b[i]);return c;}
 struct St{Sys S;R9 val[12];bool has[12];int uf[12];};
 struct Solver{int n;const Nd*N[4];R9 L[4][6],K2[6];I E[12];int id[4][4];vector<R9>forbid1;vector<array<R9,2>>forbid2;long nodes=0,lim=20000;bool hit=false;
@@ -26,6 +28,8 @@ struct Solver{int n;const Nd*N[4];R9 L[4][6],K2[6];I E[12];int id[4][4];vector<R
   if(!cons(s))return false;return go(s);}
  int fd(St&s,int e){while(s.uf[e]!=e)e=s.uf[e];return e;}
  bool cons(St&s){for(auto&a:forbid1)if(s.S.st(a)==1)return false;for(auto&a:forbid2)if(s.S.st(a[0])==1&&s.S.st(a[1])==1)return false;
+  for(int m=0;m<n;m++)for(int w=0;w<2;w++){R9 a{};a[2*m+w]=1;R9 v=s.S.red(a);bool z=true;for(int k=0;k<8;k++)if(v[k])z=false;D x;if(!z||!rat(v[8],x))continue;     // x_m or u_m is determined: does the value fit to the box?
+   auto&B=N[m]->b;I r{B.x0,B.x1};if(w){I X=sqi(B.x0,B.x1),Y=sqi(B.y0,B.y1);r={X.l+Y.l,X.h+Y.h};}if(x<r.l-1e-7*(1+fabs(r.l))||x>r.h+1e-7*(1+fabs(r.h)))return false;}
   for(int e=0;e<n*(n-1);e+=2){int a=fd(s,e),b=fd(s,e+1);if(a==b)return false;if(s.has[a]&&s.has[b]&&s.S.st(dif(s.val[a],s.val[b]))==1)return false;}return true;}
  // status of equality t1=t2: 1 holds, -1 impossible, 0 may be imposed
  int stat(St&s,int a,int b){if(!meet(iv(a),iv(b)))return-1;if(a<100&&b<100)return s.S.st(dif(lin(a),lin(b)));if(a>=100&&b>=100){int x=fd(s,a-100),y=fd(s,b-100);if(x==y)return 1;if(s.has[x]&&s.has[y])return s.S.st(dif(s.val[x],s.val[y]));return 0;}if(a<100)swap(a,b);int x=fd(s,a-100);if(!s.has[x])return 0;return s.S.st(dif(s.val[x],lin(b)));}

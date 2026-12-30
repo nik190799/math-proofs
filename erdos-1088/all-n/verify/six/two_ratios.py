@@ -122,9 +122,9 @@ for cs in items:
     for x in s:
         if not any(y<=x for y in T): T.append(x)
     outl.append(T)
-goal=(158-6-caps)//2-len(classes); text="%d %d %d\n"%(len(pol),len(outl),goal)
+goal=(139-6-caps)//2-len(classes); text="%d %d %d\n"%(len(pol),len(outl),goal)
 for g in pol: t=g.terms(); text+="%d "%len(t)+" ".join("%d %d %d %d"%(m+(int(c),)) for m,c in t)+"\n"
 for T in outl: text+="%d\n"%len(T)+"".join("%d "%len(x)+" ".join(map(str,sorted(x)))+"\n" for x in T)
 open('two_%d.txt'%n,'w').write(text); size=(len(Rs),caps,N,len(classes),ncond,nedge,len(pol),goal)
 print('type',n,': good fours %d, common curves hold %d, generic places %d in %d classes, conditional items %d, pairs in classes %d, polynomials %d, items allowed %d'%size,'; degrees',dict(sorted(Counter(sum(g.LM) for g in pol).items())))
-need(size==((8,0,38,22,594,31,9441,54),(9,0,8,8,646,0,15468,68),(12,0,66,23,559,82,7869,53),(12,6,30,18,561,21,5013,55))[n],'counts'); print('CLOSED: list written')
+need(size==((8,0,38,22,594,31,9441,44),(9,0,8,8,646,0,15468,58),(12,0,66,23,559,82,7869,43),(12,6,30,18,561,21,5013,45))[n],'counts'); print('CLOSED: list written')

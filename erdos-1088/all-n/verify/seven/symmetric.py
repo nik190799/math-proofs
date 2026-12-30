@@ -62,7 +62,7 @@ for o in sorted(pairs,key=lambda o:tuple(map(key,o))):
         if len(conds)>=20: break      # the first 20 conditions are enough: fewer conditions can only leave more places
     if not conds: gen.append(o);continue
     res[o]=conds
-print("generic",len(gen),"polynomials",len(cache),flush=True)
+print("generic",len(gen),flush=True)
 L=set(f for cs in res.values() for F in cs for f in F if sum(f.LM)==1); print("linear factors",len(L))
 
 # exact list of the generic places (u, w=u^2+v^2) as rational functions of a,b,d
