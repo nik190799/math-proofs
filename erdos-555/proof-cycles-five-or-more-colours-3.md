@@ -32,7 +32,7 @@ The page [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colo
 - For every $k\ge62$ Theorem 2 is better than the earlier page, because $\frac{7.5}k+\frac1{\sqrt k}\lt\frac14$ there.
 - Theorem 2 is better than Theorem 1 from $k=33$ on. For $k\ge90$ its factor is at most $2k-\frac53$.
 
-Definitions (type, label, hub, half, zero, meet, legal, load, allowed weights, $M(k)$) and the reduction are those of Section 2 of the earlier page. By that reduction, a bound $M(k)\le B$ gives $R_k(C_{2n})\le Bn+o(n)$. So it is enough to prove
+The definitions of type, label, hub, half, zero, meet, legal, load, allowed weights and $M(k)$ and the reduction are those of Section 2 of the earlier page. By that reduction, a bound $M(k)\le B$ gives $R_k(C_{2n})\le Bn+o(n)$. So it is enough to prove
 
 **Theorem 3.** $M(k)\le 2k-2+\frac14+\frac{7.5}k$ for every $k\ge24$, and $M(k)\le2k-2+0.48$ for every $k\ge5$.
 
@@ -234,9 +234,9 @@ Let $j$ be the number of pure colours and $m=k-j$. For a pure colour $c$ let $\s
 
 *Proof of (c).* We look at the $(1,1)$-types with hub in a colour that is not pure. Call such a colour *multiple* if these hubs are at two or more labels of it. By 3.4 of the earlier page the $(1,1)$-types with hub in a multiple colour $b$ then have one common half label $L$, in a colour $d\ne b$. We say that $b$ points to $d$.
 
-*If $d$ is pure*, then $L=l_d$ by (6) of the earlier page, because two of these types have their hubs at different labels of $b$ and meet half to half at $L$. So all $(1,1)$-types of all multiple colours that point to $d$ weigh together at most $2(1-\sigma_d)$. For all pure $d$ together this is at most $2(j-\sigma)$.
+If $d$ is pure, then $L=l_d$ by (6) of the earlier page, because two of these types have their hubs at different labels of $b$ and meet half to half at $L$. So all $(1,1)$-types of all multiple colours that point to $d$ weigh together at most $2(1-\sigma_d)$. For all pure $d$ together this is at most $2(j-\sigma)$.
 
-*If $d$ is not pure*, then every $(1,1)$-type $y$ with hub in $d$ has its hub at $L$. Otherwise $y$ could meet a $(1,1)$-type $x$ with hub in $b$ only at the hub of $x$, so $y$ would have the label of this hub in $b$; but there are two such labels. So $d$ is not multiple. Let $r\ge1$ be the number of the multiple colours which point to $d$, and call these $r+1$ colours a group. If there is no $(1,1)$-type with hub in $d$, then the $(1,1)$-types of the group weigh at most $2r$ by 3.4 of the earlier page. If there are such types, of weight $\beta$, then for all $r$ colours the common half label is the same $L$. By the load at $L$ the other types of the group weigh at most $2(1-\beta)$. So the group weighs at most $2-\beta\le2r$.
+If $d$ is not pure, then every $(1,1)$-type $y$ with hub in $d$ has its hub at $L$. Otherwise $y$ could meet a $(1,1)$-type $x$ with hub in $b$ only at the hub of $x$, so $y$ would have the label of this hub in $b$; but there are two such labels. So $d$ is not multiple. Let $r\ge1$ be the number of the multiple colours which point to $d$, and call these $r+1$ colours a group. If there is no $(1,1)$-type with hub in $d$, then the $(1,1)$-types of the group weigh at most $2r$ by 3.4 of the earlier page. If there are such types, of weight $\beta$, then for all $r$ colours the common half label is the same $L$. By the load at $L$ the other types of the group weigh at most $2(1-\beta)$. So the group weighs at most $2-\beta\le2r$.
 
 Different groups have no colour in common. A colour that is not pure, not in a group and not multiple gives at most 1. So if there are groups, then all $(1,1)$-types weigh at most $2(j-\sigma)+2m-2$, because a group of $r+1$ colours gives at most $2(r+1)-2$ and every other colour at most 2. If there is no group, they weigh at most $2(j-\sigma)+m$, and $m\le\max(2m-2,1)$. ∎
 
