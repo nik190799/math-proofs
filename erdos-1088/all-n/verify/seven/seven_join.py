@@ -1,5 +1,5 @@
-# All sets of 7 integers on a line other than {0,...,6}, and the counts of seven_types.py for the one-parameter types: at most 166 points in S (Lemma 14; the bound found is 165).
-# On a line there are at most 7 points of S, on a circle at most 22.   usage: seven_join.py line7.txt part0.txt part1.txt ...   (parts = outputs of seven_types.py)
+# All sets of 7 integers on a line other than {0,...,6}, and the counts of seven_types.py for the one-parameter types: at most 158 points in S (Lemma 14; the bound found is 151).
+# On a line there are at most 7 points of S, on a circle at most 20.   usage: seven_join.py line7.txt part0.txt part1.txt ...   (parts = outputs of seven_types.py)
 import itertools as I,math
 import os,sys,hashlib; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE+'/../five')
 def need(c,m):
@@ -33,14 +33,14 @@ T=sorted((l for f in sys.argv[2:] for l in open(f) if l[:4]!='DONE'),key=lambda 
 need(hashlib.sha256(''.join(T).encode()).hexdigest()=='a15974c7df2a48b031687c6741dbed7188d0b2552142240417950e3e2ff14093','these are not the lines that seven_types.py writes'); need(len(T)==201,'one-parameter types')
 done={}
 for l in T: w=l.split(); done[int(w[1])]=int(w[2]); Z|={tuple(map(int,z.split(','))) for z in w[3:]}
-need({k for k,n in done.items() if 7+n>166}=={151},'types left for irrational.py'); top=max(n for k,n in done.items() if k!=151)
+need({k for k,n in done.items() if 7+n>158}=={151},'types left for irrational.py'); top=max(n for k,n in done.items() if k!=151)
 for z in ((0,2,3,4,5,6,8),(0,3,4,5,6,7,10),(0,2,4,5,6,8,10)): need(z in Z,'sets left by lines.py')
 print("one-parameter types 201, other points at non-special ratios <=",top,"except for type 151 <=",done[151],"; integer sets",len(Z),flush=True)
 worst=[]
 for z in sorted(Z):
     if z==(0,1,2,3,4,5,6): continue
     A=analyse(list(z)); need(A,'no good four'); full,pts=A; c=sum(f[0]=='C' for f in full); L=len(full)-c; m=2*len(pts); q=''
-    if 7+7*L+22*c+m>166: q=m; m=together(z,pts)
-    worst.append((7+7*L+22*c+m,z,'lines',L,'circles',c,'isolated',q,'->' if q else '',m))
+    if 7+7*L+20*c+m>158: q=m; m=together(z,pts)
+    worst.append((7+7*L+20*c+m,z,'lines',L,'circles',c,'isolated',q,'->' if q else '',m))
 worst.sort(key=lambda t:-t[0]); print("largest bounds for |S|:"); [print("  ",*w) for w in worst[:15]]
-need(worst[0][0]<=166 and 7+top<=166,'bound'); print('CLOSED: these sets and types, without the irrational ratios of type 151, leave at most',max(worst[0][0],7+top),'points in all')
+need(worst[0][0]<=158 and 7+top<=158,'bound'); print('CLOSED: these sets and types, without the irrational ratios of type 151, leave at most',max(worst[0][0],7+top),'points in all')

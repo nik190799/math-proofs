@@ -1,7 +1,7 @@
 // {0,...,6} on the x-axis, S 5-free. For a point x of S on one of the 12 common circles C(0,j),C(6,j) (x off the axis) bound the number of
 // y in S on the 12 common circles (y off the axis). By symmetry x in C(0,j), x above the axis, x=j(cos t,sin t), 0<t<pi.
-// For a t-interval: for each y-circle choose a rainbow triple T with x+T surely rainbow; y must lie on one of finitely many curves
-// given by T and x (each meets the y-circle in <=2 points); keep a candidate only if every rainbow triple T' can still be non-rainbow
+// For a t-interval: for each y-circle choose a good triple T with x+T surely good; y must lie on one of finitely many curves
+// given by T and x (each meets the y-circle in <=2 points); keep a candidate only if for every good triple T' the set T'+x+y may still be not good
 // with x,y (interval arithmetic). Sum over the 12 circles is an upper bound. Bisect t until the sum is <=GOAL.
 // Intervals that stay open at depth MD are collected; if all points of S on the circles lie on them or their mirror images, they are counted separately.
 // usage: seven_circ        (reads iso.txt, written by isolated.py)
@@ -16,7 +16,7 @@ I c(D x){return{x,x};} bool meet(I a,I b){return a.l<=b.h&&b.l<=a.h;}
 I Cos(I t){ if(t.h-t.l>=2*PI)return{-1,1}; D a=cos(t.l),b=cos(t.h); I r{min(a,b),max(a,b)}; 
   if(floor(t.h/(2*PI))!=floor(t.l/(2*PI)))r.h=1; if(floor((t.h-PI)/(2*PI))!=floor((t.l-PI)/(2*PI)))r.l=-1; return{r.l-1e-13,r.h+1e-13};}
 I Sin(I t){return Cos({t.l-PI/2-1e-14,t.h-PI/2+1e-14});}
-struct Tr{int p[3];int d[3];}; vector<Tr> T; const int GOAL=137,MD=16; vector<pair<D,D>> ISO; long boxes=0; struct Arc{int j;D a,b;}; vector<Arc> ARC; bool FILT=false;
+struct Tr{int p[3];int d[3];}; vector<Tr> T; const int GOAL=129,MD=16; vector<pair<D,D>> ISO; long boxes=0; struct Arc{int j;D a,b;}; vector<Arc> ARC; bool FILT=false;
 bool inarc(int cy,int k,I f){ // may the point of the circle C(cy,k) with angle f lie on one of the open arcs or their mirror images?
   for(auto&A:ARC)if(A.j==k)for(int sg=-1;sg<2;sg+=2){D a=cy==0?A.a:PI-A.b,b=cy==0?A.b:PI-A.a;if(sg<0){D q=a;a=-b;b=-q;}for(int m=-3;m<4;m++)if(f.l<=b+2*PI*m+1e-9&&f.h>=a+2*PI*m-1e-9)return true;}return false;}
 bool other=false; int worst=0; D minw=9;
@@ -77,7 +77,7 @@ int main(){ if(sha256("iso.txt")!="16a05fe4b1a02482c68c1cb16de367e28f19bceeab1e9
   // second case: every point of S on the 12 circles lies on one of the open arcs (or images). For x on such an arc count only y on such arcs.
   if(!other){FILT=true;int top=0;for(auto&A:ARC){ int j=A.j;I th{A.a,A.b};Pt x;dist(x,0,j,th);{I C=Cos(th); if(2*j*(1-C.l)<1.0/7&&C.l>0)x.nearj=j; if(2*j*(1+C.h)<1.0/7&&C.h<0)x.nearj=j;}
     vector<Tr> g; for(auto&t:T)if(!selfbad(x,t))g.push_back(t); int tot=0;string s;
-    for(int cy=0;cy<7;cy+=6)for(int k=1;k<7;k++){int na=0;for(auto&B:ARC)na+=B.j==k;int best=22;if(!na)continue;for(auto&t:g){int n=cand(j,th,x,cy,k,t,99);if(n>=0)best=min(best,n);}tot+=best;s+=" C("+to_string(cy)+","+to_string(k)+"):"+to_string(best);}
+    for(int cy=0;cy<7;cy+=6)for(int k=1;k<7;k++){int na=0;for(auto&B:ARC)na+=B.j==k;int best=20;if(!na)continue;for(auto&t:g){int n=cand(j,th,x,cy,k,t,99);if(n>=0)best=min(best,n);}tot+=best;s+=" C("+to_string(cy)+","+to_string(k)+"):"+to_string(best);}
     printf("arc j=%d [%.9f,%.9f]: at most %d other points on the open arcs;%s\n",j,A.a,A.b,tot,s.c_str()); top=max(top,tot);}
-    int b1=7+1+GOAL+21,b2=7+21+16+1+top; if(ARC.empty())b2=0; printf("a point of S off the open arcs: |S| <= %d; all on the open arcs: |S| <= %d\n",b1,b2); other=max(b1,b2)>166;printf("%s: |S| <= %d\n",other?"NOT CLOSED":"CLOSED",max(b1,b2));} else puts("NOT CLOSED");
+    int b1=7+1+GOAL+21,b2=7+21+16+1+top; if(ARC.empty())b2=0; printf("a point of S off the open arcs: |S| <= %d; all on the open arcs: |S| <= %d\n",b1,b2); other=max(b1,b2)>158;printf("%s: |S| <= %d\n",other?"NOT CLOSED":"CLOSED",max(b1,b2));} else puts("NOT CLOSED");
   return other; }

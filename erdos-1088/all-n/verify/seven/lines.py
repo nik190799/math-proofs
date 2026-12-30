@@ -23,10 +23,10 @@ if __name__=='__main__':
         if len(set(w))==7: h=gcd(*[x-w[0] for x in w]); Z.add(tuple((x-w[0])//h for x in w))
         n=max(q,2*(g+b[1])); r=[]
         for z in Z:
-            fu,p=analyse(list(z)); r.append((7+22*sum(u[0]=='C' for u in fu)+7*sum(u[0]=='L' for u in fu)+2*len(p),z))
-        need(all(x<=166 or z in FOUR for x,z in r),'set of integers'); tz=max([tz]+[x for x,z in r if z not in FOUR]); print(c,'other points at non-special ratios <=',n,'; special sets of integers',len(Z),flush=True)
-        if 7+n>166: left.append(c)
+            fu,p=analyse(list(z)); r.append((7+20*sum(u[0]=='C' for u in fu)+7*sum(u[0]=='L' for u in fu)+2*len(p),z))
+        need(all(x<=158 or z in FOUR for x,z in r),'set of integers'); tz=max([tz]+[x for x,z in r if z not in FOUR]); print(c,'other points at non-special ratios <=',n,'; special sets of integers',len(Z),flush=True)
+        if 7+n>158: left.append(c)
         else: top=max(top,7+n)
     print('at non-special ratios at most',top,'points in all, except for the lines',left,'; special sets of integers at most',tz)
-    need(left==[(1,1,1)],'lines left for irrational.py'); need(top<=166,'bound')
+    need(left==[(1,1,1)],'lines left for irrational.py'); need(top<=158,'bound')
     print('CLOSED: 254 lines of ratios, without four sets of integers and the irrational ratios on the line a+b=c')

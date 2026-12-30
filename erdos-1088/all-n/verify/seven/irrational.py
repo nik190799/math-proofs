@@ -87,10 +87,10 @@ if __name__=='__main__':
     need(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()=='b3a4a4d22ef9cb9f9ac8af82a65a077c0c7f7135437900656cac11552cb3e69d','list')
     L=[l for l in open(sys.argv[1]) if l.startswith('G mode1') and l.count('(')==7]; need(len(L)==201,'types'); need((1,1,1) in classes(),'line a+b=c'); top=0; nr=0
     for name,P in (('type 151',param(*parse(L[151]))),('line a+b=c',points((1,1,1)))):
-        zs,full,g,b,cnt,q=family(P); need(full==0,'common curve'); need(7+max(q,2*g)<=166,'rational ratios, or places at every ratio')
+        zs,full,g,b,cnt,q=family(P); need(full==0,'common curve'); need(7+max(q,2*g)<=158,'rational ratios, or places at every ratio')
         for f,n in sorted(cnt.items()):
             m=2*(g+n)      # bound for the number of places at the roots of f
-            if 7+m>166:
+            if 7+m>158:
                 m=0
                 for t in roots(f):
                     K=Fld(f,t); p=2*len(places(K,[K.c(*x) for x in P])); need(p<=2*(g+n),'more places than counted'); m=max(m,p); nr+=1
@@ -98,4 +98,4 @@ if __name__=='__main__':
                 need(m>0,'no place')
             top=max(top,7+m)
         top=max(top,7+q,7+2*g)
-    need(nr==4,'number of irrational ratios'); need(top<=166,'bound'); print('CLOSED: at most',top,'points in all at the ratios that are not special or irrational')
+    need(nr==8,'number of irrational ratios'); need(top<=158,'bound'); print('CLOSED: at most',top,'points in all at the ratios that are not special or irrational')

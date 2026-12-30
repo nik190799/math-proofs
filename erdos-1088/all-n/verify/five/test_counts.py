@@ -1,4 +1,4 @@
-# Test of the counting lemmas of Section 5.3 (Lemmas 16 to 19) on 27 sets with at most 30 points: all four-point subsets, all pairs, exact arithmetic
+# Test of the counting lemmas of Section 5.4 (Lemmas 16 to 19) on 27 sets with at most 30 points: all four-point subsets, all pairs, exact arithmetic
 # (points in Z[zeta_12] or Z[zeta_5], squared distances as integer vectors). Prints how often each case occurred and fails if one of them never occurs.
 import itertools as I, random, collections, sys
 from fractions import Fraction as F

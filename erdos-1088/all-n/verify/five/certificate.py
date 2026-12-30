@@ -1,4 +1,4 @@
-# Exact (integer) check of the certificate cert.json (Section 5.4).   Usage: python3 certificate.py cert.json      (reads models.txt, written by models.cpp)
+# Exact (integer) check of the certificate cert.json (Section 5.5).   Usage: python3 certificate.py cert.json      (reads models.txt, written by models.cpp)
 # value(H) = lam*b3/20 + mu*b4/15 - sum <L L^T, M_H>;  m = min over all models H.  m > 0 gives (lam/m) i + (mu/m) d >= 1.
 import json,sys,hashlib
 from fractions import Fraction as F

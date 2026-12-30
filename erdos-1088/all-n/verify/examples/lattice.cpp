@@ -10,4 +10,4 @@ int main(int c,char**a){if(c!=2)return 2;n=atoi(a[1]);if(n<6||n>9)return 2;
  int want[]={37,61,84,121};int N=P.size();if(N!=want[n-6]){puts("WRONG SIZE");return 1;}
  map<long,int>id;C.assign(N,vector<int>(N));for(int i=0;i<N;i++)for(int j=0;j<N;j++){long u=P[i].first-P[j].first,v=P[i].second-P[j].second,d=u*u+u*v+v*v;if(!id.count(d)){int k=id.size();id[d]=k;}C[i][j]=id[d];}
  if(id.size()>256)return 1;vector<int>all(N);iota(all.begin(),all.end(),0);bool r=ext(0,B(),all);
- printf("n %d points %d distances %zu nodes %ld -> %s\n",n,N,id.size()-1,leaves,r?"FOUND":"CLOSED: none");return r;}
+ printf("%s: n %d, points %d, distances %zu, nodes %ld, good subset of n points %s\n",r?"NOT CLOSED":"CLOSED",n,N,id.size()-1,leaves,r?"found":"none");return r;}

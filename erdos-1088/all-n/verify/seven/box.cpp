@@ -3,7 +3,7 @@
 // The squares of radius 1/256 round the 8 corners are covered by the charts of blow.py. usage: box charts.txt ROW     (row 0 = the triangle 0<a<b<1, rows 1 to 24 = the charts)
 #include <bits/stdc++.h>
 #include "sha256.h"
-using namespace std; typedef double D; const int N=8; struct P{D c[N][N];}; vector<P> po; vector<vector<vector<int>>> pr; const int GOAL=63,MD=18; long nb=0; int worst=0;
+using namespace std; typedef double D; const int N=8; struct P{D c[N][N];}; vector<P> po; vector<vector<vector<int>>> pr; const int GOAL=59,MD=18; long nb=0; int worst=0;
 vector<int> st; vector<D> open_; 
 bool may(const P&p,D x,D y,D h,D k){ // half widths h,k
   static D B[N][N]; if(!B[0][0])for(int u=0;u<N;u++)for(int v=0;v<=u;v++)B[u][v]=(v==0||v==u)?1:B[u-1][v-1]+B[u-1][v];
@@ -28,4 +28,4 @@ int main(int n,char**v){ if(n!=3)return refuse("arguments"); int row=atoi(v[2]);
   vector<Q> all;for(int i=0;i<nq;i++){int t;f>>t;Q q;q.id=i;while(t--){int m;f>>m;vector<int>g(m);for(int&x:g)f>>x;q.c.push_back(g);}all.push_back(q);} st.assign(np,-1);
   if(np!=15720||nq!=715||!f||top>1400)return refuse("counts");
   rec((z.a+z.b)/2,(z.c+z.d)/2,(z.b-z.a)/2,(z.d-z.c)/2,all,0);
-  printf("row %d %s: boxes %ld, most pairs in an accepted box %d, open boxes %zu %s\n",row,z.f.c_str(),nb,worst,open_.size()/2,open_.empty()?"CLOSED":"NOT CLOSED");return !open_.empty();}
+  printf("%s: row %d %s, boxes %ld, most pairs in an accepted box %d, open boxes %zu\n",open_.empty()?"CLOSED":"NOT CLOSED",row,z.f.c_str(),nb,worst,open_.size()/2);return !open_.empty();}
