@@ -27,7 +27,7 @@ The page [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colo
 | 100 | 198.48 | 198.3250 | 198.4 | 198 |
 | 1000 | 1998.48 | 1998.2575 | 1998.4684 | 1998 |
 
-- For $5\le k\le48$ this page is better than the earlier page. For $k=5$ the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md) has the still better factor 8.2, by computer.
+- For $5\le k\le48$ this page is better than the earlier page. For $k=5$ the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md) has the still better factor 8.1, by computer.
 - For $49\le k\le61$ the earlier page is better.
 - For every $k\ge62$ Theorem 2 is better than the earlier page, because $\frac{7.5}k+\frac1{\sqrt k}\lt\frac14$ there.
 - Theorem 2 is better than Theorem 1 from $k=33$ on. For $k\ge90$ its factor is at most $2k-\frac53$.
@@ -271,4 +271,4 @@ It uses only integers and fractions and needs no other package. Part 1 checks th
 - The program does not check the steps about types and labels, the Lemma in 2.4, the inequalities (a), (b), (c), (d), (h), or the concavity and monotonicity. They are proved in the text and have to be read.
 - Quoted from the earlier page, with proofs there: the definitions, the bound (V), the statements 3.1 to 3.5 with (3) to (7), the first step of 5.3, and the reduction in Section 2.
 - The reduction rests on Lemma 1 of [proof-cycles-several-even.md](proof-cycles-several-even.md), which uses the regularity lemma and further statements named there. If one of these pages has an error in the parts used here, then this page has it too.
-- The results of Knierim and Su and of Sun, Yang, Xu and Li, and the factor 8.2 for five colours, are named only for comparison. The proof does not use them.
+- The results of Knierim and Su and of Sun, Yang, Xu and Li, and the factor 8.1 for five colours, are named only for comparison. The proof does not use them.

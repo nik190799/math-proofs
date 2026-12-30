@@ -83,6 +83,30 @@ inline bool dom(Pt x, Pt y) {
   }
   return true;
 }
+ll claimB = 0;  // the claim, in hundredths
+// The pair rule: true if types of these two (different) patterns cannot both be in P. We look for a colour e in which the
+// labels are surely different and such that no value outside e is 1. Every type z of P misses the label in e of one of the
+// two, so z is compatible with that one outside e. With weight 1 on the labels of zeros and weight 2 on the labels of
+// halves every z gets at least 1. So T is at most the sum of these weights.
+bool never(Pt x, Pt y) {
+  int ones = 0, onec = -1;
+  for (int c = 0; c < S; c++)
+    if (val(x, c) == 2 || val(y, c) == 2) ones++, onec = c;
+  if (ones > 1) return false;
+  for (int e = 0; e < S; e++) {
+    if (ones && e != onec) continue;
+    if (lab(x, e) == lab(y, e)) continue;  // the same name, or two labels without a name that may be equal
+    ll sum = 0;
+    for (int c = 0; c < S; c++) {
+      if (c == e) continue;
+      ll a = val(x, c) + 1, b = val(y, c) + 1;  // 1 for a zero, 2 for a half
+      sum += a + b;
+      if (lab(x, c) != STAR && lab(x, c) == lab(y, c)) sum -= min(a, b);
+    }
+    if (CAP * sum <= claimB) return true;
+  }
+  return false;
+}
 // a quadratic row, inequality (V) of the page, with its classes
 struct VR {
   int u[5];
@@ -102,6 +126,7 @@ inline Pt rd(Pt p, const int* n) {
 // a sum of rows with multipliers; coef = coefficient of a pattern, times 2 (and times 1024^2 if there is a row V)
 struct Comb {
   int n[5];
+  I one[5] = {0, 0, 0, 0, 0};  // rows S
   I cst = 0, R = 0, tab[5][32][3];
   vector<pair<int, I>> Ms;
   vector<pair<shared_ptr<VR>, I>> Vs;
@@ -118,6 +143,10 @@ struct Comb {
     }
     for (auto& x : Ms)
       if ((z & x.first) == x.first) s += 2 * x.second;
+    int hb = 0, hc = 0;
+    for (int c = 0; c < S; c++)
+      if (val(p, c) == 2) hb++, hc = c;
+    if (hb == 1 && pos <= 2) s += 2 * one[hc];
     ll a = SQ[pos - 1];
     for (auto& x : Vs) {
       const VR& v = *x.first;
@@ -205,6 +234,12 @@ string build(const St& s, const vector<Row>& rows, VM& vm, Comb& C) {
       if (a[0] <= 0 || a[0] >= 31) die("bad M");
       C.Ms.push_back({a[0], m});
       C.R += Mb[S - __builtin_popcount(a[0])] * m;
+    } else if (k == 'S') {  // types with exactly one hub, in this colour, and at most one half: weight <= 1
+      need(1);
+      if (a[0] < 0 || a[0] >= S) die("bad S");
+      if (hd.B < 800) die("row S needs a claim >= 8");
+      C.one[a[0]] += m;
+      C.R += CAP * m;
     } else if (k == 'O') {
       need(0);
       if (!hd.O) die("row O not allowed");
@@ -317,7 +352,7 @@ void witness(St& s) {
       if (v && !(same && u >= v)) a = false;
       if (u && !(same && v >= u)) b = false;
     }
-    return !a && !b;
+    return !a && !b && !never(y, z);
   };
   for (bool ch = true; ch;) {
     ch = false;
@@ -369,7 +404,7 @@ void useClause(St& s, const Comb& C) {
   auto can = [&](Pt y, Pt z) {
     bool k = false;
     for (int d = 0; d < S && !k; d++) k = lab(y, d) == lab(z, d) && val(y, d) + val(z, d) >= 2;
-    return k && !dom(y, z) && !dom(z, y);
+    return k && !dom(y, z) && !dom(z, y) && !never(y, z);
   };
   vector<Pt> B;
   for (size_t i = 0; i < s.A.size(); i++) {
@@ -408,7 +443,7 @@ St child(const St& s, Pt y) {
         if (b >> i & 1) x = setb(x, k[i], s.n[k[i]], val(p, k[i]));
       bool ok = false;
       for (int c = 0; c < S && !ok; c++) ok = lab(x, c) == lab(f, c) && val(x, c) + val(f, c) >= 2;
-      if (ok) r.A.push_back(x);
+      if (ok && !never(x, f)) r.A.push_back(x);
     }
   }
   return r;
@@ -565,7 +600,7 @@ void addV(File& f, stringstream& q) {
           a += val(x, c) > 0;
           b += val(y, c) > 0;
         }
-        if (m == 0 || dom(x, y) || dom(y, x)) continue;
+        if (m == 0 || dom(x, y) || dom(y, x) || never(x, y)) continue;
         if ((m - 1) * D2 < SQ[a] * SQ[b]) die("Y class not allowed: " + show(x) + " " + show(y));
       }
   }
@@ -802,6 +837,7 @@ int main(int ac, char** av) {
     }
     if (!(q >> w)) die("H cut");
     hd.B = num(w);
+    claimB = hd.B;
     string root;
     q >> w >> root >> kind;
     if (w != "root") die("H: no root");
@@ -857,6 +893,7 @@ int main(int ac, char** av) {
       }
       if (!co || ze == 5) continue;
       if (!hub && ze * CAP >= qq) continue;
+      if (never(p, r)) continue;
       if (kind == "A" && pr != "hhhhh") continue;
       if (ex.count(srt(pr))) continue;
       s.A.push_back(p);

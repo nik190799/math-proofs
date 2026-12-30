@@ -4,8 +4,8 @@
 #        sh make-five-colours.sh OUTPUT-FOLDER ROOT...    makes only the certificates of these roots; nothing is
 #                                                         checked, and nothing is proved
 # Settings: JOBS=n     number of processes at the same time (default 2)
-# Expected effort: about 3.5 hours of processor time (two and a half for the searches, one for the checks)
-# and about 200 MB on the disk.
+# Expected effort: about 20 hours of processor time (15 for the searches, 5 for the checks) and about 1.1 GB on the
+# disk. The roots hhhhh, 1hhh0 and 1hh00 together need about 10 minutes.
 # It can be stopped and started again with the same folder: finished pieces are kept, and so is the result of a
 # checking program that has accepted everything. The progress is printed as finished/total. The total grows during a
 # search, because a large piece is divided into smaller ones.

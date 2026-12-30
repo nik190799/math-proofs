@@ -23,7 +23,7 @@
 using namespace std;
 typedef long long ll;
 const int s = 5;       // number of colours
-const ll CLAIM = 820;  // the claim, in hundredths
+const ll CLAIM = 810;  // the claim, in hundredths
 const double thr = CLAIM / 100.0;
 const ll THI = CLAIM * 100;
 const int FR = 20;  // the label "*"; 0, 1, ... are the names a, b, ...
@@ -39,11 +39,20 @@ inline int val(int e) { return e % 3; }
 static unsigned char CT[64][64], NT[64][64];
 // CT: 0 not compatible, 1 compatible if the labels "*" are the same, 2 compatible.
 // NT bits: 1 possibly compatible, 2 a does not dominate b in this colour, 4 b does not dominate a.
-// nd: neither of the two dominates the other one (special case of the exchange lemma)
+// The pair rule (Lemma 8): two different types with different labels in a colour e, no hub in the other colours, and a
+// cover with a sum <= claim made of the labels in the other colours. AP holds the part of the sum in one colour, or 256
+// for a hub at labels that are certainly different, or 65536 for any other hub. Pairs without a hub are not looked at.
+static int AP[64][64];
+inline bool apart(const T& a, const T& b) {
+  int r = 0;
+  for (int c = 0; c < 5; c++) r += AP[(int)a[c]][(int)b[c]];
+  return r >= 256 && (r - 256) * 100 <= CLAIM;
+}
+// nd: neither of the two dominates the other one (special case of the exchange lemma), and the pair rule allows them
 inline bool nd(const T& a, const T& b) {
   int r = 0;
   for (int c = 0; c < 5; c++) r |= NT[(int)a[c]][(int)b[c]];
-  return (r & 6) == 6;
+  return (r & 6) == 6 && !apart(a, b);
 }
 inline int comp(const T& a, const T& b, int mask) {
   int r = 0;
@@ -61,11 +70,14 @@ string str(const T& t) {
 struct Row {
   char k;
   int a, b, c;
-};  // the inequalities L c l | T c l | Q c l | U c | R c l l2 | M mask | O | V id
+};  // the inequalities L c l | T c l | Q c l | U c | R c l l2 | M mask | O | V id (also for S c)
 const int DD = 1024;
 const int AI[5] = {0, 1024, 1448, 1773, 2048};  // AI[n]/1024 <= sqrt(n)
-// A quadratic row: tau and q in units 1/1024, the names in use when it was made, groups of labels, classes
+// A quadratic row: tau and q in units 1/1024, the names in use when it was made, groups of labels, classes.
+// If hubc >= 0, it is not a quadratic row but the inequality S for the colour hubc, which is stored in the same way.
+const int SID = 900000000;  // SID + c is the number of the inequality S for the colour c
 struct VDef {
+  int hubc = -1;
   int id = 0;
   ll tau = 0, q = 0;
   array<int, 5> u{};
@@ -508,6 +520,17 @@ inline unsigned key(const T& t) {
 // exact doubled coefficients times D^2 and right side; valid at every node (labels not named at the time of the
 // definition are read as *)
 void evalV(const Node& n, const VDef& d, vector<int>& vc, int& rh) {
+  if (d.hubc >= 0) {  // S: the types with exactly one hub, in the colour hubc, and at most one half have weight <= 1
+    int N = n.A.size();
+    vc.assign(N, 0);
+    rh = 10000;
+    for (int j = 1; j < N; j++) {
+      int p, h;
+      prf(n.A[j], p, h);
+      if (p == 1 && h <= 1 && val(n.A[j][d.hubc]) == 2) vc[j] = 2 * VS;
+    }
+    return;
+  }
   static unordered_map<unsigned, int> H;
   H.clear();
   const ll D2 = (ll)DD * DD, L = d.q * d.q;
@@ -684,12 +707,45 @@ int vcut(Node& n, const vector<double>& w) {
   addrow(n, {'V', V.id, (int)n.V.size() - 1, V.rh});
   return 1;
 }
+// adds the violated inequalities S
+int srow(Node& n, const vector<double>& w) {
+  static VP D[5];
+  int N = n.A.size(), add = 0;
+  double z[5] = {};
+  for (int j = 1; j < N; j++)
+    if (w[j] > 1e-7) {
+      int p, h;
+      prf(n.A[j], p, h);
+      if (p == 1 && h <= 1)
+        for (int c = 0; c < s; c++)
+          if (val(n.A[j][c]) == 2) z[c] += w[j];
+    }
+  for (int c = 0; c < s; c++)
+    if (z[c] > 1.001) {
+      bool dup = false;
+      for (auto& q : n.R) dup |= q.k == 'V' && q.a == SID + c;
+      if (dup || n.m >= CAP - 5) continue;
+      if (!D[c]) {
+        D[c] = make_shared<VDef>();
+        D[c]->hubc = c;
+        D[c]->id = SID + c;
+      }
+      VCut V;
+      V.d = D[c];
+      V.id = D[c]->id;
+      evalV(n, *D[c], V.vc, V.rh);
+      n.V.push_back(V);
+      addrow(n, {'V', V.id, (int)n.V.size() - 1, V.rh});
+      add++;
+    }
+  return add;
+}
 double bound(Node& n, vector<double>& w) {
   int vr = 0;
   double v = solve(n);
   while (v > thr - 2e-5) {
     getw(n, w);
-    int a = pool(n, w);
+    int a = pool(n, w) + srow(n, w);
     if (!a && vr < VR) {
       vr++;
       a = vcut(n, w);
@@ -773,7 +829,8 @@ string rowsstr(const vector<Mul>& I) {
     const Row& r = m.r;
     ll x = m.x;
     if (hv && r.k != 'V') x *= VS;
-    if (r.k == 'V') {
+    if (r.k == 'V' && m.d->hubc >= 0) sprintf(b, " S%d:%lld", m.d->hubc, x * VS);
+    else if (r.k == 'V') {
       sprintf(b, " V%d:%lld", r.a, x);
       if (emV.insert(r.a).second) {
         const VDef& d = *m.d;
@@ -1062,7 +1119,7 @@ void child(const Node& n, const T& t, Node& k) {
           }
         }
       for (size_t q = 0; q < L.size(); q++)
-        if (comp(L[q], ti, (1 << s) - 1) == 2 && (in(k.F, L[q]) || !KL(L[q]))) {
+        if (comp(L[q], ti, (1 << s) - 1) == 2 && !apart(L[q], ti) && (in(k.F, L[q]) || !KL(L[q]))) {
           if (q == 0) {
             got = true;
             mapo[j] = k.A.size();
@@ -1158,7 +1215,7 @@ struct Est {
       const T& t = n.A[i];
       int r = 0;
       for (int c = 0; c < s; c++) r |= tb[c][(int)t[c]];
-      k += r == 7;
+      k += r == 7 && !apart(n.A[j], t);
     }
     return e[j] = k * sc * .01 + 1e-3;
   }
@@ -1278,14 +1335,14 @@ bool prop(Node& n) {
             const T& a = n.A[C[(i * 7 + j) % z]];
             int r = 0;
             for (int c = 0; c < s; c++) r |= NT[(int)a[c]][(int)t[c]];
-            ok = r == 7 || C[(i * 7 + j) % z] == j;
+            ok = (r == 7 && !apart(a, t)) || C[(i * 7 + j) % z] == j;
           }
           if (!ok && z % 7 == 0)
             for (size_t i = 0; i < z && !ok; i++) {
               const T& a = n.A[C[i]];
               int r = 0;
               for (int c = 0; c < s; c++) r |= NT[(int)a[c]][(int)t[c]];
-              ok = r == 7 || C[i] == j;
+              ok = (r == 7 && !apart(a, t)) || C[i] == j;
             }
           if (!ok) {
             if (!lg_) PL.push_back(id_), lg_ = true;
@@ -1632,6 +1689,10 @@ void fresh(const Piece& p) {
   cutid = p.c.second;
   cutsn = nodes = lps = certfail = 0;
   stop_ = NOCL = false;
+  last = Dual();
+  mI.clear();
+  PL.clear();
+  memset(LW, 0, sizeof LW);
 }
 // Lines of the log: number DONE|SPLIT depth nodes path
 bool master(Node& root, int W, const string& head) {
@@ -1765,6 +1826,9 @@ int main(int ac, char** av) {
       CT[a][b] = (a / 3 == b / 3 && a % 3 + b % 3 >= 2) ? (a / 3 == FR ? 1 : 2) : 0;
       auto dom = [&](int x, int y) { return y % 3 == 0 || (x / 3 == y / 3 && x / 3 != FR && x % 3 >= y % 3); };
       NT[a][b] = (CT[a][b] ? 1 : 0) | (dom(a, b) ? 0 : 2) | (dom(b, a) ? 0 : 4);
+      bool star = a / 3 == FR && b / 3 == FR, same = a / 3 == b / 3 && !star;
+      int ca = a % 3 + 1, cb = b % 3 + 1;  // 1 at a zero, 2 at a half
+      AP[a][b] = a % 3 == 2 || b % 3 == 2 ? (same || star ? 65536 : 256) : same ? max(ca, cb) : ca + cb;
     }
   string root = av[1], ex = av[4];
   CD = av[2];
@@ -1803,7 +1867,7 @@ int main(int ac, char** av) {
       return o.find(a) < o.find(b);
     });
     if ((" " + ex + " ").find(" " + k + " ") != string::npos) continue;
-    if (comp(t, f, (1 << s) - 1) < 2) continue;
+    if (comp(t, f, (1 << s) - 1) < 2 || apart(t, f)) continue;
     n.A.push_back(t);
     n.al.push_back(1);
   }

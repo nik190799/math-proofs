@@ -82,7 +82,30 @@ bool above(const Card& x, const Card& y) {
     if (y.v[c] && !(x.lab[c] != STAR && x.lab[c] == y.lab[c] && x.v[c] >= y.v[c])) return false;
   return true;
 }  // x has at every label at least the values of y; then x and y are not both in P (exchange lemma)
-bool both(const Card& x, const Card& y) { return !above(x, y) && !above(y, x); }
+// The pair rule (Lemma 8). If x and y are in P and their labels in c are different, every type of P misses one of these two
+// labels and is compatible with x or y in another colour. If x and y have no hub there, the numbers 1 at the labels of
+// their zeros and 2 at the labels of their halves are a cover. A sum <= claim is a contradiction. Two labels "*" may be
+// equal: then c is not used, and in the other colours the greater sum is taken.
+bool paired(const Card& x, const Card& y) {
+  for (int c = 0; c < s; c++) {
+    if (x.lab[c] == y.lab[c]) continue;
+    i64 cost = 0;
+    bool ok = true;
+    for (int d = 0; d < s && ok; d++)
+      if (d != c) {
+        if (x.v[d] == 2 || y.v[d] == 2) {
+          ok = false;
+          break;
+        }
+        int a = x.v[d] ? 2 : 1, b = y.v[d] ? 2 : 1;
+        cost += x.lab[d] == y.lab[d] && x.lab[d] != STAR ? std::max(a, b) : a + b;
+      }
+    if (ok && cost * CAP <= claim) return true;
+  }
+  return false;
+}
+// two different types with these patterns can be in P together
+bool both(const Card& x, const Card& y) { return !above(x, y) && !above(y, x) && !paired(x, y); }
 int zeros(const Card& x) {
   int z = 0;
   for (int c = 0; c < s; c++)
@@ -96,7 +119,7 @@ bool hub(const Card& x) {
 }
 bool possible(int mask) {
   return __builtin_popcount(mask) * CAP < 10 * CAP - claim;
-}  // number of colours less than q = 10-claim
+}  // number of colours less than 10-claim
 string prof(const Card& x) {
   string r;
   for (int c = 0; c < s; c++) r += "0h1"[(int)x.v[c]];
@@ -220,6 +243,9 @@ void rowsok(const Node& n, vector<Ineq>& I) {
     if (r.k != 'O' && r.k != 'M' && r.k != 'V' && (r.a < 0 || r.a >= s)) bad("colour");
     switch (r.k) {
       case 'V': break;
+      case 'S':
+        if (claim < 8 * CAP) bad("S needs a claim >= 8");
+        break;
       case 'L':
       case 'Q': lab(r.b); break;
       case 'U': break;
@@ -250,6 +276,7 @@ i64 right(const Ineq& r) {
   static const i64 M[5] = {0, 2, 3, 4, 6}; /* M(1), ..., M(4) */
   switch (r.k) {
     case 'V': return CAP * r.r;
+    case 'S': return CAP;
     case 'L': return CAP;
     case 'Q':
     case 'U': return 0;
@@ -271,6 +298,7 @@ struct Table {
   i64 t[MAXC][64][3], z[32];
   vector<std::pair<i64, const Quad*>>
       V;  // twice the coefficient of a type, as a sum over colours plus a term for its zero set
+  i64 one[MAXC] = {0, 0, 0, 0, 0};  // the rows S, one number for each colour
   Table(const vector<Ineq>& I, const vector<std::shared_ptr<Quad>>* Q = nullptr) {
     size_t vi = 0;
     memset(t, 0, sizeof t);
@@ -282,6 +310,7 @@ struct Table {
       i64 m = r.m;
       switch (r.k) {
         case 'V': V.push_back({m, Q ? (*Q)[vi++].get() : quads.at(r.a).get()}); break;
+        case 'S': add(one[r.a], 2 * m); break;
         case 'L':
           add(t[r.a][r.b + 1][1], m);
           add(t[r.a][r.b + 1][2], 2 * m);
@@ -324,6 +353,8 @@ struct Table {
           if (x > (1LL << 59) || x < -(1LL << 59)) bad("overflow");
     for (i64 x : z)
       if (x > (1LL << 59) || x < -(1LL << 59)) bad("overflow");
+    for (i64 x : one)
+      if (x > (1LL << 59)) bad("overflow");
   }
   i64 at(const Card& x, const int* u) const {
     i64 r = z[zeros(x)];
@@ -334,6 +365,12 @@ struct Table {
       y.lab[c] = l;
       r += t[c][l + 1][(int)x.v[c]];
     }
+    int hubs = 0, halves = 0, hc = 0;
+    for (int c = 0; c < s; c++) {
+      if (x.v[c] == 2) hubs++, hc = c;
+      halves += x.v[c] == 1;
+    }
+    if (hubs == 1 && halves <= 1 && __builtin_add_overflow(r, one[hc], &r)) bad("overflow");
     for (auto& v : V) {
       i64 e;
       if (__builtin_mul_overflow(v.first, v.second->at(y), &e) || __builtin_add_overflow(r, e, &r)) bad("overflow");
@@ -371,7 +408,7 @@ vector<Ineq> parse(std::istringstream& in) {
         i = e + 1;
       }
     }
-    size_t want = r.k == 'O' ? 0 : strchr("UMV", r.k) ? 1 : r.k == 'R' ? 3 : 2;
+    size_t want = r.k == 'O' ? 0 : strchr("UMVS", r.k) ? 1 : r.k == 'R' ? 3 : 2;
     if (x.size() != want) bad("row " + w);
     if (want > 0) r.a = x[0];
     if (want > 1) r.b = x[1];
@@ -470,7 +507,7 @@ bool useclause(Node& n, const Dual& D) {
   return gone(n);
 }
 // exchange lemma: numbers mu on F, minus their sum on the tested pattern
-void exchange(Node& n, const vector<i64>& mu) {
+void exchangeRule(Node& n, const vector<i64>& mu) {
   if (mu.size() != n.F.size()) bad("E: length");
   i64 S = 0;
   for (i64 x : mu) S += x;
@@ -556,7 +593,7 @@ Node child(const Node& n, const Card& y) {
           if (nw[c] && x.lab[c] == STAR) z.lab[c] = n.u[c];
           else ok = false;
         }
-      if (ok && sure(z, t)) k.A.push_back(z);
+      if (ok && sure(z, t) && !paired(z, t)) k.A.push_back(z);
     }
   return k;
 }
@@ -712,7 +749,7 @@ void node(Reader& R, Node& n) {
     if (k == 'E') {
       vector<i64> mu;
       while (in >> w) mu.push_back(num(w, -1000, 1000));
-      exchange(n, mu);
+      exchangeRule(n, mu);
       dead = gone(n);
     } else if (k == 'W') {
       witness(n);
@@ -830,7 +867,7 @@ void header(const string& l) {
   if (kind == 'N' ? (h || !z) : kind == 'A' ? (h || z) : (!h || !z)) bad("root kind");
   if (excl.count(canon(rootname))) bad("the root itself is excluded");
 }
-// the profiles that the lemmas allow: N without a hub, with zeros (Lemma 4), H with hubs and zeros (Lemma 8)
+// the profiles that the lemmas allow: N without a hub, with zeros (Lemma 5), H with hubs and zeros (Lemma 7)
 void profiles(vector<string>& N, vector<string>& H) {
   int P = 1;
   for (int i = 0; i < s; i++) P *= 3;
@@ -876,7 +913,7 @@ void file(std::istream& in) {
     if (kind == 'A' && (z || hub(t))) continue;
     if (!hub(t) && z && !possible(z)) continue;
     if (excl.count(canon(prof(t)))) continue;
-    if (!sure(t, root)) continue;
+    if (!sure(t, root) || paired(t, root)) continue;
     n.A.push_back(t);
   }
   if (kind == 'O') {
@@ -886,7 +923,7 @@ void file(std::istream& in) {
       if (!excl.count(a)) bad("O root: " + a + " is not excluded");
     for (auto& a : H)
       if (a != canon(rootname) && !excl.count(a))
-        bad("O root: " + a + " is not excluded, Lemma 8 may give another type");
+        bad("O root: " + a + " is not excluded, Lemma 7 may give another type");
   }
   store.clear();
   sid.clear();

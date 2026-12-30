@@ -16,7 +16,7 @@ The same bounds hold for the path $P_{2n}$ with $2n$ points, because $C_{2n}$ co
 
 | $k$ | factor here | factor on the page [proof-cycles-five-or-more-colours.md](proof-cycles-five-or-more-colours.md) | lower bound $2k-2$ |
 |---|---|---|---|
-| 5 | 8.5 (the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md) has the better 8.2, by computer) | 8.583 | 8 |
+| 5 | 8.5 (the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md) has the better 8.1, by computer) | 8.583 | 8 |
 | 6 | 10.5 | 10.568 | 10 |
 | 7 | 12.5 | 12.558 | 12 |
 | 18 | 34.5 | 34.522 | 34 |

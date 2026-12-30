@@ -1,6 +1,6 @@
 # Long even cycles in five colours: R₅(C₂ₙ) < 8.3354n for large n
 
-*A smaller factor, 8.2, is on the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md). Its proof uses a larger computer check. We keep the proof below because it is mostly by hand.*
+*A smaller factor, 8.1, is on the page [proof-cycles-five-colours-2.md](proof-cycles-five-colours-2.md). Its proof uses a larger computer check. We keep the proof below because it is mostly by hand.*
 
 ## 1. Result
 
