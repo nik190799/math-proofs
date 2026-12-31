@@ -100,11 +100,15 @@ The proof is partly by computer, in exact arithmetic. It gives no explicit n or 
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 5, as n grows:
 
 - **R_k(C₂ₙ) ≤ (2k − 1.52)·n + o(n)**, for k ≥ 24 also **(2k − 7/4 + 7.5/k)·n + o(n)**, and for k ≥ 49 also (2k − 3/2 − 1/√k)·n + o(n). The best bound we
-  found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n, so the exact factor stays open
+  found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n
 - **for five colours R₅(C₂ₙ) ≤ 8.1·n + o(n).** The conjectured factor is 8. This proof is partly by computer, in exact arithmetic
 
 The same bounds hold for paths with 2n points. The proof for every k is by hand, with some exact arithmetic by computer. They give no
-explicit n. No human expert has read them yet. We found no earlier claim of these bounds, but not every place could be searched.
+explicit n. No human expert has read them yet.
+
+Stronger results were claimed earlier, on 22 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/four-vertex-paths-in-partitionable-graphs/tree/main/21-long-cycles-paths): the factor 2(k − 1) for
+5 ≤ k ≤ 19, a factor below 2(k − 1) + 1/4 for every k ≥ 20, and the exact five-colour values for long loops. We learned of it on
+31 December 2026 and have not checked its proof. The proofs here are independent of theirs.
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.

@@ -1,5 +1,7 @@
 # Long even cycles in five or more colours: at most (2k-33/25)n
 
+*Stronger results claimed earlier.* C. Qiao, Z. Lu and Q. Ying, [A Finite Model for the Multicolor Ramsey Numbers of Long Even Cycles and Paths](https://github.com/Conrules/four-vertex-paths-in-partitionable-graphs/tree/main/21-long-cycles-paths), posted on 22 December 2026, before this page, state the factor 2(k-1) for 5 ≤ k ≤ 19, a factor below 2(k-1)+1/4 for every k ≥ 20, and the exact five-colour values for long cycles. This covers every bound for five or more colours on this page. We learned of it on 31 December 2026 and have not checked its proof. The proof here is independent of theirs.
+
 Worked out with the help of an AI assistant. No human expert has read this proof yet.
 
 *Smaller factors for every k ≥ 5 are on the pages [proof-cycles-five-or-more-colours-2.md](proof-cycles-five-or-more-colours-2.md) and [proof-cycles-five-or-more-colours-3.md](proof-cycles-five-or-more-colours-3.md). We keep the proof below because it is a different one.*
