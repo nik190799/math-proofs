@@ -1,5 +1,7 @@
 # Deleting one element from an additive basis
 
+Archived version: [doi:10.5281/zenodo.25819777](https://doi.org/10.5281/zenodo.25819777) (Zenodo).
+
 This continues [Erdős problem 336](../README.md). Here an element is deleted from a basis, and the question is how many summands are then needed.
 
 A set A has order at most h if almost every element (all but finitely many) is a sum of exactly h elements of A, repetitions allowed. Delete an element a such that the rest is still a basis of some order. How large can the new order be? For sets of integers bounded below, the largest value is the function X(h) of Erdős and Graham, studied by Plagne (2004). For an infinite abelian group G it is X_G(h), introduced by Lambert, Lê and Plagne (2015).
