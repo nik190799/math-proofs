@@ -259,27 +259,27 @@ This is a positive semidefinite quadratic form in *v*. (If there is no regular c
 
 $$\Omega(\epsilon_x) \le \tfrac{b'}3(\tfrac14 - \theta)^2 + \tfrac l2(1 + \theta)^2 + \tfrac12(q + 1 - b' - l)\theta^2 .$$
 
-The minimum over *θ* is $E(b', l)$. Hence $U'_{xx} \ge b_x$. In the situation of (T4) take *θ* = 0. Then all $Z_i(x)$ are $\tfrac14$ or 0, the colour with at least 10 selected blocks costs at most $\tfrac1{160}$, and each of the at most $j - 1$ other labels at most $\tfrac1{48}$. This gives (T4) once (7) is proved with the smaller bound.
+The minimum over *θ* is $E(b', l)$. Hence $U_{xx}' \ge b_x$. In the situation of (T4) take *θ* = 0. Then all $Z_i(x)$ are $\tfrac14$ or 0, the colour with at least 10 selected blocks costs at most $\tfrac1{160}$, and each of the at most $j - 1$ other labels at most $\tfrac1{48}$. This gives (T4) once (7) is proved with the smaller bound.
 
 ### 3.4 The trace and the sum
 
-**Trace bound (QLY Lemma 5.1).** Let *v* be positive on *Y* and let $h' \ge Uv$ in every coordinate with all $h'_x > 0$. Then
+**Trace bound (QLY Lemma 5.1).** Let *v* be positive on *Y* and let $h' \ge Uv$ in every coordinate with all $h_x' > 0$. Then
 
-$$\sum_{x \in Y} \frac{U'_{xx}v_x}{h'_x} \le B_0 - q + a_{\ast} . \qquad (19)$$
+$$\sum_{x \in Y} \frac{U_{xx}'v_x}{h_x'} \le B_0 - q + a_{\ast} . \qquad (19)$$
 
-*Proof.* For real numbers $y_x$ we have $\sum_x h'_xy_x^2/v_x - \sum U_{xx'}y_xy_{x'} \ge \tfrac12\sum U_{xx'}v_xv_{x'}(y_x/v_x - y_{x'}/v_{x'})^2 \ge 0$. Let *W* be the diagonal matrix with entries $\sqrt{v_x/h'_x}$. Then the identity minus $WUW$ is positive semidefinite, hence so is the identity minus $WU'W$. The matrix $WU'W$ has at most as many positive eigenvalues as the codimension (18), and each is at most 1. So its trace, the left side of (19), is at most (18). ∎
+*Proof.* For real numbers $y_x$ we have $\sum_x h_x'y_x^2/v_x - \sum U_{xx'}y_xy_{x'} \ge \tfrac12\sum U_{xx'}v_xv_{x'}(y_x/v_x - y_{x'}/v_{x'})^2 \ge 0$. Let *W* be the diagonal matrix with entries $\sqrt{v_x/h_x'}$. Then the identity minus $WUW$ is positive semidefinite, hence so is the identity minus $WU'W$. The matrix $WU'W$ has at most as many positive eigenvalues as the codimension (18), and each is at most 1. So its trace, the left side of (19), is at most (18). ∎
 
 **Choice of Y.** Let *Y* be the set of the nonanchors *x* with $b_x > 0$ that are not centred in a giant block, and let *v* be the restriction of *u* to *Y*. Put
 
-$$h'_x = (Uv)_x + h_x^{+} - (D^{+}Tv)_x .$$
+$$h_x' = (Uv)_x + h_x^{+} - (D^{+}Tv)_x .$$
 
-Since $Tv \le \bar u$, we have $D^{+}Tv \le h^{+}$, so $h' \ge Uv$. For *x* in *Y* also $(Uv)_x \ge (D^{+}Tv)_x$, so $h'_x \ge h_x^{+}$. Moreover $h'_x \ge U_{xx}u_x \ge U'_{xx}u_x > 0$. The sum of $u_xh'_x$ over *Y* is the sum of $u_xh_x^{+}$ over *Y* plus the sum of $(Tv)_U(D^{+}Tv)_U$ over the anchors *U* of regular colours, and the last sum is at most the sum of their $h_U^{+}$. So
+Since $Tv \le \bar u$, we have $D^{+}Tv \le h^{+}$, so $h' \ge Uv$. For *x* in *Y* also $(Uv)_x \ge (D^{+}Tv)_x$, so $h_x' \ge h_x^{+}$. Moreover $h_x' \ge U_{xx}u_x \ge U_{xx}'u_x > 0$. The sum of $u_xh_x'$ over *Y* is the sum of $u_xh_x^{+}$ over *Y* plus the sum of $(Tv)_U(D^{+}Tv)_U$ over the anchors *U* of regular colours, and the last sum is at most the sum of their $h_U^{+}$. So
 
-$$\sum_x \bar u_xh_x^{+} \ge \sum_{x \in Y} u_xh'_x + \sum_{x \in R \setminus Y} u_xh_x^{+} + \sum_{U} h_U^{+}, \qquad (20)$$
+$$\sum_x \bar u_xh_x^{+} \ge \sum_{x \in Y} u_xh_x' + \sum_{x \in R \setminus Y} u_xh_x^{+} + \sum_{U} h_U^{+}, \qquad (20)$$
 
-the last sum over the anchors of special colours. For *x* in *Y* and $0 \le \lambda_x \le h_x^{+} \le h'_x$ the definition of *F* gives $h'_x \ge F(b_x, \lambda_x) - zb_x/h'_x$. With (19)
+the last sum over the anchors of special colours. For *x* in *Y* and $0 \le \lambda_x \le h_x^{+} \le h_x'$ the definition of *F* gives $h_x' \ge F(b_x, \lambda_x) - zb_x/h_x'$. With (19)
 
-$$\sum_{x \in Y} u_xh'_x \ge \sum_{x \in Y} u_xF(b_x, \lambda_x) - z(B_0 - q + a_{\ast}) . \qquad (21)$$
+$$\sum_{x \in Y} u_xh_x' \ge \sum_{x \in Y} u_xF(b_x, \lambda_x) - z(B_0 - q + a_{\ast}) . \qquad (21)$$
 
 If $b_x \le 0$ and *x* is not centred in a giant block, then $h_x^{+} \ge \lambda_x = F(b_x, \lambda_x)$.
 
