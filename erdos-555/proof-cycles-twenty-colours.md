@@ -653,4 +653,4 @@ The other rows, test by test:
 
 The rows $f = 0, \dots, 20$ cover every number of anchors. In each row a strict model for 20 colours leads to a contradiction. So the largest mass of a model with 20 colours is at most 38. By (A) it is at least 38, and the leading coefficient is 19 for even cycles and for paths. This proves the theorem, given the quoted results of Section 2.
 
-The proof does not extend to 21 colours as it stands, and it gives no information about the error terms.
+The proof does not extend to 21 colours as it stands (for 21 and 22 colours see [proof-cycles-twenty-one-colours.md](proof-cycles-twenty-one-colours.md)), and it gives no information about the error terms.
