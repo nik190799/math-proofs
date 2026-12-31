@@ -15,6 +15,7 @@ A set A has order at most h if almost every element (all but finitely many) is a
 | File | Content |
 |---|---|
 | `proof.md` | Definitions, statements and full proofs |
+| `proof.pdf` | The same as a PDF |
 | `check.py` | Re-checks the integer examples for h ≤ 80, the exponent-2 examples for h ≤ 6, the exponent-3 examples for h = 3..7, and the finite statement TS1(h) for h = 2, 6 (and 7) |
 
 ## What this rests on

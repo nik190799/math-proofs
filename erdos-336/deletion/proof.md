@@ -1,4 +1,4 @@
-# Deleting an element from an additive basis: integers, abelian groups, and groups of exponent 2
+# Deleting an element from an additive basis: integers, abelian groups, and groups of prime exponent
 
 Nikhil Kadalge, December 2026. Not peer reviewed; no human expert has read this proof.
 
