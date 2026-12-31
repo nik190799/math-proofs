@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 507, f₂(7) ≤ 1855 and f₂(8) ≤ 6055. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
+Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 15. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85, f₂(9) ≥ 122, f₂(10) ≥ 163, f₂(11) ≥ 212, f₂(12) ≥ 254, f₂(13) ≥ 272, f₂(14) ≥ 314 and f₂(15) ≥ 350; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, with better values for 6 ≤ n ≤ 15, among them f₂(6) ≤ 507, f₂(7) ≤ 1855 and f₂(8) ≤ 6055. For large n the bound f₂(n) ≤ 240·n³·ln n is better; it also holds for every n ≥ 5 and is proved in [a separate text](cubic.md). The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
 
 ## 1. Results and earlier work
 
@@ -10,9 +10,13 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 
 **Theorem 1.** f₂(n) ≥ n² − n + 1 for every n ≥ 3.
 
-**Theorem 2** (computer-assisted). f₂(5) ≥ 26, f₂(8) ≥ 85, f₂(9) ≥ 122.
+**Theorem 2** (computer-assisted). f₂(5) ≥ 26, f₂(8) ≥ 85, f₂(9) ≥ 122, f₂(10) ≥ 163, f₂(11) ≥ 212, f₂(12) ≥ 254, f₂(13) ≥ 272, f₂(14) ≥ 314, f₂(15) ≥ 350.
 
-**Theorem 3** (computer-assisted for n ≤ 1000). f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5. For 6 ≤ n ≤ 12 the better values in the table hold.
+**Theorem 3** (computer-assisted for n ≤ 1000). f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5. For 6 ≤ n ≤ 15 the better values in the table hold.
+
+**Theorem C** (computer-assisted). f₂(n) ≤ 240·n³·ln n for every n ≥ 5.
+
+For n ≤ 1099 Theorem C is weaker than Theorem 3 and follows from it. From n = 1100 on it is better, for example by a factor 4 at n = 10,000. The proof for n ≥ 1100 is in the separate text [cubic.md](cubic.md); it uses parts of Section 4. Nothing in the present text depends on Theorem C.
 
 **Theorem 4** (computer-assisted). f₂(5) ≤ 140.
 
@@ -25,9 +29,12 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 | 7 | 43 | 62 (Beltran) | **1855** | 21826 |
 | 8 | 57 | **85** | **6055** | 56008 |
 | 9 | 73 | **122** | **15137** | 126225 |
-| 10 | 91 | | **26155** | 257905 |
-| 11 | 111 | | **42573** | 488026 |
-| 12 | 133 | | **66046** | 868176 |
+| 10 | 91 | **163** | **26155** | 257905 |
+| 11 | 111 | **212** | **42573** | 488026 |
+| 12 | 133 | **254** | **66046** | 868176 |
+| 13 | 157 | **272** | **98528** | 1467973 |
+| 14 | 183 | **314** | **142335** | 2378845 |
+| 15 | 211 | **350** | **200017** | 3718170 |
 
 Bold entries are proved here. The value f₂(3) = 7 is due to Erdős, and f₂(4) = 13 is proved in [another text of this repository](../proof-13.md); neither is used below.
 
@@ -37,20 +44,40 @@ Let f₁(n) be the corresponding number for points on a line. On the way we show
 
 - Yitzchak Shmalo (*Structural bounds and exact cube certificates for rainbow distances*, Zenodo record 24733737) proved, for every dimension d, a bound that for d = 2 reads f₂(n) ≤ 2K² − q² + 1 with q = C(n−1,2) and K = nq. The last column evaluates it.
 - Mandrilsquad1441 (Beltran), repository github.com/Mandrilsquad1441/erdos-resultados, folder erdos1088, gave f₂(5) ≥ 25, f₂(6) ≥ 38 and f₂(7) ≥ 62 with sets in the triangular lattice, and also considered regular polygons with their centre for small n.
-- For large n more is known, without explicit constants. Clemen, Führer and Roche-Newton (arXiv 2606.05841) prove that every N points of the plane contain a good subset of size at least cN^(1/3), so f₂(n) ≤ Cn³; earlier, Lefmann and Thiele (*Point sets with distinct distances*, 1995) had cN^(1/4), and Charalambides (arXiv 1211.1776) cN^(1/3)/log N. These results give no value of c or C. So the exponent 3.75 of Theorem 3 is smaller than the 4 that follows from Lefmann and Thiele, but larger than the 3 of Clemen, Führer and Roche-Newton; what Theorem 3 adds is an explicit constant, valid for every n ≥ 5. In the other direction, Lee, Pohoata and Zhu (arXiv 2607.05374) announce sets which imply f₂(n) ≥ n^(2+ε) for some ε > 0 and all large n. If so, no formula that grows like n² can be right for all n.
+- For large n more is known, without explicit constants. Clemen, Führer and Roche-Newton (arXiv 2606.05841) prove that every N points of the plane contain a good subset of size at least cN^(1/3), so f₂(n) ≤ Cn³; earlier, Lefmann and Thiele (*Point sets with distinct distances*, 1995) had cN^(1/4), and Charalambides (arXiv 1211.1776) cN^(1/3)/log N. These results give no value of c or C. So the exponent 3.75 of Theorem 3 is smaller than the 4 that follows from Lefmann and Thiele, but larger than the 3 of Clemen, Führer and Roche-Newton; what Theorem 3 adds is an explicit constant, valid for every n ≥ 5. Theorem C has the exponent 3, but with an additional factor ln n. So for large n it is weaker than the bound f₂(n) ≤ Cn³, which is due to Clemen, Führer and Roche-Newton; again only the explicit constant is new, and the order n³·ln n was known before, too (see cubic.md). In the other direction, Lee, Pohoata and Zhu (arXiv 2607.05374) announce sets which imply f₂(n) ≥ n^(2+ε) for some ε > 0 and all large n. If so, no formula that grows like n² can be right for all n.
 - I could read only the abstract of the paper by Lefmann and Thiele. I could not consult Erdős's 1975 paper, MathSciNet or zbMATH.
 
 ## 2. Lower bounds
 
 **Proof of Theorem 1.** Let m = n(n−1) − 1. This number is odd and at least 5. Take the regular m-gon with its centre, n(n−1) points in all. The vertices determine only (m−1)/2 = C(n,2) − 1 different distances, so no n vertices form a good set. A good set that contains the centre contains at most one vertex, because any two vertices have the same distance from the centre. So it has at most two points. As n ≥ 3, there is no good subset of n points. ∎
 
-**Proof of Theorem 2.** The following sets are n-free. Each check goes through all subsets in exact arithmetic.
+**Proof of Theorem 2.** The following sets are n-free. Each check is an exhaustive search in exact arithmetic.
 
 - *n = 5, 25 points.* Let ζ = e^(2πi/12). The set consists of 0, the twelve points ζᵏ, and the twelve points ζᵏ(ζ − 1). It is a centre with two regular 12-gons, with radii 1 and 2 sin 15°, turned by 15° against each other. It has 12 different distances, and none of its 53,130 subsets of five points is good (`ring25.py`, computing in ℤ[ζ]).
 - *n = 8, 84 points.* In the triangular lattice {a + bω}, ω = e^(2πi/6), take the points whose squared distance from the centre of a lattice triangle is at most 73/3 and is not 67/3 (`lattice.cpp`).
 - *n = 9, 121 points.* In the same lattice take the points whose squared distance from a fixed lattice point is at most 31 (`lattice.cpp`).
+- *n = 10, 162 points.* In the same lattice take the points whose squared distance from the centre (1 + ω)/3 of the triangle 0, 1, ω is at most 133/3. These are 168 points, and 12 of them have the distance 133/3. Leave out six of these, the points a + bω where a and b are two different ones of the numbers 2, 6, −7 (`patch.cpp`).
+- *n = 11, …, 15.* In the same lattice take the points whose squared distance from a fixed lattice point is at most R, with R from the following table (`patch.cpp`).
 
-The program also confirms Beltran's sets of 37 and 61 points for n = 6 and 7, the lattice points with squared distance at most 9 and at most 16 from a lattice point. ∎
+| n | R | points | different distances | C(n,2) |
+|---|---|---|---|---|
+| 10 | (see above) | 162 | 57 | 45 |
+| 11 | 57 | 211 | 72 | 55 |
+| 12 | 67 | 253 | 84 | 66 |
+| 13 | 75 | 271 | 92 | 78 |
+| 14 | 84 | 313 | 103 | 91 |
+| 15 | 93 | 349 | 114 | 105 |
+
+*The search in `patch.cpp`.* The program computes with whole numbers: lengths are multiplied by 3, so that all coordinates and squared distances are whole. It builds up a good set point by point. At each step let P be the set of the k points chosen so far, and Q the set of all points that can be added to P one at a time and that are not excluded by earlier steps. A distance is *live* if it does not occur in P and has not been ruled out. The search continues in one of two ways; it takes the one that seems to need less work, and both lose nothing.
+
+- *By distances.* Suppose that L live distances still occur between two points of Q or between P and Q. A good n-set that contains P needs r = C(n,2) − C(k,2) of them. So it leaves at most L − r of them unused, and among any L − r + 1 of them it uses at least one. The program takes the L − r + 1 distances that occur least often (roughly; the choice has no influence on the correctness), goes through them in a fixed order, and tries for each of them all pairs of points with this distance that lie in Q or join P and Q. After that the distance is ruled out for the rest of this step. If L < r, there is nothing to find.
+- *By circles.* Let p be a chosen point. The n − k missing points have different distances from p. If the points of Q lie on m circles with centre p, then the missing points leave at most m − (n − k) of the circles unused. So one of the missing points lies on one of the m − (n − k) + 1 circles with the fewest points of Q. The program tries all points of these circles, one circle after the other; after that the points of the circle are removed from Q.
+
+*Symmetry.* The first step is always by distances, with P empty and Q the whole set X. Let G be the group of those of the 12 linear isometries of the lattice (about the centre of X) that take X into itself. The program checks that every element of G is a permutation of X that keeps all distances. G has 12 elements for n = 11, …, 15 and 6 for n = 10. For each distance d the program tries only one pair from each orbit of G on the pairs of points of X with distance d. This is enough: let S ⊂ X be a good n-set, and let d be the first of the L − r + 1 distances that S uses. Then S contains a pair {a,b} with distance d. Let {a',b'} be the pair that the program tries for the orbit of {a,b}, and let g ∈ G take {a,b} to {a',b'}. The set g(S) lies in X, is good, and has the same distances as S. So it contains {a',b'}, d is also the first of the distances that g(S) uses, and none of the distances ruled out before d occurs in g(S). So the search finds g(S), or another good n-set, when it tries {a',b'}. Symmetry is not used in later steps.
+
+These first pairs, one from each orbit, are numbered, and part k of m tries those with a number congruent to k modulo m. The parts together try all of them. No part finds a good set. As a test that the search does find good sets, it is also run on three sets that are not free: the points with squared distance at most 36 from a lattice point (127 points, n = 9), the 168 points above (n = 10), and the points with squared distance at most 49 from a lattice point (187 points, n = 10). In each of them it finds a good subset of n points, and the distances of this subset are then computed again from the coordinates.
+
+The programs `lattice.cpp` and `patch.cpp` also confirm Beltran's sets of 37 and 61 points for n = 6 and 7, the lattice points with squared distance at most 9 and at most 16 from a lattice point, and `patch.cpp` confirms the sets for n = 8 and 9 again. ∎
 
 I do not know whether any of these sets is largest possible.
 
@@ -199,7 +226,7 @@ T ≤ 5.471·N^2.2.
 
 *The recursion.* Let A = 32.836·N^0.2 + 3.02. Then κ₂ ≤ 6T/(N(N−1)) ≤ A. By Lemma 6, Q ≤ NT/4 + N³/8, so b₃ ≤ 4Q/(C(N,3) − T) ≤ 6T/N² + 3 + 0.01 ≤ A.
 
-Define κ*₂ = b*₃ = A, κ*₃ = 4A, and for k ≥ 4 let b*_k and κ*_k be the numbers that the first two inequalities of the second part of Lemma 7 give, read as equalities. They are upper bounds for b_k and κ_k as long as b*_j ≤ (N−j)/2 and κ*_j < N − j for all earlier j. Put a_k = κ*_k − b*_k for k ≥ 3 (not to be confused with the constant a). Then a₃ = 3A, and since (k−3)b*_k ≥ k·b*_{k−1} we get (k−2)a_k = kκ*_{k−1} − (k−3)b*_k ≤ k·a_{k−1}. Hence a_k ≤ C(k,2)·A. Further,
+Define κ*₂ = b*₃ = A, κ*₃ = 4A, and for k ≥ 4 let b*_k and κ*_k be the numbers that the first two inequalities of the second part of Lemma 7 give, read as equalities. They are upper bounds for b_k and κ_k as long as b*_j ≤ (N−j)/2 and κ*_j < N − j for all earlier j. Put a_k = κ*_k − b*_k for k ≥ 3 (not to be confused with the constant a). Then a₃ = 3A. All a_k are ≥ 0 as long as κ*_{k−1} ≤ D/2 with D = N − k + 1: then b*_{k−1}(D − b*_{k−1}) ≤ κ*_{k−1}(D − κ*_{k−1}), so (k−3)b*_k ≤ kκ*_{k−1}, and so (k−2)a_k = kκ*_{k−1} − (k−3)b*_k ≥ 0. Since (k−3)b*_k ≥ k·b*_{k−1} we get (k−2)a_k = kκ*_{k−1} − (k−3)b*_k ≤ k·a_{k−1}. Hence a_k ≤ C(k,2)·A. Further,
 
 b*_k = (k/(k−3))·b*_{k−1}·(1 + a_{k−1}/(N−k+1−κ*_{k−1})), so b*_k ≤ C(k,3)·A·exp(Σ_{3≤j<k} a_j/(N−j−κ*_j)).
 
@@ -217,7 +244,7 @@ By (1) there is a good n-set. ∎ (Theorem 3 for n > 1000.)
 
 For each of these n let N = ⌊8.8·n^3.75⌋. The program `formula.py` takes whole numbers J between ⌊N^(1/5)⌋ and N, J ≥ 3, with gaps of at most about 2 per cent. For each of them it computes a bound for X_J: from Lemma R2 for seven rational numbers k, and from Lemma R3, which bounds the numbers c_i and so the sum Σ_{i>J} c_i. Between two of the chosen J it uses that X_J and c_J decrease. Then it takes the best J₀ in Lemma R4 and gets a bound for T, and one for Q from Lemma 6. All these bounds are computed with whole numbers and fractions and rounded upwards. Finally `rec.cpp` runs the recursion with every rounding upwards. In 913 of the 996 cases Lemma 7 is enough; in the other 83 Lemma 8 is used as described in Section 4.1, with 60 cells for s and at most 40 pairs in the list. In every case the program obtains κ_k < N − k for all k < n. By (1) every set of N points contains a good n-set. ∎ (Theorem 3 for all n ≥ 5.)
 
-The proof does not use the table of Section 1. For n = 5, …, 12 the numbers ⌊8.8·n^3.75⌋ are 3678, 7287, 12989, 21432, 33334, 49486, 70746 and 98042; the values in the table, which are proved in Sections 5 and 6, are all smaller.
+The proof does not use the table of Section 1. For n = 5, …, 15 the numbers ⌊8.8·n^3.75⌋ are 3678, 7287, 12989, 21432, 33334, 49486, 70746, 98042, 132364, 174768 and 226373; the values in the table, which are proved in Sections 5 and 6, are all smaller.
 
 ### 4.5 A remark: what a better crossing lemma would give
 
@@ -640,9 +667,9 @@ Then it computes V(H) for all models of Lemma 18. The least value is larger than
 
 The number α does not appear in the certificate: it is only one of the sums over lines. The hypothesis that a line with 6 points mirrors at most 8 pairs is needed for this certificate. With 9 pairs the inequality of Lemma 16 fails for m = 6, k = 9.
 
-## 6. Six to twelve points
+## 6. Six to fifteen points
 
-In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 507 or more points has at most 10 points on every line, a 7-free set with 26 or more points at most 21, and an 8-free set in the plane never more than 43. Then a count of colour models as in Sections 5.4 to 5.8 follows, in Section 6.7 for n = 6 and in Section 6.10 for n = 7 and 8. For n = 9, …, 12 the recursion of Section 4.1 is used (Section 6.11). The programs are in the folder `verify/table`, those for Sections 6.7 and 6.10 in `verify/count-six` and `verify/count-seven-eight`. Lemma 10 with its classification is used, and Lemma 9 on which it rests. In Sections 6.7 and 6.10 we also use Sections 5.4 to 5.8, but nothing from Sections 5.2 and 5.3.
+In this section we prove the upper bounds of the table for 6 ≤ n ≤ 15. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 507 or more points has at most 10 points on every line, a 7-free set with 26 or more points at most 21, and an 8-free set in the plane never more than 43. Then a count of colour models as in Sections 5.4 to 5.8 follows, in Section 6.7 for n = 6 and in Section 6.10 for n = 7 and 8. For n = 9, …, 15 the recursion of Section 4.1 is used (Section 6.11). The programs are in the folder `verify/table`, those for Sections 6.7 and 6.10 in `verify/count-six` and `verify/count-seven-eight`. Lemma 10 with its classification is used, and Lemma 9 on which it rests. In Sections 6.7 and 6.10 we also use Sections 5.4 to 5.8, but nothing from Sections 5.2 and 5.3.
 
 Two sets on a line are *similar* if a map x ↦ λx + μ with λ ≠ 0 takes one to the other; so a set is similar to its mirror image. Let f₁(n) be the least m such that any m points on a line contain a good n-set. By Lemma 10 and the set {0,…,10} we have f₁(5) = 12.
 
@@ -1025,15 +1052,17 @@ So E[V(H)] > θ in both cases, a contradiction. This proves Propositions 38 and 
 
 ### 6.11 The values of the table for n ≥ 9
 
-Let 9 ≤ n ≤ 12, let N be the number in the table for n, and suppose that S is an n-free set with N points. `table.py` computes an upper bound for T from Lemma 5 (b) and (c) in exact arithmetic, and an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (With Propositions U, 38 and 39 this proves the table.)
+Let 9 ≤ n ≤ 15, let N be the upper bound in the table for n, and suppose that S is an n-free set with N points. `table.py` computes an upper bound for T from Lemma 5 (b) and (c) in exact arithmetic, and an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (With Propositions U, 38 and 39 this proves the table.)
 
-With one point less the program, with these settings, does not reach this conclusion in any of the four cases; finer cells would lower some of the values slightly.
+With one point less the program, with these settings, does not reach this conclusion in any of the seven cases; finer cells would lower some of the values slightly.
 
 ## 7. What was checked, and how
 
 | statement | program | second check |
 |---|---|---|
-| sets of 25, 84, 121 points | `ring25.py`, `lattice.cpp` | separately written searches (not included) |
+| set of 25 points | `ring25.py` | a separately written search (not included) |
+| sets of 84 and 121 points | `lattice.cpp` | `patch.cpp` |
+| sets of 162, 211, 253, 271, 313, 349 points | `patch.cpp` | a separate program (not included), for n = 10 and 11 two; `patch.cpp` finds good subsets in three sets that are not free |
 | Lemmas R1 to R4 | proved in the text | `test_circles.py`: all quantities counted on 13 sets with 12 to 484 points; Lemma R2 gives a bound in 168 of 480 cases |
 | Theorem 3, n ≤ 1000 | `formula.py`, `rec.cpp` | a separate program in ordinary floating point (not included), with the same result; with the constant 8.3 in place of 8.8 `formula.py` reaches no conclusion for n = 40, …, 60 |
 | the remark in Section 4.5 | `formula.py`, `conditional_table.py` | a separate program (not included), with the same four values; the preprint itself is not checked here |
@@ -1079,12 +1108,12 @@ With one point less the program, with these settings, does not reach this conclu
 | Proposition 39 (n = 8): inequality of Lemma 16, θ, least value of V | `count-seven-eight/certificate.py`, `models.cpp` | the same for n = 8 with a separate program (not included): 1,860,643 different models, ordinary floating point with a margin, the same θ and least value to 9 digits |
 | the table, n ≥ 9 | `table.py`, `bounds.py`, `rec.cpp` | `table_second.py`: another program for the recursion; the bound for T comes from `bounds.py` in both |
 
-**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `formula.py` are not included. An error in one of them could remain unnoticed. Theorem 3 and, for n ≥ 7, the table use the theorem of Ackerman quoted in Section 3; I have not checked its proof. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
+**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, for `formula.py` and for the sets with 162 to 349 points in Section 2 are not included; for n = 12, …, 15 the second program branches in the same two ways as `patch.cpp` and also uses the symmetry of the set. An error in one of them could remain unnoticed. Theorem 3 and, for n ≥ 7, the table use the theorem of Ackerman quoted in Section 3; I have not checked its proof. Theorem C rests in addition on the theorems and programs that [cubic.md](cubic.md) names. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
 
 In Section 6 the following rests on one program. (1) The runs of `classify6.cpp` and `classify.cpp` for starting sets K that have a free ratio: the exhaustive searches cover only sets of integers up to a certain width. (2) The families with 11, 12 and 13 points at all real t that are not exceptional: only `families.cpp`. (3) The interval program `arcs.cpp` for {0,…,10}, {0,…,11} and the sets in `critical.txt`. In this program the second exact rule next to the axis, that |y − p|² = |x − q|² is impossible for q ≠ i if |y − p|² is an integer, is confirmed only by the argument in the text: a version of the program with the rule applied wrongly, also for q = i, was not noticed by the tests. The bound 506 in Lemmas 26, 27 and 29 is exactly what is needed for f₂(6) ≤ 507 and leaves no reserve. The certificate for six points is checked by two programs; the difference between θ and the least value of V is 0.0141. The multipliers of (G3) and (G4) are small, so the certificate would also close with somewhat larger constants there, and the programs would not notice an error of this kind; these two inequalities rest on their short proofs and on the tests. The two programs for Section 6.7 were adapted from those for Section 5, so an error that both pairs share would remain.
 
 For Section 6.10 the package contains one program. The certificates for n = 7 and n = 8, with the condition (14), were also checked by separate programs, which are not included and have large parts in common with each other. The program in the package has many functions in common with `models.cpp` of Section 6.7. The differences between θ and the least value of V are only 0.0007 for n = 7 and 0.0010 for n = 8. The tests on real sets find a wrong sign or a wrong factor, but not a small error, because for these sets the inequality holds with much room. The bounds 21, 25 and 43 for points on a line rest on the programs for Lemmas 31 and 33.
 
-`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about three hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
+`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about three and a half hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
 
 Worked out with the help of an AI assistant.

@@ -2,12 +2,13 @@
 
     sh run_all.sh results
 
-needs Python 3 with the packages sympy and numpy, and g++ with C++17 (with `__float128`), uses at most four processes, or fewer with `JOBS=2 sh run_all.sh results`, takes about three hours with two processes (added up from runs of the groups, measured while other programs were running), and ends with `ALL CLOSED` and exit code 0 only if every one of the 300 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results five` (everything but the groups that follow), `formula` (Section 4, Theorem 3), `colour` (Sections 5.4 to 5.8), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9), `gaps` (Lemma S9), `table` (Section 6 without 6.7 and 6.10: Proposition 30, the points on a line for n = 7 and 8, and the values for 9 ≤ n ≤ 12), `count` (Section 6.7, the value for n = 6; it needs Proposition 30 from the group `table`) or `count78` (Section 6.10, the values for n = 7 and 8; it needs Lemma 31, Proposition 32 and Lemma 33 from the group `table`). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The numbers of parts are 12, 4, 9, 36, 58, 20, 138, 9 and 14. The group `count78` takes about six minutes with two processes. The group `table` alone takes about 80 minutes with two processes, measured in the same way, and 40 minutes with three. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
+needs Python 3 with the packages sympy (with mpmath) and numpy, and g++ with C++17 (with `__float128`), uses at most four processes, or fewer with `JOBS=2 sh run_all.sh results`, takes about three and a half hours with two processes (added up from runs of the groups, measured while other programs were running), and ends with `ALL CLOSED` and exit code 0 only if every one of the 325 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results examples` (Section 2, Theorem 2), `five` (Section 5.1), `formula` (Section 4, Theorem 3), `cubic` (the text `cubic.md`, Theorem C), `colour` (Sections 5.4 to 5.8), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9), `gaps` (Lemma S9), `table` (Section 6 without 6.7 and 6.10: Proposition 30, the points on a line for n = 7 and 8, and the values for 9 ≤ n ≤ 15), `count` (Section 6.7, the value for n = 6; it needs Proposition 30 from the group `table`) or `count78` (Section 6.10, the values for n = 7 and 8; it needs Lemma 31, Proposition 32 and Lemma 33 from the group `table`). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The numbers of parts are 26, 7, 4, 4, 9, 36, 58, 20, 138, 9 and 14. The group `examples` takes about 25 minutes with two processes, and each of its parts at most about six minutes; the group `cubic` takes less than a minute. The group `count78` takes about six minutes with two processes. The group `table` alone takes about 80 minutes with two processes, measured in the same way, and 40 minutes with three. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
 
 | file | what it checks |
 |---|---|
 | `examples/ring25.py` | the 25 points for n = 5, all 53,130 five-point subsets, in ℤ[ζ₁₂] |
 | `examples/lattice.cpp` | the lattice sets of 37, 61, 84, 121 points for n = 6, 7, 8, 9 |
+| `examples/patch.cpp` | the lattice sets of 162, 211, 253, 271, 313, 349 points for n = 10, …, 15, and those for n = 6, …, 9 again; `./patch n k m` is part k of m, and the names of the parts are `p<n>_<k>`; the part `control` runs the same search on three sets that are not free and closes only if it finds a good subset in each |
 | `formula/formula.py` | Theorem 3 for 5 ≤ n ≤ 1000 (Section 4.4), with Lemmas R2, R3, R4; with the argument `conditional` the bound 5.1·n^3.75 of the remark in Section 4.5 |
 | `formula/rec.cpp` | the recursion of Lemmas 7 and 8; also used for the table |
 | `formula/conditional_table.py` | the four conditional values of the remark in Section 4.5 |
@@ -54,6 +55,16 @@ needs Python 3 with the packages sympy and numpy, and g++ with C++17 (with `__fl
 
 The parts `conditional` and `conditional_table` of the group `formula` close if the computation is right. The statements themselves hold only if the corollary cited in Section 4.5 is correct.
 
+The programs for the text `cubic.md` (Theorem C) are in the folder `cubic`; they are the group `cubic`.
+
+| file | what it checks | parts |
+|---|---|---|
+| `cubic/data.json` | the numbers that the two programs check | |
+| `cubic/cubic.py` | Lemmas C7 and C8 and the other numbers in Sections 5 to 8 of `cubic.md`, in interval arithmetic and whole numbers | `cubic_cubic` |
+| `cubic/second.py` | the same by a second program | `cubic_second` |
+| `cubic/test_sets.py` | test of Lemmas C1 and C2 and of the inequalities (5) and (6) on ten sets, in exact arithmetic | `cubic_test_sets` |
+| `cubic/test_damage.py` | changed copies of `data.json` are refused by both programs | `cubic_test_damage` |
+
 The programs for Section 6.7 are in the folder `count-six`; they are the group `count`.
 
 | file | what it checks | parts |
@@ -97,7 +108,7 @@ The programs for the rest of Section 6 are in the folder `table`. The group also
 | `table/eleven.txt`, `table/arcs.cpp` | Lemma 29: {0,…,10}, first pass; second and third pass | `arcs0` to `arcs21`, `arcs_second` |
 | `table/places_n.cpp` | Lemma 31 (c) | `places22` |
 | `table/bounds.py` | the bounds of Lemmas 5 and 6 in exact arithmetic | |
-| `table/table.py`, `table/table_second.py` | the values for 9 ≤ n ≤ 12, two programs for the recursion | `table`, `table_second` |
+| `table/table.py`, `table/table_second.py` | the values for 9 ≤ n ≤ 15, two programs for the recursion | `table`, `table_second` |
 | `table/test_damage.py` | optional, not part of `run_all.sh` | |
 
 The parts `sample11` to `sample13` build random 6-free sets on a line and look for them in the lists.

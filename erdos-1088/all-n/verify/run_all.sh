@@ -1,10 +1,10 @@
 #!/bin/sh
-# usage: [JOBS=4] sh run_all.sh [folder for results [five|formula|colour|seven|six|gaps|table|count|count78]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
+# usage: [JOBS=4] sh run_all.sh [folder for results [examples|five|formula|cubic|colour|seven|six|gaps|table|count|count78]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
 # Without the second argument every part is run. Ends with ALL CLOSED (exit code 0) only if every part closes; otherwise names the parts that failed and ends with exit code 1.
-# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 without 6.7 and 6.10 (Proposition 30, the points on a line for n = 7 and 8, the table for n = 9 to 12), count = Section 6.7 (n = 6), count78 = Section 6.10 (n = 7 and 8), formula = Section 4 (Theorem 3), five = all the rest.
+# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 without 6.7 and 6.10 (Proposition 30, the points on a line for n = 7 and 8, the table for n = 9 to 15), count = Section 6.7 (n = 6), count78 = Section 6.10 (n = 7 and 8), formula = Section 4 (Theorem 3), cubic = the programs for cubic.md (Theorem C), examples = Section 2 (Theorem 2), five = all the rest (Section 5.1).
 D=$(cd "$(dirname "$0")" && pwd); O=${1:-results}; G=${2:-all}; J=${JOBS:-4}; case $J in 1|2|3|4) ;; *) echo "JOBS must be 1, 2, 3 or 4"; exit 1 ;; esac
 mkdir -p "$O"; cd "$O" || exit 1; [ -z "$(ls -A .)" ] || { echo "the folder for results must be empty"; exit 1; }
-case $G in all) W="five formula colour seven six gaps table count count78"; M=300 ;; five) W=five; M=12 ;; formula) W=formula; M=4 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; count) W=count; M=9 ;; count78) W=count78; M=14 ;; *) echo "unknown group"; exit 1 ;; esac
+case $G in all) W="examples five formula cubic colour seven six gaps table count count78"; M=325 ;; examples) W=examples; M=26 ;; five) W=five; M=7 ;; formula) W=formula; M=4 ;; cubic) W=cubic; M=4 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; count) W=count; M=9 ;; count78) W=count78; M=14 ;; *) echo "unknown group"; exit 1 ;; esac
 export PYTHONDONTWRITEBYTECODE=1; unset PYTHONOPTIMIZE; ln -s "$D" v; : > parts
 g() { case " $W " in *" $1 "*) return 0 ;; esac; return 1; }
 # Runs the jobs given as lines "name command arguments", J at a time. The output of a job goes to name.log; its last line must begin with CLOSED.
@@ -12,7 +12,7 @@ run() { sed 's/ *$//' > jobs; cut -d' ' -f1 jobs >> parts; xargs -r -P $J -L 1 s
 c() { echo "compile_$1 g++ -std=c++17 $3 -o $1 v/$2.cpp $4"; }; A='-O2 -frounding-math'; B='-O3 -frounding-math -ffp-contract=off'
 { c line five/line "$A"
   { g formula || g table; } && c rec formula/rec "$A"
-  g five && { c lattice examples/lattice "$A"; }
+  g examples && { c lattice examples/lattice "$A"; c patch examples/patch -O3; }
   g colour && { c colourings colour/colourings -O3; c second colour/second -O3; }
   g seven && { c box seven/box "$A"; c seven_circ seven/seven_circ "$A"; }
   g six && { c sets six/sets -O3; c one_ratio six/one_ratio -O3; c curves six/curves "$B"; c special_ratios six/special_ratios "$B"; c blow_up six/blow_up '-O3 -fext-numeric-literals' -lquadmath; }
@@ -34,8 +34,10 @@ g five && ./line 8 > line.txt 2> /dev/null; g seven && ./line 7 > line7.txt 2> /
   g six && { echo "sets ./sets"; for n in 0 1 2 3; do echo "two_ratios$n python3 v/six/two_ratios.py $n"; done; }; } | run
 { g six && echo "curves_input python3 v/six/curves_input.py"; } | run
 
-# the independent parts, long ones first
+# the independent parts, long ones first; the parts p<n>_<k> are part k of the search for n
 { g gaps && for k in 5 0 4 3 1 2; do echo "plane$k ./plane $k"; done
+  g examples && { for i in 12:6 14:3 11:2 13:2 15:2; do n=${i%:*}; m=${i#*:}; for k in $(seq 0 $((m-1))); do echo "p${n}_$k ./patch $n $k $m"; done; done
+    for n in 10 9 8 7 6; do echo "p${n}_0 ./patch $n 0 1"; done; echo "control ./patch control"; echo "ring25 python3 v/examples/ring25.py"; for n in 6 7 8 9; do echo "lattice$n ./lattice $n"; done; }
   g six && for n in 3 2 0 1; do for k in 0 1 2; do echo "blow_up${n}_$k ./blow_up $n $k"; done; done
   g six && for k in 0 4 2 13 14 12 18 1 6 17 5 7 21 16 19 8 3 9 20 10 15 11; do echo "curves$k ./curves $k"; done
   g colour && for k in 0 1 2 3; do echo "certificate$k python3 v/colour/certificate.py v/colour/cert.json $k"; done
@@ -47,10 +49,10 @@ g five && ./line 8 > line.txt 2> /dev/null; g seven && ./line 7 > line7.txt 2> /
   g table && { n cls11e_ 2; n cls11b_ 4; n cls12b_ 4; t cls11a_0 cls12a_0 cls13a_0 cls13e_0; n arcs 21; t line18 outside2 outside3 table table_second; n critical 8; }
   g count && { for k in 0 1 2 3; do echo "count$k python3 v/count-six/certificate.py v/count-six/cert.json $k"; done; for k in 0 1; do echo "count_second$k python3 v/count-six/second.py v/count-six/cert.json $k"; done; }
   g count78 && for n in seven eight; do for k in 0 1 2 3; do echo "$n$k python3 v/count-seven-eight/certificate.py v/count-seven-eight/$n.json $k"; done; echo "${n}_step python3 v/count-seven-eight/certificate.py v/count-seven-eight/$n.json step"; echo "${n}_sets python3 v/count-seven-eight/test_sets.py v/count-seven-eight/$n.json"; echo "${n}_facts python3 v/count-seven-eight/facts.py v/count-seven-eight/$n.json"; done
+  g cubic && for p in cubic second test_sets test_damage; do echo "cubic_$p python3 v/cubic/$p.py"; done
   g formula && { echo "formula python3 v/formula/formula.py ./rec"; echo "conditional python3 v/formula/formula.py ./rec conditional"; echo "conditional_table python3 v/formula/conditional_table.py ./rec"; echo "test_circles python3 v/formula/test_circles.py ./rec"; }
   g five && { echo "line2_five python3 v/five/line2.py 5 l5.txt"; echo "line2_four python3 v/five/line2.py 4 l4.txt"; echo "off_line python3 v/five/off_line.py line.txt"
-    echo "ring25 python3 v/examples/ring25.py"
-    for n in 6 7 8 9; do echo "lattice$n ./lattice $n"; done; for n in 21 22; do echo "circle$n python3 v/five/circle.py line.txt $n"; done; }
+    for n in 21 22; do echo "circle$n python3 v/five/circle.py line.txt $n"; done; }
   g colour && { echo "test_sets python3 v/colour/test_sets.py v/colour/cert.json"; echo "facts python3 v/colour/facts.py v/colour/cert.json"; }
   g count && { echo "count_sets python3 v/count-six/test_sets.py v/count-six/cert.json"; echo "count_facts python3 v/count-six/facts.py v/count-six/cert.json"; }
   g six && { echo "types_second python3 v/six/types_second.py"; echo "test_types python3 v/six/test_types.py"; echo "sets_second python3 v/six/sets_second.py"; }
