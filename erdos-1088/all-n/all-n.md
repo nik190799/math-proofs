@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 667, f₂(7) ≤ 2378 and f₂(8) ≤ 7672. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
+Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 507, f₂(7) ≤ 2378 and f₂(8) ≤ 7672. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
 
 ## 1. Results and earlier work
 
@@ -12,7 +12,7 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 
 **Theorem 2** (computer-assisted). f₂(5) ≥ 26, f₂(8) ≥ 85, f₂(9) ≥ 122.
 
-**Theorem 3** (computer-assisted for n ≤ 1000). f₂(n) ≤ 1.4·n^4.5 for every n ≥ 5. For 6 ≤ n ≤ 12 the values in the table hold.
+**Theorem 3** (computer-assisted for n ≤ 1000). f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5. For 6 ≤ n ≤ 12 the better values in the table hold.
 
 **Theorem 4** (computer-assisted). f₂(5) ≤ 140.
 
@@ -21,7 +21,7 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 | 3 | 7 | 7 | 7 | 18 |
 | 4 | 13 | 13 | 13 | 280 |
 | 5 | 21 | **26** | **140** | 1765 |
-| 6 | 31 | 38 (Beltran) | **667** | 7101 |
+| 6 | 31 | 38 (Beltran) | **507** | 7101 |
 | 7 | 43 | 62 (Beltran) | **2378** | 21826 |
 | 8 | 57 | **85** | **7672** | 56008 |
 | 9 | 73 | **122** | **15137** | 126225 |
@@ -37,7 +37,7 @@ Let f₁(n) be the corresponding number for points on a line. On the way we show
 
 - Yitzchak Shmalo (*Structural bounds and exact cube certificates for rainbow distances*, Zenodo record 24733737) proved, for every dimension d, a bound that for d = 2 reads f₂(n) ≤ 2K² − q² + 1 with q = C(n−1,2) and K = nq. The last column evaluates it.
 - Mandrilsquad1441 (Beltran), repository github.com/Mandrilsquad1441/erdos-resultados, folder erdos1088, gave f₂(5) ≥ 25, f₂(6) ≥ 38 and f₂(7) ≥ 62 with sets in the triangular lattice, and also considered regular polygons with their centre for small n.
-- For large n more is known, without explicit constants. Clemen, Führer and Roche-Newton (arXiv 2606.05841) prove that every N points of the plane contain a good subset of size at least cN^(1/3), so f₂(n) ≤ Cn³; earlier, Lefmann and Thiele (*Point sets with distinct distances*, 1995) had cN^(1/4), and Charalambides (arXiv 1211.1776) cN^(1/3)/log N. So Theorem 3 has the weaker exponent; what it adds is an explicit constant valid for every n ≥ 5. In the other direction, Lee, Pohoata and Zhu (arXiv 2607.05374) announce sets which imply f₂(n) ≥ n^(2+ε) for some ε > 0 and all large n. If so, no formula that grows like n² can be right for all n.
+- For large n more is known, without explicit constants. Clemen, Führer and Roche-Newton (arXiv 2606.05841) prove that every N points of the plane contain a good subset of size at least cN^(1/3), so f₂(n) ≤ Cn³; earlier, Lefmann and Thiele (*Point sets with distinct distances*, 1995) had cN^(1/4), and Charalambides (arXiv 1211.1776) cN^(1/3)/log N. These results give no value of c or C. So the exponent 3.75 of Theorem 3 is smaller than the 4 that follows from Lefmann and Thiele, but larger than the 3 of Clemen, Führer and Roche-Newton; what Theorem 3 adds is an explicit constant, valid for every n ≥ 5. In the other direction, Lee, Pohoata and Zhu (arXiv 2607.05374) announce sets which imply f₂(n) ≥ n^(2+ε) for some ε > 0 and all large n. If so, no formula that grows like n² can be right for all n.
 - I could read only the abstract of the paper by Lefmann and Thiele. I could not consult Erdős's 1975 paper, MathSciNet or zbMATH.
 
 ## 2. Lower bounds
@@ -63,24 +63,27 @@ Let P be a set of N ≥ 5 points of the plane. Let T be the number of pairs (a, 
 - (a) g(M) = LM, if no line contains more than L points of P;
 - (b) g(M) = M/2 + √(M²/4 + MN(N−1));
 - (c) g(M) = I₀ + s(M − M₀), if s > 1, I₀ − sM₀ ≥ N and G(M, g(M)) > 0 for all M ≥ 0, where
- G(M,I) = (I−M)³/(29N²) − 35N/29 − M(M−1)/2 + I(I/N − 1)/2;
-- (d) g(M) = 14.5^(1/3)·(NM)^(2/3) + 6.95N + M.
+ G(M,I) = (I−M)³/(29N²) − 35N/29 − M(M−1)/2 + I(I/N − 1)/2.
 
 *Proof.* T is the sum over all pairs {b,c} of the number of points of P on the perpendicular bisector of bc. Pairs with the same bisector are disjoint, so a line is the bisector of at most h pairs. For 1 ≤ i ≤ h let M_i be the number of lines that are bisectors of at least i pairs, and I_i the number of incidences of these lines with P. Then ΣM_i = C(N,2) and T = ΣI_i ≤ Σg(M_i) ≤ h·g(M₀) by concavity.
 
 (a) is clear. For (b), two points lie on at most one line, so if the lines contain r₁, …, r_M points, then Σr_j(r_j − 1) ≤ N(N−1). By Cauchy, I²/M − I ≤ N(N−1) for I = Σr_j.
 
-For (c) and (d) we use a theorem of Ackerman (*On topological graphs with at most four crossings per edge*, arXiv 1509.01932, Theorem 6): a simple graph with N vertices and E edges has crossing number at least E³/(29N²) − 35N/29, and at least E³/(29N²) if E ≥ 6.95N. Join any two points of P that are consecutive on one of the M lines. This is a simple graph with E ≥ I − M edges. Two edges cross only if their lines meet outside P. The number of pairs of lines that meet in a point of P is Σ_p C(r_p,2) ≥ I(I/N − 1)/2, where r_p is the number of lines through p. So the number of crossings is at most M(M−1)/2 − I(I/N−1)/2.
+For (c) we use a theorem of Ackerman (*On topological graphs with at most four crossings per edge*, arXiv 1509.01932, Theorem 6): a simple graph with N vertices and E edges has crossing number at least E³/(29N²) − 35N/29. Join any two points of P that are consecutive on one of the M lines. This is a simple graph with E ≥ I − M edges. Two edges cross only if their lines meet outside P. The number of pairs of lines that meet in a point of P is Σ_p C(r_p,2) ≥ I(I/N − 1)/2, where r_p is the number of lines through p. So the number of crossings is at most M(M−1)/2 − I(I/N−1)/2.
 
-For (c), suppose I > g(M). As g(M) ≥ N + sM > M, we have I > M, and the theorem gives G(M,I) ≤ 0. But G increases in I for I ≥ N, and I > g(M) ≥ N, so G(M,I) > G(M,g(M)) > 0, a contradiction.
+Now suppose I > g(M). As g(M) ≥ N + sM > M, we have I > M, and the theorem gives G(M,I) ≤ 0. But G increases in I for I ≥ N, and I > g(M) ≥ N, so G(M,I) > G(M,g(M)) > 0, a contradiction. ∎
 
-For (d), if I − M ≥ 6.95N, then (I−M)³/(29N²) ≤ M²/2. ∎
+This lemma is used for the table only. For Theorem 3 there is a better bound for T in Section 4.2.
 
 **Lemma 6.** Q ≤ N(2T + N(N−1))/8 − N(N−1)/4 − T. The right side increases with T.
 
 *Proof.* Let e_d be the number of pairs at distance d, and n_a(d) the number of points of P at distance d from a. Two different pairs at the same distance share a point or are disjoint, so Σ_d C(e_d,2) ≥ T + Q. By Cauchy, (2e_d)² = (Σ_a n_a(d))² ≤ N·Σ_a n_a(d)². Also Σ_a Σ_d n_a(d)² = 2T + N(N−1). So Σe_d² ≤ N(2T + N(N−1))/4, and Q ≤ (Σe_d² − C(N,2))/2 − T. ∎
 
 ## 4. Proof of Theorem 3
+
+Let P be a set of N points, and T and Q as in Section 3. In Section 4.1 we show how a good n-set is found if T is not too large. This is used for the table, too. In Section 4.2 we bound T by counting circles that contain many points of P. Sections 4.3 and 4.4 combine the two for n > 1000 and for n ≤ 1000.
+
+### 4.1 From few equal distances to a good set
 
 Let G_k be the family of good k-subsets of P. We write A + v for A ∪ {v}, and in the same way A + B for A ∪ B. For A ∈ G_k let κ(A) be the number of points v ∈ P∖A for which A + v is not good. Let b(A) be the number of v ∈ P∖A such that A + v contains two disjoint pairs with equal distance, one of which contains v. So b(A) ≤ κ(A). If v is counted by κ(A) but not by b(A), then A + v contains an isosceles triple with v. Let κ_k and b_k be the averages of κ(A) and b(A) over G_k. If κ_k < N − k, then some good k-set extends to a good (k+1)-set. So:
 
@@ -104,7 +107,7 @@ Now sum over A. A set C ∈ G_{k−1} is of the form A − u for D − κ(C) set
 
 Divide by |G_k|. For k = 3 the first of the three inequalities gives κ₃ ≤ 3κ₂ + b₃. ∎
 
-The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It lowers the bounds in the table by about 10 to 18 per cent, and is used only there.
+The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It lowers the bounds in the table by about 10 to 18 per cent, and is used there and for some of the n ≤ 1000 in Section 4.4.
 
 **Lemma 8.** Let k ≥ 4 and D = N − k + 1. Let X = κ(C) and Y = b(C) for a random C ∈ G_{k−1}, with means μ < D and ν. Let s² be the variance of X and x = −Cov(X,Y). Then
 
@@ -116,25 +119,125 @@ and x² ≤ s²(ν(μ−ν) − x).
 
 *How the program uses Lemma 8.* Say that a pair (K,B) covers (μ,ν) if μ ≤ K and ν ≤ B. The program `rec.cpp` keeps a finite list of pairs, one of which covers (κ_{k−1}, b_{k−1}). For a pair (K,B) of the list put V = B(K−B) if B ≤ K/2 and V = K²/4 otherwise. Then ν(μ−ν) ≤ V, and x ≤ 2sV/(s + √(s²+4V)) ≤ V, an expression that increases with s. The half-line s ≥ 0 is cut into cells. In each cell x is estimated at the right end, and s²/(D−μ) from below at the left end; there s is replaced by D − K if it is larger, since μ − t²/(D−μ) increases with μ as long as t ≤ D − μ. Each cell gives a pair that covers (κ_k, b_k) if s lies in the cell. To keep the list short, neighbouring pairs are replaced by the pair of their maxima. All roundings go upwards.
 
-**The case 5 ≤ n ≤ 1000.** For each of these n let N = ⌊1.4·n^4.5⌋. The program `every_n.py` computes an upper bound for T from Lemma 5 (b) and (c), then one for Q from Lemma 6, in exact arithmetic. For (c) it chooses numbers I₀ and s and checks the hypothesis exactly: 58N²·G(M, g(M)) is a cubic polynomial in M with positive leading coefficient, positive value at 0 and negative discriminant, so it has just one real root, a negative one. Then it runs the recursion of Lemma 7, with every rounding upwards. In every case it obtains κ_k < N − k for all k < n. By (1) every set of N points contains a good n-set.
+### 4.2 Circles with many points
 
-**The case n > 1000.** Let N = ⌊1.4·n^4.5⌋ and A = 7.316·N^(1/3) + 27. Lemma 5 (d) with M₀ ≤ N gives T ≤ 1.2193·N^(7/3) + 3.975·N². So κ₂ ≤ 6T/(N(N−1)) ≤ A. By Lemma 6, Q ≤ NT/4 + N³/8, so b₃ ≤ 4Q/(C(N,3) − T) ≤ 6T/N² + 3 + 0.01 ≤ A.
+In Sections 4.2 to 4.5 ρ and σ are two numbers with the following property.
 
-Define κ*₂ = b*₃ = A, κ*₃ = 4A, and for k ≥ 4 let b*_k and κ*_k be the numbers that the first two inequalities of the second part of Lemma 7 give, read as equalities. They are upper bounds for b_k and κ_k as long as b*_j ≤ (N−j)/2 and κ*_j < N − j for all earlier j. Put a_k = κ*_k − b*_k for k ≥ 3. Then a₃ = 3A, and since (k−3)b*_k ≥ k·b*_{k−1} we get (k−2)a_k = kκ*_{k−1} − (k−3)b*_k ≤ k·a_{k−1}. Hence a_k ≤ C(k,2)·A. Further,
+(R) *If a simple graph with v vertices and e edges has a drawing with x crossings, then e ≤ (ρv²x)^(1/3) + σv.*
+
+We take ρ = 29 and σ = 3.2711. By the theorem of Ackerman quoted in Section 3, x ≥ e³/(29v²) − 35v/29, so e³ ≤ 29v²x + 35v³, and (R) follows because 35^(1/3) < 3.2711. If more than two edges pass through a point, or if two edges touch, we move them a little, so that x is at most the number of pairs of edges that meet, each counted once for every common point that is not a vertex. For fixed v the right side of (R) is a concave function of x. So for a random graph on a fixed set of v vertices, with a random drawing, the mean values satisfy E[e] ≤ (ρv²·E[x])^(1/3) + σv.
+
+Put a = 2ρ/27, so a = 58/27. We write z⁺ for max(z,0). Two times we use that for u, w > 0 the maximum of uL^(2/3) − wL over all L ≥ 0 is 4u³/(27w²).
+
+**Lemma R1.** Let X be a finite set of points and k > 1 a real number. Then
+
+Σ_ℓ (|ℓ∩X| − k)⁺ ≤ a|X|²/(k−1)² + σ|X|,
+
+where ℓ runs through all lines.
+
+*Proof.* Let L be the number of lines with more than k points of X. On each of them join consecutive points of X. This is a simple graph with E = Σ(|ℓ∩X| − 1) edges, the sum over the L lines, and two edges cross only where two of the lines meet, so there are at most L²/2 crossings. The left side of the lemma is E − (k−1)L. By (R) it is at most (ρ|X|²/2)^(1/3)·L^(2/3) − (k−1)L + σ|X|, and the maximum over L gives the claim. ∎
+
+From now on a *circle* is a circle with centre in P that contains at least one point of P. It is given by its centre and its radius. Let j be the number of points of P on it. For whole numbers J ≥ 1 let c_J be the number of circles with j ≥ J, and
+
+X_J = Σ (j − J)⁺ = Σ_{i>J} c_i,
+
+where the first sum is over all circles. Both numbers decrease when J increases.
+
+**Lemma R2.** Let J ≥ 3 and k > 1, let δ = 2aN/(k−1)² + 2σ, and suppose J > δ. Then
+
+X_J ≤ 2akN²/(J−δ)² + σkN.
+
+*Proof.* Let Γ be the set of the c = c_J circles with j ≥ J, and S₀ = Σj the sum over Γ. The j points of a circle of Γ cut it into j arcs. Each arc joins two points b, c of P and contains no other point of P. As j ≥ 3, different arcs of one circle have different pairs of end points. For a pair {b,c} ⊂ P let m(bc) be the number of arcs of circles of Γ that join b and c.
+
+*A random graph.* For every pair {b,c} with m = m(bc) > 0 we choose one of its m arcs or none, each arc with probability min(1/m, 1/k), independently of the other pairs. The chosen arcs are a drawing of a simple graph with the vertex set P. The mean number of its edges is Σ min(1, m(bc)/k) = (S₀ − Λ)/k, where Λ = Σ (m(bc) − k)⁺, both sums over all pairs. Two circles of Γ have at most two common points, and at a common point outside P only one arc of each of them can take part. Two given arcs are both chosen with probability at most 1/k². So the mean number of crossings is at most 2·C(c,2)/k² ≤ c²/k², and (R) gives, after multiplication by k,
+
+S₀ − Λ ≤ (ρN²k)^(1/3)·c^(2/3) + σkN.
+
+*A bound for Λ.* The m(bc) circles with an arc from b to c have different centres, and all these centres lie on the bisector of bc. For a point p ∈ P let t_p be the number of circles of Γ with centre p, and for u = 1, 2, … let P_u be the set of all p ∈ P with t_p ≥ u. We claim
+
+Λ ≤ 2·Σ_{u≥1} Σ_ℓ (|ℓ∩P_u| − k)⁺.
+
+Take a line ℓ and number the points p₁, p₂, … of ℓ∩P such that t_{p₁} ≥ t_{p₂} ≥ …. Let w_i = 1 for i ≤ ⌊k⌋, w_i = k − ⌊k⌋ for i = ⌊k⌋ + 1, and w_i = 0 for all larger i. Let bc be a pair with bisector ℓ, m = m(bc), and let M be the set of the numbers i of the m centres. Since Σw_i ≤ k and w_i ≤ 1, we have (m − k)⁺ ≤ Σ_{i∈M} (1 − w_i). A circle with centre on ℓ has at most two arcs whose end points have the bisector ℓ, because ℓ passes through the midpoint of such an arc and meets the circle in two points. So the sum of (m(bc) − k)⁺ over all pairs with the bisector ℓ is at most
+
+Σ_i 2t_{p_i}(1 − w_i) = 2·Σ_{u≥1} Σ_{i: t_{p_i} ≥ u} (1 − w_i).
+
+The numbers i with t_{p_i} ≥ u are 1, …, r with r = |ℓ∩P_u|, and Σ_{i≤r}(1 − w_i) = (r − k)⁺. This proves the claim.
+
+We have |P_u| ≤ N and Σ_u |P_u| = c. So Lemma R1 gives Λ ≤ 2·Σ_u (a|P_u|²/(k−1)² + σ|P_u|) ≤ δc.
+
+*The end.* X_J = S₀ − Jc ≤ (ρN²k)^(1/3)·c^(2/3) − (J − δ)c + σkN, and this is at most 4ρkN²/(27(J−δ)²) + σkN. ∎
+
+**Lemma R3.** If c is a positive whole number with c(i+1−c) > N, then c_i < c. If i ≥ 2√N, then c_i ≤ 2N/i.
+
+*Proof.* Two circles have at most two common points. So c circles with at least i points each contain together at least ci − c(c−1) = c(i+1−c) points. This number is at most N if c_i ≥ c. For the second claim let c = ⌊2N/i⌋ + 1. Then 2N/i < c ≤ i/2 + 1, since 4N ≤ i². So i + 1 − c ≥ i/2 and c(i+1−c) > N. ∎
+
+**Lemma R4.** For every whole number J₀ ≥ 1
+
+2T ≤ (J₀ − 1)·N(N−1) + (J₀ + 1)·X_{J₀} + 2·Σ_{J>J₀} X_J.
+
+*Proof.* We have 2T = Σ(j² − j) and Σj = N(N−1), both sums over all circles. If j ≤ J₀, then j² ≤ J₀j. If j = J₀ + D with D ≥ 0, then
+
+J₀j + (J₀+1)D + 2·Σ_{J₀<J≤j} (j−J) = J₀² + J₀D + (J₀+1)D + D(D−1) = j².
+
+So Σj² ≤ J₀·Σj + (J₀+1)·X_{J₀} + 2·Σ_{J>J₀} X_J. ∎
+
+### 4.3 The case n > 1000
+
+Let N = ⌊8.8·n^3.75⌋. Then N^(1/5) > 274. Put J₀ = ⌈6.5·N^(1/5)⌉ and J₁ = ⌊2√N⌋.
+
+*A bound for T.* For J₀ ≤ J ≤ J₁ we use Lemma R2 with k = 1 + √(10aN/J). Then δ = J/5 + 2σ, so J − δ ≥ βJ with β = 4/5 − 2σ/J₀ > 0.7963, and k ≤ (1 + (5a√N)^(−1/2))·√(10aN/J). This gives
+
+X_J ≤ p·N^2.5·J^(−2.5) + q·N^1.5·J^(−0.5) with p = 31.42 and q = 15.2.
+
+For J > J₁ we use Lemma R3: Σ_{J>J₁} X_J ≤ Σ_{i>J₁} i·c_i ≤ 2N², since i < N if c_i > 0. We insert this in Lemma R4 and compare the sums with integrals:
+
+2T ≤ N^2.2·[6.5 + (7/3)·p·6.5^(−1.5)] + N²·[p·6.5^(−2.5) + 4 + 4√2·q·N^(−1/4) + q(J₀+2)(J₀N)^(−1/2)].
+
+(Here 7/3 = 1 + 4/3, where 1 comes from (J₀+1)·X_{J₀} and 4/3 from the sum.) The first bracket is at most 10.925 and the second at most 4.38. As N² < N^2.2/274,
+
+T ≤ 5.471·N^2.2.
+
+*The recursion.* Let A = 32.836·N^0.2 + 3.02. Then κ₂ ≤ 6T/(N(N−1)) ≤ A. By Lemma 6, Q ≤ NT/4 + N³/8, so b₃ ≤ 4Q/(C(N,3) − T) ≤ 6T/N² + 3 + 0.01 ≤ A.
+
+Define κ*₂ = b*₃ = A, κ*₃ = 4A, and for k ≥ 4 let b*_k and κ*_k be the numbers that the first two inequalities of the second part of Lemma 7 give, read as equalities. They are upper bounds for b_k and κ_k as long as b*_j ≤ (N−j)/2 and κ*_j < N − j for all earlier j. Put a_k = κ*_k − b*_k for k ≥ 3 (not to be confused with the constant a). Then a₃ = 3A, and since (k−3)b*_k ≥ k·b*_{k−1} we get (k−2)a_k = kκ*_{k−1} − (k−3)b*_k ≤ k·a_{k−1}. Hence a_k ≤ C(k,2)·A. Further,
 
 b*_k = (k/(k−3))·b*_{k−1}·(1 + a_{k−1}/(N−k+1−κ*_{k−1})), so b*_k ≤ C(k,3)·A·exp(Σ_{3≤j<k} a_j/(N−j−κ*_j)).
 
-Let m = ⌈n/5⌉ ≥ 201 and W = C(n−1,3)·A/N. As 7.316/6 < 1.21934 and N^(2/3) ≥ 1.2514·n³, W ≤ 0.9745. For n > 1000 we have C(m,3) ≤ (1.0031/125)·C(n−1,3), so C(m,3)·A ≤ 0.00783·N. We claim κ*_k ≤ N/100 for 3 ≤ k ≤ m. If this holds for all smaller indices, the exponent is at most Σ_{j<k} C(j,2)·A/(0.98N) ≤ C(m,3)·A/(0.98N) ≤ 0.0081, so
+Let m = ⌈n/5⌉ ≥ 201 and W = C(n−1,3)·A/N. As A/N ≤ 32.848·N^(−0.8) and N^0.8 ≥ 5.696·n³, W ≤ 32.848/(6·5.696) < 0.962. For n > 1000 we have C(m,3) ≤ (1.0031/125)·C(n−1,3), so C(m,3)·A ≤ 0.00773·N. We claim κ*_k ≤ N/100 for 3 ≤ k ≤ m. If this holds for all smaller indices, the exponent is at most Σ_{j<k} C(j,2)·A/(0.98N) ≤ C(m,3)·A/(0.98N) ≤ 0.0081, so
 
-κ*_k = a_k + b*_k ≤ C(k,2)·A + 1.0082·C(k,3)·A ≤ (3/(m−2) + 1.0082)·C(m,3)·A ≤ 1.0233·0.00783·N < N/100.
+κ*_k = a_k + b*_k ≤ C(k,2)·A + 1.0082·C(k,3)·A ≤ (3/(m−2) + 1.0082)·C(m,3)·A ≤ 1.0233·0.00773·N < N/100.
 
 From k = m on we use only κ_k ≤ (k/(k−3))·κ_{k−1}. The product of these factors up to k ≤ n − 1 is C(k,3)/C(m,3). So for m ≤ k ≤ n − 1
 
-κ_k ≤ 1.0233·C(n−1,3)·A = 1.0233·W·N ≤ 0.9973·N < N − n.
+κ_k ≤ 1.0233·C(n−1,3)·A = 1.0233·W·N ≤ 0.985·N < N − n.
 
-By (1) there is a good n-set. ∎ (Theorem 3 for all n ≥ 5.)
+By (1) there is a good n-set. ∎ (Theorem 3 for n > 1000.)
 
-The values in the table are proved in Section 6.
+### 4.4 The case 5 ≤ n ≤ 1000
+
+For each of these n let N = ⌊8.8·n^3.75⌋. The program `formula.py` takes whole numbers J between ⌊N^(1/5)⌋ and N, J ≥ 3, with gaps of at most about 2 per cent. For each of them it computes a bound for X_J: from Lemma R2 for seven rational numbers k, and from Lemma R3, which bounds the numbers c_i and so the sum Σ_{i>J} c_i. Between two of the chosen J it uses that X_J and c_J decrease. Then it takes the best J₀ in Lemma R4 and gets a bound for T, and one for Q from Lemma 6. All these bounds are computed with whole numbers and fractions and rounded upwards. Finally `rec.cpp` runs the recursion with every rounding upwards. In 913 of the 996 cases Lemma 7 is enough; in the other 83 Lemma 8 is used as described in Section 4.1, with 60 cells for s and at most 40 pairs in the list. In every case the program obtains κ_k < N − k for all k < n. By (1) every set of N points contains a good n-set. ∎ (Theorem 3 for all n ≥ 5.)
+
+The proof does not use the table of Section 1. For n = 5, …, 12 the numbers ⌊8.8·n^3.75⌋ are 3678, 7287, 12989, 21432, 33334, 49486, 70746 and 98042; the values in the table, which are proved in Sections 5 and 6, are all smaller.
+
+### 4.5 A remark: what a better crossing lemma would give
+
+This remark is not used anywhere else, and Theorems 3 and 4 and the table do not depend on it. Hungerländer (arXiv 2612.44886, Corollary 2) states that a simple graph with v vertices and e ≥ 3v edges has crossing number at least e(e−3v)(2e−3v)/(27v²). This is a very recent preprint; as far as I know it has not appeared in a journal, and I have not checked it completely. *If that corollary is correct*, then (R) holds with ρ = 27/2 and σ = 3, since e(e−3v)(2e−3v) ≥ 2(e−3v)³, and the proof above gives
+
+f₂(n) ≤ 5.1·n^3.75 for every n ≥ 5.
+
+Here a = 1 and N^(1/5) > 246 for n > 1000. With J₀ = ⌈4.1·N^(1/5)⌉ the numbers in Section 4.3 become p = 10.04, q = 9.5, the first bracket at most 6.923, the second at most 4.36, T ≤ 3.471·N^2.2 and W ≤ 0.945. For n ≤ 1000 the same program does the computation (`formula.py` with the argument `conditional`).
+
+If the corollary is correct, there are also smaller values for five entries of the table:
+
+| n | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| f₂(n) ≤, if the corollary is correct | 6275 | 11474 | 19511 | 31392 | 45628 |
+
+They are computed by `conditional_table.py` in two ways. Put h(e) = e(e−3)(2e−3)/27 for e ≥ 3 and h(e) = 0 for e < 3. The first way is Lemma 5 (c) with G(M,I) = N·h((I−M)/N) − M(M−1)/2 + I(I/N − 1)/2 and with the conditions s ≥ 1, I₀ − sM₀ ≥ 3N and G(M,g(M)) > 0 for all M ≥ 0; the proof is the same. The second way is used for n = 11 and 12. It is a sharper form of Lemma R2: let Ψ(y) be the supremum of e − y√h(e) over e ≥ 3, and δ' = 2Ψ((k−1)√(2/N)). If J ≥ 3, k > 1 and J > δ', then
+
+X_J ≤ kN·Ψ((J−δ')/√N).
+
+For the proof, write E = e|X| in the proof of Lemma R1. If e ≥ 3, then L²/2 ≥ |X|·h(e), so the left side there is at most |X|·(e − (k−1)√(2h(e)/|X|)); if e < 3, it is at most 3|X|. As Ψ decreases and is at least 3, both are at most |X|·Ψ((k−1)√(2/N)) if |X| ≤ N. So Λ ≤ δ'c. Now let eN be the mean number of edges in the proof of Lemma R2, so S₀ ≤ kNe + δ'c. The function h is convex and increasing, so c²/k² ≥ N·h(e), and X_J = S₀ − Jc ≤ kNe − (J−δ')c is at most kN·(e − (J−δ')√(h(e)/N)) for e ≥ 3, and at most 3kN for e < 3. The program computes Ψ in ordinary floating point with a margin of 10⁻⁹.
 
 ## 5. Proof of Theorem 4
 
@@ -539,7 +642,7 @@ The number α does not appear in the certificate: it is only one of the sums ove
 
 ## 6. Six to twelve points
 
-In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 667 points has at most 10 points on every line, a 7-free set with 2378 points at most 21, and an 8-free set in the plane never more than 43. Then Lemma 5 (a) and the recursion of Section 4 apply. The programs are in the folder `verify/table`. Lemma 10 with its classification is used, and Lemma 9 on which it rests, but nothing else from Section 5.
+In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 507 or more points has at most 10 points on every line, a 7-free set with 2378 points at most 21, and an 8-free set in the plane never more than 43. For n = 6 a count of colour models as in Sections 5.4 to 5.8 follows (Section 6.7). For n = 7 and 8 Lemma 5 (a) and the recursion of Section 4.1 apply. The programs are in the folder `verify/table`, those for Section 6.7 in `verify/count-six`. Lemma 10 with its classification is used, and Lemma 9 on which it rests. In Section 6.7 we also use Sections 5.4 to 5.8, but nothing from Sections 5.2 and 5.3.
 
 Two sets on a line are *similar* if a map x ↦ λx + μ with λ ≠ 0 takes one to the other; so a set is similar to its mirror image. Let f₁(n) be the least m such that any m points on a line contain a good n-set. By Lemma 10 and the set {0,…,10} we have f₁(5) = 12.
 
@@ -609,17 +712,17 @@ Let P be a set of points on a line ℓ, which we take as the x-axis. In this sec
 
 (a) If a line contains 13 or more points of S, then |S| ≤ 227.
 
-(b) If no line contains more than 12 points of S and P = S ∩ ℓ has 12 points and is not similar to {0,…,11}, then |S| ≤ 666.
+(b) If no line contains more than 12 points of S and P = S ∩ ℓ has 12 points and is not similar to one of the two sets with 12 points in the file `critical.txt`, then |S| ≤ 506.
 
-(c) If no line contains more than 11 points of S and P = S ∩ ℓ has 11 points and is neither similar to {0,…,10} nor to one of the 26 sets in the file `critical.txt`, then |S| ≤ 666.
+(c) If no line contains more than 11 points of S and P = S ∩ ℓ has 11 points and is neither similar to {0,…,10} nor to one of the 35 sets with 11 points in the file `critical.txt`, then |S| ≤ 506.
 
 *Proof.* In (a) let P be a set of 13 points of S on the line. In all cases P is one of the sets of Lemma 23 or a member of one of the families.
 
-*Sets of integers.* Take one good A₀ ⊂ P. For each of its 60 curves, `places.cpp` either finds that it is common, or takes a good A without this curve and tests all intersections with the 60 curves of A. The test is exact: for y = (u,v) write 2u = S/D and |y|² = Q/D with integers S, Q, D; then y lies on the bisector of a and b if (a+b)D = S, and |y − a| = d if Q − Sa + a²D = d²D. In (a) no curve is common, and there are 210 places for {0,…,12} and at most 42 for all other sets. In (b) and (c) the program counts in place of i all places that it meets, also those on common curves; this can only make the right side of (8) larger. Its largest value is 620 in (b) and 633 in (c), where the sets that are excluded are left out.
+*Sets of integers.* Take one good A₀ ⊂ P. For each of its 60 curves, `places.cpp` either finds that it is common, or takes a good A without this curve and tests all intersections with the 60 curves of A. The test is exact: for y = (u,v) write 2u = S/D and |y|² = Q/D with integers S, Q, D; then y lies on the bisector of a and b if (a+b)D = S, and |y − a| = d if Q − Sa + a²D = d²D. In (a) no curve is common, and there are 210 places for {0,…,12} and at most 42 for all other sets. In (b) and (c) the program counts in place of i all places that it meets, also those on common curves; this can only make the right side of (8) larger. Its largest value is 350 in (b) and 503 in (c), where the sets that are excluded are left out.
 
-*Families.* Let P = {u + wt}; the program treats t > 0, and t < 0 as the family {u − wt}. Call t *exceptional* if t = 0 or if two differences, or two sums of two points, that are formally different become equal, for differences also up to sign. There are finitely many such t, and they are rational. `exceptional.py` lists the sets of integers that belong to them. Those that have |P| different points and are 6-free are treated like the others: 78 sets in (a), 525 in (b), 3053 in (c). The largest values are again 210, 620 and 633. For every other t the good subsets of P are the formally good ones, and curves that are formally different are different. As before, a place is an intersection of a curve c₁ of A₀ with a curve of a set A that has no curve c₁. There are finitely many pairs of curves, and each pair has at most two common points. For them S, Q, D are polynomials in t, and the condition that y lies on a given curve of a set A_j is an equation of degree at most 3 in t with integer coefficients. `families.cpp` divides these polynomials by the linear factors that vanish at exceptional t. It cuts the range 0 < t ≤ 40 into intervals of length 1/4. A pair of curves is counted for an interval if each of up to 14 sets A_j has an equation that may have a root there, by Taylor's formula at the midpoint in exact integers. An interval is halved as long as the count is too large. For t > 40 the signs of the coefficients of the polynomials in t − 40 are used. No curve is common. There are at most 210 places in (a), 654 in (b) and 655 in (c).
+*Families.* Let P = {u + wt}; the program treats t > 0, and t < 0 as the family {u − wt}. Call t *exceptional* if t = 0 or if two differences, or two sums of two points, that are formally different become equal, for differences also up to sign. There are finitely many such t, and they are rational. `exceptional.py` lists the sets of integers that belong to them. Those that have |P| different points and are 6-free are treated like the others: 78 sets in (a), 525 in (b), 3053 in (c). The largest values are again 210, 350 and 503, without the sets that are excluded. For every other t the good subsets of P are the formally good ones, and curves that are formally different are different. As before, a place is an intersection of a curve c₁ of A₀ with a curve of a set A that has no curve c₁. There are finitely many pairs of curves, and each pair has at most two common points. For them S, Q, D are polynomials in t, and the condition that y lies on a given curve of a set A_j is an equation of degree at most 3 in t with integer coefficients. `families.cpp` divides these polynomials by the linear factors that vanish at exceptional t. It cuts the range 0 < t ≤ 40 into intervals of length 1/4. A pair of curves is counted for an interval if each of up to 14 sets A_j has an equation that may have a root there, by Taylor's formula at the midpoint in exact integers. An interval is halved as long as the count is too large. For t > 40 the signs of the coefficients of the polynomials in t − 40 are used. No curve is common. There are at most 210 places in (a), 494 in (b) and 494 in (c).
 
-So |S| ≤ 17 + 210 = 227 in (a), as the line has at most 17 points of S by Lemma 24, and |S| ≤ 12 + 654 = 666 in (b) and |S| ≤ 11 + 655 = 666 in (c). ∎
+So |S| ≤ 17 + 210 = 227 in (a), as the line has at most 17 points of S by Lemma 24, and |S| ≤ 506 in (b) and (c), since 12 + 494 and 11 + 494 are at most 506. ∎
 
 ### 6.5 Points on special circles
 
@@ -647,21 +750,17 @@ with points p, q, q' of T₀. T₀ is chosen such that none of these equations d
 
 A window is halved as long as the total exceeds a given limit, at most 14 times. If it still exceeds the limit, the window stays *open*.
 
-*Second pass.* If some symmetry of P, or the reflection in the axis, moves a point of S on the special circles to a point x of a window that is not open, the limit holds. Otherwise all points of S on the special circles lie on the short arcs that belong to the open windows, or on their images under the symmetries. Then the program counts again for x in these windows, and on the special circles it counts only boxes that meet one of these arcs or images. Here more sets T₀ are tried, and the windows are halved further where necessary.
+*Second pass.* If some symmetry of P, or the reflection in the axis, moves a point of S on the special circles to a point x of a window that is not open, the limit holds. Otherwise all points of S on the special circles lie on the short arcs that belong to the open windows, or on their images under the symmetries. Then the program counts again for x in these windows, and on the special circles it counts only boxes that meet one of these arcs or images. Here more sets T₀ are tried, and the windows are halved further where necessary. If this count still exceeds the limit for some of the windows, there can be a further pass, with these windows only, for the same reason: if some symmetry or the reflection moves a point of S on the special circles into one of the other windows, the limit holds; otherwise all points of S on the special circles lie on the arcs of the windows that are left, or on their images.
 
 *Rounding.* All numbers are intervals of double precision numbers. After each operation the ends are moved outwards by |v|·2⁻⁵² + 10⁻³⁰⁰, at least one unit in the last place. Only the four operations and the square root are used. Only the coordinate ranges of the open arcs in the second pass are computed in ordinary double precision and then enlarged by 10⁻⁹ on each side.
 
-**Lemma 27** (computer). Let S be a 6-free set in the plane and P = S ∩ ℓ.
+**Lemma 27** (computer). Let S be a 6-free set in the plane and P = S ∩ ℓ. If P is similar to one of the 37 sets in `critical.txt` and no line contains more than |P| points of S, then |S| ≤ 506.
 
-(a) If no line contains more than 12 points of S and P is similar to {0,…,11}, then |S| ≤ 652.
+*Proof.* The file contains {0,…,11}, {0,…,10,12} and 35 sets with 11 points. For each of these sets `special.py` computes the common curves and the isolated places exactly. Let 𝒞 and ℒ be the common circles and lines and Z the set of the isolated places. The set {0,…,11} has 18 common circles, with centres 0 and 11 and radii 1, 2, 3, 4, 5, 7, 8, 9, 11, three common lines, and 532 isolated places.
 
-(b) If no line contains more than 11 points of S and P is similar to one of the 26 sets in `critical.txt`, then |S| ≤ 666.
+*Case 1: S has no point on a common circle.* Then |S| ≤ |P| + |P|·|ℒ| + (number of isolated places in S). For some of the sets it is enough to count all isolated places; this gives at most 497. For the others let x be one isolated place in S. For every other isolated place z in S and every good four-point set T ⊂ P the set T + x + z is not good. `compatible.py` counts, for each x, the places z for which this is so. If the largest number is m, then S contains at most 1 + m isolated places. This gives |S| ≤ 70. (In this test two squared distances count as equal if they differ by less than 10⁻⁷. This can only make m larger, because the rounding errors are much smaller.) For {0,…,11} we have m = 10 and get |S| ≤ 12 + 3·12 + 11 = 59.
 
-*Proof.* For each of these sets `special.py` computes the common curves and the isolated places exactly. Let 𝒞 and ℒ be the common circles and lines and Z the set of the isolated places. The set {0,…,11} has 18 common circles, with centres 0 and 11 and radii 1, 2, 3, 4, 5, 7, 8, 9, 11, three common lines, and 532 isolated places.
-
-*Case 1: S has no point on a common circle.* Then |S| ≤ |P| + |P|·|ℒ| + (number of isolated places in S). For most of the sets it is enough to count all isolated places; this gives at most 657. For the others let x be one isolated place in S. For every other isolated place z in S and every good four-point set T ⊂ P the set T + x + z is not good. `compatible.py` counts, for each x, the places z for which this is so. If the largest number is m, then S contains at most 1 + m isolated places. This gives |S| ≤ 70. (In this test two squared distances count as equal if they differ by less than 10⁻⁷. This can only make m larger, because the rounding errors are much smaller.) For {0,…,11} we get |S| ≤ 12 + 3·12 + 532 = 580.
-
-*Case 2: S has a point on a common circle.* `arcs.cpp` shows that S has at most 640 points off ℓ for {0,…,11} and at most 655 for the 26 sets. No window stays open. So |S| ≤ 652 and |S| ≤ 666. ∎
+*Case 2: S has a point on a common circle.* `arcs.cpp` shows that S has at most 506 − |P| points off ℓ, that is 494 or 495. Windows stay open only for {0,…,8,10,11}. There are two of them, and in the second pass the count is at most 103. So |S| ≤ 506. ∎
 
 ### 6.6 The set {0,…,10}
 
@@ -690,15 +789,82 @@ Let E be the set of all pairs (p,q) ∈ P × P that satisfy (9). If the equation
 
 Altogether there are at most 1 + 10·2 + 2·2 = 25 points y besides x. ∎
 
-**Lemma 29** (computer). |S| ≤ 666.
+**Lemma 29** (computer). |S| ≤ 506.
 
-*Proof.* If S has no point on the 110 circles, then |S| ≤ 11 + 19·11 + 26 = 246. Otherwise let x ∈ S be on one of them. By the symmetries of P we may suppose that x is above the axis and that its circle has a centre i ≤ 4, or i = 5 and s = 1 in the notation of Section 6.5. These are 110 quarter circles, each given by 0 < t ≤ 1. We apply `arcs.cpp` with the 110 circles and the 19 lines as special curves, Z empty and the limit 629. In the first pass 166 windows stay open. They belong to short arcs next to points of the axis and next to a few other points, for example (5,3) and (5,4). In the second pass the largest count is 607. So at most 629 points of S lie on Γ, and |S| ≤ 11 + 26 + 629 = 666. ∎
+*Proof.* If S has no point on the 110 circles, then |S| ≤ 11 + 19·11 + 26 = 246. Otherwise let x ∈ S be on one of them. By the symmetries of P we may suppose that x is above the axis and that its circle has a centre i ≤ 4, or i = 5 and s = 1 in the notation of Section 6.5. These are 110 quarter circles, each given by 0 < t ≤ 1. We apply `arcs.cpp` with the 110 circles and the 19 lines as special curves, Z empty and the limit 469. In the first pass 309 windows stay open. They belong to short arcs next to points of the axis and next to a few other points. In the second pass the count is at most 469 for 287 of these windows, and larger, up to 641, for the other 22. All these 22 windows are at t = 0, next to the axis. In the third pass, with the 22 windows only, the largest count is 433. So at most 469 points of S lie on Γ, and |S| ≤ 11 + 26 + 469 = 506. ∎
 
-**Proposition 30.** A 6-free set S with 667 or more points has at most 10 points on every line.
+**Proposition 30.** A 6-free set S with 507 or more points has at most 10 points on every line.
 
-*Proof.* Let L be the largest number of points of S on a line. If L ≥ 13, use Lemma 26 (a). If L = 12, use Lemma 26 (b) and Lemma 27 (a). If L = 11, use Lemma 26 (c), Lemma 27 (b) and Lemma 29. ∎
+*Proof.* Let L be the largest number of points of S on a line. If L ≥ 13, use Lemma 26 (a). If L = 12, use Lemma 26 (b) and Lemma 27. If L = 11, use Lemma 26 (c), Lemma 27 and Lemma 29. ∎
 
-### 6.7 Seven points
+### 6.7 Six points
+
+**Proposition U** (computer-assisted). f₂(6) ≤ 507.
+
+Suppose that this is false. Then there is a 6-free set S in the plane with exactly N = 507 points. By Proposition 30 no line contains more than 10 points of S, and by Lemma 25 no circle contains more than 34. We repeat Sections 5.4 to 5.8 for this S. In this subsection N = 507, C = C(N,2) = 128,271, and everything that is not mentioned remains as it is there. The changes are the following.
+
+**Sums over lines (Section 5.4).** Instead of (1a) we have
+
+(1b) 0 ≤ m ≤ 10, 0 ≤ k ≤ ⌊(N − m)/2⌋.
+
+There is no other bound for the number of pairs that a line mirrors; nothing like Proposition S is needed. The equations (2), (3), (4) and the inequality (5) hold for every finite set that does not lie on one line, and S does not, because N > 10. In Lemma 16 the inequality for f is now required for all whole numbers (m,k) with (1b). The proof is the same.
+
+**Models (Section 5.5).** Let x₀, …, x₅ be six different points of S. Now we only know that these six points together contain two different pairs with equal distances. Five of them may have ten different distances. Lemma 17 holds for any different points of the plane. So in this subsection a *model* is a partition of the 15 pairs of six points that has at most 14 classes and in which none of (I1) to (I4) occurs.
+
+**Lemma U1** (computer). Up to renaming the points there are 1,860,642 models. The program `models.cpp` meets each of them at least once.
+
+*Proof.* This is proved like Lemma 18. The list of the patterns of five points now contains, up to renaming, all patterns without (I1) to (I4), also the one with ten different distances; there are 1231 of them. Only the partition with 15 classes is left out at the end. The program evaluates 3,118,009 partitions. The number of models is found by the second program `second.cpp` in the folder `count-six`, which produces all partitions of the 15 pairs up to renaming as in the proof of Lemma 18, again with the Bell number B₁₅ as a check. ∎
+
+**Inequalities (Section 5.6).** The numbers cnt₀(H), …, cnt₁₀(H) are defined as before. For (b,c,v,x) we write X(v,x) for the property of number 9, that is, bv ~ cx and bx ~ cv, but not bv ~ bx. There are three more properties:
+
+| i | choice | n_i | property |
+|---|---|---|---|
+| 11 | (b,c,v,x) | 360 | X(v,x) and bc ~ vx, but neither bc ~ bv nor bc ~ bx |
+| 12 | (b,c,v,x) | 360 | X(v,x) and bc ~ vx, and bc ~ bv or bc ~ bx |
+| 13 | (b,c,v,x) | 360 | X(v,x) and bc ~ bv |
+
+Now a₀ = 9.5, and Y₀ and w are defined with this a₀ and N = 507. The inequalities (F1), (F2), (F3), (F4), (F6), (F7) and (F9) of Lemma 19 hold without change: their proofs use neither that S is 5-free nor a bound for the points on a line or a circle. The proof of (F5) uses m ≤ 6. With m ≤ 10 it gives
+
+(F5') (N−2)(N−3)·q₆ + (N−2)·q₄ ≤ 10·L[mk].
+
+(F8) is replaced by four inequalities.
+
+**Lemma U2.** The following holds.
+
+- (G1) (N−2)(N−3)·(−q₉ + q₁₁/3) ≤ L[−2k(k−1)].
+- (G2) (N−2)(N−3)·(q₁₃ − q₉ + q₁₁/3) ≤ L[mk − 2k(k−1)].
+- (G3) (N−2)(N−3)·((2/3)·q₁₁ + q₁₂) ≤ 18.
+- (G4) (N−2)(N−3)·q₁₂ ≤ 4.
+
+*Proof.* Fix an ordered pair (b,c) of different points of S and let ℓ be its bisector. Let v, x be two further points with X(v,x). Then |bv| = |cx| and |cv| = |bx|, so the triangles b, c, v and c, b, x have the same sides. Hence x is the image of v under one of the two isometries of the plane that exchange b and c: the reflection in ℓ, or the reflection in the midpoint of bc. In the first case we say that (v,x) is of *type I*, otherwise of *type II*.
+
+If (v,x) is of type I, then v is not on ℓ, as x ≠ v, and {v,x} is a pair mirrored by ℓ and different from {b,c}. Conversely, if {v,x} is such a pair, then (v,x) and (x,v) have the property X, as was shown in the proof of (F8). So there are exactly 2(k_ℓ − 1) pairs (v,x) of type I, and the mean of this number over all (b,c) is L[2k(k−1)].
+
+Suppose now that also |bc| = |vx|. If (v,x) is of type I, then {b,c} and {v,x} are two different pairs of the same length with the same bisector. So b, c, x, v are the corners of a rectangle with the side bc, and {|bv|, |bx|} consists of the length of the other side and that of a diagonal. The rectangle is a square if and only if one of |bv|, |bx| is |bc|. If (v,x) is of type II, then bc and vx bisect each other and have the same length. So they are the diagonals of a rectangle, |bc| is larger than |bv| and |bx|, and the rectangle is not a square, because |bv| ≠ |bx|.
+
+So the choices (b,c,v,x) with property 11 belong to rectangles that are not squares, and conversely every ordered choice of the four corners b, c, v, x of such a rectangle for which bc and vx are opposite sides or the two diagonals has property 11. Each rectangle gives 3·8 = 24 of them. In 8 of them bc and vx are the diagonals; these are of type II, and the 16 others are of type I. Let r₁ and r₂ be the means over (b,c) of the numbers of (v,x) of type I and of type II with property 11. We have seen that r₂ = r₁/2. So with n₄* = (N−2)(N−3) we have n₄*·q₁₁ = r₁ + r₂, r₂ = n₄*·q₁₁/3 and r₁ = (2/3)·n₄*·q₁₁. All (v,x) with property 12 are of type I and belong to squares with the side bc.
+
+(G1) The mean number of (v,x) of type II is n₄*·q₉ − L[2k(k−1)], and it is at least r₂.
+
+(G2) If (v,x) is of type I with |bv| = |bc|, then v determines x, and v is one of the u(b,c) points of S other than b and c with |bv| = |bc|. The mean of u is α = L[mk]. If (v,x) is of type II with |bv| = |bc|, it does not have property 11. So the mean number of these (v,x) is at most the mean number of (v,x) of type II minus r₂, that is, at most n₄*·q₉ − L[2k(k−1)] − n₄*·q₁₁/3. The sum of the two bounds is a bound for n₄*·q₁₃.
+
+(G3) For given (b,c) let (v,x) be of type I with property 11 or 12. Then v and x lie on the two lines through b and c that are perpendicular to bc, one on each. Each of these lines contains at most 10 points of S, one of which is b or c. So there are at most 9 pairs {v,x}, and at most 18 pairs (v,x). The mean of the number of these (v,x) is r₁ + n₄*·q₁₂.
+
+(G4) There are only two squares with the side bc, and each gives two pairs (v,x). ∎
+
+**Inequalities with roots (Section 5.7).** In Lemma 20 the number n is now 10 for one line condition and 34 for one circle condition; the other cases are unchanged, and so is the proof. The certificate uses 900 inequalities (6): 139 with a circle, 181 with a line, 215 with a line and a circle, 325 with two circles and 40 with two lines. The file `count-six/facts.txt` gives them in words.
+
+**Squares and the end (Section 5.8).** The three kinds of squares are the same, for the same patterns, with N = 507. That S is 5-free was not used there. The file `count-six/cert.json` contains numbers y ≥ 0 for the twelve inequalities (F1), (F2), (F3), (F4), (F5'), (F6), (F7), (F9), (G1), (G2), (G3), (G4) and for the 900 inequalities (6), five functions g as integer matrices, and the numbers
+
+p = 902225879/1000000000, u = 7673296309/1000000000000, v = 479581/62500000
+
+for Lemma 16. The function V(H) is defined as before, now with these inequalities. The program `count-six/certificate.py` checks the inequality of Lemma 16 for all (m,k) with (1b) and the conditions of Lemma 20, and finds
+
+E[V(H)] ≤ θ = 0.98392766….
+
+Then `models.cpp` computes V(H) for all models of Lemma U1, with the same rounding as in Section 5.8. The least value is larger than 0.99806043. So E[V(H)] > θ, a contradiction. This proves Proposition U. ∎
+
+### 6.8 Seven points
 
 **Lemma 31** (computer). (a) Up to similarity there are exactly 1520 sets of 22 points on a line that are 7-free. All of them are similar to sets of integers; their widths are between 21 and 33.
 
@@ -716,7 +882,7 @@ Altogether there are at most 1 + 10·2 + 2·2 = 25 points y besides x. ∎
 
 *Proof.* Let P consist of 22 points of S on the line ℓ. By Lemma 31 (c) S has no point off ℓ, and by Lemma 31 (b) |S| ≤ 25. ∎
 
-### 6.8 Eight points
+### 6.9 Eight points
 
 **Lemma 33** (computer). f₁(8) ≤ 44: any 44 points on a line contain a good eight-point set.
 
@@ -724,18 +890,20 @@ Altogether there are at most 1 + 10·2 + 2·2 = 25 points y besides x. ∎
 
 This is probably not sharp. The set {0,…,33} is 8-free, because it is known that 8 different integers with 28 different distances span at least 34. So 35 ≤ f₁(8) ≤ 44.
 
-### 6.9 The values of the table
+### 6.10 The values of the table for n ≥ 7
 
-Let N be the number in the table for n, and suppose that S is an n-free set with N points. By Proposition 30, Proposition 32 and Lemma 33 no line contains more than L points of S, where L = 10, 21, 43 for n = 6, 7, 8. `table.py` computes an upper bound for T in exact arithmetic: from Lemma 5 (a) with this L, (b) and (c) for n = 6, 7, 8, and from Lemma 5 (b) and (c) for n = 9, …, 12. It gets an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (Table and Theorem 3.)
+Let 7 ≤ n ≤ 12, let N be the number in the table for n, and suppose that S is an n-free set with N points. By Proposition 32 and Lemma 33 no line contains more than L points of S, where L = 21 for n = 7 and L = 43 for n = 8. `table.py` computes an upper bound for T in exact arithmetic: from Lemma 5 (a) with this L, (b) and (c) for n = 7 and 8, and from Lemma 5 (b) and (c) for n = 9, …, 12. It gets an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (With Proposition U this proves the table.)
 
-With one point less the program, with these settings, does not reach this conclusion in any of the seven cases; finer cells would lower some of the values for n ≥ 9 slightly.
+With one point less the program, with these settings, does not reach this conclusion in any of the six cases; finer cells would lower some of the values for n ≥ 9 slightly.
 
 ## 7. What was checked, and how
 
 | statement | program | second check |
 |---|---|---|
 | sets of 25, 84, 121 points | `ring25.py`, `lattice.cpp` | separately written searches (not included) |
-| Theorem 3, n ≤ 1000 | `every_n.py`, `rec.cpp` | separate programs in ordinary floating point (not included), compared for 6 ≤ n ≤ 12 without the bounds for points on a line: values within one per cent |
+| Lemmas R1 to R4 | proved in the text | `test_circles.py`: all quantities counted on 13 sets with 12 to 484 points; Lemma R2 gives a bound in 168 of 480 cases |
+| Theorem 3, n ≤ 1000 | `formula.py`, `rec.cpp` | a separate program in ordinary floating point (not included), with the same result; with the constant 8.3 in place of 8.8 `formula.py` reaches no conclusion for n = 40, …, 60 |
+| the remark in Section 4.5 | `formula.py`, `conditional_table.py` | a separate program (not included), with the same five values; the preprint itself is not checked here |
 | Lemma 10 | `line.cpp` | `line2.py`; `line_bruteforce.py` for all integer sets of 7 and 8 points up to span 18 |
 | Lemma 11 | `off_line.py` | `off_line2.py`, which gives the bound 98 |
 | Lemma 12 | `circle.py` | none |
@@ -761,21 +929,24 @@ With one point less the program, with these settings, does not reach this conclu
 | Lemma 23, 11 to 13 points | `classify6.cpp`, `canon.py` | `exhaustive.cpp`: all sets of integers of width at most 64; random 6-free sets; separate programs (not included) for all sets of integers of width at most 105, 110 and 126 for 11, 12 and 13 points |
 | Lemma 23, 14 to 17 points | `classify.cpp` | a separate program (not included) for all sets of integers of width at most 100 |
 | Lemma 24 | `classify.cpp` | `line18.py` |
-| Lemma 26, sets of integers | `places.cpp`, `exceptional.py` | a separate program (not included) for the 26 sets of `critical.txt` and for samples of the other sets |
-| Lemma 26, families | `families.cpp` | none; samples of values t with a separate program (not included) |
-| Lemma 27 | `special.py`, `compatible.py`, `arcs.cpp` | none; `arcs.cpp` was compared with a separate count (not included) at some thousand single points x |
+| Lemma 26, sets of integers | `places.cpp`, `exceptional.py` | a separate program (not included) for samples of the sets |
+| Lemma 26, families | `families.cpp` | none; 5088 members at random rational t with `places.cpp`, by a separate test (not included) |
+| Lemma 27 | `special.py`, `compatible.py`, `arcs.cpp` | none; `arcs.cpp` was compared with separate counts (not included) at some thousand single points x |
 | Lemma 28 | `outside2.py`, `outside3.py` | a separate program (not included), which goes through the values of X in another way and allows at most 24 points |
-| Lemma 29 | `arcs.cpp` | none; compared as for Lemma 27 |
+| Lemma 29 | `arcs.cpp` | none; compared as for Lemma 27, also at points x in the windows of the second and third pass |
+| Lemma U1 | `models.cpp` | `count-six/second.cpp`, which finds the partitions in another way; its count is checked with the Bell number B₁₅ |
+| Lemma U2, Section 6.7 | proved in the text; the conditions of Lemma 20 in `count-six/certificate.py` | `count-six/second.py` states the inequalities again and checks the conditions again; `count-six/test_sets.py` counts both sides on 11 sets with 11 to 37 points |
+| Proposition U: inequality of Lemma 16, θ, least value of V | `count-six/certificate.py`, `models.cpp` | `count-six/second.py`, `count-six/second.cpp` |
 | Lemma 31 (a) | `classify.cpp` | `second_line.cpp` with `second_generic.py` for all sets of integers K and all real s_{p+1}; `exhaustive.cpp` for all sets of integers of widths 21 to 34; none for the families K |
 | Lemma 31 (b) | `classify.cpp` | a separate program (not included) gave the same sets |
 | Lemma 31 (c) | `places_n.cpp` | a separate program (not included) gave the same result |
 | Lemma 33 | `classify.cpp` | `second_line.cpp`, a complete second proof from the list of 1711 sets |
-| the table | `table.py`, `every_n.py`, `rec.cpp` | `table_second.py`: another program for the recursion; for n ≥ 9 the bound for T comes from `every_n.py` in both |
+| the table, n ≥ 7 | `table.py`, `bounds.py`, `rec.cpp` | `table_second.py`: another program for the recursion; for n ≥ 9 the bound for T comes from `bounds.py` in both |
 
-**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `every_n.py` are not included. An error in one of them could remain unnoticed. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
+**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `formula.py` are not included. An error in one of them could remain unnoticed. Theorem 3 and, for n ≥ 9, the table use the theorem of Ackerman quoted in Section 3; I have not checked its proof. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
 
-In Section 6 the following rests on one program. (1) The runs of `classify6.cpp` and `classify.cpp` for starting sets K that have a free ratio: the exhaustive searches cover only sets of integers up to a certain width. (2) The families with 11, 12 and 13 points at all real t that are not exceptional: only `families.cpp`. (3) The interval program `arcs.cpp` for {0,…,10}, {0,…,11} and the sets in `critical.txt`. In this program the second exact rule next to the axis, that |y − p|² = |x − q|² is impossible for q ≠ i if |y − p|² is an integer, is confirmed only by the argument in the text: a version of the program with the rule applied wrongly, also for q = i, was not noticed by the tests. The bound 666 in Lemmas 26, 27 and 29 is exactly what is needed for f₂(6) ≤ 667 and leaves no reserve.
+In Section 6 the following rests on one program. (1) The runs of `classify6.cpp` and `classify.cpp` for starting sets K that have a free ratio: the exhaustive searches cover only sets of integers up to a certain width. (2) The families with 11, 12 and 13 points at all real t that are not exceptional: only `families.cpp`. (3) The interval program `arcs.cpp` for {0,…,10}, {0,…,11} and the sets in `critical.txt`. In this program the second exact rule next to the axis, that |y − p|² = |x − q|² is impossible for q ≠ i if |y − p|² is an integer, is confirmed only by the argument in the text: a version of the program with the rule applied wrongly, also for q = i, was not noticed by the tests. The bound 506 in Lemmas 26, 27 and 29 is exactly what is needed for f₂(6) ≤ 507 and leaves no reserve. The certificate for six points is checked by two programs; the difference between θ and the least value of V is 0.0141. The multipliers of (G3) and (G4) are small, so the certificate would also close with somewhat larger constants there, and the programs would not notice an error of this kind; these two inequalities rest on their short proofs and on the tests. The two programs for Section 6.7 were adapted from those for Section 5, so an error that both pairs share would remain.
 
-`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about two and a half hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
+`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about three hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
 
 Worked out with the help of an AI assistant.

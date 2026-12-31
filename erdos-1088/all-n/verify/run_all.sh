@@ -1,22 +1,23 @@
 #!/bin/sh
-# usage: [JOBS=4] sh run_all.sh [folder for results [five|colour|seven|six|gaps|table]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
+# usage: [JOBS=4] sh run_all.sh [folder for results [five|formula|colour|seven|six|gaps|table|count]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
 # Without the second argument every part is run. Ends with ALL CLOSED (exit code 0) only if every part closes; otherwise names the parts that failed and ends with exit code 1.
-# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 (the table for n = 6 to 12), five = all the rest.
+# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 without 6.7 (the table for n = 7 to 12 and Proposition 30), count = Section 6.7 (n = 6), formula = Section 4 (Theorem 3), five = all the rest.
 D=$(cd "$(dirname "$0")" && pwd); O=${1:-results}; G=${2:-all}; J=${JOBS:-4}; case $J in 1|2|3|4) ;; *) echo "JOBS must be 1, 2, 3 or 4"; exit 1 ;; esac
 mkdir -p "$O"; cd "$O" || exit 1; [ -z "$(ls -A .)" ] || { echo "the folder for results must be empty"; exit 1; }
-case $G in all) W="five colour seven six gaps table"; M=274 ;; five) W=five; M=13 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; *) echo "unknown group"; exit 1 ;; esac
-export PYTHONDONTWRITEBYTECODE=1; ln -s "$D" v; : > parts
+case $G in all) W="five formula colour seven six gaps table count"; M=286 ;; five) W=five; M=12 ;; formula) W=formula; M=4 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; count) W=count; M=9 ;; *) echo "unknown group"; exit 1 ;; esac
+export PYTHONDONTWRITEBYTECODE=1; unset PYTHONOPTIMIZE; ln -s "$D" v; : > parts
 g() { case " $W " in *" $1 "*) return 0 ;; esac; return 1; }
 # Runs the jobs given as lines "name command arguments", J at a time. The output of a job goes to name.log; its last line must begin with CLOSED.
 run() { sed 's/ *$//' > jobs; cut -d' ' -f1 jobs >> parts; xargs -r -P $J -L 1 sh -c 'n=$0; "$@" > $n.log 2> $n.err || echo "NOT CLOSED: exit code" >> $n.log' < jobs; }
 c() { echo "compile_$1 g++ -std=c++17 $3 -o $1 v/$2.cpp $4"; }; A='-O2 -frounding-math'; B='-O3 -frounding-math -ffp-contract=off'
 { c line five/line "$A"
-  { g five || g table; } && c rec every-n/rec "$A"
+  { g formula || g table; } && c rec formula/rec "$A"
   g five && { c lattice examples/lattice "$A"; }
   g colour && { c colourings colour/colourings -O3; c second colour/second -O3; }
   g seven && { c box seven/box "$A"; c seven_circ seven/seven_circ "$A"; }
   g six && { c sets six/sets -O3; c one_ratio six/one_ratio -O3; c curves six/curves "$B"; c special_ratios six/special_ratios "$B"; c blow_up six/blow_up '-O3 -fext-numeric-literals' -lquadmath; }
   g gaps && { c plane equal-gaps/plane "$B"; for p in near near_high side_high vertical far test_solver test_far test_planted test_near; do c $p equal-gaps/$p -O2; done; }
+  g count && { c models count-six/models -O3; c second6 count-six/second -O3; }
   g table && for p in classify6 classify places places_n families exhaustive second_line arcs; do c $p table/$p '-O3 -ffp-contract=off'; done; } > jobs0
 run < jobs0; for p in $(cut -d' ' -f1 jobs0); do [ -s $p.log ] && { echo "FAILED: $p"; exit 1; }; done; : > parts
 
@@ -43,10 +44,13 @@ g five && ./line 8 > line.txt 2> /dev/null; g seven && ./line 7 > line7.txt 2> /
   g seven && { echo "lines python3 v/seven/lines.py"; echo "irrational python3 v/seven/irrational.py line7.txt"; echo "test_charts python3 v/seven/test_charts.py"; echo "test_places python3 v/seven/test_places.py"; echo "seven_circ ./seven_circ"; }
   g seven && for k in $(seq 0 28); do echo "box$k ./box v/seven/charts.txt $k"; done
   g table && { n cls11e_ 2; n cls11b_ 4; n cls12b_ 4; t cls11a_0 cls12a_0 cls13a_0 cls13e_0; n arcs 21; t line18 outside2 outside3 table table_second; n critical 8; }
+  g count && { for k in 0 1 2 3; do echo "count$k python3 v/count-six/certificate.py v/count-six/cert.json $k"; done; for k in 0 1; do echo "count_second$k python3 v/count-six/second.py v/count-six/cert.json $k"; done; }
+  g formula && { echo "formula python3 v/formula/formula.py ./rec"; echo "conditional python3 v/formula/formula.py ./rec conditional"; echo "conditional_table python3 v/formula/conditional_table.py ./rec"; echo "test_circles python3 v/formula/test_circles.py ./rec"; }
   g five && { echo "line2_five python3 v/five/line2.py 5 l5.txt"; echo "line2_four python3 v/five/line2.py 4 l4.txt"; echo "off_line python3 v/five/off_line.py line.txt"
-    echo "every_n python3 v/every-n/every_n.py ./rec"; echo "ring25 python3 v/examples/ring25.py"
+    echo "ring25 python3 v/examples/ring25.py"
     for n in 6 7 8 9; do echo "lattice$n ./lattice $n"; done; for n in 21 22; do echo "circle$n python3 v/five/circle.py line.txt $n"; done; }
   g colour && { echo "test_sets python3 v/colour/test_sets.py v/colour/cert.json"; echo "facts python3 v/colour/facts.py v/colour/cert.json"; }
+  g count && { echo "count_sets python3 v/count-six/test_sets.py v/count-six/cert.json"; echo "count_facts python3 v/count-six/facts.py v/count-six/cert.json"; }
   g six && { echo "types_second python3 v/six/types_second.py"; echo "test_types python3 v/six/test_types.py"; echo "sets_second python3 v/six/sets_second.py"; }
   g gaps && { echo "test_solver ./test_solver"; echo "test_far ./test_far"; echo "test_planted ./test_planted"; echo "vertical ./vertical"; echo "vertical_second python3 v/equal-gaps/vertical_second.py"
     echo "horizontal python3 v/equal-gaps/horizontal.py"; for k in 0 1 2; do echo "far$k ./far $k"; done; echo "side_high ./side_high"; }; } | run
@@ -55,6 +59,7 @@ g five && ./line 8 > line.txt 2> /dev/null; g seven && ./line 7 > line7.txt 2> /
 { g gaps && { echo "near ./near"; echo "near_high ./near_high"; echo "near_high_second python3 v/equal-gaps/near_high_second.py"; echo "test_near ./test_near"; }
   g six && { for n in 0 1 2 3; do echo "special_ratios$n ./special_ratios $n"; done; echo "test_arcs python3 v/six/test_arcs.py $(seq -s ' ' 0 21)"; }
   g five && { echo "off_line2 python3 v/five/off_line2.py line.txt"; echo "line_bruteforce python3 v/five/line_bruteforce.py"; }
+  g count && echo "count_second_sum python3 v/count-six/second.py v/count-six/cert.json sum"
   g colour && echo "second_sum python3 v/colour/second.py v/colour/cert.json sum"
   g seven && echo "seven_join python3 v/seven/seven_join.py line7.txt $(seq -f types%g.log -s ' ' 0 11)"
   g table && t lists13 lists12 lists11 arcs_second; } | run

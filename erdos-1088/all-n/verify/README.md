@@ -2,13 +2,16 @@
 
     sh run_all.sh results
 
-needs Python 3 with the packages sympy and numpy, and g++ with C++17 (with `__float128`), uses at most four processes, or fewer with `JOBS=2 sh run_all.sh results`, takes about two and a half hours with two processes (measured while other programs were running), and ends with `ALL CLOSED` and exit code 0 only if every one of the 274 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results five` (everything but the groups that follow), `colour` (Sections 5.4 to 5.8), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9), `gaps` (Lemma S9) or `table` (Section 6, the values for 6 ≤ n ≤ 12). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The numbers of parts are 13, 9, 36, 58, 20 and 138. The group `table` alone takes about 80 minutes with two processes, measured in the same way, and 40 minutes with three. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
+needs Python 3 with the packages sympy and numpy, and g++ with C++17 (with `__float128`), uses at most four processes, or fewer with `JOBS=2 sh run_all.sh results`, takes about three hours with two processes (added up from runs of the groups, measured while other programs were running), and ends with `ALL CLOSED` and exit code 0 only if every one of the 286 parts closes; otherwise it names the parts that failed and ends with exit code 1. With a second argument only one group of parts is run: `sh run_all.sh results five` (everything but the groups that follow), `formula` (Section 4, Theorem 3), `colour` (Sections 5.4 to 5.8), `seven` (Section 5.2), `six` (Section 5.3 without Lemma S9), `gaps` (Lemma S9), `table` (Section 6 without 6.7: Proposition 30 and the values for 7 ≤ n ≤ 12) or `count` (Section 6.7, the value for n = 6; it needs Proposition 30 from the group `table`). Such a run ends with `closed: the K parts of the group NAME` and exit code 0. The numbers of parts are 12, 4, 9, 36, 58, 20, 138 and 9. The group `table` alone takes about 80 minutes with two processes, measured in the same way, and 40 minutes with three. The folder for results must be new or empty. Each part writes its output to `NAME.log`, whose last line begins with `CLOSED` if it closes. Most programs read files that earlier ones have written to the current folder. They accept only the expected files, by their SHA-256 sums, or compare them with a fixed count. The parts of the long stage do not depend on each other.
 
 | file | what it checks |
 |---|---|
 | `examples/ring25.py` | the 25 points for n = 5, all 53,130 five-point subsets, in ℤ[ζ₁₂] |
 | `examples/lattice.cpp` | the lattice sets of 37, 61, 84, 121 points for n = 6, 7, 8, 9 |
-| `every-n/every_n.py`, `every-n/rec.cpp` | Theorem 3 for 5 ≤ n ≤ 1000; `table/table.py` uses both for the table |
+| `formula/formula.py` | Theorem 3 for 5 ≤ n ≤ 1000 (Section 4.4), with Lemmas R2, R3, R4; with the argument `conditional` the bound 5.1·n^3.75 of the remark in Section 4.5 |
+| `formula/rec.cpp` | the recursion of Lemmas 7 and 8; also used for the table |
+| `formula/conditional_table.py` | the five conditional values of the remark in Section 4.5 |
+| `formula/test_circles.py` | test of Lemmas R1 to R4 on 13 sets |
 | `five/line.cpp` | Lemma 10: all 5-free sets on a line that contain a good four-point set |
 | `five/line2.py` | the same by a second program; with argument 4 also Lemma 9 |
 | `five/line_bruteforce.py` | brute-force test of the list for integer sets up to span 18 |
@@ -46,10 +49,22 @@ needs Python 3 with the packages sympy and numpy, and g++ with C++17 (with `__fl
 | `colour/cert.json` | the certificate |
 | `colour/certificate.py`, `colour/colourings.cpp` | Sections 5.5 to 5.8: the inequality of Lemma 16, the conditions of Lemma 20, all models, θ < V(H); four parts |
 | `colour/second.py`, `colour/second.cpp` | the same by a second program, with all partitions of the 15 pairs up to renaming; two parts and a sum |
-| `colour/facts.py`, `colour/facts.txt` | the 356 rooted inequalities in words |
+| `colour/facts.py`, `colour/facts.txt` | the 356 rooted inequalities in words; "20 - 1 labelled" means n − n' in Lemma 20, with n = 20 and n' = 1 |
 | `colour/test_sets.py` | test of the sums (2) to (5), of Lemmas 19 and 20 and of the squares on eight sets with 11 to 25 points |
 
-The programs for Section 6 are in the folder `table`. The group also uses `five/line.cpp` and `every-n/rec.cpp`. In the third column are the names of the parts.
+The parts `conditional` and `conditional_table` of the group `formula` close if the computation is right. The statements themselves hold only if the corollary cited in Section 4.5 is correct.
+
+The programs for Section 6.7 are in the folder `count-six`; they are the group `count`.
+
+| file | what it checks | parts |
+|---|---|---|
+| `count-six/cert.json` | the certificate for 507 points | |
+| `count-six/certificate.py`, `count-six/models.cpp` | the inequality of Lemma 16 with (1b), the conditions of Lemma 20 with 10 and 34, all models of Lemma U1, θ < V(H) | `count0` to `count3` |
+| `count-six/second.py`, `count-six/second.cpp` | the same by a second program, with all partitions of the 15 pairs up to renaming | `count_second0`, `count_second1`, `count_second_sum` |
+| `count-six/facts.py`, `count-six/facts.txt` | the 900 rooted inequalities in words; "34 - 1 labelled" means n − n' in Lemma 20, with n = 34 and n' = 1 | `count_facts` |
+| `count-six/test_sets.py` | test of the sums (2) to (5), of the inequalities (F1) to (F7), (F9), (G1) to (G4), of Lemma 20 and of the squares on eleven sets with 11 to 37 points | `count_sets` |
+
+The programs for the rest of Section 6 are in the folder `table`. The group also uses `five/line.cpp` and `formula/rec.cpp`. In the third column are the names of the parts.
 
 | file | what it checks | parts |
 |---|---|---|
@@ -62,11 +77,12 @@ The programs for Section 6 are in the folder `table`. The group also uses `five/
 | `table/second_line.cpp`, `table/second_generic.py` | second program for Lemma 31 (a), for the starting sets that are sets of integers, and for Lemma 33 | `s7_*`, `s8_*` |
 | `table/places.cpp`, `table/exceptional.py` | Lemma 26: sets of integers, and the exceptional t of the families | `places11` to `places13` |
 | `table/signs.py`, `table/families.cpp` | Lemma 26: the families at all other t | `fam11_*`, `fam12_*`, `fam13_0` |
-| `table/critical.txt`, `table/special.py`, `table/compatible.py`, `table/arcs.cpp` | Lemma 27: the 26 sets with 11 points and {0,…,11} | `critical0` to `critical8` |
+| `table/critical.txt`, `table/special.py`, `table/compatible.py`, `table/arcs.cpp` | Lemma 27: the 37 sets in `critical.txt` | `critical0` to `critical8` |
 | `table/outside2.py`, `table/outside3.py` | Lemma 28 | `outside2`, `outside3` |
-| `table/eleven.txt`, `table/arcs.cpp` | Lemma 29: {0,…,10}, first and second pass | `arcs0` to `arcs21`, `arcs_second` |
+| `table/eleven.txt`, `table/arcs.cpp` | Lemma 29: {0,…,10}, first pass; second and third pass | `arcs0` to `arcs21`, `arcs_second` |
 | `table/places_n.cpp` | Lemma 31 (c) | `places22` |
-| `table/table.py`, `table/table_second.py` | the values for 6 ≤ n ≤ 12, two programs for the recursion | `table`, `table_second` |
+| `table/bounds.py` | the bounds of Lemmas 5 and 6 in exact arithmetic | |
+| `table/table.py`, `table/table_second.py` | the values for 7 ≤ n ≤ 12, two programs for the recursion | `table`, `table_second` |
 | `table/test_damage.py` | optional, not part of `run_all.sh` | |
 
 The parts `sample11` to `sample13` build random 6-free sets on a line and look for them in the lists.
@@ -76,6 +92,8 @@ The parts `sample11` to `sample13` build random 6-free sets on a line and look f
 works on the folder of a complete run (or of a run of the group `table`). It damages lists, limits and programs one at a time in a copy and checks that the part concerned does not close.
 
 **Format of the certificate.** The number of points is `N`, the largest number of pairs that a line with 6 points mirrors is `K6`, and `a0` is a₀. `line` contains p, u, v of Lemma 16. The multipliers in `facts` and `rooted` are scaled by 2^`unit_bits`. In `facts` they belong to the inequalities (F1) to (F9) after both sides are divided by 6, (28/5)·D/(N−2), 8·(28/5)²·D/(N−2)², 30, 30, 5, 5, 40 and 4, in this order, with D as in Section 5.6. An entry of `rooted` is [pattern, condition, condition, c, multiplier]; the pattern gives the colours of the pairs 12, 13, …, 23, …; a condition is 8i + j for *line (i,j)*, 64 + 16i + q for *circle (i,q)*, −1 for none, and here the points are numbered from 0. In `squares`, each function g has the entries `code` (the patterns), `states` (for each pattern a list of pairs [row, factor]) and `L`; the value g of a pattern is the sum of the rows of `L` times the factors, divided by 2^`L_bits`. The codes 0, 1, 2 of `triple` mean three different distances, exactly two equal ones, three equal ones. The code of a pattern of four points a, b, c, d (roots a, b) is the sequence of the colours of ab, ac, ad, bc, bd, cd, numbered from 0 in the order of their first appearance, read in base 6. The code of a pattern with four roots has four decimal digits, the colours of p₁v, …, p₄v: 0 to 5 are colours of the pattern of the roots, the digits 6, 7, … are new colours in the order of their first appearance.
+
+The file `count-six/cert.json` has the same format, with these differences. `on_line` and `on_circle` are the largest numbers 10 and 34 of points on a line and on a circle, and there is no `K6`. The multipliers in `facts` belong to (F1), (F2), (F3), (F4), (F5'), (F6), (F7), (F9), (G1), (G2), (G3), (G4) after both sides are divided by 9, (19/2)·D/(N−2), 8·(19/2)²·D/(N−2)², 80, 60, 9, 9, 4, N/3, N/3, 20 and 20, in this order. In the file (F5') has the name F5.
 
 **Format of `charts.txt`.** One row for the triangle 0 < a < b < 1 and one for each chart: file, range of r, range of m (for the first row the ranges of a and b), SHA-256 of the file.
 

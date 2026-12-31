@@ -1,5 +1,5 @@
 # Second program for the table: recursion of Lemmas 6, 7, 8 in numpy, all bounds inflated by 1e-12 relative.
-# T: Lemma 5 (a) with the line cap, exact, or (without a cap) Tmax of every_n.py.
+# T: Lemma 5 (a) with the line cap, exact, or (without a cap) Tmax of bounds.py.
 import numpy as np, sys
 from math import comb,sqrt
 E=1+1e-12
@@ -24,7 +24,7 @@ def run(N,n,L,cells,keep):
         K,B=kn,bn
         if K.max()>=N-k: return False
     return True
-sys.argv=['x','./rec']; sys.path.insert(0,'v/every-n'); from every_n import Tmax
+sys.argv=['x','./rec']; sys.path.insert(0,'v/table'); from bounds import Tmax
 import re
 want=eval(re.search(r'want=(\{.*?\})',open('v/table/table.py').read())[1]); TT={}; bad=0
 for n,(N,L) in want.items():

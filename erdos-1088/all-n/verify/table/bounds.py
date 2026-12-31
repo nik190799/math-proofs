@@ -1,5 +1,5 @@
-# Checks the finite part of Theorem 3 (Section 4). The functions are also used for the table (table/table.py). Exact integers here; the recursion is rec.cpp (all roundings upwards).
-# Usage: python3 every_n.py ./rec
+# The bounds for T (Lemma 5) and Q (Lemma 6), in exact arithmetic, and the call of the recursion rec.cpp (all roundings upwards). Used by table.py, table_second.py and by the programs in the folder formula.
+# The path of the program rec is the first argument of the calling program.
 import subprocess,sys
 from math import comb as C, isqrt
 from fractions import Fraction as F
@@ -37,12 +37,3 @@ def Tmax(N,L=None):         # Lemma 5: upper bound for the number of (apex, equa
             if cubic_ok(N,M,F(I0),s): c.append(F(I0)); break
     return min(C(N,3),int(h*min(c)))
 def Qmax(N,T): return (N*(2*T+N*(N-1))-2*N*(N-1))//8-T
-if __name__=='__main__':
-    J=[]
-    for n in range(5,1001):
-        N=isqrt(isqrt(14**4*n**18//10**4))                          # floor(1.4 n^4.5)
-        T=Tmax(N); J.append((N,n,T,Qmax(N,T)))
-    r=rec(J,60,40); bad=[j[1] for j,x in zip(J,r) if not x]
-    print("n = 5..1000 at floor(1.4 n^4.5): cases",len(r),"plain",r.count(1),"with variance",r.count(2),"failed",bad)
-    if bad: sys.exit("NOT CLOSED")
-    print("CLOSED: n = 5..1000")

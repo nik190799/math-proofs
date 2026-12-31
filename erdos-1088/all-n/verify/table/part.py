@@ -7,6 +7,7 @@ V=os.path.join(os.getcwd(),'v'); W=os.getcwd()
 def die(s): print("NOT CLOSED:",s); sys.exit(1)
 def ck(c,s):
     if not c: die(s)
+GOAL=506                                # Lemmas 26, 27, 29: |S| <= GOAL if a line contains 11 or more points of S; so Proposition 30 holds for |S| >= GOAL+1
 SUMS={l.split()[0]:l.split()[1:] for l in open('v/table/lists.txt') if l.strip() and l[0]!='#'}
 def text(name):                         # a list between two stages: number of lines and SHA-256 must be the expected ones
     ck(name in SUMS,"no expected sum for "+name)
@@ -104,35 +105,34 @@ def bound(r,N,lim,crit):
         if t>lim: ck(nrm(P) in crit,"%d + 34*%d + %d > %d: %s"%(N,a,b,lim,P)); ap+=1
         else: m=max(m,t)
     return m,ap
-def p_places12(n):
-    c={tuple(range(12))}; r,s=pl(text('P12.txt').splitlines()); print(s,"; largest 12+34c+i, {0..11} left out:",bound(r,12,666,c))
-    e=special('sp12.in',12); r,s=pl(e); print("exceptional t:",len(e),s,bound(r,12,666,c))
-def p_places11(n):
-    C=[nrm(tuple(map(int,l.split()[1:]))) for l in text('v/table/critical.txt').splitlines()]; r,s=pl(text('P11.txt').splitlines()); m,k=bound(r,11,666,set(C)); print(s,"; largest 11+34c+i without the critical sets:",m); ck(k==26 and len(set(C))==26,"critical sets")
-    e=special('sp11.in',11); ap='P '+' '.join(map(str,range(11))); r,s=pl([l for l in e if l!=ap]); print("exceptional t:",len(e),s,bound(r,11,666,set(C)))
+def critical(N): return {nrm(S) for S in psets('v/table/critical.txt') if len(S)==N}
+def p_places1112(n):                     # 12 and 11 points: sets with N+34c+i > GOAL must be in critical.txt, and each set there must occur; {0,...,10} is treated in Lemma 29
+    N=int(n[6:]); c=critical(N); ck(len(c)=={12:2,11:35}[N],"critical sets"); r,s=pl(text('P%d.txt'%N).splitlines()); print(s,"; largest N+34c+i without the critical sets:",bound(r,N,GOAL,c)[0]); hit={nrm(P) for a,b,P in r if N+34*a+b>GOAL}
+    e=special('sp%d.in'%N,N); ap='P '+' '.join(map(str,range(11))); r,s=pl([l for l in e if l!=ap]); print("exceptional t:",len(e),s,"; largest N+34c+i without the critical sets:",bound(r,N,GOAL,c)[0]); hit|={nrm(P) for a,b,P in r if N+34*a+b>GOAL}
+    ck(hit==c,"critical.txt"); print("critical sets with %d points: %d"%(N,len(c)))
 F3=[(13,0,1)]+[(12,i,4) for i in range(4)]+[(11,i,16) for i in range(16)]
 def p_fam(n):
-    N,i,m=[f for f in F3 if n=='fam%d_%d'%f[:2]][0]; fi=signed(N); ck(len(fi)==2*len(text('fam%d.txt'%N).splitlines()),"both signs"); L=fi[i::m]; lim=210 if N==13 else 666-N
+    N,i,m=[f for f in F3 if n=='fam%d_%d'%f[:2]][0]; fi=signed(N); ck(len(fi)==2*len(text('fam%d.txt'%N).splitlines()),"both signs"); L=fi[i::m]; lim=210 if N==13 else GOAL-N
     d=tempfile.mkdtemp(dir=W); o=run([W+'/families','40','4',str(lim)],'\n'.join(L)+'\n',cwd=d).splitlines(); shutil.rmtree(d)
     q=[l for l in o if '=> places <=' in l]; ck(len(q)==len(L) and all(l.endswith(' closed') and int(l.split('places <=')[1].split()[0])<=lim for l in q),"family not closed"); print("families x signs %d, all closed, largest number of places %s, limit %d"%(len(q),o[-1].split()[1],lim))
 NC=9
-def p_crit(n):                           # the 26 critical sets and {0,...,11}
-    i=int(n[8:]); C=[(l,655) for l in text('v/table/critical.txt').splitlines()]+[('P 0 1 2 3 4 5 6 7 8 9 10 11',640)]
-    for l,lim in C[i::NC]:
-        sp='sp_%s.txt'%'_'.join(l.split()[1:]); run(['python3','v/table/special.py',l,sp]); o=run(['./arcs',str(lim),'14','1'],open(sp).read()); m=re.search(r'windows (\d+) max (\d+) open (\d+) ; second pass max (\d+)',o)
-        ck(m and int(m[2])<=lim and int(m[4])<=lim,"arcs: "+o); q=run(['python3','v/table/compatible.py',sp,'666']); b=int(q.split()[2]); ck(b<=666,q); print(o.strip(),';',q.strip())
+def p_crit(n):                           # the 37 critical sets, {0,...,11} among them
+    i=int(n[8:]); C=text('v/table/critical.txt').splitlines(); ck(len(C)==37,"critical sets")
+    for l in C[i::NC]:
+        lim=GOAL-len(l.split()[1:]); sp='sp_%s.txt'%'_'.join(l.split()[1:]); run(['python3','v/table/special.py',l,sp]); o=run(['./arcs',str(lim),'14','1'],open(sp).read()); m=re.search(r'windows (\d+) max (\d+) open (\d+) ; second pass max (\d+)',o)
+        ck(m and int(m[2])<=lim and int(m[4])<=lim,"arcs: "+o); q=run(['python3','v/table/compatible.py',sp,str(GOAL)]); b=int(q.split()[2]); ck(b<=GOAL,q); print(o.strip(),';',q.strip())
 # ---------- {0,...,10} ----------
 def p_s0b(n):
     o=run(['python3','v/table/outside2.py','11']); print(o); E=[eval(l.split(' ',1)[1]) for l in o.splitlines() if l[0]=='1' or re.match(r'\d \(',l)]
     ck('rank 0: 0 rank 1: []' in o and 'rank 2 flats 6528' in o,"rank 0, 1, 2"); ck(len(E)==11,"%d flats of rank 2"%len(E)); ck(sum(all(p==q for p,q in e) for e in E)==1,"the flat of the mirror image")
     ck(all(len({q for p,q in e})==len(e) for e in E),"Y is not determined")
 def p_s0(n): o=run(['python3','v/table/outside3.py','11']); print(o); ck('rank 3 points 141097' in o and re.search(r'largest number of \(Y,M\) for one X 2\b',o),"rank 3")
-HC=[(i,d,s) for i in range(6) for d in range(1,11) for s in (1,-1) if not(i==5 and s==-1)]; NW=22
+HC=[(i,d,s) for i in range(6) for d in range(1,11) for s in (1,-1) if not(i==5 and s==-1)]; NW=22; LIM10=GOAL-11-26           # at most LIM10 points on the 110 circles and 19 lines
 def apin():
     t=text('v/table/eleven.txt').splitlines(); ck(set(t[2:])=={'c %d %d'%(i,d) for i in range(11) for d in range(1,11)}|{'l %d'%c for c in range(1,20)} and t[:2]==['P '+' '.join(map(str,range(11))),'S'],"eleven.txt"); return '\n'.join(t)+'\n'
 def p_w(n):                              # numbers i, i+NW, ... of the 110 quarter circles
     i=int(n[4:]); inp=apin(); out=[]
-    for k in range(i,len(HC),NW): out.append(run(['./arcs','629','14','1',str(k),str(k+1)],inp,{'SHOW':'1'}))
+    for k in range(i,len(HC),NW): out.append(run(['./arcs',str(LIM10),'14','1',str(k),str(k+1)],inp,{'SHOW':'1'}))
     open(n+'.out','w').write(''.join(out)); L=''.join(out).splitlines(); c=[tuple(map(int,l.split()[1:4])) for l in L if l.startswith('circle')]; ck(sorted(c)==sorted(HC[i::NW]),"quarter circles")
     print("quarter circles",len(c),"windows",sum(int(l.split()[5]) for l in L if l.startswith('circle')),"open",sum(l.startswith('OPEN') for l in L))
 def p_second(n):
@@ -143,8 +143,14 @@ def p_second(n):
             if l.startswith('circle'): c.append(tuple(map(int,l.split()[1:4]))); no+=int(l.split()[7])
             if l.startswith('OPEN'): op.append(l.strip()); no-=1
         ck(no==0,"open windows lost in part arcs%d"%i)
-    ck(len(c)==110 and set(c)==set(HC),"quarter circles: %d of 110"%len(set(c))); o=run(['./arcs','629','14','1'],apin()+'\n'.join(op)+'\n'); print("all 110 quarter circles;",o.strip())
-    m=re.search(r'open (\d+) ; second pass max (\d+)',o); ck(m and int(m[1])==len(op) and int(m[2])<=629,"second pass"); print("points of S on the 110 circles and 19 lines: at most 629; |S| <= 11+26+629 = 666")
+    ck(len(c)==110 and set(c)==set(HC),"quarter circles: %d of 110"%len(set(c))); print("all 110 quarter circles; open windows after the first pass:",len(op))
+    for p in range(2,6):                 # pass p: x in one of the windows op, y on the circles only in the arcs of op and their images. A window with at most LIM10 points is done; the next pass uses the others only.
+        r=subprocess.run(['./arcs',str(LIM10),'14','1'],input=apin()+'\n'.join(op)+'\n',capture_output=True,text=True); o=r.stdout; m=re.search(r' open (\d+)',o); x=re.search(r'second pass max (\d+)\s*$',o); ck(m and x and int(m[1])==len(op),"pass %d: %s"%(p,o[-300:]))
+        W=[l.split(' ; ')[0].split() for l in o.splitlines() if l.startswith('SECOND PASS')]; print("pass %d: windows %d, largest number of points %s, windows above the limit %d: %d"%(p,len(op),x[1],LIM10,len(W)),flush=True); ck(r.returncode==(2 if W else 0) and (int(x[1])>LIM10)==bool(W),"pass %d"%p)
+        if not W: break
+        new=[q for q in op if any(q.split()[1:4]==w[2:5] and abs(float(q.split()[4])-float(w[6]))<1e-6 for w in W)]; ck(len(W)==len(new)<len(op),"the same windows again"); op=new
+    else: die("too many passes")
+    print("points of S on the 110 circles and 19 lines: at most %d; |S| <= 11+26+%d = %d"%(LIM10,LIM10,GOAL))
 # ---------- 6-free sets with 13 to 17 points and n = 7 (Lemmas 23 and 31) ----------
 XM={14:767,15:99,16:10,17:1,18:0}
 def p_xm(n):
@@ -201,6 +207,6 @@ def main(n):
     for pat,f in TAB:
         if re.fullmatch(pat,n): f(n); print("CLOSED",n); return
     die("unknown part "+n)
-TAB=[(r'cls1[123][abe]_\d+',p_cls),('lists1[123]',p_lists),(r'ex1\d',p_ex),(r'sample\d+',p_sample),('places13',p_places13),('places12',p_places12),('places11',p_places11),(r'fam\d+_\d+',p_fam),(r'critical\d+',p_crit),
+TAB=[(r'cls1[123][abe]_\d+',p_cls),('lists1[123]',p_lists),(r'ex1\d',p_ex),(r'sample\d+',p_sample),('places13',p_places13),(r'places1[12]',p_places1112),(r'fam\d+_\d+',p_fam),(r'critical\d+',p_crit),
  ('outside2',p_s0b),('outside3',p_s0),(r'arcs\d+',p_w),('arcs_second',p_second),(r'xm\d+',p_xm),('listK7',p_listK7),(r'n7_\d+',p_n7),(r's7_\d+',p_s7),('lists22',p_lists22),('ex22',p_ex22),('places22',p_places22),(r'n8_\d+',p_n8),(r's8_\d+',p_s8),('table',p_table),('table_second',p_table2),('line[56]',p_line),('line18',p_line18)]
 if __name__=='__main__': main(sys.argv[1])
