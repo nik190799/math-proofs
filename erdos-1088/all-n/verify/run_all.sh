@@ -1,10 +1,10 @@
 #!/bin/sh
-# usage: [JOBS=4] sh run_all.sh [folder for results [five|formula|colour|seven|six|gaps|table|count]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
+# usage: [JOBS=4] sh run_all.sh [folder for results [five|formula|colour|seven|six|gaps|table|count|count78]]      needs Python 3 with sympy and numpy, and g++ with C++17; at most JOBS processes at a time (1 to 4, without JOBS: 4)
 # Without the second argument every part is run. Ends with ALL CLOSED (exit code 0) only if every part closes; otherwise names the parts that failed and ends with exit code 1.
-# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 without 6.7 (the table for n = 7 to 12 and Proposition 30), count = Section 6.7 (n = 6), formula = Section 4 (Theorem 3), five = all the rest.
+# With a second argument only one group of parts is run: colour = Sections 5.4 to 5.8, seven = Section 5.2, six = Section 5.3 without Lemma S9, gaps = Lemma S9, table = Section 6 without 6.7 and 6.10 (Proposition 30, the points on a line for n = 7 and 8, the table for n = 9 to 12), count = Section 6.7 (n = 6), count78 = Section 6.10 (n = 7 and 8), formula = Section 4 (Theorem 3), five = all the rest.
 D=$(cd "$(dirname "$0")" && pwd); O=${1:-results}; G=${2:-all}; J=${JOBS:-4}; case $J in 1|2|3|4) ;; *) echo "JOBS must be 1, 2, 3 or 4"; exit 1 ;; esac
 mkdir -p "$O"; cd "$O" || exit 1; [ -z "$(ls -A .)" ] || { echo "the folder for results must be empty"; exit 1; }
-case $G in all) W="five formula colour seven six gaps table count"; M=286 ;; five) W=five; M=12 ;; formula) W=formula; M=4 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; count) W=count; M=9 ;; *) echo "unknown group"; exit 1 ;; esac
+case $G in all) W="five formula colour seven six gaps table count count78"; M=300 ;; five) W=five; M=12 ;; formula) W=formula; M=4 ;; colour) W=colour; M=9 ;; seven) W=seven; M=36 ;; six) W=six; M=58 ;; gaps) W=gaps; M=20 ;; table) W=table; M=138 ;; count) W=count; M=9 ;; count78) W=count78; M=14 ;; *) echo "unknown group"; exit 1 ;; esac
 export PYTHONDONTWRITEBYTECODE=1; unset PYTHONOPTIMIZE; ln -s "$D" v; : > parts
 g() { case " $W " in *" $1 "*) return 0 ;; esac; return 1; }
 # Runs the jobs given as lines "name command arguments", J at a time. The output of a job goes to name.log; its last line must begin with CLOSED.
@@ -18,6 +18,7 @@ c() { echo "compile_$1 g++ -std=c++17 $3 -o $1 v/$2.cpp $4"; }; A='-O2 -froundin
   g six && { c sets six/sets -O3; c one_ratio six/one_ratio -O3; c curves six/curves "$B"; c special_ratios six/special_ratios "$B"; c blow_up six/blow_up '-O3 -fext-numeric-literals' -lquadmath; }
   g gaps && { c plane equal-gaps/plane "$B"; for p in near near_high side_high vertical far test_solver test_far test_planted test_near; do c $p equal-gaps/$p -O2; done; }
   g count && { c models count-six/models -O3; c second6 count-six/second -O3; }
+  g count78 && c models78 count-seven-eight/models -O3
   g table && for p in classify6 classify places places_n families exhaustive second_line arcs; do c $p table/$p '-O3 -ffp-contract=off'; done; } > jobs0
 run < jobs0; for p in $(cut -d' ' -f1 jobs0); do [ -s $p.log ] && { echo "FAILED: $p"; exit 1; }; done; : > parts
 
@@ -45,6 +46,7 @@ g five && ./line 8 > line.txt 2> /dev/null; g seven && ./line 7 > line7.txt 2> /
   g seven && for k in $(seq 0 28); do echo "box$k ./box v/seven/charts.txt $k"; done
   g table && { n cls11e_ 2; n cls11b_ 4; n cls12b_ 4; t cls11a_0 cls12a_0 cls13a_0 cls13e_0; n arcs 21; t line18 outside2 outside3 table table_second; n critical 8; }
   g count && { for k in 0 1 2 3; do echo "count$k python3 v/count-six/certificate.py v/count-six/cert.json $k"; done; for k in 0 1; do echo "count_second$k python3 v/count-six/second.py v/count-six/cert.json $k"; done; }
+  g count78 && for n in seven eight; do for k in 0 1 2 3; do echo "$n$k python3 v/count-seven-eight/certificate.py v/count-seven-eight/$n.json $k"; done; echo "${n}_step python3 v/count-seven-eight/certificate.py v/count-seven-eight/$n.json step"; echo "${n}_sets python3 v/count-seven-eight/test_sets.py v/count-seven-eight/$n.json"; echo "${n}_facts python3 v/count-seven-eight/facts.py v/count-seven-eight/$n.json"; done
   g formula && { echo "formula python3 v/formula/formula.py ./rec"; echo "conditional python3 v/formula/formula.py ./rec conditional"; echo "conditional_table python3 v/formula/conditional_table.py ./rec"; echo "test_circles python3 v/formula/test_circles.py ./rec"; }
   g five && { echo "line2_five python3 v/five/line2.py 5 l5.txt"; echo "line2_four python3 v/five/line2.py 4 l4.txt"; echo "off_line python3 v/five/off_line.py line.txt"
     echo "ring25 python3 v/examples/ring25.py"

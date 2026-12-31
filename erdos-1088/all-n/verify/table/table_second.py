@@ -1,9 +1,9 @@
 # Second program for the table: recursion of Lemmas 6, 7, 8 in numpy, all bounds inflated by 1e-12 relative.
-# T: Lemma 5 (a) with the line cap, exact, or (without a cap) Tmax of bounds.py.
+# T: Tmax of bounds.py.
 import numpy as np, sys
 from math import comb,sqrt
 E=1+1e-12
-def run(N,n,L,cells,keep):
+def run(N,n,cells,keep):
     h=N//2; M=comb(N,2)//h; T=TT[n,N]
     T=min(T*E,comb(N,3)); Q=(N*(2*T+N*(N-1))/8-N*(N-1)/4-T)*E
     k2=3*T/comb(N,2)*E; b=4*Q/(comb(N,3)-T)*E; k3=(3*k2+b)*E
@@ -27,7 +27,7 @@ def run(N,n,L,cells,keep):
 sys.argv=['x','./rec']; sys.path.insert(0,'v/table'); from bounds import Tmax
 import re
 want=eval(re.search(r'want=(\{.*?\})',open('v/table/table.py').read())[1]); TT={}; bad=0
-for n,(N,L) in want.items():
-    for k in (N-1,N): TT[n,k]=(k//2)*L*(comb(k,2)//(k//2)) if L else Tmax(k)
-    r=[run(k,n,None,1200,800) for k in (N-1,N)]; print(n,N,L,"N closes" if r[1] else "NOT CLOSED","; N-1 closes" if r[0] else "; N-1 does not"); bad+=not r[1]
+for n,N in want.items():
+    for k in (N-1,N): TT[n,k]=Tmax(k)
+    r=[run(k,n,1200,800) for k in (N-1,N)]; print(n,N,"N closes" if r[1] else "NOT CLOSED","; N-1 closes" if r[0] else "; N-1 does not"); bad+=not r[1]
 print("CLOSED: second table" if not bad else "NOT CLOSED"); sys.exit(bad>0)

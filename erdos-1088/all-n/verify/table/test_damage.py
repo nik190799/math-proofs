@@ -34,7 +34,7 @@ case('one open window removed','arcs_second',sub('arcs3.out',r'^OPEN.*\n','')); 
 case('only two passes for {0,...,10}','arcs_second',sub('v/table/part.py',r'range\(2,6\)','range(2,3)'))
 case('limit 210 -> 20 for the 13-point families','fam13_0',sub('v/table/part.py','lim=210','lim=20'))
 case('a critical set removed, sum adjusted','places11',both(sub('v/table/critical.txt',r'^P 0 1 2 3 4 5 6 7 8 9 11\n',''),resum('v/table/critical.txt')))
-case('7: 2378 -> 2377','table',sub('v/table/table.py',r'7:\(2378','7:(2377')); case('7: line cap 21 -> 22','table',sub('v/table/table.py',r'2378,21','2378,22')); case('8: 7672 -> 7600','table',sub('v/table/table.py','7672','7600'))
+case('9: 15137 -> 15136','table',sub('v/table/table.py','15137','15136')); case('12: 66046 -> 66045','table',sub('v/table/table.py','66046','66045'))
 case('one of the 1520 sets removed','places22',sub('Q22.txt',r'^P.*\n','')); case('one of the 1520 sets removed, sum adjusted','ex22',both(sub('Q22.txt',r'^P.*\n',''),resum('Q22.txt')))
 case('a set lost in one of the two programs','lists22',sub('s7_3.out',r'^P.*\n',''))
 case('{0,...,24} removed from K8.txt','n8_5',sub('K8.txt',r'^P 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24\n',''))

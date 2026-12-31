@@ -1,4 +1,4 @@
-# The conditional values for n = 8, ..., 12 in the remark of Section 4.5. They rest on a cited preprint (crossing number at least e(e-3v)(2e-3v)/(27v^2) for e >= 3v).   usage: conditional_table.py ./rec
+# The conditional values for n = 9, ..., 12 in the remark of Section 4.5. They rest on a cited preprint (crossing number at least e(e-3v)(2e-3v)/(27v^2) for e >= 3v).   usage: conditional_table.py ./rec
 # Line bound: Lemma 5 (c) with the other cubic, exact. Circle bound: Lemma R2 and its sharper form with the function Psi; Psi is evaluated in ordinary floating point numbers with a margin of 1e-9.
 import sys
 import numpy as np
@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from math import comb,sqrt
 import formula; from formula import rec,Qmax
 formula.setup('conditional'); plain=formula.X_rich
-WANT={8:6275,9:11474,10:19511,11:31392,12:45628}
+WANT={9:11474,10:19511,11:31392,12:45628}
 def T_line(N):
     h=N//2; M0=comb(N,2)//h; assert M0*h==comb(N,2)
     def G(M,I): e=(I-M)/F(N); return N*e*(e-3)*(2*e-3)/27-F(M)*(M-1)/2+F(I)*(F(I)/N-1)/2
@@ -38,4 +38,4 @@ def ok(n,N):
     return rec([(N,n,T,Qmax(N,T))],600,200)[0]>0
 bad=0
 for n,N in WANT.items(): a,b=ok(n,N),ok(n,N-1); bad+=not a; print(n,'N =',N,'closed' if a else 'NOT CLOSED','; N-1',b,flush=True)
-print('NOT CLOSED' if bad else 'CLOSED: the five conditional values'); sys.exit(bad>0)
+print('NOT CLOSED' if bad else 'CLOSED: the four conditional values'); sys.exit(bad>0)

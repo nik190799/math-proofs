@@ -21,10 +21,9 @@ def cubic_ok(N,M0,I0,s):    # is G(M,I0+s(M-M0)) > 0 for all M>=0 ?  58N^2 G as 
     c3=2*a**3; c2=6*a*a*b+29*N*s*s-29*N*N; c1=6*a*b*b+58*N*s*b-29*N*N*s+29*N*N; c0=2*b**3-70*N**3+29*N*b*b-29*N*N*b
     disc=18*c3*c2*c1*c0-4*c2**3*c0+c2*c2*c1*c1-4*c3*c1**3-27*c3*c3*c0*c0
     return c0>0 and disc<0  # one real root, and it is negative
-def Tmax(N,L=None):         # Lemma 5: upper bound for the number of (apex, equal pair)
+def Tmax(N):                # Lemma 5: upper bound for the number of (apex, equal pair)
     h=N//2; M=C(N,2)//h; assert M*h==C(N,2)
     c=[F(M,2)+F(isqrt((M*M+4*M*N*(N-1))*10**6)+1,2000)]
-    if L: c.append(F(L*M))
     G=lambda I:F((I-M)**3,29*N*N)-F(35*N,29)+F(I*(I-N),2*N)-F(M*(M-1),2)
     lo=max(M,N); hi=M+3*cbrt_up((N*M)**2)+5*N
     if G(lo)<=0:

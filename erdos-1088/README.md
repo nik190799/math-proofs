@@ -20,7 +20,7 @@ The proof here uses the same covering idea for one of its steps.
 
 ## More than four points
 
-[all-n/](all-n/all-n.md): bounds for n points instead of four. n² − n + 1 ≤ f₂(n) for every n ≥ 3, f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, and 26 ≤ f₂(5) ≤ 140, f₂(6) ≤ 507, f₂(7) ≤ 2378, f₂(8) ≤ 7672.
+[all-n/](all-n/all-n.md): bounds for n points instead of four. n² − n + 1 ≤ f₂(n) for every n ≥ 3, f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, and 26 ≤ f₂(5) ≤ 140, f₂(6) ≤ 507, f₂(7) ≤ 1855, f₂(8) ≤ 6055.
 This part has its own [programs](all-n/verify/).
 
 ## How the proof goes

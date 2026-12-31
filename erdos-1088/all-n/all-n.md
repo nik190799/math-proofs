@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 507, f₂(7) ≤ 2378 and f₂(8) ≤ 7672. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
+Let f₂(n) be the least m such that any m distinct points of the plane contain n points whose C(n,2) pairwise distances are all different. We prove f₂(n) ≥ n² − n + 1 for every n ≥ 3. This is an equality for n = 3 and n = 4, but not for n = 5, …, 9. We give sets that show f₂(5) ≥ 26, f₂(8) ≥ 85 and f₂(9) ≥ 122; for n = 6 and 7 this follows from sets of Beltran. In the other direction we prove f₂(5) ≤ 140 and f₂(n) ≤ 8.8·n^3.75 for every n ≥ 5, with better values for 6 ≤ n ≤ 12, among them f₂(6) ≤ 507, f₂(7) ≤ 1855 and f₂(8) ≤ 6055. The sets for the lower bounds are checked by computer in exact arithmetic. The upper bounds are computer-assisted, too, in exact arithmetic or with bounds for the rounding errors; some programs use ordinary floating point numbers with a safety margin, and three of these assume that the C library is accurate: one needs cos, arccos and atan2 with an error below 10⁻¹³, the other two cos and sin with an error below 10⁻¹³. The programs are in the folder [verify](verify/).
 
 ## 1. Results and earlier work
 
@@ -22,8 +22,8 @@ All point sets are finite sets of distinct points. A set is *good* if all its pa
 | 4 | 13 | 13 | 13 | 280 |
 | 5 | 21 | **26** | **140** | 1765 |
 | 6 | 31 | 38 (Beltran) | **507** | 7101 |
-| 7 | 43 | 62 (Beltran) | **2378** | 21826 |
-| 8 | 57 | **85** | **7672** | 56008 |
+| 7 | 43 | 62 (Beltran) | **1855** | 21826 |
+| 8 | 57 | **85** | **6055** | 56008 |
 | 9 | 73 | **122** | **15137** | 126225 |
 | 10 | 91 | | **26155** | 257905 |
 | 11 | 111 | | **42573** | 488026 |
@@ -73,7 +73,7 @@ For (c) we use a theorem of Ackerman (*On topological graphs with at most four c
 
 Now suppose I > g(M). As g(M) ≥ N + sM > M, we have I > M, and the theorem gives G(M,I) ≤ 0. But G increases in I for I ≥ N, and I > g(M) ≥ N, so G(M,I) > G(M,g(M)) > 0, a contradiction. ∎
 
-This lemma is used for the table only. For Theorem 3 there is a better bound for T in Section 4.2.
+Part (c) is used in Section 6.10, and parts (b) and (c) are used for the table for n ≥ 9 (Section 6.11). Part (a) is stated for comparison and is not used below. For Theorem 3 there is a better bound for T in Section 4.2.
 
 **Lemma 6.** Q ≤ N(2T + N(N−1))/8 − N(N−1)/4 − T. The right side increases with T.
 
@@ -81,7 +81,7 @@ This lemma is used for the table only. For Theorem 3 there is a better bound for
 
 ## 4. Proof of Theorem 3
 
-Let P be a set of N points, and T and Q as in Section 3. In Section 4.1 we show how a good n-set is found if T is not too large. This is used for the table, too. In Section 4.2 we bound T by counting circles that contain many points of P. Sections 4.3 and 4.4 combine the two for n > 1000 and for n ≤ 1000.
+Let P be a set of N points, and T and Q as in Section 3. In Section 4.1 we show how a good n-set is found if T is not too large. This is used for the table for n ≥ 9, too. In Section 4.2 we bound T by counting circles that contain many points of P. Sections 4.3 and 4.4 combine the two for n > 1000 and for n ≤ 1000.
 
 ### 4.1 From few equal distances to a good set
 
@@ -107,7 +107,7 @@ Now sum over A. A set C ∈ G_{k−1} is of the form A − u for D − κ(C) set
 
 Divide by |G_k|. For k = 3 the first of the three inequalities gives κ₃ ≤ 3κ₂ + b₃. ∎
 
-The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It lowers the bounds in the table by about 10 to 18 per cent, and is used there and for some of the n ≤ 1000 in Section 4.4.
+The right sides may be evaluated with upper bounds in place of the averages, with D²/4 in place of b(D − b) if the bound for b exceeds D/2. The next lemma does not throw away the variance. It is used for the table for n ≥ 9 and for some of the n ≤ 1000 in Section 4.4.
 
 **Lemma 8.** Let k ≥ 4 and D = N − k + 1. Let X = κ(C) and Y = b(C) for a random C ∈ G_{k−1}, with means μ < D and ν. Let s² be the variance of X and x = −Cov(X,Y). Then
 
@@ -227,11 +227,11 @@ f₂(n) ≤ 5.1·n^3.75 for every n ≥ 5.
 
 Here a = 1 and N^(1/5) > 246 for n > 1000. With J₀ = ⌈4.1·N^(1/5)⌉ the numbers in Section 4.3 become p = 10.04, q = 9.5, the first bracket at most 6.923, the second at most 4.36, T ≤ 3.471·N^2.2 and W ≤ 0.945. For n ≤ 1000 the same program does the computation (`formula.py` with the argument `conditional`).
 
-If the corollary is correct, there are also smaller values for five entries of the table:
+If the corollary is correct, there are also smaller values for four entries of the table:
 
-| n | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|
-| f₂(n) ≤, if the corollary is correct | 6275 | 11474 | 19511 | 31392 | 45628 |
+| n | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|
+| f₂(n) ≤, if the corollary is correct | 11474 | 19511 | 31392 | 45628 |
 
 They are computed by `conditional_table.py` in two ways. Put h(e) = e(e−3)(2e−3)/27 for e ≥ 3 and h(e) = 0 for e < 3. The first way is Lemma 5 (c) with G(M,I) = N·h((I−M)/N) − M(M−1)/2 + I(I/N − 1)/2 and with the conditions s ≥ 1, I₀ − sM₀ ≥ 3N and G(M,g(M)) > 0 for all M ≥ 0; the proof is the same. The second way is used for n = 11 and 12. It is a sharper form of Lemma R2: let Ψ(y) be the supremum of e − y√h(e) over e ≥ 3, and δ' = 2Ψ((k−1)√(2/N)). If J ≥ 3, k > 1 and J > δ', then
 
@@ -642,7 +642,7 @@ The number α does not appear in the certificate: it is only one of the sums ove
 
 ## 6. Six to twelve points
 
-In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 507 or more points has at most 10 points on every line, a 7-free set with 2378 points at most 21, and an 8-free set in the plane never more than 43. For n = 6 a count of colour models as in Sections 5.4 to 5.8 follows (Section 6.7). For n = 7 and 8 Lemma 5 (a) and the recursion of Section 4.1 apply. The programs are in the folder `verify/table`, those for Section 6.7 in `verify/count-six`. Lemma 10 with its classification is used, and Lemma 9 on which it rests. In Section 6.7 we also use Sections 5.4 to 5.8, but nothing from Sections 5.2 and 5.3.
+In this section we prove the values of the table for 6 ≤ n ≤ 12. For n = 6, 7, 8 we first bound the number of points on a line: a 6-free set with 507 or more points has at most 10 points on every line, a 7-free set with 26 or more points at most 21, and an 8-free set in the plane never more than 43. Then a count of colour models as in Sections 5.4 to 5.8 follows, in Section 6.7 for n = 6 and in Section 6.10 for n = 7 and 8. For n = 9, …, 12 the recursion of Section 4.1 is used (Section 6.11). The programs are in the folder `verify/table`, those for Sections 6.7 and 6.10 in `verify/count-six` and `verify/count-seven-eight`. Lemma 10 with its classification is used, and Lemma 9 on which it rests. In Sections 6.7 and 6.10 we also use Sections 5.4 to 5.8, but nothing from Sections 5.2 and 5.3.
 
 Two sets on a line are *similar* if a map x ↦ λx + μ with λ ≠ 0 takes one to the other; so a set is similar to its mirror image. Let f₁(n) be the least m such that any m points on a line contain a good n-set. By Lemma 10 and the set {0,…,10} we have f₁(5) = 12.
 
@@ -864,7 +864,7 @@ E[V(H)] ≤ θ = 0.98392766….
 
 Then `models.cpp` computes V(H) for all models of Lemma U1, with the same rounding as in Section 5.8. The least value is larger than 0.99806043. So E[V(H)] > θ, a contradiction. This proves Proposition U. ∎
 
-### 6.8 Seven points
+### 6.8 Seven points: points on a line
 
 **Lemma 31** (computer). (a) Up to similarity there are exactly 1520 sets of 22 points on a line that are 7-free. All of them are similar to sets of integers; their widths are between 21 and 33.
 
@@ -882,7 +882,7 @@ Then `models.cpp` computes V(H) for all models of Lemma U1, with the same roundi
 
 *Proof.* Let P consist of 22 points of S on the line ℓ. By Lemma 31 (c) S has no point off ℓ, and by Lemma 31 (b) |S| ≤ 25. ∎
 
-### 6.9 Eight points
+### 6.9 Eight points: points on a line
 
 **Lemma 33** (computer). f₁(8) ≤ 44: any 44 points on a line contain a good eight-point set.
 
@@ -890,11 +890,144 @@ Then `models.cpp` computes V(H) for all models of Lemma U1, with the same roundi
 
 This is probably not sharp. The set {0,…,33} is 8-free, because it is known that 8 different integers with 28 different distances span at least 34. So 35 ≤ f₁(8) ≤ 44.
 
-### 6.10 The values of the table for n ≥ 7
+### 6.10 The count for seven and eight points
 
-Let 7 ≤ n ≤ 12, let N be the number in the table for n, and suppose that S is an n-free set with N points. By Proposition 32 and Lemma 33 no line contains more than L points of S, where L = 21 for n = 7 and L = 43 for n = 8. `table.py` computes an upper bound for T in exact arithmetic: from Lemma 5 (a) with this L, (b) and (c) for n = 7 and 8, and from Lemma 5 (b) and (c) for n = 9, …, 12. It gets an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (With Proposition U this proves the table.)
+**Proposition 38** (computer-assisted). f₂(7) ≤ 1855.
 
-With one point less the program, with these settings, does not reach this conclusion in any of the six cases; finer cells would lower some of the values for n ≥ 9 slightly.
+**Proposition 39** (computer-assisted). f₂(8) ≤ 6055.
+
+Let n be 7 or 8, let N = 1855 for n = 7 and N = 6055 for n = 8, and suppose that the proposition for n is false. Then there is an n-free set S in the plane with exactly N points. As in Section 6.7 we repeat Sections 5.4 to 5.8 for this S. In this subsection C = C(N,2), and everything that is not mentioned remains as it is in Section 5 with the changes of Section 6.7. Three things are different. There are other numbers for points on a line and on a circle, there are more inequalities for lines, and there is a new kind of inequality, which uses that S is n-free. That is needed here because six points of S may now have 15 different distances. The numbers are the following.
+
+| | n = 7 | n = 8 |
+|---|---|---|
+| N, the number of points of S | 1855 | 6055 |
+| μ, the largest number of points of S on a line | 21 | 43 |
+| ν, the largest number of points of S on a circle | 50 | 86 |
+| a₀ in (F3) | 21 | 41 |
+
+The bound μ is Proposition 32 for n = 7, as N > 25, and Lemma 33 for n = 8.
+
+**Lemma 34.** No circle contains more than ν points of S.
+
+*Proof.* A circle is the union of two half circles, each with one of its two end points. On such a half circle the distance of two points increases strictly with the arc between them. So the points of S on it, unrolled to a line, form an n-free set on this line. By Lemma 31 (b) it has at most 25 points for n = 7, and by Lemma 33 at most 43 for n = 8. ∎
+
+**Sums over lines (Section 5.4).** Instead of (1a) we have
+
+(1c) 0 ≤ m ≤ μ, 0 ≤ k ≤ ⌊(N − m)/2⌋.
+
+The set S does not lie on one line, so (2) to (5) and Lemma 16 hold, now with (1c) in place of (1a).
+
+**Models (Section 5.5).** The six points x₀, …, x₅ may form a good set. So in this subsection a *model* is any partition of the 15 pairs of six points in which none of (I1) to (I4) occurs. These are the models of Section 6.7 and the partition into 15 classes, for which nothing has to be excluded. By Lemma U1 there are 1,860,643 models up to renaming the points. The program `models.cpp` in the folder `count-seven-eight` meets each of them at least once, and evaluates 3,118,010 partitions.
+
+**Inequalities (Section 5.6).** We use the same twelve inequalities as in Section 6.7. The inequalities (F1), (F2), (F3), (F4), (F6), (F7), (F9), (G1), (G2) and (G4) hold for every finite set of at least six points, because their proofs use neither that S is n-free nor a bound for the points on a line. In (F3) the numbers Y₀ and w are defined with N and a₀ from the table; the inequality is true for every a₀. In (F5) and (G3) the number 10 of points on a line is replaced by μ, and with the same proofs we get
+
+(F5'') (N−2)(N−3)·q₆ + (N−2)·q₄ ≤ μ·L[mk],
+
+(G3') (N−2)(N−3)·((2/3)·q₁₁ + q₁₂) ≤ 2(μ − 1).
+
+There are also inequalities that contain no q_i. They say that not too many lines contain many points.
+
+**Lemma 35.** Let s > 1 be a whole number and B_s ≥ N a whole number such that G(M, B_s + sM) > 0 for all real M ≥ 0, with G as in Lemma 5 (c). Then
+
+- (H_s) 0 ≤ B_s/C + L[−max(0, m − s)],
+- (J_s) 0 ≤ ⌊N/2⌋·B_s/C + L[−k·max(0, m − s)].
+
+*Proof.* By Lemma 5 (c), with I₀ = B_s + sM₀, any M lines have at most B_s + sM incidences with S. Take any set of lines with m > s, and let M be their number. Then the sum of m − s over these lines is at most B_s. For the set of all lines with m > s this is (H_s). For 1 ≤ i ≤ ⌊N/2⌋ take now the lines with m > s and k ≥ i, and add the ⌊N/2⌋ inequalities. A line with m > s is counted k times, because k ≤ ⌊N/2⌋. This gives (J_s). ∎
+
+The certificate for n = 7 uses (H_s) for s = 4, 6, 8, …, 18. The one for n = 8 uses (H_s) and (J_s) for s = 4, 8, 12, …, 40 and for s = 30 and 31. The program finds B_s with whole numbers: 58N²·G(M, B_s + sM) is a cubic polynomial in M, its leading coefficient and its value at 0 are positive, and its discriminant is negative. So it has exactly one real root, this root is negative, and the polynomial is positive for M ≥ 0. For example B₁₆ = 24,091 for n = 7, and B₃₀ = 66,655 for n = 8.
+
+**Inequalities with roots (Section 5.7).** The number that is called n in Lemma 20 is now μ for one line condition and ν for one circle condition. The other cases are unchanged, and so is the proof. The numbers of inequalities (6) in the two certificates are these; the files `facts7.txt` and `facts8.txt` give the inequalities in words.
+
+| | circle | line | line and circle | two circles | two lines | together |
+|---|---|---|---|---|---|---|
+| n = 7 | 243 | 135 | 205 | 346 | 48 | 977 |
+| n = 8 | 198 | 67 | 112 | 243 | 48 | 668 |
+
+**Reasons and types.** Let A ⊂ S be a good set and v ∈ S∖A. A subset R ⊂ A with two or three points is a *reason* of (A,v) if R + v contains two different pairs with equal distances. If (A,v) has a reason, then A + v is not good. Conversely, if A + v is not good, there is a reason. For A + v contains two different pairs with equal distances, and v belongs to one of them, because A is good. So the two pairs contain together at least two and at most three points of A, and if we take these points as R, then R + v contains both pairs. If u ∈ A, then the reasons of (A − u, v) are those reasons of (A,v) that do not contain u.
+
+For a good five-point set Q ⊂ S and v ∈ S∖Q the *type* t(Q,v) is the set of all reasons of (Q,v), up to renaming the points of Q. The type 0 is the empty set of reasons; it means that Q + v is good.
+
+**Lemma 36.** Let S be a 7-free set with N ≥ 7 points, let D = N − 5 (in this lemma and the next one) and r = (N−6)/(6D). Let f ≥ 0 be a function on the types with f(0) = 0 and
+
+(10) Σ_{u∈A} f(t(A−u, v)) ≥ 1 for every good six-point set A ⊂ S and every v ∈ S∖A for which A + v is not good.
+
+Let 0 < a < 1, and put φ(0) = a − r and φ(t) = max(0, √f(t) − √a)² for all types t ≠ 0. Then
+
+(11) Σ_Q Σ_{v∈S∖Q} φ(t(Q,v)) ≥ 0,
+
+where Q runs through the good five-point subsets of S.
+
+*Proof.* If there is no good five-point set, the sum is empty. If there is no good six-point set, the following two sums over A are empty, and the proof remains valid. For a good five-point set Q let κ(Q) be the number of v ∈ S∖Q with t(Q,v) ≠ 0, and let F(Q) = Σ_v f(t(Q,v)), where v runs through S∖Q. The pairs (Q,w) with w ∈ S∖Q and Q + w good correspond to the pairs (A,u) with a good six-point set A and u ∈ A, by A = Q + w and u = w. For each Q there are D − κ(Q) such points w. So the number of good six-point sets is (1/6)·Σ_Q (D − κ(Q)). In F(A − u) the point v = u contributes f(0) = 0. Hence by (10)
+
+Σ_Q (D − κ(Q))·F(Q) = Σ_A Σ_{u∈A} F(A − u) = Σ_A Σ_{v∈S∖A} Σ_{u∈A} f(t(A−u, v)) ≥ Σ_A (N − 6) = rD·Σ_Q (D − κ(Q)).
+
+Here we used that S is 7-free: for no v ∈ S∖A the set A + v is good. So
+
+(12) Σ_Q (D − κ(Q))·(F(Q) − rD) ≥ 0.
+
+Now fix Q. For a type i ≠ 0 let x_i be the number of v of type i, divided by D, and write f_i for f(i). Let x = Σ_{i≠0} x_i = κ(Q)/D, so 0 ≤ x ≤ 1. Put c_i = f_i − 2√(f_i a) if f_i ≥ a, and c_i = −a otherwise. We claim that
+
+(13) (1 − x)·Σ f_i x_i ≤ Σ c_i x_i + a.
+
+For fixed x both sides are linear functions on the simplex given by x_i ≥ 0 and Σ x_i = x. So it is enough to consider its corners, where x_i = x for one i and all other x_j are 0. If f_i ≥ a, then the right side minus the left side is f_i x² − 2√(f_i a)·x + a = (√f_i·x − √a)² ≥ 0. If f_i < a, it is (1 − x)(a − f_i x) ≥ 0.
+
+As F(Q) = D·Σ f_i x_i, the term of Q in (12), divided by D², is (1 − x)(Σ f_i x_i − r). By (13) it is at most
+
+Σ c_i x_i + a − r(1 − x) = Σ (c_i + a)·x_i + (a − r)(1 − x).
+
+Now c_i + a = φ(i), and (1 − x)D is the number of v of type 0. So the right side is (1/D)·Σ_v φ(t(Q,v)), and (11) follows. ∎
+
+For n = 8 we use the same step twice. The step from good six-point sets to good seven-point sets uses that S is 8-free. It gives an inequality for the good six-point sets, and this inequality replaces the 7-freeness in the step from five to six points.
+
+**Lemma 37.** Let S be an 8-free set with N ≥ 8 points, let D and r be as in Lemma 36, let r₇ = (N−7)/(7(N−6)) and 0 < b < r₇. For a good six-point set A ⊂ S and v ∈ S∖A such that A + v is not good let j(A,v) be the number of points of A that belong to all reasons of (A,v), so 0 ≤ j(A,v) ≤ 3. For j = 0, …, 3 put ψ_j = max(0, √(1/(7−j)) − √b)². Let f ≥ 0 be a function on the types with f(0) = 0 and
+
+(14) Σ_{u∈A} f(t(A−u, v)) ≥ 1 + ψ_j/(r₇ − b), j = j(A,v), for all these (A,v).
+
+Let 0 < a < 1, and define φ as in Lemma 36. Then (11) holds.
+
+*Proof.* Put g(A,v) = 1/(7 − j(A,v)) if A + v is not good, and g(A,v) = 0 if A + v is good. Let B ⊂ S be a good seven-point set and v ∈ S∖B. As S is 8-free, B + v is not good. Let I be the set of the points of B that belong to all reasons of (B,v), and let j be the number of its points, so j ≤ 3. Let u ∈ B∖I. Some reason of (B,v) does not contain u, so (B − u) + v is not good. The reasons of (B − u, v) are some of the reasons of (B,v), so all points of I belong to them, and j(B−u, v) ≥ j. So g(B−u, v) ≥ 1/(7−j). There are 7 − j such points u, and we get
+
+Σ_{u∈B} g(B−u, v) ≥ 1.
+
+This is (10) with seven points in place of six. The proof of Lemma 36 used only that f(t(Q,v)) is a number ≥ 0 that belongs to the pair (Q,v) and is 0 if Q + v is good. So we can repeat it with six-point sets, seven-point sets, N − 6, r₇, b and g in place of five-point sets, six-point sets, D, r, a and f. The result is
+
+Σ_A ( Σ ψ_{j(A,v)} − (r₇ − b)·#{v ∈ S∖A : A + v is good} ) ≥ 0,
+
+where A runs through the good six-point subsets of S, and the inner sum is over all v ∈ S∖A for which A + v is not good. Divide by r₇ − b, and add the number of all pairs (A,v) for which A + v is not good to both sides. For every A there are N − 6 points v, so
+
+Σ_A Σ (1 + ψ_{j(A,v)}/(r₇ − b)) ≥ Σ_A (N − 6),
+
+with the same inner sum. By (14), and since f ≥ 0 for all other v,
+
+Σ_A Σ_{v∈S∖A} Σ_{u∈A} f(t(A−u, v)) ≥ Σ_A (N − 6).
+
+In the proof of Lemma 36 the conditions (10) and that S is 7-free were used only for this inequality. The rest of that proof does not change. ∎
+
+**The conditions on f.** The conditions (10) and (14) are checked for more pairs (A,v) than occur in the plane. As A is good, the reasons of (A,v) depend only on the colours of the six pairs {v,x}, x ∈ A. Each of them has the colour of one of the 15 pairs of A, or a new colour, and several of them may have the same new colour. This gives Σ_j C(6,j)·15^(6−j)·Bell(j) = 17,858,633 colourings, where j is the number of pairs with a new colour and Bell(j) is the number of partitions of a set with j elements. For exactly one of them A + v is good. The program goes through the 17,858,632 others and finds for each the six types of (A−u, v) and the number j(A,v). Up to the order of the six types there are 1472 different results, in which 114 types occur, including the type 0. For each function f of the certificate and each of the 1472 results (10) or (14) is checked. No other type occurs in a model; the program would stop.
+
+**The inequality for models.** For a model H and v ∈ {x₀, …, x₅} let Q_v be the set of the other five points. Let Φ(H) be the sum of φ(t(Q_v, v)) over those v for which Q_v is good. All pairs (Q,v) of a five-point subset Q ⊂ S and a point v ∈ S∖Q are equally likely to occur as (Q_v, v). So by (11)
+
+(15) E[Φ(H)] ≥ 0.
+
+Each choice of f and a, and for n = 8 of b, gives such an inequality. The certificate contains 12 of them for n = 7 and 10 for n = 8. In both cases f, a and b are given by √f, √a and √b, which are multiples of 2⁻¹⁶. So all numbers φ(t) are rational. The numbers √(1/(7−j)) in ψ_j are rounded upwards.
+
+**Squares and the end (Section 5.8).** The three kinds of squares are the same, with the new N. The files `seven.json` and `eight.json` in the folder `count-seven-eight` contain numbers y ≥ 0 for the twelve inequalities named above under Section 5.6, for (H_s), for n = 8 also for (J_s), for the inequalities (6) and for the inequalities (15). They also contain the functions f with a and b, the five functions g, and numbers p, u, v for Lemma 16. V(H) is the sum of the left sides, as before, minus the sum of y·Φ(H) over the inequalities (15), minus Q₁(H) + … + Q₅(H). The inequalities (H_s) and (J_s) have the left side 0. So (7) holds, and the right side is at most θ = Σ_j y_jc_j + p + u − 3v/C by Lemma 16. The program `count-seven-eight/certificate.py` checks everything that is needed with fractions: the inequality of Lemma 16 for all (m,k) with (1c), the numbers B_s, the conditions of Lemma 20, and (10) or (14). Then `models.cpp` computes V(H) for all models, with the rounding of Section 5.8; the numbers φ(t) are rounded upwards, so that V(H) becomes smaller. The results are
+
+| | n = 7 | n = 8 |
+|---|---|---|
+| p | 468282851/500000000 | 356821449/500000000 |
+| u | 50169/100000000000000 | 13169/50000000000000 |
+| v | 0 | 0 |
+| θ | 0.99898104… | 0.99836708… |
+| the least value of V(H) is larger than | 0.99964193 | 0.99941556 |
+
+So E[V(H)] > θ in both cases, a contradiction. This proves Propositions 38 and 39. ∎
+
+### 6.11 The values of the table for n ≥ 9
+
+Let 9 ≤ n ≤ 12, let N be the number in the table for n, and suppose that S is an n-free set with N points. `table.py` computes an upper bound for T from Lemma 5 (b) and (c) in exact arithmetic, and an upper bound for Q from Lemma 6. Then `rec.cpp` runs the recursion of Lemmas 7 and 8, with 1200 cells for s and at most 800 pairs in the list, and obtains κ_k < N − k for all k < n. By (1) S contains a good n-set, a contradiction. ∎ (With Propositions U, 38 and 39 this proves the table.)
+
+With one point less the program, with these settings, does not reach this conclusion in any of the four cases; finer cells would lower some of the values slightly.
 
 ## 7. What was checked, and how
 
@@ -903,7 +1036,7 @@ With one point less the program, with these settings, does not reach this conclu
 | sets of 25, 84, 121 points | `ring25.py`, `lattice.cpp` | separately written searches (not included) |
 | Lemmas R1 to R4 | proved in the text | `test_circles.py`: all quantities counted on 13 sets with 12 to 484 points; Lemma R2 gives a bound in 168 of 480 cases |
 | Theorem 3, n ≤ 1000 | `formula.py`, `rec.cpp` | a separate program in ordinary floating point (not included), with the same result; with the constant 8.3 in place of 8.8 `formula.py` reaches no conclusion for n = 40, …, 60 |
-| the remark in Section 4.5 | `formula.py`, `conditional_table.py` | a separate program (not included), with the same five values; the preprint itself is not checked here |
+| the remark in Section 4.5 | `formula.py`, `conditional_table.py` | a separate program (not included), with the same four values; the preprint itself is not checked here |
 | Lemma 10 | `line.cpp` | `line2.py`; `line_bruteforce.py` for all integer sets of 7 and 8 points up to span 18 |
 | Lemma 11 | `off_line.py` | `off_line2.py`, which gives the bound 98 |
 | Lemma 12 | `circle.py` | none |
@@ -941,11 +1074,16 @@ With one point less the program, with these settings, does not reach this conclu
 | Lemma 31 (b) | `classify.cpp` | a separate program (not included) gave the same sets |
 | Lemma 31 (c) | `places_n.cpp` | a separate program (not included) gave the same result |
 | Lemma 33 | `classify.cpp` | `second_line.cpp`, a complete second proof from the list of 1711 sets |
-| the table, n ≥ 7 | `table.py`, `bounds.py`, `rec.cpp` | `table_second.py`: another program for the recursion; for n ≥ 9 the bound for T comes from `bounds.py` in both |
+| Lemmas 34 to 37, Section 6.10 | proved in the text; the numbers B_s, the conditions of Lemma 20, and (10) and (14) in `count-seven-eight/certificate.py`, `models.cpp` | separate programs (not included) for n = 7 and n = 8, which state the inequalities again and check (10), (14) and the conditions again; `count-seven-eight/test_sets.py`: each (H_s), (J_s) alone, and ten tests of the inequality for E[V(H)] without them on eight sets with 37 to 121 points, with random six-point subsets; the set with 121 points is tested without (15), and for n = 8 f and b are adapted to the smaller sets |
+| Proposition 38 (n = 7): inequality of Lemma 16, θ, least value of V | `count-seven-eight/certificate.py`, `models.cpp` | the same separate program (not included): it finds the 1,860,643 different models, evaluates each of them once, in ordinary floating point with a margin, and its θ and least value agree to 9 digits |
+| Proposition 39 (n = 8): inequality of Lemma 16, θ, least value of V | `count-seven-eight/certificate.py`, `models.cpp` | the same for n = 8 with a separate program (not included): 1,860,643 different models, ordinary floating point with a margin, the same θ and least value to 9 digits |
+| the table, n ≥ 9 | `table.py`, `bounds.py`, `rec.cpp` | `table_second.py`: another program for the recursion; the bound for T comes from `bounds.py` in both |
 
-**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `formula.py` are not included. An error in one of them could remain unnoticed. Theorem 3 and, for n ≥ 9, the table use the theorem of Ackerman quoted in Section 3; I have not checked its proof. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
+**Weak points.** The following programs have no second implementation: `circle.py`, `isolated.py`, `seven_circ.cpp`, `seven_types.py`, `seven_join.py`, `irrational.py`, `symmetric.py`, `blow.py`, `box.cpp`, `lines.py`, `one_ratio.cpp`, `two_ratios.py`, `centres.py`, `blow_up.cpp`, `special_ratios.cpp`, `curves_input.py`, `curves.cpp`, `plane.cpp`, `near.cpp`, `side_high.cpp`, `far.cpp` and `horizontal.py`, and in Section 6 `places.cpp`, `families.cpp`, `special.py`, `compatible.py`, `arcs.cpp`, `outside2.py`, `outside3.py`, `exceptional.py` and `places_n.cpp`; for some of them there are tests, see the table. The second programs for `ring25.py`, `lattice.cpp` and `formula.py` are not included. An error in one of them could remain unnoticed. Theorem 3 and, for n ≥ 7, the table use the theorem of Ackerman quoted in Section 3; I have not checked its proof. The bound 139 for |S| in Lemmas 13, 14, 15, S4, S7 and S9 is exactly what is needed and leaves no reserve. The same holds for the number 8 of mirrored pairs: the search in Step 2 of Lemma S9 and the search for {0,1,2,4,5,6} in Lemma S7 both meet systems of 8 pairs, and with 9 pairs the certificate fails. The certificate itself is checked by two programs, but the difference between θ and the least value of V is only 0.0018. `blow_up.cpp` and the programs for Lemma S9 other than `plane.cpp` use double precision with a safety margin and not directed rounding.
 
 In Section 6 the following rests on one program. (1) The runs of `classify6.cpp` and `classify.cpp` for starting sets K that have a free ratio: the exhaustive searches cover only sets of integers up to a certain width. (2) The families with 11, 12 and 13 points at all real t that are not exceptional: only `families.cpp`. (3) The interval program `arcs.cpp` for {0,…,10}, {0,…,11} and the sets in `critical.txt`. In this program the second exact rule next to the axis, that |y − p|² = |x − q|² is impossible for q ≠ i if |y − p|² is an integer, is confirmed only by the argument in the text: a version of the program with the rule applied wrongly, also for q = i, was not noticed by the tests. The bound 506 in Lemmas 26, 27 and 29 is exactly what is needed for f₂(6) ≤ 507 and leaves no reserve. The certificate for six points is checked by two programs; the difference between θ and the least value of V is 0.0141. The multipliers of (G3) and (G4) are small, so the certificate would also close with somewhat larger constants there, and the programs would not notice an error of this kind; these two inequalities rest on their short proofs and on the tests. The two programs for Section 6.7 were adapted from those for Section 5, so an error that both pairs share would remain.
+
+For Section 6.10 the package contains one program. The certificates for n = 7 and n = 8, with the condition (14), were also checked by separate programs, which are not included and have large parts in common with each other. The program in the package has many functions in common with `models.cpp` of Section 6.7. The differences between θ and the least value of V are only 0.0007 for n = 7 and 0.0010 for n = 8. The tests on real sets find a wrong sign or a wrong factor, but not a small error, because for these sets the inequality holds with much room. The bounds 21, 25 and 43 for points on a line rest on the programs for Lemmas 31 and 33.
 
 `sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything in about three hours with two processes, or less with four, and ends with `ALL CLOSED`. No human expert has read this text, and nothing here is formalised.
 
