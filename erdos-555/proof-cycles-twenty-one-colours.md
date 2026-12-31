@@ -273,7 +273,7 @@ $$\sum_{x \in Y} \frac{U_{xx}'v_x}{h_x'} \le B_0 - q + a_{\ast} . \qquad (19)$$
 
 $$h_x' = (Uv)_x + h_x^{+} - (D^{+}Tv)_x .$$
 
-Since $Tv \le \bar u$, we have $D^{+}Tv \le h^{+}$, so $h' \ge Uv$. For *x* in *Y* also $(Uv)_x \ge (D^{+}Tv)_x$, so $h_x' \ge h_x^{+}$. Moreover $h_x' \ge U_{xx}u_x \ge U_{xx}'u_x > 0$. The sum of $u_xh_x'$ over *Y* is the sum of $u_xh_x^{+}$ over *Y* plus the sum of $(Tv)_U(D^{+}Tv)_U$ over the anchors *U* of regular colours, and the last sum is at most the sum of their $h_U^{+}$. So
+Since $`Tv \le \bar u`$, we have $`D^{+}Tv \le h^{+}`$, so $`h' \ge Uv`$. For *x* in *Y* also $`(Uv)_x \ge (D^{+}Tv)_x`$, so $`h_x' \ge h_x^{+}`$. Moreover $`h_x' \ge U_{xx}u_x \ge U_{xx}'u_x > 0`$. The sum of $`u_xh_x'`$ over *Y* is the sum of $`u_xh_x^{+}`$ over *Y* plus the sum of $`(Tv)_U(D^{+}Tv)_U`$ over the anchors *U* of regular colours, and the last sum is at most the sum of their $`h_U^{+}`$. So
 
 $$\sum_x \bar u_xh_x^{+} \ge \sum_{x \in Y} u_xh_x' + \sum_{x \in R \setminus Y} u_xh_x^{+} + \sum_{U} h_U^{+}, \qquad (20)$$
 
