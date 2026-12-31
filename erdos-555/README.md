@@ -108,7 +108,15 @@ explicit n. No human expert has read them yet.
 
 Stronger results were claimed earlier, on 22 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/four-vertex-paths-in-partitionable-graphs/tree/main/21-long-cycles-paths): the factor 2(k − 1) for
 5 ≤ k ≤ 19, a factor below 2(k − 1) + 1/4 for every k ≥ 20, and the exact five-colour values for long loops. We learned of it on
-31 December 2026 and have not checked its proof. The proofs here are independent of theirs.
+31 December 2026. The proofs of the bounds above are independent of theirs.
+
+**Long loops of even length, twenty colours.** As n grows:
+
+- **R₂₀(C₂ₙ) = 38n + o(n)**, and R₂₀(P_m) = 19m + o(m) for paths with m points: [proof-cycles-twenty-colours.md](proof-cycles-twenty-colours.md).
+  This is the first case that Qiao, Lu and Ying leave open. The proof builds on their method and quotes results from their text, which is
+  not peer reviewed, so it depends on them. It is by hand, with a finite check in exact fractions
+  ([code/cycles_twenty_colours.py](code/cycles_twenty_colours.py), about ten seconds). No human expert has read it. We found no earlier
+  claim for twenty or more colours, but not every place could be searched
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.
 Jenssen and Skokan proved this for all sufficiently large l, without saying how large.
