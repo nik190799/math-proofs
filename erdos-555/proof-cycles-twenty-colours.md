@@ -514,7 +514,7 @@ $$(T - c)A_0(T) - T^2 - 2T$$
 
 is not positive at *T*. But it is concave, and the program finds it positive at $T_1$ and at 3. So *T* > 3.
 
-**f = 19** (QLY 11.2 and 21.2, except for the atoms with $(m, j) = (1, 19)$). Let *U* be the anchor. No member of $\mathcal T$ is a user, so each has its only leaf role in $P_\alpha$, where *α* is the anchored colour. Use (3) with $b = 1/4$. The left side is positive. We bound the terms on the right, which we call scores; the terms $-u_x e_x$ are dropped.
+**f = 19** (QLY 11.2 and 21.2, except for the case *m* = 1, *j* = 19). Let *U* be the anchor. No member of $\mathcal T$ is a user, so each has its only leaf role in $P_\alpha$, where *α* is the anchored colour. Use (3) with $b = 1/4$. The left side is positive. We bound the terms on the right, which we call scores; the terms $-u_x e_x$ are dropped.
 
 - The anchor has *j* = 0, *m* = 1, and score $\tfrac32 u - \tfrac12 \le 1$.
 - An atom without centre and with one leaf role has *j* = 18, $u_x \le 1/18$. Its score per unit mass, $L_{0,18} - 18u - 1/(2u)$, increases up to $u = 1/18$ and is at most $1 - 17/4 = -13/4$. So $\mathcal T$ has total score at most $-13T/4$. An atom with only Q roles is a user and has score at most $1/4$ per unit in the same way.
