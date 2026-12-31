@@ -21,7 +21,7 @@ The proof here uses the same covering idea for one of its steps.
 ## More than four points
 
 [all-n/](all-n/all-n.md): bounds for n points instead of four. n² − n + 1 ≤ f₂(n) for every n ≥ 3, f₂(n) ≤ 8.8·n^3.75 and f₂(n) ≤ 240·n³·ln n for every n ≥ 5 ([proof of the second bound](all-n/cubic.md)), a table up to n = 15 with 26 ≤ f₂(5) ≤ 140, f₂(6) ≤ 507, f₂(7) ≤ 1855, f₂(8) ≤ 6055, and new sets for the lower bounds, for example 163 ≤ f₂(10) and 254 ≤ f₂(12).
-This part has its own [programs](all-n/verify/) and PDF files ([bounds](all-n/all-n.pdf), [second bound](all-n/cubic.pdf)).
+This part has its own [programs](all-n/verify/) and PDF files ([bounds](all-n/all-n.pdf), [second bound](all-n/cubic.pdf)). Archived on Zenodo: [doi:10.5281/zenodo.25826582](https://doi.org/10.5281/zenodo.25826582) (all versions).
 
 ## How the proof goes
 
