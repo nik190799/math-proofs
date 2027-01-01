@@ -31,6 +31,8 @@ For one graph, Theorem 1 gives the following.
 
 The page has two parts. This part contains the credit, the plan, a theorem on graphs of small radius (Section 4), a counting lemma (Section 5), the statements of two lemmas on detours (Section 6) and the proofs of Theorems 1 and 2 (Section 7). [The second part](proof-cycles-middle-2.md) contains the proofs of the two lemmas, the proof of Theorem 3, and a description of the program.
 
+For shorter cycles and all $n$, $N$ and $k$ see [Cycles of length 2n for every n and N](proof-cycles-every-length.md) and [Lower bounds for short even cycles](proof-cycles-short-lower.md).
+
 ## 2. Earlier work, and what is different here
 
 **Liu, Yu and Zeng.** The order of magnitude in this range is due to Zhen Liu, Chenglong Yu and Qinghou Zeng, Forbidden cycle lengths in graphs, arXiv 2612.43706 (version 1, 27 December 2026). Their Theorem 1.6 says that for $2\le n\le N/2$

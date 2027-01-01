@@ -77,6 +77,17 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   [arXiv 2612.43706](https://arxiv.org/abs/2612.43706) (27 December 2026), and the proof starts from their tools; the constant is what is added.
   By hand: [proof-cycles-middle.md](proof-cycles-middle.md) and [proof-cycles-middle-2.md](proof-cycles-middle-2.md), steps tested by
   [code/cycles_middle.py](code/cycles_middle.py). No human expert has read it
+- **for every loop length and every number of colours: R_k(C₂ₙ) ≤ C·k·(n + √n·k^(1/(n−1)))** with one constant C for all n ≥ 2 and k ≥ 1,
+  which is not computed. For one graph: ex(N, C₂ₙ) ≤ n·N + C·(n^(4/5)·(log 2n)^(1/5) + √n·N^(1/n))·N for all n ≥ 2 and N ≥ 1. Liu, Yu and Zeng have
+  the lower bound c·k·max(n, √n·k^(1/(2n−2))), so the two sides differ only in the exponent, 1/(n−1) against 1/(2n−2). For fixed n
+  and very large N others have bounds of this order with better constants; the page lists them. By hand:
+  [proof-cycles-every-length.md](proof-cycles-every-length.md), lemmas tested by
+  [code/cycles_every_length.py](code/cycles_every_length.py). No human expert has read it
+- **lower bounds for short loops**, for all n ≥ 3 and k ≥ 1: with d = 2⌊n/2⌋ + ⌊n/3⌋, R_k(C₂ₙ) ≥ 0.16·k^(1+1/(d−1)), from graphs of
+  [Korsky](https://hexagonmath.org/2612.02113v1); and R_k(C₂ₙ) ≥ (1/44)·k·min(k^(4/(5n−6)), n·k^(2/(5n−6))). For fixed length and large k:
+  at least (1.1738 − o(1))·k^(5/4) for loops of 8 and (1.3879 − o(1))·k^(8/7) for loops of 12, where the powers of k follow from earlier work and
+  only the constants are added. By hand: [proof-cycles-short-lower.md](proof-cycles-short-lower.md), small cases checked by
+  [code/cycles_short_lower.py](code/cycles_short_lower.py). No human expert has read it
 - the same for two or more groups of points of any sizes, and for several separate loops
 - with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
   better leading factors; the page lists them
