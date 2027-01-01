@@ -24,7 +24,7 @@ Worked out with the help of an AI assistant. No human expert has read this proof
 
 **What we do not claim.**
 
-- The number $k_0(d)$ is not explicit. A bound taken from the proof would be enormous, already for small $d$.
+- The number $k_0(d)$ is not explicit. A bound taken from the proof would be enormous, already for small $d$. For one small $d$ an explicit number is proved on the page [Many colours: an explicit bound](proof-cycles-many-colours-explicit.md).
 - No complete example is listed, neither a deck nor a colouring. The proof shows by a random choice that one exists.
 - Nothing is claimed about the smallest $k$ for which the formula with $2k-2$ fails. Theorem A does not contradict the results for $5\le k\le19$ quoted above, nor the pages in this folder on 20 to 24 colours.
 - We do not say how large $n$ and $m$ have to be.

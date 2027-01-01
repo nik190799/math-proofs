@@ -115,10 +115,14 @@ Stronger results were claimed earlier, on 22 December 2026, by [C. Qiao, Z. Lu a
 - **for every d < 1/4 there is a k₀ such that R_k(C₂ₙ) > (2k − 2 + d)·n for every k ≥ k₀ and all large n**, and R_k(P_m) > (k − 1 + d/2)·m for
   paths. With the upper bound above, the limit of R_k(C₂ₙ)/n − 2k, first for large n and then for large k, is −7/4
 
-The proof is by hand, with one finite table checked by computer. The number k₀ is not explicit and would be enormous, and no example is
-listed. Nothing is claimed about the first k at which 2(k − 1) fails. No human expert has read it. Details and sources:
+- **for every k ≥ 4.3·10²⁹ and all large n, R_k(C₂ₙ) > (2k − 2 + 1/2025)·n**
+
+The proofs are by hand, with finite tables checked by computer. No example is listed. We expect that 4.3·10²⁹ is far from the
+first k at which 2(k − 1) fails. No human expert has read it. Details and sources:
 [proof-cycles-many-colours.md](proof-cycles-many-colours.md) with [proof-cycles-many-colours-2.md](proof-cycles-many-colours-2.md), program
-[code/cycles_many_colours.py](code/cycles_many_colours.py).
+[code/cycles_many_colours.py](code/cycles_many_colours.py), and for the explicit number
+[proof-cycles-many-colours-explicit.md](proof-cycles-many-colours-explicit.md), program
+[code/cycles_many_colours_explicit.py](code/cycles_many_colours_explicit.py).
 
 **Long loops of even length, 20 to 24 colours.** As n grows:
 
