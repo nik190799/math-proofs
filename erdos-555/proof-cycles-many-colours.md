@@ -128,9 +128,9 @@ Each block uses $K_1=c+N\cdot(\text{number of cliques})+\sum_yr_y$ different exc
 In each block every card $y$ of the table is replaced by $N$ **copies** $y_m$, $m\in\mathbb Z_N$, of weight $w_y/N$. The copies are the **main cards** of the deck. The copy $y_m$ has the following labels and values.
 
 - *Main colours of its block.* In its own colour it has the value 1 at $P_i$ or $A_i$, as in the table. Where the table says value 0 at $P_j$ or $A_j$, it has this label and value. If $y$ is third at $j$, then $y_m$ has the value $\frac12$ at a label $(y,j,m)$ of its own.
-- *The colours of the labels $F_j$.* If $y$ has the label $F_j$ in the table, then $y_m$ has it, with the same value.
-- *The colours $(Q,x)$.* Number the cells of $Q$ by $0,1,\dots,|Q|-1$. If $y$ is the cell of $Q$ with number $a$, then $y_m$ has the value $\frac12$ at the label $(Q,x,ax+m)$, with $ax+m$ taken modulo $N$. These labels are called *points*.
-- *The colours $(y,h)$.* Here $y_m$ has the value $\frac12$ at a label $(y,h,m)$ of its own.
+- The colours of the labels $F_j$. If $y$ has the label $F_j$ in the table, then $y_m$ has it, with the same value.
+- The colours $(Q,x)$. Number the cells of $Q$ by $0,1,\dots,|Q|-1$. If $y$ is the cell of $Q$ with number $a$, then $y_m$ has the value $\frac12$ at the label $(Q,x,ax+m)$, with $ax+m$ taken modulo $N$. These labels are called *points*.
+- The colours $(y,h)$. Here $y_m$ has the value $\frac12$ at a label $(y,h,m)$ of its own.
 - *Main colours of other blocks.* Let $b\lt b'$ be two blocks. In every main colour $j$ of $b'$ the cells of $b$ have the value 0 at $A_j$ and the cards $U_i$ of $b$ have the value 0 at $P_j$. In every main colour $j$ of $b$ the cells of $b'$ have the value 0 at $P_j$ and the cards $U_i$ of $b'$ have the value 0 at $A_j$.
 
 The labels $(y,j,m)$ and $(y,h,m)$ are called *lines*. So far $y_m$ has a label in exactly
@@ -246,7 +246,7 @@ $$2c(2-d)-2\sum_yw_y(\varphi_y-t_y)-\frac14\sum_Q|Q|^2-\frac{4c\Theta}N .$$
 
 By (B4) the second term is $-3c$. So we get $c-2cd-\frac14\sum|Q|^2-4c\Theta/N$, which is the claim. ∎
 
-*Choice of $N$ and $L$.* Let $N$ be a prime that is at least as large as every clique and at least $8c\Theta/\eta$. Then the right side in (ii) is at least $\eta/2$. Let $L$ be a multiple of $2N$ such that $dL$ is an integer and $L\ge\frac4\eta\sum_l\rho_l$; the sum does not depend on $L$. Then
+Choice of $N$ and $L$. Let $N$ be a prime that is at least as large as every clique and at least $8c\Theta/\eta$. Then the right side in (ii) is at least $\eta/2$. Let $L$ be a multiple of $2N$ such that $dL$ is an integer and $L\ge\frac4\eta\sum_l\rho_l$; the sum does not depend on $L$. Then
 
 $$\sum_l\rho_l\left(\rho_l-\frac1L\right)-2E\ge\frac\eta4 .\qquad(8)$$
 
@@ -303,7 +303,7 @@ The number of choices of the two sets is $\binom\mu a\binom\mu b$. Since $\binom
 Let $s=\lceil6D_0\Lambda\ln q\rceil$. We need two more events.
 
 - (E1) *Every hub set keeps at least one colour.* For a given $I$ there are at least $q-q^{0.7}$ colours $f\notin\Phi_I$, and the events for different colours are independent. So $I$ keeps no colour with probability at most $(1-\frac p2)^{q-q^{0.7}}\le q^{-\Lambda/3}\le q^{-11}$. There are at most $D_0v$ hub sets, which is $O(q)$.
-- (E2) *For every filler $z$ at most $s$ coins of hub sets that contain $z$ show heads.* There are at most $D_0q$ such coins. The probability that at least $s$ of them show heads is at most $\binom{D_0q}sp^s\le\left(\frac{eD_0qp}s\right)^s\le\left(\frac e6\right)^s\le2^{-s}\le q^{-11}$. Here $e=2.718\dots$, and we used $D_0qp=D_0\Lambda\ln q\le\frac s6$ and $6D_0\Lambda\ln2\ge11$.
+- (E2) For every filler $z$ at most $s$ coins of hub sets that contain $z$ show heads. There are at most $D_0q$ such coins. The probability that at least $s$ of them show heads is at most $\binom{D_0q}sp^s\le\left(\frac{eD_0qp}s\right)^s\le\left(\frac e6\right)^s\le2^{-s}\le q^{-11}$. Here $e=2.718\dots$, and we used $D_0qp=D_0\Lambda\ln q\le\frac s6$ and $6D_0\Lambda\ln2\ge11$.
 
 ## 7. Pairs of fillers
 
@@ -365,7 +365,7 @@ Make the choices in this order: the blocks by Lemma 5; the sets $S_z$ of Lemma 7
 
 (b) *Fillers.* Let $z$ be a filler. The groups that contain no filler near $z$ are consecutive in the cyclic order, since the three others are. By Lemma 7 and Lemma 4 $S_z$ is the union of a family $\mathcal T_z$ of $k_z$ disjoint hub sets, none of which contains a filler near $z$. Consider the coins of the hub sets that contain $z$, and let $\mathcal C_z$ be the set of the colours $f\notin\Phi_z$ such that no hub set containing $z$ has heads at $f$. If (E2) holds for $z$, then $\mathcal C_z$ has at least $q-|\Phi_z|-s=k_z$ elements; let $\mathcal D_z$ be a subset with exactly $k_z$ elements, chosen by a fixed rule that depends only on these coins.
 
-*The coins that decide whether a member $I$ of $\mathcal T_z$ keeps a colour are independent of $\mathcal D_z$.* These are the coins of the hub sets $J$ with $J\cap I\ne\emptyset$. Such a $J$ contains a filler that is not near $z$. All members of a hub set that contains $z$ are near $z$. So $z\notin J$, and the coins of $J$ were not used for $\mathcal D_z$.
+The coins that decide whether a member $I$ of $\mathcal T_z$ keeps a colour are independent of $\mathcal D_z$. These are the coins of the hub sets $J$ with $J\cap I\ne\emptyset$. Such a $J$ contains a filler that is not near $z$. All members of a hub set that contains $z$ are near $z$. So $z\notin J$, and the coins of $J$ were not used for $\mathcal D_z$.
 
 So for given results of the coins at the hub sets that contain $z$ we can apply Lemma 6 to $\mathcal T_z$ and $\mathcal D_z$: its proof uses only coins of hub sets $J$ that meet a member of $\mathcal T_z$. With probability at least $1-q^{-11}$ there is a bijection from $\mathcal T_z$ to $\mathcal D_z$ such that $I$ keeps $f(I)$, and we give $z$ in the colour $f(I)$ the value 0 at the hub of $I$. In this colour $z$ has no other label, because $f(I)\notin\Phi_z$ and $z$ is in no hub of this colour. If $z$ still has no label in some exceptional colour, it gets there the value 0 at a label of its own.
 
