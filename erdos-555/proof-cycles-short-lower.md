@@ -330,7 +330,7 @@ Hence $`(1+sA_i)^T\Omega(1+sA_i) = \Omega-s^2\Omega A_i^2 = \Omega`$, and so $W^
 Indeed $g^T\Omega g = \Omega$ gives $\Omega V+V^T\Omega = -s^{\mu}V^T\Omega V$. Put $S = \Omega V$; then $S-S^T = \Omega V+V^T\Omega$ is divisible by $s^{\mu}$. The inverse $\Omega^{-1} = -J\otimes K$ is alternating too, with entries $`\omega_{ab}`$, say. So
 
 ```math
-\mathrm{tr}\,V = \mathrm{tr}(\Omega^{-1}S) = \sum_{a<b}\omega_{ab}(S_{ba}-S_{ab})
+\mathrm{tr}\,V = \mathrm{tr}(\Omega^{-1}S) = \sum_{a \lt b}\omega_{ab}(S_{ba}-S_{ab})
 ```
 
 is divisible by $s^{\mu}$, and $`\mathrm{tr}\,g = 4+s^{\mu}\,\mathrm{tr}\,V`$.
