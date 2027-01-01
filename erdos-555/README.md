@@ -71,6 +71,12 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
 - **R_k(C₂ₙ) ≤ (2 + ε)·k·n whenever n ≥ C'(ε)·log k**, and C'(ε) = 2·10¹⁶/ε⁶ works. When k and n/log k both grow, the value is
   (2 + o(1))·k·n. This comes from a theorem on one graph: more than (1 + ε)·n·N edges on N points and n ≥ (10¹¹/ε⁵)·log N force a loop
   of length exactly 2n
+- **R_k(C₂ₙ) ≤ (2 + ε)·k·n for n ≥ (2 + δ)·log k / log log k and all large k**, and **R_k(C₂ₙ) ≥ (4 − ε)·k·n for
+  2 ≤ n ≤ (4/3 − δ)·log k / log log k**. So the factor 2 starts to hold somewhere between 4/3 and 2 times log k / log log k. For one graph:
+  ex(N, C₂ₙ) ≤ (1 + ε)·n·N for n ≥ (2 + δ)·log N / log log N. The order k·n in this range is due to Z. Liu, C. Yu and Q. Zeng,
+  [arXiv 2612.43706](https://arxiv.org/abs/2612.43706) (27 December 2026), and the proof starts from their tools; the constant is what is added.
+  By hand: [proof-cycles-middle.md](proof-cycles-middle.md) and [proof-cycles-middle-2.md](proof-cycles-middle-2.md), steps tested by
+  [code/cycles_middle.py](code/cycles_middle.py). No human expert has read it
 - the same for two or more groups of points of any sizes, and for several separate loops
 - with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
   better leading factors; the page lists them

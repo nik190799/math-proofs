@@ -687,7 +687,7 @@ H contains no C_2n.
 
 for all k ≥ k_0(c,y), because the factor after k tends to 0 as l -> infinity. By the covering lemma, R_k(C_2n) > N > ckn. ∎
 
-**Comparison.** For c > 2, Proposition 12 excludes the bound of Corollary 2 (with 2 + eps < c) for n up to (2/3 - o(1)) log k / log log k, and Corollary 2 proves it from C' log k on. For fixed eps the two ranges are a factor of order log log k apart. We do not know what happens in between.
+**Comparison.** For c > 2, Proposition 12 excludes the bound of Corollary 2 (with 2 + eps < c) for n up to (2/3 - o(1)) log k / log log k, and Corollary 2 proves it from C' log k on. For fixed eps the two ranges are a factor of order log log k apart. The page [proof-cycles-middle.md](proof-cycles-middle.md) (1 January 2027) narrows this gap: the bound (2+eps) k n holds for n ≥ (2+δ) log k / log log k and large k, and fails for n ≤ (4/3 - δ) log k / log log k. That the order is kn in this range was proved earlier by Liu, Yu and Zeng, arXiv 2612.43706 (27 December 2026).
 
 The colouring of Proposition 11 shows that Theorem 1 also needs a condition of this kind. For c = 5 some colour has at least N(N-1)/(2k) = 5nN/2 > 2nN (here N - 1 = 5kn) edges and contains no C_2n, and here log N = (1+o(1)) log k. So for every eps with 0 < eps ≤ 1 the conclusion of Theorem 1 is false for some graphs with n = (1/2 - o(1)) log N / log log N.
 
