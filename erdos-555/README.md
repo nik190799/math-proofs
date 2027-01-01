@@ -110,16 +110,19 @@ Stronger results were claimed earlier, on 22 December 2026, by [C. Qiao, Z. Lu a
 5 ≤ k ≤ 19, a factor below 2(k − 1) + 1/4 for every k ≥ 20, and the exact five-colour values for long loops. We learned of it on
 31 December 2026. The proofs of the bounds above are independent of theirs.
 
-**Long loops of even length, 20, 21 and 22 colours.** As n grows:
+**Long loops of even length, 20 to 24 colours.** As n grows:
 
-- **R₂₀(C₂ₙ) = 38n + o(n), R₂₁(C₂ₙ) = 40n + o(n), R₂₂(C₂ₙ) = 42n + o(n)**, that is, 2(k − 1)·n for k colours, and half the factor for
+- **R_k(C₂ₙ) = 2(k − 1)·n + o(n) for 20 ≤ k ≤ 24**, that is, 38n, 40n, 42n, 44n and 46n to leading order, and half the factor for
   paths. Proofs: [proof-cycles-twenty-colours.md](proof-cycles-twenty-colours.md) for 20 colours, and for 21 and 22 colours
   [proof-cycles-twenty-one-colours.md](proof-cycles-twenty-one-colours.md) with its second part
-  [proof-cycles-twenty-one-colours-cases.md](proof-cycles-twenty-one-colours-cases.md).
+  [proof-cycles-twenty-one-colours-cases.md](proof-cycles-twenty-one-colours-cases.md), and for 23 and 24 colours
+  [proof-cycles-twenty-three-colours.md](proof-cycles-twenty-three-colours.md) with
+  [proof-cycles-twenty-three-colours-cases.md](proof-cycles-twenty-three-colours-cases.md).
   These are the first cases that Qiao, Lu and Ying leave open. The proofs build on their method and quote results from their text, which is
   not peer reviewed, so they depend on it. They are by hand, with finite checks in exact fractions
-  ([code/cycles_twenty_colours.py](code/cycles_twenty_colours.py) and
-  [code/cycles_twenty_one_colours.py](code/cycles_twenty_one_colours.py), about ten seconds each). No human expert has read them. We found
+  ([code/cycles_twenty_colours.py](code/cycles_twenty_colours.py),
+  [code/cycles_twenty_one_colours.py](code/cycles_twenty_one_colours.py) and
+  [code/cycles_twenty_three_colours.py](code/cycles_twenty_three_colours.py), at most half a minute each). No human expert has read them. We found
   no earlier claim for twenty or more colours, but not every place could be searched
 
 **Loops of odd length.** A relative of the problem, not a case of it. Bondy and Erdős conjectured in 1973 that R_k(C₂ₗ₊₁) = 2ᵏ·l + 1.

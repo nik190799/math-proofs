@@ -413,4 +413,4 @@ The second value of *τ* in the last row of each case is the one used with (F).
 
 The rows $f = 0, \dots, q + 1$ cover every number of anchors. In each row a strict model for $q + 1$ colours leads to a contradiction, for *q* = 20 and for *q* = 21. So the largest mass of a model with *k* colours is at most $2(k - 1)$ for *k* = 21 and *k* = 22. By (A) it is at least that number, and the leading coefficient is $k - 1$ for even cycles and for paths. This proves the theorem, given the quoted results of Section 2.
 
-The proof does not extend to 23 colours as it stands, and it gives no information about the error terms.
+The proof does not extend to 23 colours as it stands (for 23 and 24 colours see [proof-cycles-twenty-three-colours.md](proof-cycles-twenty-three-colours.md)), and it gives no information about the error terms.
