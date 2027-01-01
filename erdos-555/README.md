@@ -100,7 +100,7 @@ The proof is partly by computer, in exact arithmetic. It gives no explicit n or 
 **Long loops of even length, a fixed number of colours.** For every fixed k ≥ 5, as n grows:
 
 - **R_k(C₂ₙ) ≤ (2k − 1.52)·n + o(n)**, for k ≥ 24 also **(2k − 7/4 + 7.5/k)·n + o(n)**, and for k ≥ 49 also (2k − 3/2 − 1/√k)·n + o(n). The best bound we
-  found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The conjectured value is 2(k − 1)·n
+  found before is (2k − 1)·n + o(n) (Knierim and Su, 2019). The factor 2k − 7/4 is the right limit for many colours, see the next entry
 - **for five colours R₅(C₂ₙ) ≤ 8.1·n + o(n).** The conjectured factor is 8. This proof is partly by computer, in exact arithmetic
 
 The same bounds hold for paths with 2n points. The proof for every k is by hand, with some exact arithmetic by computer. They give no
@@ -109,6 +109,16 @@ explicit n. No human expert has read them yet.
 Stronger results were claimed earlier, on 22 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/four-vertex-paths-in-partitionable-graphs/tree/main/21-long-cycles-paths): the factor 2(k − 1) for
 5 ≤ k ≤ 19, a factor below 2(k − 1) + 1/4 for every k ≥ 20, and the exact five-colour values for long loops. We learned of it on
 31 December 2026. The proofs of the bounds above are independent of theirs.
+
+**Long loops of even length, very many colours.** The factor 2(k − 1) is not right for every k:
+
+- **for every d < 1/4 there is a k₀ such that R_k(C₂ₙ) > (2k − 2 + d)·n for every k ≥ k₀ and all large n**, and R_k(P_m) > (k − 1 + d/2)·m for
+  paths. With the upper bound above, the limit of R_k(C₂ₙ)/n − 2k, first for large n and then for large k, is −7/4
+
+The proof is by hand, with one finite table checked by computer. The number k₀ is not explicit and would be enormous, and no example is
+listed. Nothing is claimed about the first k at which 2(k − 1) fails. No human expert has read it. Details and sources:
+[proof-cycles-many-colours.md](proof-cycles-many-colours.md) with [proof-cycles-many-colours-2.md](proof-cycles-many-colours-2.md), program
+[code/cycles_many_colours.py](code/cycles_many_colours.py).
 
 **Long loops of even length, 20 to 24 colours.** As n grows:
 
