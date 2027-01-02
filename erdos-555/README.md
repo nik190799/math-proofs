@@ -104,7 +104,8 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   The same value was claimed earlier, on 6 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/the-asymptotic-four-colour-ramsey-number-of-even-cycles); the proof here is independent of theirs.
 
 - **The exact value for all sufficiently large n: R₄(C₂ₙ) = 6n − 1, 6n − 2 or 6n − 3**, according to whether n leaves the remainder 1, 2 or 0 when
-  divided by 3. How large n must be is not computed. The lower bounds are not ours: they are in
+  divided by 3. It holds for all n ≥ 10²⁴⁸ ([explicit version](proof-cycles-four-colours-explicit.md), numbers checked by
+  [code/cycles_four_colours_explicit.py](code/cycles_four_colours_explicit.py)); this limit is only what the proof gives, and for small n nothing is claimed. The lower bounds are not ours: they are in
   [Ivaj1/erdos-555-even-cycles](https://github.com/Ivaj1/erdos-555-even-cycles) and [jartox11/erdos-mining](https://github.com/jartox11/erdos-mining), and
   partly classical. What is added, as far as we found, is the matching upper bound. [Proof](proof-cycles-four-colours-exact.md),
   [second part](proof-cycles-four-colours-exact-2.md), [third part](proof-cycles-four-colours-exact-3.md). One step is by computer, in exact

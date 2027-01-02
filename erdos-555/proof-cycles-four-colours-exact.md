@@ -12,7 +12,7 @@ Graphs are finite and simple. $C_{2n}$ is the cycle with $2n$ edges. $R_4(C_{2n}
 - $R_4(C_{2n})=6n-2$ if $n\equiv 2$ modulo 3,
 - $R_4(C_{2n})=6n-3$ if $n\equiv 0$ modulo 3.
 
-The number $n_0$ is not explicit, because the proof uses the regularity lemma. Nothing is claimed for small $n$.
+The number $n_0$ is not explicit, because the proof uses the regularity lemma. Nothing is claimed for small $n$. (Added later: the page [proof-cycles-four-colours-explicit.md](proof-cycles-four-colours-explicit.md) proves the same formula for all $n\ge10^{248}$.)
 
 The proof has one new computer part, a finite search tree with certificates in integers. The quoted bound (1) has a computer check of its own. It gives Theorem 2 below. Everything else is by hand, or is quoted and named.
 
