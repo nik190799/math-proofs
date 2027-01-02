@@ -22,6 +22,8 @@ For n ≤ 1099 Theorem C is weaker than Theorem 3 and follows from it. From n = 
 
 The proof is in the separate text [five-122.md](five-122/five-122.md); it does not use the present text. In Section 5 we prove the weaker bound f₂(5) ≤ 140 in a different way, because parts of that proof, Sections 5.1 and 5.4 to 5.8, are used in Section 6. The separate text [five-130.md](five-130/five-130.md) carries the same method on to f₂(5) ≤ 130; it is a proof independent of that of Theorem 4. Nothing in Sections 2 to 6 depends on the bounds 122 and 130.
 
+It is not known whether there is a set of more than 25 points in which any five points have two equal distances. If there is one, it has no rotation symmetry of order 5 or more; this is proved, computer-assisted, in the separate text [symmetric.md](symmetric/symmetric.md).
+
 | n | n² − n + 1 | f₂(n) ≥ | f₂(n) ≤ | formula of Shmalo |
 |---|---|---|---|---|
 | 3 | 7 | 7 | 7 | 18 |
@@ -1118,6 +1120,6 @@ In Section 6 the following rests on one program. (1) The runs of `classify6.cpp`
 
 For Section 6.10 the package contains one program. The certificates for n = 7 and n = 8, with the condition (14), were also checked by separate programs, which are not included and have large parts in common with each other. The program in the package has many functions in common with `models.cpp` of Section 6.7. The differences between θ and the least value of V are only 0.0007 for n = 7 and 0.0010 for n = 8. The tests on real sets find a wrong sign or a wrong factor, but not a small error, because for these sets the inequality holds with much room. The bounds 21, 25 and 43 for points on a line rest on the programs for Lemmas 31 and 33.
 
-`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything except the programs for f₂(5) ≤ 122 and f₂(5) ≤ 130 in about three and a half hours with two processes, or less with four, and ends with `ALL CLOSED`. The programs for f₂(5) ≤ 122 have a command of their own, `bash five-122/verify/run_all.sh`, which takes about two minutes. So have those for f₂(5) ≤ 130, `bash five-130/verify/run_all.sh OUTDIR J`; they take about 23 hours of processor time. No human expert has read this text, and nothing here is formalised.
+`sh run_all.sh` (Python 3 with sympy and numpy, g++) compiles and runs everything except the programs for f₂(5) ≤ 122 and f₂(5) ≤ 130 in about three and a half hours with two processes, or less with four, and ends with `ALL CLOSED`. The programs for f₂(5) ≤ 122 have a command of their own, `bash five-122/verify/run_all.sh`, which takes about two minutes. So have those for f₂(5) ≤ 130, `bash five-130/verify/run_all.sh OUTDIR J`; they take about 23 hours of processor time. The programs for sets with a rotation symmetry, `bash symmetric/verify/run_all.sh`, take about five minutes. No human expert has read this text, and nothing here is formalised.
 
 Worked out with the help of an AI assistant.
