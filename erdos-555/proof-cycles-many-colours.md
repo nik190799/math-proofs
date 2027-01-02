@@ -35,6 +35,8 @@ The proof has two parts. This page contains the complete proof for $d\lt\frac16$
 
 Contents of this page: 1 decks and colourings; 2 tables and the main proposition; 3 main cards; 4 fillers of one block; 5 groups, hub sets and the placing of the blocks; 6 random hubs; 7 pairs of fillers; 8 end of the proof of the Proposition. On the second page: 9 a rule for tables; 10 large cliques and $d\lt\frac14$; 11 the Corollary; 12 the program.
 
+For lengths $n$ that are only a fixed power of $k$ see [proof-cycles-polynomial-length.md](proof-cycles-polynomial-length.md).
+
 ## 1. Decks and colourings
 
 A **deck** with $k$ colours is a finite set of cards with the following data. Every card $x$ has a weight $w_x\gt0$. In each of the $k$ colours it has exactly one label and one value, which is $0$, $\frac12$ or $1$. Labels of different colours are different. We ask two things.

@@ -88,6 +88,10 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   at least (1.1738 − o(1))·k^(5/4) for loops of 8 and (1.3879 − o(1))·k^(8/7) for loops of 12, where the powers of k follow from earlier work and
   only the constants are added. By hand: [proof-cycles-short-lower.md](proof-cycles-short-lower.md), small cases checked by
   [code/cycles_short_lower.py](code/cycles_short_lower.py). No human expert has read it
+- **with the right constant as soon as n is a fixed power of k:** |R_k(C₂ₙ) − M(k)·n| ≤ ε·n for all n ≥ 2·10⁵⁹·(k/ε)⁴⁰, where M(k) is the solution of a finite
+  weighing problem that does not depend on n. So R_k(C₂ₙ) = (2k − 7/4 + o(1))·n when k grows and n ≥ k³⁹, and for fixed k the error has an explicit size.
+  By hand: [proof-cycles-polynomial-length.md](proof-cycles-polynomial-length.md), constants and lemmas tested by
+  [code/cycles_polynomial_length.py](code/cycles_polynomial_length.py). No human expert has read it
 - the same for two or more groups of points of any sizes, and for several separate loops
 - with small constants: ex(N, C₂ₙ) ≤ (n − 1)·N^(1+1/n) + 2(n − 1)·N for all n ≥ 3 and all N. For fixed n and very large N, others have
   better leading factors; the page lists them
@@ -98,6 +102,13 @@ most (√2 + o(1))·k^(3/2). These are relatives of the problem, not cases of it
   before is 7n + o(n) (Knierim and Su, 2019). For three colours the value 4n has been known since 2007 (Figaj and Łuczak). The proof is
   partly by computer, in exact arithmetic. It gives no explicit n and not the exact value
   The same value was claimed earlier, on 6 December 2026, by [C. Qiao, Z. Lu and Q. Ying](https://github.com/Conrules/the-asymptotic-four-colour-ramsey-number-of-even-cycles); the proof here is independent of theirs.
+
+- **The exact value for all sufficiently large n: R₄(C₂ₙ) = 6n − 1, 6n − 2 or 6n − 3**, according to whether n leaves the remainder 1, 2 or 0 when
+  divided by 3. How large n must be is not computed. The lower bounds are not ours: they are in
+  [Ivaj1/erdos-555-even-cycles](https://github.com/Ivaj1/erdos-555-even-cycles) and [jartox11/erdos-mining](https://github.com/jartox11/erdos-mining), and
+  partly classical. What is added, as far as we found, is the matching upper bound. [Proof](proof-cycles-four-colours-exact.md),
+  [second part](proof-cycles-four-colours-exact-2.md), [third part](proof-cycles-four-colours-exact-3.md). One step is by computer, in exact
+  arithmetic: `python3 code/four-colours-exact/run.py` checks it in about 10 minutes. No human expert has read it
 
 **Long loops of even length, four colours, any four lengths.** For lengths 2a ≤ 2b ≤ 2c ≤ 2d and S = a + b + c + d, as d grows:
 
