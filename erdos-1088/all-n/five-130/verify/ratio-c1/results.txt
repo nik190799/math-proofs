@@ -1,0 +1,43 @@
+S01 closed 7a798a5c8ee6 .000244140625 < s <= .0009765625 CAP 96 places taken out 1397 time 177.2
+S02 closed b304a757194b .0009765625 < s <= .001953125 CAP 96 places taken out 1401 time 128.1
+S00 closed 918f66ca7b48 0 < s <= .000244140625 CAP 96 places taken out 1376 time 519.1
+S03 closed 48aac522f843 .001953125 < s <= .00390625 CAP 96 places taken out 896 time 308.6
+S05 closed 52a5dedc03e2 .0055 < s <= .0078125 CAP 96 places taken out 896 time 167.6
+S04 closed 77c529bbdc6c .00390625 < s <= .0055 CAP 96 places taken out 896 time 263.7
+S06 closed 3a303e51cb43 .0078125 < s <= .01 CAP 96 places taken out 896 time 165.5
+S07 closed 282388fead16 .01 < s <= .015625 CAP 101 places taken out 896 time 200.7
+S08 closed f0f5a325dbca .015625 < s <= .025 CAP 101 places taken out 896 time 148.2
+Kspot closed 5d054a731566 spot   wall 1
+Kdisc1 closed 9caef37d610a disc1   wall 1
+S09 closed 464d48842168 .025 < s <= .0361 CAP 101 places taken out 896 time 123.8
+Kdisc0 closed 9dec113209ca disc0   wall 66
+Kmid closed 9643a4b7fa9d mid   wall 155
+M00 closed 824cf9ef9497 mid28 0.01 0.010993 wall 16
+F00 closed 6ccb32ce0a3d far28 0.01 0.010993 wall 12
+Kfar closed 5ec788e3cf7d far   wall 155
+M01 closed 7f0bb3f3bca2 mid28 0.010993 0.0120846 wall 15
+F01 closed 5fde3325a6cd far28 0.010993 0.0120846 wall 12
+M02 closed 88c62f7e307a mid28 0.0120846 0.0132846 wall 16
+F02 closed 63e23b6359ed far28 0.0120846 0.0132846 wall 11
+M03 closed 52c17452fe7e mid28 0.0132846 0.0146037 wall 16
+F03 closed d84d3848dbd3 far28 0.0132846 0.0146037 wall 10
+F04 closed 63fff89d2440 far28 0.0146037 0.0160539 wall 9
+M04 closed aeacc7bc65c7 mid28 0.0146037 0.0160539 wall 14
+M05 closed d00c39ef289c mid28 0.0160539 0.017648 wall 13
+F05 closed 03b6765e2ac2 far28 0.0160539 0.017648 wall 9
+F06 closed 1bcfdbb2f68b far28 0.017648 0.0194004 wall 8
+M06 closed f3dda4df2431 mid28 0.017648 0.0194004 wall 12
+F07 closed c95d90ad687f far28 0.0194004 0.0213269 wall 8
+M07 closed 027adf4a9edd mid28 0.0194004 0.0213269 wall 11
+F08 closed f80ac5a07a05 far28 0.0213269 0.0234446 wall 7
+M08 closed 03c58a083f47 mid28 0.0213269 0.0234446 wall 11
+F09 closed 3e8261004be6 far28 0.0234446 0.0257726 wall 7
+M09 closed a194d3b67fc0 mid28 0.0234446 0.0257726 wall 11
+F10 closed f9f5ef13e519 far28 0.0257726 0.0283318 wall 7
+M10 closed 759327c1e1bf mid28 0.0257726 0.0283318 wall 11
+F11 closed 9de4d94d3bef far28 0.0283318 0.0311452 wall 7
+M11 closed e1a85882d0a5 mid28 0.0283318 0.0311452 wall 10
+F12 closed a0248c1a47bb far28 0.0311452 0.0342378 wall 7
+M12 closed bc4ac8c7d116 mid28 0.0311452 0.0342378 wall 10
+F13 closed c5fac69b6b54 far28 0.0342378 0.0376376 wall 6
+M13 closed 2e1f783808a3 mid28 0.0342378 0.0376376 wall 9

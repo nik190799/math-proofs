@@ -1,0 +1,351 @@
+V Z0 .000244 .000977 93 4 2 .055 d 2 | closed ae07519968c5 | cpu 153 wall 310 | closed 1 open 0 time 153.4;  FIXV: tasks 1026 closed 1007 stuck 0 t 153.3
+V Z0 .000976 .001953 93 4 2 .1875000000001875 d 2 | closed ae07519968c5 | cpu 147 wall 282 | closed 1 open 0 time 147.3;  FIXV: tasks 1024 closed 1006 stuck 0 t 147.2
+V Z0 .001952 .0026 93 4 2 .055 d 2 | closed ae07519968c5 | cpu 123 wall 175 | closed 1 open 0 time 123.4;  FIXV: tasks 998 closed 987 stuck 0 t 123.3
+V Z0 0 .00025 93 4 2 .055 d 2 | closed ae07519968c5 | cpu 644 wall 1131 | closed 1 open 0 time 643.8;  FIXV: tasks 2121 closed 1511 stuck 0 t 643.7
+V Z0 .002599 .0032 93 4 2 .055 d 2 | closed ae07519968c5 | cpu 230 wall 376 | closed 1 open 0 time 229.6;  FIXV: tasks 1313 closed 1031 stuck 0 t 229.5
+V Z0 .003199 .003907 93 4 2 .055 .11 2 | closed ae07519968c5 | cpu 175 wall 229 | closed 1 open 0 time 175.4;  FIXV: tasks 1293 closed 1032 stuck 0 t 175.3
+V Z0 .003906 .0047 93 4 2 .055 .11 2 | closed ae07519968c5 | cpu 180 wall 230 | closed 1 open 0 time 179.6;  FIXV: tasks 1308 closed 1039 stuck 0 t 179.5
+V Z0 .004699 .007813 101 4 2 .055 .11 2 | closed ae07519968c5 | cpu 169 wall 256 | closed 1 open 0 time 168.5;  FIXV: tasks 1081 closed 937 stuck 0 t 168.4
+V Z0 .007812 .015625 101 4 2 .055 .11 2 | closed ae07519968c5 | cpu 244 wall 411 | closed 1 open 0 time 243.7;  FIXV: tasks 1153 closed 975 stuck 0 t 243.6
+V Z0 .015624 .031251 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 912 wall 1326 | closed 1 open 0 time 912.4;  FIXV: tasks 1520 closed 1133 stuck 0 t 912.3
+S1 | closed ae07519968c5 | cpu 9 wall 9 | ALL AS EXPECTED S1
+V Z0 .03125 .050001 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 275 wall 1437 | closed 1 open 0 time 274.8;  FIXV: tasks 842 closed 837 stuck 0 t 274.7
+S3 | closed ae07519968c5 | cpu 57 wall 57 | ALL AS EXPECTED S3
+V Zhp 0 .00025 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 139 wall 167 | closed 1 open 0 time 138.6;  FIXV: tasks 952 closed 952 stuck 0 t 138.5
+S2 | closed ae07519968c5 | cpu 158 wall 523 | ALL AS EXPECTED S2
+V Zhp .000244 .000977 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 129 wall 178 | closed 1 open 0 time 128.5;  FIXV: tasks 951 closed 951 stuck 0 t 128.5
+V Zhp .000976 .003907 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 141 wall 212 | closed 1 open 0 time 140.8;  FIXV: tasks 939 closed 939 stuck 0 t 140.7
+V Zhp .003906 .0101 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 152 wall 228 | closed 1 open 0 time 151.5;  FIXV: tasks 939 closed 939 stuck 0 t 151.4
+V Zhm 0 .00025 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 147 wall 223 | closed 1 open 0 time 146.6;  FIXV: tasks 949 closed 949 stuck 0 t 146.5
+V Zhm .000244 .000977 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 110 wall 166 | closed 1 open 0 time 110.4;  FIXV: tasks 948 closed 948 stuck 0 t 110.3
+V Zhm .000976 .003907 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 124 wall 201 | closed 1 open 0 time 123.6;  FIXV: tasks 936 closed 936 stuck 0 t 123.5
+V Zhm .003906 .0101 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 139 wall 266 | closed 1 open 0 time 138.7;  FIXV: tasks 936 closed 936 stuck 0 t 138.6
+V Ztp 0 .00025 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 126 wall 248 | closed 1 open 0 time 125.6;  FIXV: tasks 949 closed 949 stuck 0 t 125.5
+V Ztp .000244 .000977 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 135 wall 223 | closed 1 open 0 time 134.7;  FIXV: tasks 948 closed 948 stuck 0 t 134.6
+V Ztp .000976 .003907 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 142 wall 213 | closed 1 open 0 time 141.8;  FIXV: tasks 936 closed 936 stuck 0 t 141.7
+V Ztp .003906 .0101 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 138 wall 203 | closed 1 open 0 time 137.6;  FIXV: tasks 936 closed 936 stuck 0 t 137.5
+V Ztm 0 .00025 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 128 wall 216 | closed 1 open 0 time 128.2;  FIXV: tasks 937 closed 937 stuck 0 t 128.1
+V Ztm .000244 .000977 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 122 wall 227 | closed 1 open 0 time 121.6;  FIXV: tasks 936 closed 936 stuck 0 t 121.5
+V Ztm .000976 .003907 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 119 wall 191 | closed 1 open 0 time 118.6;  FIXV: tasks 924 closed 924 stuck 0 t 118.5
+V Ztm .003906 .0101 101 2 2 .055 .11 2 | closed ae07519968c5 | cpu 138 wall 151 | closed 1 open 0 time 138.5;  FIXV: tasks 924 closed 924 stuck 0 t 138.4
+W Zhp .3329 .33333333334 101 2 1.5 .055 .11 2 -1 2/3 | closed ae07519968c5 | cpu 92 wall 92 | closed 1 open 0 time 91.5;  FIXV: tasks 667 closed 667 stuck 0 t 91.4
+V Z1 .0319 .0461 101 2 1.5 .055 .11 2 | closed ae07519968c5 | cpu 201 wall 209 | closed 1 open 0 time 201.4;  FIXV: tasks 946 closed 921 stuck 0 t 201.3
+G Zhp .22 .236068 101 -1 g | closed ae07519968c5 | cpu 7 wall 8 | closed 1 open 0 time 7.3;  [0.22,0.236068] total 27 badcircles 0 crossings 142 cells 1047 relcells 60 left 0 t 7.30
+G Zhp .2360679774 .2360679776 101 0 g | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.23606798,0.23606798] total 96 badcircles 0 crossings 239 cells 1727 relcells 601 left 0 t 3.40
+G Zhp .2360679 .251001 101 1 g | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 6.1;  [0.2360679,0.251001] total 5 badcircles 0 crossings 98 cells 581 relcells 44 left 0 t 6.04
+G Zhp .33333333333 .33333333334 101 0 2/3 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.7;  [0.33333333,0.33333333] total 69 badcircles 0 crossings 244 cells 1738 relcells 592 left 0 t 3.63
+G Z0 .245 .25000000001 101 -1 1/4 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.6;  [0.245,0.25] total 5 badcircles 0 crossings 97 cells 394 relcells 62 left 0 t 6.60
+G Z0 .24999999999 .25000000001 101 0 1/4 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.25,0.25] total 82 badcircles 0 crossings 228 cells 1803 relcells 435 left 0 t 3.38
+G Z0 .24999999999 .2523001 101 1 1/4 | closed ae07519968c5 | cpu 6 wall 7 | closed 1 open 0 time 6.4;  [0.25,0.2523001] total 5 badcircles 0 crossings 131 cells 961 relcells 112 left 0 t 6.33
+E Zhp 0.01 0.040001 101 | closed ae07519968c5 | cpu 11 wall 10 | closed 1 open 0 time 10.6;  [0.01,0.040001] total 83 badcircles 0 crossings 261 cells 3301 relcells 358 left 0 t 10.54
+E Zhp 0.04 0.070001 101 | closed ae07519968c5 | cpu 15 wall 16 | closed 1 open 0 time 15.4;  [0.04,0.070001] total 61 badcircles 0 crossings 127 cells 960 relcells 42 left 0 t 15.34
+E Zhp 0.07 0.100001 101 | closed ae07519968c5 | cpu 11 wall 10 | closed 1 open 0 time 10.5;  [0.07,0.100001] total 21 badcircles 0 crossings 92 cells 46 relcells 42 left 0 t 10.46
+W Zhp .33333333333 .3338 101 2 1.5 .055 .11 2 1 2/3 | closed ae07519968c5 | cpu 88 wall 88 | closed 1 open 0 time 87.5;  FIXV: tasks 664 closed 664 stuck 0 t 87.5
+E Zhp 0.10 0.130001 101 | closed ae07519968c5 | cpu 20 wall 21 | closed 1 open 0 time 20.1;  [0.1,0.130001] total 101 badcircles 0 crossings 245 cells 2108 relcells 54 left 0 t 20.08
+E Zhp 0.13 0.160001 101 | closed ae07519968c5 | cpu 17 wall 16 | closed 1 open 0 time 16.5;  [0.13,0.160001] total 33 badcircles 0 crossings 157 cells 1178 relcells 50 left 0 t 16.46
+E Zhp 0.16 0.170001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.3;  [0.16,0.170001] total 72 badcircles 0 crossings 283 cells 1724 relcells 612 left 0 t 4.28
+E Zhp 0.17 0.180001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.1;  [0.17,0.180001] total 17 badcircles 0 crossings 133 cells 798 relcells 62 left 0 t 4.10
+E Zhp 0.18 0.190001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.7;  [0.18,0.190001] total 13 badcircles 0 crossings 107 cells 514 relcells 50 left 0 t 4.72
+E Zhp 0.19 0.200001 101 | closed ae07519968c5 | cpu 11 wall 12 | closed 1 open 0 time 11.2;  [0.19,0.200001] total 21 badcircles 0 crossings 148 cells 1170 relcells 42 left 0 t 11.22
+E Zhp 0.20 0.210001 101 | closed ae07519968c5 | cpu 10 wall 10 | closed 1 open 0 time 10.1;  [0.2,0.210001] total 21 badcircles 0 crossings 109 cells 812 relcells 42 left 0 t 10.04
+E Zhp 0.21 0.220001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.1;  [0.21,0.220001] total 5 badcircles 0 crossings 115 cells 588 relcells 54 left 0 t 5.03
+E Zhp 0.251 0.266001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.6;  [0.251,0.266001] total 81 badcircles 0 crossings 212 cells 2164 relcells 62 left 0 t 6.59
+E Zhp 0.266 0.296001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 8.1;  [0.266,0.296001] total 5 badcircles 0 crossings 142 cells 124 relcells 42 left 0 t 8.13
+E Zhp 0.326 0.330501 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.8;  [0.326,0.330501] total 76 badcircles 0 crossings 283 cells 1736 relcells 596 left 0 t 3.80
+E Zhp 0.3305 0.331701 101 | closed ae07519968c5 | cpu 3 wall 4 | closed 1 open 0 time 3.4;  [0.3305,0.331701] total 89 badcircles 0 crossings 283 cells 1736 relcells 596 left 0 t 3.42
+E Zhp 0.296 0.326001 101 | closed ae07519968c5 | cpu 11 wall 11 | closed 1 open 0 time 11.0;  [0.296,0.326001] total 37 badcircles 0 crossings 249 cells 2560 relcells 70 left 0 t 11.00
+E Zhp 0.3337 0.336501 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.3;  [0.3337,0.336501] total 51 badcircles 0 crossings 277 cells 1738 relcells 592 left 0 t 3.32
+E Zhp 0.3317 0.332901 101 | closed ae07519968c5 | cpu 4 wall 3 | closed 1 open 0 time 3.9;  [0.3317,0.332901] total 41 badcircles 0 crossings 283 cells 1736 relcells 596 left 0 t 3.86
+E Zhp 0.336 0.351001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.2;  [0.336,0.351001] total 21 badcircles 0 crossings 277 cells 1726 relcells 616 left 0 t 4.17
+E Zhp 0.351 0.366001 101 | closed ae07519968c5 | cpu 4 wall 5 | closed 1 open 0 time 4.0;  [0.351,0.366001] total 5 badcircles 0 crossings 277 cells 1726 relcells 620 left 0 t 4.01
+E Zhp 0.366 0.397001 101 | closed ae07519968c5 | cpu 7 wall 8 | closed 1 open 0 time 7.4;  [0.366,0.397001] total 74 badcircles 0 crossings 234 cells 2226 relcells 58 left 0 t 7.37
+E Zhp 0.397 0.428001 101 | closed ae07519968c5 | cpu 12 wall 11 | closed 1 open 0 time 11.9;  [0.397,0.428001] total 90 badcircles 0 crossings 175 cells 620 relcells 50 left 0 t 11.84
+E Zhp 0.428 0.459001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.8;  [0.428,0.459001] total 67 badcircles 0 crossings 222 cells 2242 relcells 58 left 0 t 6.81
+E Zhp 0.459 0.490001 101 | closed ae07519968c5 | cpu 8 wall 9 | closed 1 open 0 time 8.1;  [0.459,0.490001] total 31 badcircles 0 crossings 244 cells 2542 relcells 106 left 0 t 8.09
+E Zhp 0.490 0.521001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.9;  [0.49,0.521001] total 70 badcircles 0 crossings 251 cells 2541 relcells 124 left 0 t 6.92
+E Zhp 0.552 0.583001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.8;  [0.552,0.583001] total 97 badcircles 0 crossings 250 cells 2290 relcells 90 left 0 t 6.79
+E Zhp 0.521 0.552001 101 | closed ae07519968c5 | cpu 9 wall 9 | closed 1 open 0 time 9.4;  [0.521,0.552001] total 97 badcircles 0 crossings 93 cells 124 relcells 42 left 0 t 9.40
+E Zhp 0.583 0.614001 101 | closed ae07519968c5 | cpu 7 wall 6 | closed 1 open 0 time 6.5;  [0.583,0.614001] total 77 badcircles 0 crossings 230 cells 2180 relcells 106 left 0 t 6.45
+E Zhp 0.614 0.645001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 7.6;  [0.614,0.645001] total 86 badcircles 0 crossings 247 cells 2310 relcells 182 left 0 t 7.54
+E Zhp 0.645 0.676001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 7.6;  [0.645,0.676001] total 97 badcircles 0 crossings 272 cells 2887 relcells 272 left 0 t 7.59
+E Zhp 0.676 0.707001 101 | closed ae07519968c5 | cpu 8 wall 7 | closed 1 open 0 time 7.5;  [0.676,0.707001] total 92 badcircles 0 crossings 248 cells 2278 relcells 252 left 0 t 7.48
+E Zhp 0.707 0.738001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 7.2;  [0.707,0.738001] total 5 badcircles 0 crossings 257 cells 2297 relcells 270 left 0 t 7.19
+E Zhp 0.738 0.769001 101 | closed ae07519968c5 | cpu 7 wall 8 | closed 1 open 0 time 7.4;  [0.738,0.769001] total 13 badcircles 0 crossings 243 cells 2331 relcells 376 left 0 t 7.36
+E Zhp 0.769 0.800001 101 | closed ae07519968c5 | cpu 8 wall 9 | closed 1 open 0 time 8.4;  [0.769,0.800001] total 5 badcircles 0 crossings 253 cells 2547 relcells 504 left 0 t 8.39
+E Zhm 0.01 0.040001 101 | closed ae07519968c5 | cpu 15 wall 15 | closed 1 open 0 time 14.9;  [0.01,0.040001] total 72 badcircles 0 crossings 143 cells 928 relcells 54 left 0 t 14.84
+E Zhm 0.04 0.055001 101 | closed ae07519968c5 | cpu 16 wall 16 | closed 1 open 0 time 15.9;  [0.04,0.055001] total 67 badcircles 0 crossings 126 cells 1602 relcells 50 left 0 t 15.92
+E Zhm 0.055 0.070001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 7.3;  [0.055,0.070001] total 78 badcircles 0 crossings 193 cells 1832 relcells 102 left 0 t 7.30
+E Zhm 0.1 0.105001 101 | closed ae07519968c5 | cpu 6 wall 7 | closed 1 open 0 time 6.4;  [0.1,0.105001] total 88 badcircles 0 crossings 213 cells 1954 relcells 110 left 0 t 6.41
+E Zhm 0.07 0.100001 101 | closed ae07519968c5 | cpu 10 wall 9 | closed 1 open 0 time 9.6;  [0.07,0.100001] total 101 badcircles 0 crossings 132 cells 412 relcells 50 left 0 t 9.56
+E Zhm 0.110 0.115001 101 | closed ae07519968c5 | cpu 5 wall 4 | closed 1 open 0 time 4.8;  [0.11,0.115001] total 72 badcircles 0 crossings 277 cells 1700 relcells 644 left 0 t 4.79
+E Zhm 0.105 0.110001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 7.7;  [0.105,0.110001] total 5 badcircles 0 crossings 93 cells 28 relcells 42 left 0 t 7.66
+E Zhm 0.115 0.130001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 5.9;  [0.115,0.130001] total 94 badcircles 0 crossings 182 cells 1657 relcells 88 left 0 t 5.88
+E Zhm 0.16 0.170001 101 | closed ae07519968c5 | cpu 5 wall 6 | closed 1 open 0 time 5.2;  [0.16,0.170001] total 29 badcircles 0 crossings 150 cells 955 relcells 56 left 0 t 5.15
+E Zhm 0.13 0.160001 101 | closed ae07519968c5 | cpu 17 wall 17 | closed 1 open 0 time 17.4;  [0.13,0.160001] total 57 badcircles 0 crossings 212 cells 1278 relcells 46 left 0 t 17.39
+E Zhm 0.17 0.180001 101 | closed ae07519968c5 | cpu 10 wall 10 | closed 1 open 0 time 10.2;  [0.17,0.180001] total 5 badcircles 0 crossings 195 cells 1137 relcells 84 left 0 t 10.16
+E Zhm 0.18 0.190001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 6.1;  [0.18,0.190001] total 25 badcircles 0 crossings 164 cells 1217 relcells 76 left 0 t 6.04
+E Ztp 0.01 0.040001 101 | closed ae07519968c5 | cpu 9 wall 9 | closed 1 open 0 time 8.9;  [0.01,0.040001] total 27 badcircles 0 crossings 257 cells 3083 relcells 584 left 0 t 8.84
+E Ztp 0.04 0.070001 101 | closed ae07519968c5 | cpu 8 wall 9 | closed 1 open 0 time 8.4;  [0.04,0.070001] total 84 badcircles 0 crossings 113 cells 92 relcells 42 left 0 t 8.39
+E Ztp 0.07 0.080001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.7;  [0.07,0.080001] total 7 badcircles 0 crossings 157 cells 973 relcells 76 left 0 t 4.70
+E Ztp 0.08 0.090001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.3;  [0.08,0.090001] total 77 badcircles 0 crossings 140 cells 1117 relcells 84 left 0 t 5.25
+E Ztp 0.09 0.100001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 8.4;  [0.09,0.100001] total 5 badcircles 0 crossings 125 cells 80 relcells 42 left 0 t 8.34
+E Ztp 0.10 0.110001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 7.1;  [0.1,0.110001] total 70 badcircles 0 crossings 217 cells 2526 relcells 330 left 0 t 7.10
+E Ztp 0.12 0.130001 101 | closed ae07519968c5 | cpu 4 wall 5 | closed 1 open 0 time 4.3;  [0.12,0.130001] total 9 badcircles 0 crossings 133 cells 740 relcells 66 left 0 t 4.30
+E Ztp 0.11 0.120001 101 | closed ae07519968c5 | cpu 6 wall 7 | closed 1 open 0 time 6.4;  [0.11,0.120001] total 69 badcircles 0 crossings 140 cells 920 relcells 74 left 0 t 6.40
+E Ztp 0.13 0.160001 101 | closed ae07519968c5 | cpu 9 wall 9 | closed 1 open 0 time 8.8;  [0.13,0.160001] total 51 badcircles 0 crossings 153 cells 376 relcells 42 left 0 t 8.77
+E Ztp 0.16 0.190001 101 | closed ae07519968c5 | cpu 8 wall 8 | closed 1 open 0 time 8.0;  [0.16,0.190001] total 5 badcircles 0 crossings 144 cells 130 relcells 42 left 0 t 8.02
+E Ztp 0.22 0.230001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.2;  [0.22,0.230001] total 86 badcircles 0 crossings 277 cells 1699 relcells 642 left 0 t 4.18
+E Ztp 0.23 0.240001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.23,0.240001] total 69 badcircles 0 crossings 277 cells 1699 relcells 643 left 0 t 3.82
+E Ztp 0.19 0.220001 101 | closed ae07519968c5 | cpu 11 wall 10 | closed 1 open 0 time 10.6;  [0.19,0.220001] total 5 badcircles 0 crossings 169 cells 502 relcells 42 left 0 t 10.60
+E Ztm 0.01 0.022501 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 6.0;  [0.01,0.022501] total 11 badcircles 0 crossings 160 cells 1960 relcells 142 left 0 t 5.93
+E Ztp 0.24 0.250001 101 | closed ae07519968c5 | cpu 11 wall 11 | closed 1 open 0 time 11.0;  [0.24,0.250001] total 5 badcircles 0 crossings 188 cells 1021 relcells 80 left 0 t 10.99
+E Ztm 0.0225 0.035001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.0;  [0.0225,0.035001] total 37 badcircles 0 crossings 141 cells 1235 relcells 104 left 0 t 5.01
+E Ztm 0.0350 0.047501 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.2;  [0.035,0.047501] total 83 badcircles 0 crossings 142 cells 1325 relcells 100 left 0 t 5.20
+E Ztm 0.0475 0.060001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.7;  [0.0475,0.060001] total 5 badcircles 0 crossings 117 cells 641 relcells 68 left 0 t 4.66
+E Ztm 0.0600 0.072501 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.0;  [0.06,0.072501] total 84 badcircles 0 crossings 253 cells 1684 relcells 665 left 0 t 4.00
+E Ztm 0.0725 0.085001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.0725,0.085001] total 21 badcircles 0 crossings 145 cells 1019 relcells 84 left 0 t 3.91
+E Ztm 0.0850 0.097501 101 | closed ae07519968c5 | cpu 5 wall 6 | closed 1 open 0 time 5.4;  [0.085,0.097501] total 75 badcircles 0 crossings 94 cells 38 relcells 42 left 0 t 5.37
+E Ztm 0.0975 0.110001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.0975,0.110001] total 53 badcircles 0 crossings 253 cells 1673 relcells 687 left 0 t 3.89
+E Ztm 0.1225 0.135001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.7;  [0.1225,0.135001] total 5 badcircles 0 crossings 136 cells 770 relcells 74 left 0 t 4.63
+E Ztm 0.1100 0.122501 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.8;  [0.11,0.122501] total 17 badcircles 0 crossings 83 cells 285 relcells 388 left 0 t 6.74
+E Ztm 0.1350 0.136501 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.5;  [0.135,0.136501] total 5 badcircles 0 crossings 184 cells 2217 relcells 372 left 0 t 5.44
+E Ztm 0.1365 0.138001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.2;  [0.1365,0.138001] total 7 badcircles 0 crossings 129 cells 608 relcells 74 left 0 t 4.15
+E Ztm 0.1380 0.139501 101 | closed ae07519968c5 | cpu 3 wall 4 | closed 1 open 0 time 3.2;  [0.138,0.139501] total 71 badcircles 0 crossings 253 cells 1673 relcells 689 left 0 t 3.14
+E Ztm 0.1395 0.144001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.7;  [0.1395,0.144001] total 21 badcircles 0 crossings 115 cells 319 relcells 48 left 0 t 3.73
+E Ztm 0.1440 0.147501 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.144,0.147501] total 55 badcircles 0 crossings 253 cells 1669 relcells 697 left 0 t 3.39
+E Ztm 0.1475 0.160001 101 | closed ae07519968c5 | cpu 6 wall 5 | closed 1 open 0 time 5.7;  [0.1475,0.160001] total 5 badcircles 0 crossings 100 cells 36 relcells 42 left 0 t 5.69
+E Ztm 0.1600 0.172501 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.2;  [0.16,0.172501] total 79 badcircles 0 crossings 253 cells 1668 relcells 703 left 0 t 4.19
+E Ztm 0.1725 0.185001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.0;  [0.1725,0.185001] total 84 badcircles 0 crossings 164 cells 1297 relcells 104 left 0 t 4.98
+E Ztm 0.1850 0.197501 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.2;  [0.185,0.197501] total 5 badcircles 0 crossings 88 cells 353 relcells 52 left 0 t 4.15
+E Ztm 0.2100 0.222501 101 | closed ae07519968c5 | cpu 4 wall 5 | closed 1 open 0 time 4.0;  [0.21,0.222501] total 86 badcircles 0 crossings 253 cells 1659 relcells 725 left 0 t 3.99
+E Ztm 0.1975 0.210001 101 | closed ae07519968c5 | cpu 5 wall 6 | closed 1 open 0 time 5.1;  [0.1975,0.210001] total 45 badcircles 0 crossings 166 cells 1440 relcells 114 left 0 t 5.03
+E Ztm 0.2225 0.235001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.1;  [0.2225,0.235001] total 71 badcircles 0 crossings 253 cells 1659 relcells 727 left 0 t 4.11
+E Z0 0.05 0.054001 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 7.1;  [0.05,0.054001] total 5 badcircles 0 crossings 105 cells 330 relcells 62 left 0 t 7.05
+E Z0 0.054 0.058001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 6.4;  [0.054,0.058001] total 63 badcircles 0 crossings 185 cells 1913 relcells 450 left 0 t 6.37
+E Z0 0.058 0.062001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 6.1;  [0.058,0.062001] total 5 badcircles 0 crossings 185 cells 1884 relcells 432 left 0 t 6.09
+E Z0 0.062 0.066001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 5.8;  [0.062,0.066001] total 33 badcircles 0 crossings 185 cells 1825 relcells 428 left 0 t 5.78
+E Z0 0.066 0.070001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 5.8;  [0.066,0.070001] total 5 badcircles 0 crossings 182 cells 1741 relcells 416 left 0 t 5.78
+E Z0 0.07 0.075001 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.3;  [0.07,0.075001] total 5 badcircles 0 crossings 181 cells 1500 relcells 390 left 0 t 5.27
+E Z0 0.075 0.080351 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.1;  [0.075,0.080351] total 75 badcircles 0 crossings 169 cells 1463 relcells 344 left 0 t 5.11
+E Z0 0.08035 0.085701 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.9;  [0.08035,0.085701] total 99 badcircles 0 crossings 170 cells 1168 relcells 206 left 0 t 4.92
+E Z0 0.08570 0.091051 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.4;  [0.0857,0.091051] total 91 badcircles 0 crossings 149 cells 811 relcells 176 left 0 t 4.39
+E Z0 0.09105 0.096401 101 | closed ae07519968c5 | cpu 4 wall 5 | closed 1 open 0 time 4.1;  [0.09105,0.096401] total 9 badcircles 0 crossings 141 cells 776 relcells 170 left 0 t 4.12
+E Z0 0.09640 0.101751 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.1;  [0.0964,0.101751] total 5 badcircles 0 crossings 134 cells 714 relcells 142 left 0 t 4.06
+E Z0 0.10175 0.107101 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.10175,0.107101] total 5 badcircles 0 crossings 129 cells 668 relcells 122 left 0 t 3.91
+E Z0 0.10710 0.112451 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.0;  [0.1071,0.112451] total 5 badcircles 0 crossings 135 cells 689 relcells 124 left 0 t 3.93
+E Z0 0.11245 0.117801 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.0;  [0.11245,0.117801] total 5 badcircles 0 crossings 111 cells 510 relcells 82 left 0 t 3.97
+E Z0 0.11780 0.123151 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.1178,0.123151] total 5 badcircles 0 crossings 104 cells 467 relcells 76 left 0 t 3.89
+E Z0 0.12315 0.128501 101 | closed ae07519968c5 | cpu 4 wall 3 | closed 1 open 0 time 3.6;  [0.12315,0.128501] total 5 badcircles 0 crossings 79 cells 236 relcells 50 left 0 t 3.62
+E Z0 0.12850 0.133851 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.6;  [0.1285,0.133851] total 73 badcircles 0 crossings 229 cells 1784 relcells 500 left 0 t 3.58
+E Z0 0.13385 0.139201 101 | closed ae07519968c5 | cpu 3 wall 4 | closed 1 open 0 time 3.5;  [0.13385,0.139201] total 79 badcircles 0 crossings 229 cells 1791 relcells 483 left 0 t 3.43
+E Z0 0.13920 0.144551 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.6;  [0.1392,0.144551] total 7 badcircles 0 crossings 101 cells 334 relcells 70 left 0 t 3.61
+E Z0 0.14455 0.149901 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.14455,0.149901] total 98 badcircles 0 crossings 231 cells 1791 relcells 473 left 0 t 3.35
+E Z0 0.14990 0.155251 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.2;  [0.1499,0.155251] total 83 badcircles 0 crossings 231 cells 1792 relcells 465 left 0 t 3.23
+E Z0 0.15525 0.160601 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.2;  [0.15525,0.160601] total 88 badcircles 0 crossings 231 cells 1792 relcells 465 left 0 t 3.16
+E Z0 0.16060 0.165951 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.7;  [0.1606,0.165951] total 98 badcircles 0 crossings 231 cells 1793 relcells 461 left 0 t 3.65
+E Z0 0.16595 0.171301 101 | closed ae07519968c5 | cpu 3 wall 4 | closed 1 open 0 time 3.4;  [0.16595,0.171301] total 86 badcircles 0 crossings 233 cells 1799 relcells 449 left 0 t 3.41
+E Z0 0.17130 0.176651 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.1713,0.176651] total 62 badcircles 0 crossings 233 cells 1799 relcells 446 left 0 t 3.37
+E Z0 0.17665 0.182001 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.3;  [0.17665,0.182001] total 56 badcircles 0 crossings 233 cells 1798 relcells 448 left 0 t 3.31
+E Z0 0.18735 0.192701 101 | closed ae07519968c5 | cpu 3 wall 4 | closed 1 open 0 time 3.3;  [0.18735,0.192701] total 56 badcircles 0 crossings 233 cells 1806 relcells 434 left 0 t 3.23
+E Z0 0.18200 0.187351 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 4.6;  [0.182,0.187351] total 23 badcircles 0 crossings 140 cells 1064 relcells 134 left 0 t 4.62
+E Z0 0.19270 0.198051 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.3;  [0.1927,0.198051] total 66 badcircles 0 crossings 233 cells 1803 relcells 440 left 0 t 3.29
+E Z0 0.19805 0.200001 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 5.6;  [0.19805,0.200001] total 101 badcircles 0 crossings 85 cells 240 relcells 378 left 0 t 5.54
+E Z0 0.199999 0.201101 101 | closed ae07519968c5 | cpu 6 wall 6 | closed 1 open 0 time 5.9;  [0.199999,0.201101] total 98 badcircles 0 crossings 71 cells 210 relcells 318 left 0 t 5.92
+E Z0 0.2011 0.203401 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.2;  [0.2011,0.203401] total 83 badcircles 0 crossings 239 cells 1795 relcells 450 left 0 t 3.20
+E Z0 0.2034 0.208751 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.8;  [0.2034,0.208751] total 5 badcircles 0 crossings 239 cells 1796 relcells 448 left 0 t 3.74
+E Z0 0.20875 0.214101 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.9;  [0.20875,0.214101] total 88 badcircles 0 crossings 239 cells 1796 relcells 448 left 0 t 3.85
+E Z0 0.21410 0.219451 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.3;  [0.2141,0.219451] total 65 badcircles 0 crossings 239 cells 1796 relcells 448 left 0 t 3.24
+E Z0 0.21945 0.224801 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.7;  [0.21945,0.224801] total 86 badcircles 0 crossings 239 cells 1799 relcells 442 left 0 t 3.68
+E Z0 0.22480 0.230151 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.0;  [0.2248,0.230151] total 79 badcircles 0 crossings 239 cells 1801 relcells 438 left 0 t 4.95
+E Z0 0.23015 0.235501 101 | closed ae07519968c5 | cpu 5 wall 5 | closed 1 open 0 time 5.3;  [0.23015,0.235501] total 80 badcircles 0 crossings 239 cells 1801 relcells 438 left 0 t 5.24
+E Z0 0.2378 0.240201 101 | closed ae07519968c5 | cpu 3 wall 3 | closed 1 open 0 time 3.4;  [0.2378,0.240201] total 97 badcircles 0 crossings 239 cells 1804 relcells 432 left 0 t 3.35
+E Z0 0.2354 0.237801 101 | closed ae07519968c5 | cpu 7 wall 7 | closed 1 open 0 time 6.6;  [0.2354,0.237801] total 76 badcircles 0 crossings 104 cells 316 relcells 562 left 0 t 6.59
+E Z0 0.2402 0.245001 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 3.6;  [0.2402,0.245001] total 5 badcircles 0 crossings 239 cells 1802 relcells 439 left 0 t 3.62
+E Z0 0.2523 0.255501 101 | closed ae07519968c5 | cpu 4 wall 4 | closed 1 open 0 time 4.1;  [0.2523,0.255501] total 74 badcircles 0 crossings 253 cells 1801 relcells 439 left 0 t 4.09
+E Z1 0.046 0.052101 101 | closed ae07519968c5 | cpu 10 wall 10 | closed 1 open 0 time 10.2;  [0.046,0.052101] total 29 badcircles 0 crossings 143 cells 1847 relcells 464 left 0 t 10.15
+E Z1 0.052 0.060001 101 | closed ae07519968c5 | cpu 10 wall 10 | closed 1 open 0 time 9.8;  [0.052,0.060001] total 91 badcircles 0 crossings 131 cells 1985 relcells 444 left 0 t 9.82
+E Z1 0.08 0.100001 101 | closed ae07519968c5 | cpu 9 wall 9 | closed 1 open 0 time 9.3;  [0.08,0.100001] total 5 badcircles 0 crossings 48 cells 276 relcells 26 left 0 t 9.25
+E Z1 0.06 0.080001 101 | closed ae07519968c5 | cpu 13 wall 14 | closed 1 open 0 time 13.2;  [0.06,0.080001] total 77 badcircles 0 crossings 160 cells 2512 relcells 426 left 0 t 13.21
+F 0 0.00464159 0.00510997 28 | closed ae07519968c5 | cpu 8 wall 8 | 3 of 3 charts
+M 0 0.00464159 0.00510997 28 | closed ae07519968c5 | cpu 30 wall 30 | K chart 0 s 0.0046415900000000001,0.0051099700000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 22055 left 0 time 29.6
+F 0 0.00510897 0.00562441 28 | closed ae07519968c5 | cpu 9 wall 9 | 3 of 3 charts
+M 0 0.00510897 0.00562441 28 | closed ae07519968c5 | cpu 33 wall 33 | K chart 0 s 0.00510897,0.0056244099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 21748 left 0 time 33.3
+F 0 0.00562341 0.00619066 28 | closed ae07519968c5 | cpu 8 wall 9 | 3 of 3 charts
+M 0 0.00562341 0.00619066 28 | closed ae07519968c5 | cpu 29 wall 29 | K chart 0 s 0.0056234099999999997,0.0061906599999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 18866 left 0 time 28.6
+F 0 0.00618966 0.00681392 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+M 0 0.00618966 0.00681392 28 | closed ae07519968c5 | cpu 24 wall 24 | K chart 0 s 0.0061896599999999996,0.0068139200000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 17460 left 0 time 24.3
+F 0 0.00681292 0.00749994 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+M 0 0.00681292 0.00749994 28 | closed ae07519968c5 | cpu 19 wall 19 | K chart 0 s 0.0068129200000000001,0.0074999400000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 16257 left 0 time 18.7
+F 0 0.00749894 0.00825504 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+M 0 0.00749894 0.00825504 28 | closed ae07519968c5 | cpu 31 wall 31 | K chart 0 s 0.0074989399999999999,0.0082550399999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 19547 left 0 time 31.4
+F 0 0.00825404 0.00908618 28 | closed ae07519968c5 | cpu 6 wall 7 | 3 of 3 charts
+M 0 0.00825404 0.00908618 28 | closed ae07519968c5 | cpu 23 wall 23 | K chart 0 s 0.0082540400000000007,0.0090861799999999993 R 4 D+ 1 goal 28 farz 0 closed boxes 16625 left 0 time 22.6
+F 0 0.00908518 0.010001 28 | closed ae07519968c5 | cpu 6 wall 6 | 3 of 3 charts
+M 0 0.00908518 0.010001 28 | closed ae07519968c5 | cpu 20 wall 19 | K chart 0 s 0.00908518,0.010000999999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 14139 left 0 time 19.7
+F 0 0.01 0.010994 28 | closed ae07519968c5 | cpu 6 wall 6 | 3 of 3 charts
+M 0 0.01 0.010994 28 | closed ae07519968c5 | cpu 19 wall 19 | K chart 0 s 0.01,0.010994 R 4 D+ 1 goal 28 farz 0 closed boxes 13604 left 0 time 19.1
+F 0 0.010993 0.0120856 28 | closed ae07519968c5 | cpu 6 wall 6 | 3 of 3 charts
+M 0 0.010993 0.0120856 28 | closed ae07519968c5 | cpu 17 wall 17 | K chart 0 s 0.010992999999999999,0.0120856 R 4 D+ 1 goal 28 farz 0 closed boxes 11895 left 0 time 17.2
+F 0 0.0120846 0.0132856 28 | closed ae07519968c5 | cpu 5 wall 6 | 3 of 3 charts
+M 0 0.0120846 0.0132856 28 | closed ae07519968c5 | cpu 16 wall 16 | K chart 0 s 0.012084599999999999,0.0132856 R 4 D+ 1 goal 28 farz 0 closed boxes 11317 left 0 time 16.1
+F 0 0.0132846 0.0146047 28 | closed ae07519968c5 | cpu 5 wall 6 | 3 of 3 charts
+M 0 0.0132846 0.0146047 28 | closed ae07519968c5 | cpu 15 wall 15 | K chart 0 s 0.013284600000000001,0.0146047 R 4 D+ 1 goal 28 farz 0 closed boxes 10432 left 0 time 14.9
+F 0 0.0146037 0.0160549 28 | closed ae07519968c5 | cpu 5 wall 5 | 3 of 3 charts
+M 0 0.0146037 0.0160549 28 | closed ae07519968c5 | cpu 16 wall 16 | K chart 0 s 0.014603700000000001,0.0160549 R 4 D+ 1 goal 28 farz 0 closed boxes 11184 left 0 time 15.9
+F 0 0.0160539 0.017649 28 | closed ae07519968c5 | cpu 5 wall 5 | 3 of 3 charts
+M 0 0.0160539 0.017649 28 | closed ae07519968c5 | cpu 14 wall 15 | K chart 0 s 0.016053899999999999,0.017649000000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 10827 left 0 time 14.3
+F 0 0.017648 0.0194014 28 | closed ae07519968c5 | cpu 5 wall 4 | 3 of 3 charts
+M 0 0.017648 0.0194014 28 | closed ae07519968c5 | cpu 14 wall 13 | K chart 0 s 0.017648,0.019401399999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 9415 left 0 time 13.6
+F 0 0.0194004 0.0213279 28 | closed ae07519968c5 | cpu 4 wall 5 | 3 of 3 charts
+M 0 0.0194004 0.0213279 28 | closed ae07519968c5 | cpu 13 wall 13 | K chart 0 s 0.019400400000000002,0.0213279 R 4 D+ 1 goal 28 farz 0 closed boxes 8749 left 0 time 12.9
+F 0 0.0213269 0.0234456 28 | closed ae07519968c5 | cpu 4 wall 5 | 3 of 3 charts
+M 0 0.0213269 0.0234456 28 | closed ae07519968c5 | cpu 12 wall 12 | K chart 0 s 0.021326899999999999,0.0234456 R 4 D+ 1 goal 28 farz 0 closed boxes 8571 left 0 time 12.2
+F 0 0.0234446 0.0257736 28 | closed ae07519968c5 | cpu 4 wall 3 | 3 of 3 charts
+M 0 0.0234446 0.0257736 28 | closed ae07519968c5 | cpu 11 wall 11 | K chart 0 s 0.023444599999999999,0.025773600000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 7556 left 0 time 10.9
+M 0 0.0257726 0.0283328 28 | closed ae07519968c5 | cpu 10 wall 11 | K chart 0 s 0.0257726,0.028332800000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 7105 left 0 time 10.4
+F 0 0.0257726 0.0283328 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+F 0 0.0283318 0.0311462 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+M 0 0.0283318 0.0311462 28 | closed ae07519968c5 | cpu 11 wall 11 | K chart 0 s 0.028331800000000001,0.031146199999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 7296 left 0 time 10.6
+F 0 0.0311452 0.0342388 28 | closed ae07519968c5 | cpu 4 wall 3 | 3 of 3 charts
+M 0 0.0311452 0.0342388 28 | closed ae07519968c5 | cpu 10 wall 10 | K chart 0 s 0.031145200000000001,0.0342388 R 4 D+ 1 goal 28 farz 0 closed boxes 7124 left 0 time 10.2
+F 0 0.0342378 0.0376386 28 | closed ae07519968c5 | cpu 3 wall 4 | 3 of 3 charts
+M 0 0.0342378 0.0376386 28 | closed ae07519968c5 | cpu 9 wall 10 | K chart 0 s 0.034237799999999999,0.037638600000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 6638 left 0 time 9.3
+F 0 0.0376376 0.041376 28 | closed ae07519968c5 | cpu 3 wall 2 | 3 of 3 charts
+M 0 0.0376376 0.041376 28 | closed ae07519968c5 | cpu 9 wall 9 | K chart 0 s 0.0376376,0.041376000000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 6143 left 0 time 8.9
+F 0 0.041375 0.0454845 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+M 0 0.041375 0.0454845 28 | closed ae07519968c5 | cpu 9 wall 9 | K chart 0 s 0.041375000000000002,0.045484499999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 5856 left 0 time 8.9
+F 0 0.0454835 0.050001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+M 0 0.0454835 0.050001 28 | closed ae07519968c5 | cpu 8 wall 9 | K chart 0 s 0.045483500000000003,0.050000999999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 5490 left 0 time 8.2
+F 1 0.0311452 0.0342388 28 | closed ae07519968c5 | cpu 5 wall 4 | 3 of 3 charts
+M 1 0.0311452 0.0342388 28 | closed ae07519968c5 | cpu 8 wall 8 | K chart 1 s 0.031145200000000001,0.0342388 R 4 D+ 1 goal 28 farz 0 closed boxes 5707 left 0 time 7.5
+M 1 0.0342378 0.0376386 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 1 s 0.034237799999999999,0.037638600000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 5104 left 0 time 7.0
+F 1 0.0342378 0.0376386 28 | closed ae07519968c5 | cpu 5 wall 4 | 3 of 3 charts
+F 1 0.0376376 0.041376 28 | closed ae07519968c5 | cpu 5 wall 5 | 3 of 3 charts
+M 1 0.0376376 0.041376 28 | closed ae07519968c5 | cpu 6 wall 7 | K chart 1 s 0.0376376,0.041376000000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 4903 left 0 time 6.4
+M 1 0.041375 0.0454845 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 1 s 0.041375000000000002,0.045484499999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 4783 left 0 time 5.7
+F 1 0.041375 0.0454845 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+F 1 0.0454835 0.050001 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+M 1 0.0454835 0.050001 28 | closed ae07519968c5 | cpu 6 wall 5 | K chart 1 s 0.045483500000000003,0.050000999999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 4609 left 0 time 5.6
+M 0 0.05 0.055001 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 0 s 0.050000000000000003,0.055001000000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 5462 left 0 time 7.4
+M 0 0.055 0.060001 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 0 s 0.055,0.060000999999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 5143 left 0 time 7.0
+M 0 0.065 0.070001 28 | closed ae07519968c5 | cpu 6 wall 7 | K chart 0 s 0.065000000000000002,0.070000999999999994 R 4 D+ 1 goal 28 farz 0 closed boxes 4633 left 0 time 6.2
+M 0 0.060 0.065001 28 | closed ae07519968c5 | cpu 8 wall 8 | K chart 0 s 0.059999999999999998,0.065001000000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 4955 left 0 time 7.6
+M 0 0.070 0.075001 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 0 s 0.070000000000000007,0.075000999999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 4379 left 0 time 7.1
+M 0 0.075 0.080001 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 0 s 0.074999999999999997,0.080001000000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 4363 left 0 time 7.1
+M 0 0.085 0.090001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.085000000000000006,0.090000999999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 3998 left 0 time 5.7
+M 0 0.080 0.085001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.080000000000000002,0.085000999999999993 R 4 D+ 1 goal 28 farz 0 closed boxes 4106 left 0 time 6.4
+M 0 0.095 0.100001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.095000000000000001,0.10000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 3684 left 0 time 5.3
+M 0 0.090 0.095001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.089999999999999997,0.095001000000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 3944 left 0 time 6.4
+M 0 0.1 0.110001 28 | closed ae07519968c5 | cpu 7 wall 6 | K chart 0 s 0.10000000000000001,0.110001 R 4 D+ 1 goal 28 farz 0 closed boxes 3907 left 0 time 6.8
+M 0 0.11 0.120001 28 | closed ae07519968c5 | cpu 6 wall 7 | K chart 0 s 0.11,0.120001 R 4 D+ 1 goal 28 farz 0 closed boxes 3741 left 0 time 6.2
+M 0 0.12 0.130001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.12,0.13000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 3604 left 0 time 5.7
+M 0 0.13 0.140001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.13,0.14000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 3498 left 0 time 5.8
+M 0 0.14 0.150001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.14000000000000001,0.150001 R 4 D+ 1 goal 28 farz 0 closed boxes 3384 left 0 time 5.7
+M 0 0.15 0.160001 28 | closed ae07519968c5 | cpu 7 wall 6 | K chart 0 s 0.14999999999999999,0.160001 R 4 D+ 1 goal 28 farz 0 closed boxes 3226 left 0 time 6.8
+M 0 0.16 0.170001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.16,0.17000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 3123 left 0 time 5.2
+M 0 0.17 0.180001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.17000000000000001,0.18000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 3119 left 0 time 5.4
+M 0 0.18 0.190001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.17999999999999999,0.190001 R 4 D+ 1 goal 28 farz 0 closed boxes 3021 left 0 time 5.3
+M 0 0.19 0.200001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.19,0.20000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 3009 left 0 time 6.1
+M 0 0.20 0.210001 28 | closed ae07519968c5 | cpu 6 wall 5 | K chart 0 s 0.20000000000000001,0.21000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 3000 left 0 time 5.6
+M 0 0.21 0.220001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.20999999999999999,0.220001 R 4 D+ 1 goal 28 farz 0 closed boxes 2893 left 0 time 5.2
+M 0 0.22 0.230001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.22,0.23000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2884 left 0 time 4.8
+M 0 0.23 0.240001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.23000000000000001,0.24000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2830 left 0 time 5.1
+M 0 0.24 0.250001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.23999999999999999,0.25000099999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 2788 left 0 time 5.1
+M 0 0.25 0.260001 28 | closed ae07519968c5 | cpu 4 wall 4 | K chart 0 s 0.25,0.26000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2772 left 0 time 4.2
+M 0 0.26 0.270001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.26000000000000001,0.27000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2720 left 0 time 5.1
+M 0 0.27 0.280001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.27000000000000002,0.280001 R 4 D+ 1 goal 28 farz 0 closed boxes 2706 left 0 time 5.3
+M 0 0.28 0.290001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.28000000000000003,0.29000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2661 left 0 time 4.8
+M 0 0.29 0.300001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.28999999999999998,0.30000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2694 left 0 time 4.9
+M 0 0.30 0.310001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.29999999999999999,0.31000100000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 2655 left 0 time 5.0
+M 0 0.31 0.320001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.31,0.32000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2653 left 0 time 4.7
+M 0 0.32 0.325001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.32000000000000001,0.32500099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2464 left 0 time 4.7
+M 0 0.325 0.330001 28 | closed ae07519968c5 | cpu 4 wall 5 | K chart 0 s 0.32500000000000001,0.33000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2461 left 0 time 4.3
+M 0 0.330 0.335001 28 | closed ae07519968c5 | cpu 4 wall 4 | K chart 0 s 0.33000000000000002,0.33500099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2470 left 0 time 4.1
+M 0 0.335 0.340001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.33500000000000002,0.340001 R 4 D+ 1 goal 28 farz 0 closed boxes 2465 left 0 time 4.7
+M 0 0.340 0.345001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.34000000000000002,0.345001 R 4 D+ 1 goal 28 farz 0 closed boxes 2440 left 0 time 4.6
+M 0 0.345 0.350001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.34499999999999997,0.35000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2438 left 0 time 4.6
+M 0 0.35 0.360001 28 | closed ae07519968c5 | cpu 6 wall 5 | K chart 0 s 0.34999999999999998,0.36000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2642 left 0 time 5.5
+M 0 0.36 0.370001 28 | closed ae07519968c5 | cpu 4 wall 5 | K chart 0 s 0.35999999999999999,0.37000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2578 left 0 time 4.3
+M 0 0.37 0.380001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.37,0.38000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2629 left 0 time 4.9
+M 0 0.38 0.390001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.38,0.39000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2610 left 0 time 5.2
+M 0 0.39 0.400001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.39000000000000001,0.400001 R 4 D+ 1 goal 28 farz 0 closed boxes 2650 left 0 time 4.5
+M 0 0.40 0.410001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.40000000000000002,0.410001 R 4 D+ 1 goal 28 farz 0 closed boxes 2689 left 0 time 5.2
+M 0 0.41 0.420001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.40999999999999998,0.42000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2709 left 0 time 5.4
+M 0 0.42 0.430001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.41999999999999998,0.43000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2713 left 0 time 5.1
+M 0 0.43 0.440001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.42999999999999999,0.44000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2751 left 0 time 5.2
+M 0 0.44 0.450001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.44,0.45000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2771 left 0 time 5.4
+M 0 0.45 0.460001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.45000000000000001,0.46000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2810 left 0 time 5.5
+M 0 0.46 0.470001 28 | closed ae07519968c5 | cpu 6 wall 5 | K chart 0 s 0.46000000000000002,0.470001 R 4 D+ 1 goal 28 farz 0 closed boxes 2863 left 0 time 5.5
+M 0 0.47 0.480001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.46999999999999997,0.48000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2910 left 0 time 5.8
+M 0 0.48 0.485001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.47999999999999998,0.48500100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2640 left 0 time 5.1
+M 0 0.485 0.490001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.48499999999999999,0.49000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2692 left 0 time 5.4
+M 0 0.490 0.495001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.48999999999999999,0.49500100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2763 left 0 time 5.1
+M 0 0.495 0.500001 28 | closed ae07519968c5 | cpu 10 wall 10 | K chart 0 s 0.495,0.50000100000000003 R 4 D+ 1 goal 28 farz 0 closed(places) boxes 7410 left 194 time 10.0
+M 0 0.500 0.505001 28 | closed ae07519968c5 | cpu 12 wall 12 | K chart 0 s 0.5,0.50500100000000003 R 4 D+ 1 goal 28 farz 0 closed(places) boxes 8772 left 266 time 11.6
+M 0 0.505 0.510001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.505,0.51000100000000004 R 4 D+ 1 goal 28 farz 0 closed boxes 2727 left 0 time 5.4
+M 0 0.510 0.515001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.51000000000000001,0.51500100000000004 R 4 D+ 1 goal 28 farz 0 closed boxes 2668 left 0 time 4.9
+M 0 0.515 0.520001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.51500000000000001,0.52000100000000005 R 4 D+ 1 goal 28 farz 0 closed boxes 2648 left 0 time 5.2
+M 0 0.52 0.530001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.52000000000000002,0.53000100000000006 R 4 D+ 1 goal 28 farz 0 closed boxes 2870 left 0 time 5.4
+M 0 0.53 0.540001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.53000000000000003,0.54000099999999995 R 4 D+ 1 goal 28 farz 0 closed boxes 2794 left 0 time 5.2
+M 0 0.54 0.550001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.54000000000000004,0.55000099999999996 R 4 D+ 1 goal 28 farz 0 closed boxes 2752 left 0 time 5.4
+M 0 0.55 0.560001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.55000000000000004,0.56000099999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 2673 left 0 time 5.7
+M 0 0.56 0.570001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.56000000000000005,0.57000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2680 left 0 time 5.3
+M 0 0.57 0.580001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.56999999999999995,0.58000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2593 left 0 time 5.1
+M 0 0.58 0.590001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.57999999999999996,0.590001 R 4 D+ 1 goal 28 farz 0 closed boxes 2568 left 0 time 5.0
+M 0 0.59 0.600001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.58999999999999997,0.60000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2604 left 0 time 5.1
+M 0 0.60 0.610001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.59999999999999998,0.61000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2581 left 0 time 5.0
+M 0 0.61 0.620001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.60999999999999999,0.62000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2608 left 0 time 4.8
+M 0 0.62 0.630001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.62,0.63000100000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 2615 left 0 time 5.0
+M 0 0.63 0.640001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.63,0.64000100000000004 R 4 D+ 1 goal 28 farz 0 closed boxes 2603 left 0 time 4.9
+M 0 0.64 0.650001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.64000000000000001,0.65000100000000005 R 4 D+ 1 goal 28 farz 0 closed boxes 2649 left 0 time 5.0
+M 0 0.65 0.660001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.65000000000000002,0.66000099999999995 R 4 D+ 1 goal 28 farz 0 closed boxes 2627 left 0 time 4.8
+M 0 0.66 0.670001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.66000000000000003,0.67000099999999996 R 4 D+ 1 goal 28 farz 0 closed(places) boxes 2687 left 1 time 4.6
+M 0 0.67 0.680001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.67000000000000004,0.68000099999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 2610 left 0 time 4.8
+M 0 0.68 0.690001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.68000000000000005,0.69000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2603 left 0 time 4.9
+M 0 0.69 0.700001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.68999999999999995,0.70000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2561 left 0 time 4.7
+M 0 0.70 0.710001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.69999999999999996,0.71000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2590 left 0 time 4.8
+M 0 0.71 0.720001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.70999999999999996,0.720001 R 4 D+ 1 goal 28 farz 0 closed boxes 2599 left 0 time 4.6
+M 0 0.72 0.730001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.71999999999999997,0.73000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2646 left 0 time 4.6
+M 0 0.73 0.740001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.72999999999999998,0.74000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 2654 left 0 time 4.9
+M 0 0.74 0.750001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.73999999999999999,0.75000100000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 2716 left 0 time 4.7
+M 0 0.75 0.760001 28 | closed ae07519968c5 | cpu 4 wall 4 | K chart 0 s 0.75,0.76000100000000004 R 4 D+ 1 goal 28 farz 0 closed boxes 2738 left 0 time 4.2
+M 0 0.76 0.770001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.76000000000000001,0.77000100000000005 R 4 D+ 1 goal 28 farz 0 closed boxes 2745 left 0 time 4.6
+M 0 0.77 0.780001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.77000000000000002,0.78000100000000006 R 4 D+ 1 goal 28 farz 0 closed boxes 2752 left 0 time 4.6
+M 0 0.78 0.790001 28 | closed ae07519968c5 | cpu 4 wall 4 | K chart 0 s 0.78000000000000003,0.79000099999999995 R 4 D+ 1 goal 28 farz 0 closed boxes 2795 left 0 time 4.3
+M 0 0.79 0.800001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.79000000000000004,0.80000099999999996 R 4 D+ 1 goal 28 farz 0 closed boxes 2794 left 0 time 4.6
+M 0 0.80 0.810001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.80000000000000004,0.81000099999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 2829 left 0 time 4.7
+M 0 0.81 0.820001 28 | closed ae07519968c5 | cpu 5 wall 6 | K chart 0 s 0.81000000000000005,0.82000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 2896 left 0 time 5.2
+M 0 0.82 0.830001 28 | closed ae07519968c5 | cpu 4 wall 4 | K chart 0 s 0.81999999999999995,0.83000099999999999 R 4 D+ 1 goal 28 farz 0 closed boxes 2875 left 0 time 4.0
+M 0 0.83 0.840001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.82999999999999996,0.840001 R 4 D+ 1 goal 28 farz 0 closed boxes 2904 left 0 time 4.7
+M 0 0.84 0.850001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.83999999999999997,0.85000100000000001 R 4 D+ 1 goal 28 farz 0 closed boxes 2962 left 0 time 5.2
+M 0 0.85 0.860001 28 | closed ae07519968c5 | cpu 4 wall 5 | K chart 0 s 0.84999999999999998,0.86000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 3006 left 0 time 4.3
+M 0 0.86 0.870001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.85999999999999999,0.87000100000000002 R 4 D+ 1 goal 28 farz 0 closed boxes 3034 left 0 time 4.8
+M 0 0.87 0.880001 28 | closed ae07519968c5 | cpu 5 wall 4 | K chart 0 s 0.87,0.88000100000000003 R 4 D+ 1 goal 28 farz 0 closed boxes 3142 left 0 time 4.7
+M 0 0.88 0.890001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.88,0.89000100000000004 R 4 D+ 1 goal 28 farz 0 closed boxes 3245 left 0 time 4.9
+M 0 0.89 0.900001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.89000000000000001,0.90000100000000005 R 4 D+ 1 goal 28 farz 0 closed boxes 3502 left 0 time 4.8
+M 0 0.90 0.910001 28 | closed ae07519968c5 | cpu 5 wall 5 | K chart 0 s 0.90000000000000002,0.91000099999999995 R 4 D+ 1 goal 28 farz 0 closed boxes 3648 left 0 time 5.2
+M 0 0.91 0.920001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.91000000000000003,0.92000099999999996 R 4 D+ 1 goal 28 farz 0 closed boxes 3807 left 0 time 5.5
+M 0 0.92 0.930001 28 | closed ae07519968c5 | cpu 6 wall 6 | K chart 0 s 0.92000000000000004,0.93000099999999997 R 4 D+ 1 goal 28 farz 0 closed boxes 4015 left 0 time 5.6
+M 0 0.93 0.940001 28 | closed ae07519968c5 | cpu 7 wall 6 | K chart 0 s 0.93000000000000005,0.94000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 4571 left 0 time 6.7
+M 0 0.94 0.950001 28 | closed ae07519968c5 | cpu 7 wall 7 | K chart 0 s 0.93999999999999995,0.95000099999999998 R 4 D+ 1 goal 28 farz 0 closed boxes 5072 left 0 time 6.8
+F 0 0.05 0.060001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+F 0 0.06 0.070001 28 | closed ae07519968c5 | cpu 3 wall 2 | 3 of 3 charts
+F 0 0.07 0.080001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+F 0 0.08 0.100001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+F 0 0.1 0.120001 28 | closed ae07519968c5 | cpu 2 wall 2 | 3 of 3 charts
+F 0 0.12 0.150001 28 | closed ae07519968c5 | cpu 2 wall 3 | 3 of 3 charts
+F 0 0.15 0.200001 28 | closed ae07519968c5 | cpu 3 wall 4 | 3 of 3 charts
+F 0 0.2 0.300001 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+F 0 0.3 0.400001 28 | closed ae07519968c5 | cpu 6 wall 6 | 3 of 3 charts
+L 0 .49 .510001 28 | closed ae07519968c5 | cpu 3 wall 3 | 6 of 6 charts
+F 0 0.4 0.490001 28 | closed ae07519968c5 | cpu 7 wall 6 | 3 of 3 charts
+F 0 0.51 0.600001 28 | closed ae07519968c5 | cpu 6 wall 6 | 3 of 3 charts
+F 0 0.6 0.700001 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+F 0 0.7 0.800001 28 | closed ae07519968c5 | cpu 7 wall 7 | 3 of 3 charts
+F 0 0.8 0.850001 28 | closed ae07519968c5 | cpu 3 wall 4 | 3 of 3 charts
+F 0 0.85 0.880001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+F 0 0.88 0.900001 28 | closed ae07519968c5 | cpu 3 wall 3 | 3 of 3 charts
+F 0 0.9 0.920001 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+F 0 0.92 0.930001 28 | closed ae07519968c5 | cpu 4 wall 3 | 3 of 3 charts
+F 0 0.93 0.940001 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts
+F 0 0.94 0.950001 28 | closed ae07519968c5 | cpu 4 wall 4 | 3 of 3 charts

@@ -1,0 +1,9 @@
+#include "kf.h"
+// kf pt fch s p q w | kf sweep chart fch s0 s1 p0 p1 q1 GOAL mw : boxes (s,p,q), 0<=q<=q1
+int main(int c,char**v){string m=v[1];int ch=atoi(v[2]),f=atoi(v[3]);setup(ch);if(getenv("LIVE")){stringstream q(getenv("LIVE"));D a,b;while(q>>a>>b)LIVE_.push_back({a,b});}
+ if(m=="pt"){D s=atof(v[4]),p=atof(v[5]),q=atof(v[6]),w=atof(v[7]);GOAL=1;boxF(f,s-w,s+w,max(0.,p-w),p+w,q<0?0:q*(1-w),q<0?-q:q*(1+w));int b=boundF();printf("chart %d s %g p %g q %g w %g: cands %d bound %d\n",f,s,p,q,w,lastN,b);if(c>8){for(auto&z:LF_)printf("  R%d e%d,%d cl %d (%.4g,%.4g) off (%.3g,%.3g)\n",z.R,z.e1,z.e2,z.cl,z.x.c,z.h.c,z.zx.c,z.zh.c);}return 0;}
+ D s0=atof(v[4]),s1=atof(v[5]),p0=atof(v[6]),p1=atof(v[7]),q1=atof(v[8]);GOAL=atoi(v[9]);D mw=atof(v[10]);D TL=getenv("TL")?atof(getenv("TL")):1e9;long n=0,left=0;D t0=clock();D amin=9,amax=-1;
+ function<void(D,D,D,D,D,D)>rec=[&](D a,D b,D p,D q,D x,D y){if(left>(getenv("ANG")?20000:50)||(clock()-t0)/CLOCKS_PER_SEC>TL)return;D ws=b-a,wp=(q-p)/(f==1?max(.5,(p+q)/2):1),wq=x==0?y*.25:(y-x)/max(y,.2);/* q small: [0,y] is a box of width y/4 */ D w=max(ws,wp);
+   if(w<=.15){n++;boxF(f,a,b,p,q,x,y);if(boundF()<=GOAL)return;}if(max(w,wq)<mw){left++;if(getenv("ANG")){D a0=f==0?p:f==1?0:atan(1/y),a1=f==0?q:f==1?M_PI/2:M_PI/2;amin=min(amin,a0);amax=max(amax,a1);}else if(left<9)printf("  left %.9g %.9g p %.9g %.9g q %.9g %.9g\n",a,b,p,q,x,y);return;}
+   if(wq>=w){D e=(x+y)/2;rec(a,b,p,q,x,e);rec(a,b,p,q,e,y);}else if(ws>=wp){D e=(a+b)/2;rec(a,e,p,q,x,y);rec(e,b,p,q,x,y);}else{D e=(p+q)/2;rec(a,b,p,e,x,y);rec(a,b,e,q,x,y);}};
+ rec(s0,s1,p0,p1,0,q1);if(getenv("ANG"))printf("  angles of the open boxes %.6f %.6f\n",amin,amax);bool tl=(clock()-t0)/CLOCKS_PER_SEC>TL;printf("KF chart %d.%d s %.9g,%.9g p %.9g,%.9g q %g goal %d%s %s boxes %ld left %ld time %.1f\n",ch,f,s0,s1,p0,p1,q1,GOAL,LIVE_.size()?" LIVE":"",tl?"OPEN(time)":left?"OPEN":"closed",n,left,(clock()-t0)/CLOCKS_PER_SEC);}

@@ -1,0 +1,17 @@
+// Test of the elimination with far points, included in solve() after elim; with an extra point v above l (FIXV) or without. A clique of G (with v: inside N(v)) is planted at random together with far points on some lines, above l, below l or on both sides;
+// every vertex of the clique goes with these far points, near and far points of a line are 6 together, the other caps are respected. In the runs with the triples of Lemma 4 no triple of the clique is excluded.
+// The goal is one below the number of points planted: elim must not delete a vertex of the clique or the far part of one of the lines. CHKF = number of cliques for each call.
+if(getenv("CHKF")){BS V0_=VN_;if(!VM)for(int i=0;i<n;i++)V0_.set(i);const vector<char> TL_=TL,stl_=stt.tl;const bool ex_=EXON;vector<int> tl_;for(size_t c=0;c<X.size();c++)if(TL[c])tl_.push_back(c);
+  for(int tr=0;tr<atoi(getenv("CHKF"))&&tl_.size();tr++){const int mode=tr%4;const bool tri=tr/4%2;   // mode 0: one line, far points below; 1: one line, above; 2: one line, both sides; 3: several lines, sides at random
+    shuffle(tl_.begin(),tl_.end(),r2);vector<array<int,3>> pl;BS N=V0_;int nl=mode==3?1+r2()%tl_.size():1;
+    for(int l:tl_){if((int)pl.size()>=nl)break;int want=mode==0?2:mode==1?1:mode==2?3:1+r2()%3;if(VM&&((want&1&&!TC[l][vIt])||(want&2&&!TC[l][vIt+m])))continue;BS U;for(int i=N._Find_first();i<n;i=N._Find_next(i))if((!(want&1)||TC[l][i])&&(!(want&2)||TC[l][(i+m)%n]))U.set(i);if(U.none())continue;N=U;pl.push_back({l,want,0});}
+    if(pl.empty())continue;vector<int> cap_=capc,cn_(X.size(),0),cq;for(auto&p:pl)cap_[p[0]]=min(capc[p[0]],p[1]==3?4:5);
+    if(tri&&N.count()>150){vector<int> w;for(int i=N._Find_first();i<n;i=N._Find_next(i))w.push_back(i);shuffle(w.begin(),w.end(),r2);N=BS();for(int i=0;i<150;i++)N.set(w[i]);}   // (time)
+    auto oneside=[&](int i){if(mode>1)return false;const int l=pl[0][0];return !TC[l][mode==0?i:(i+m)%n];};   // i does not go with a far point on the other side: these are preferred
+    while(N.any()){int bi=-1,bc=-1;for(int z=0;z<40;z++){int i=N._Find_next(r2()%n);if(i>=BSN)i=N._Find_first();int c=(G[i]&N).count()+(oneside(i)?10000:0);if(c>bc)bc=c,bi=i;}
+      cq.push_back(bi);N&=G[bi];if(Zs[bi%m].fr0)N.set(bi);for(size_t c=0;c<X.size();c++)if(ONC[c][bi]&&++cn_[c]>=cap_[c])N&=~ONC[c];
+      if(tri&&N.any()){vector<int> al_=cq,nv;for(int i=N._Find_first();i<n;i=N._Find_next(i))nv.push_back(i),al_.push_back(i);XTb(bi,al_);for(int x:nv)for(int w:cq)if(w!=bi&&x!=bi&&XTe(w,x)){N.reset(x);break;}
+        for(int w:cq)if(w!=bi){XTb(w,al_);for(int x:nv)if(N[x]&&x!=w&&x!=bi&&XTe(bi,x))N.reset(x);}for(int x:nv)if(N[x]){XTb(x,cq);for(int w:cq)if(w!=bi&&w!=x&&bi!=x&&XTe(w,bi)){N.reset(x);break;}}}}
+    if(cq.empty())continue;fill(TL.begin(),TL.end(),0);for(auto&p:pl)TL[p[0]]=1;EXON=tri;BS A0;for(int i:cq)A0.set(i);const int ad=tr/8%4;if(ad==3)A0|=V0_;else for(int z=0;z<40*ad;z++){int i=r2()%n;if(V0_[i])A0.set(i);}if(!VM)for(int i=0;i<m;i++)if(A0[i]||A0[i+m])A0.set(i),A0.set(i+m);   // few other vertices: then the bound is close to the size of the clique
+    int size=6*pl.size();for(int i:cq){bool on=false;for(auto&p:pl)on|=ONC[p[0]][i];size+=!on;}
+    const int lf=elim(cost0+size-1,true,&A0);bool ok=lf!=0;for(int i:cq)ok&=A[i];for(auto&p:pl)ok&=TL[p[0]]!=0;ckf_[0]++;ckf_[1]+=!ok;for(auto&p:pl)ckf_[2]+=p[1]&1,ckf_[3]+=p[1]>>1;ckf_[4]+=size;ckf_[5]+=tri;TL=TL_;stt.tl=stl_;EXON=ex_;}}

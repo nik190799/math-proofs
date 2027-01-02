@@ -1,0 +1,11 @@
+// Test of solver.h: every real allowed pair and triple of points that sampler.h finds must be accepted, for random boxes around the points.
+#include "solver.h"
+#include "sampler.h"
+using namespace smp;
+int main(int ac,char**av){init();(void)ac;(void)av;const int NS=4000;mt19937 g(5);uniform_real_distribution<double>W(0,1);long np=0,nt=0,bp=0,bs=0,bt=0,nn=0,no=0,rp=0;
+ auto node=[&](P2 z,double w){Nd n;double a=W(g)*w,b=W(g)*w,c=W(g)*w,d=W(g)*w;n.b={(double)z.x-a-1e-12,(double)z.x+b+1e-12,max(0.,(double)z.y-c-1e-12),(double)z.y+d+1e-12};n.cl=0;fin(n);U t=0;for(int e=0;e<39;e++){auto&v=CV[e];if(v.c?eq(d2(z,{(R)v.i,0}),v.k*v.k):eq(z.x*2,v.i))t|=1ULL<<e;}n.t=t;for(int e=0;e<30;e++)if(t>>e&1)n.on[CV[e].i]|=1<<CV[e].k;return n;};
+ auto sp=special();for(int s=0;s<NS;s++){P2 p;int m=s%4;if(m==0){vector<P2>o;while(o.empty()||o[0].y<1e-6){o.clear();meet2(sp[g()%39],sp[g()%39],o);for(auto&z:o)z.y=fabsl(z.y);}p=o[0];}else if(m==1||m==2){auto&c=sp[g()%39];if(c.line)p={c.r,(R)(W(g)*W(g)*10+.001)};else{double t=m==1?W(g)*M_PI:.002+.1*W(g)*W(g);if(m==2&&(g()&1))t=M_PI-t;p={c.a+sqrtl(c.r)*cosl(t),sqrtl(c.r)*sinl(t)};}}else p={(R)(2.5+(W(g)-.5)*10),(R)(W(g)*6+.001)};
+  auto Q=partners(p);{vector<P2>Q2;for(auto&q:Q)if(q.y<60&&fabsl(q.x)<60&&q.y>1e-3&&fabsl(q.x-p.x)+fabsl(q.y-p.y)>1e-3&&Q2.size()<400)Q2.push_back(q);Q=Q2;}double w=pow(10,-1-3*W(g));Nd a=node(p,w);vector<Nd>N;for(auto&q:Q)N.push_back(node(q,w));
+  for(size_t i=0;i<Q.size();i++){np++;if(!a.t)nn++;if(!N[i].t)no++;if(!pairok(a,N[i])){bp++;if(bp<4)printf("PAIR REFUSED (%.6Lf %.6Lf)(%.6Lf %.6Lf)\n",p.x,p.y,Q[i].x,Q[i].y);}if(i<60&&!solv({&a,&N[i]}))bs++;}
+  for(int k=0;k<300&&Q.size()>1;k++){int i=g()%Q.size(),j=g()%Q.size();if(i==j||fabsl(Q[i].x-Q[j].x)+fabsl(Q[i].y-Q[j].y)<1e-3||!ok({Q[i],Q[j]})||!ok({p,Q[i],Q[j]}))continue;nt++;if(!tripok(a,N[i],N[j])||!solv({&a,&N[i],&N[j]})){bt++;if(bt<4)printf("TRIPLE REFUSED (%.7Lf %.7Lf)(%.7Lf %.7Lf)(%.7Lf %.7Lf) w %g tripok %d\n",p.x,p.y,Q[i].x,Q[i].y,Q[j].x,Q[j].y,w,tripok(a,N[i],N[j]));}}}
+ printf("real compatible pairs %ld (p on no curve %ld, q on no curve %ld): refused by the pair test %ld, by solver %ld; real compatible triples %ld: refused %ld\n",np,nn,no,bp,bs,nt,bt);bool f=!bp&&!bs&&!bt&&np>100000&&nn>1000&&no>10000&&nt>10000;puts(f?"CLOSED: tests":"NOT CLOSED: tests");return !f;}

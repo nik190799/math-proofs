@@ -1,0 +1,29 @@
+// brute-force test of vm2.cpp (paragraph V of Section 9, corner): cone2 seed n [damage]: as cone1, also with the true couples as states of a third point. Heights reach 10^9 and different edges may differ by 2c^2 only, so two squares count as equal only if they agree to 31 digits
+#include <quadmath.h>
+#define main main_vm2
+#include "vm2.cpp"
+#undef main
+typedef __float128 LL;
+struct P{LL x,h;};static LL rnd(){return (rand()+.5)/(RAND_MAX+1.0);}
+int main(int ac,char**v){srand(atoi(v[1]));int N=atoi(v[2]);setup(0);int dm=ac>3?atoi(v[3]):0;if(dm>=10)HE[dm-10]=0;else if(dm)HD[dm-1]=0;long nc=0,cb=0,ne=0;long ny=0,nz=0,miss=0,pr=0,bad=0,cl=0,clost=0;int mxs=0;
+ for(int it=0;it<N;it++){int ch=rand()%2;D a0=(D)rnd(),a1=a0+.02,u0=.0019*(D)rnd(),u1=u0+.0001;LL a=a0+(a1-a0)*rnd(),uu=u0+(u1-u0)*rnd(),lam=ch?uu*a:uu,c=ch?uu:uu*a;
+  if(it%2){ /* special abscissa: three edges of a random triple consistent, 500<=x */bool got=false;setc(I((D)c*(1-1e-15),(D)c*(1+1e-15)));EPO++;XNUM=I(1);XDEN=I(1);for(int tr=0;tr<3000&&!got;tr++){int e=rand()%25,f=rand()%25,g=rand()%25;if(e==f||f==g||e==g)continue;triOK(e,f,g);int E=e,F=f,G=g;if(E>F)swap(E,F);if(F>G)swap(F,G);if(E>F)swap(E,F);Tri&q=TRI[(E*25+F)*25+G];if(q.st==1)continue;LL d=0,n=0,pw=1;for(int i=0;i<5;i++){d+=pw*q.D_.c[i];n+=pw*q.N_.c[i];pw*=c;}if(fabsq(d)<1e-20Q)continue;LL x=fabsq(n/d);if(x<530||x>1e6Q)continue;lam=1/x;got=true;}if(!got)continue;
+    ch=lam<c;uu=ch?c:lam;a=ch?lam/c:c/lam;a0=max(0.,(D)a-.01*(D)rnd());a1=(D)a+.01*(D)rnd()+1e-9;u0=(D)uu*(1-.05*(D)rnd());u1=(D)uu*(1+.05*(D)rnd())+1e-12;}
+  LL t=.003Q*(.01Q+rnd())/1.01Q*lam;if(1/lam>1e6Q)continue;P y={1/lam,1/t};LL A[5]={0,c,-c,1,-1};
+  I tt=par(a0,a1,0);tt.cut(a0,a1);UU=par(u0,u1,1);UU.cut(u0,u1);Lg=ch?tt:I(1);Gg=ch?I(1):tt;LAM=UU*Lg;C=UU*Gg;LAM.cut(0,LAM.h);C.cut(0,C.h);setc(C);Y.r0=1;Y.nu0=0;Y.X1=I(0);Y.nu1=I(0);fin(Y);
+  auto d2=[&](P a,P b){return (a.x-b.x)*(a.x-b.x)+(a.h-b.h)*(a.h-b.h);};auto eq=[](LL a,LL b){return fabsq(a-b)<1e-31Q*(1+fabsq(a)+fabsq(b));};
+  auto rel=[&](P a,P z){LL yz=d2(a,z);if(yz<1e-22Q)return false;LL U[5],V[5];for(int i=0;i<5;i++)U[i]=d2(a,{A[i],0}),V[i]=d2(z,{A[i],0});for(int k=0;k<8;k++){const int*q=TT[k];bool g=false;for(int i=0;i<3&&!g;i++){if(eq(U[q[i]],yz)||eq(V[q[i]],yz))g=true;for(int j=0;j<3;j++){if(eq(U[q[i]],V[q[j]]))g=true;if(j<i){LL d=A[q[i]]-A[q[j]];if(fabsq(d*d-yz)<1e-15Q*d*d)g=true;}}}if(!g)return false;}return true;};
+  auto spec=[&](P z){for(int i=0;i<5;i++){LL a=d2(z,{A[i],0});for(int j=0;j<i;j++)if(eq(a,d2(z,{A[j],0})))return true;for(int j=0;j<5;j++)for(int k=0;k<j;k++){LL d=A[j]-A[k];if(eq(a,d*d))return true;}}return fabsq(z.h)<1e-15Q;};if(spec(y))continue;
+  cand();ny++;vector<P> zs;LL U[5];for(int i=0;i<5;i++)U[i]=d2(y,{A[i],0});auto put=[&](P z){if(!rel(y,z)||spec(z))return;if(fabsq(z.x)>fabsq(y.x)*(1+1e-20Q))return;for(auto&o:zs)if(d2(o,z)<1e-20Q)return;zs.push_back(z);};
+  for(int a=0;a<5;a++)for(int b=0;b<5;b++)for(int s=0;s<5;s++)for(int r=b+1;r<5;r++){LL xx=(A[r]*A[r]-A[b]*A[b]-(U[s]-U[a]))/(2*(A[r]-A[b])),hh=U[a]-(xx-A[b])*(xx-A[b]);if(hh<0)continue;hh=sqrtq(hh);put({xx,hh});put({xx,-hh});}
+  auto add=[&](P q,LL r1,P w,LL r2){LL dx=w.x-q.x,dy=w.h-q.h,D2_=dx*dx+dy*dy;if(D2_<1e-20Q)return;LL u=(r1-r2+D2_)/(2*D2_),g=r1/D2_-u*u;if(g<0)return;g=sqrtq(g);for(int s=-1;s<2;s+=2)put({q.x+u*dx-s*g*dy,q.h+u*dy+s*g*dx});};
+  for(int a=0;a<5;a++)for(int b=0;b<5;b++)for(int i=0;i<5;i++){add(y,U[i],{A[b],0},U[a]);for(int j=0;j<i;j++)add(y,(A[i]-A[j])*(A[i]-A[j]),{A[b],0},U[a]);}
+  vector<vector<int>> own;for(auto&z:zs){nz++;vector<int> o;for(size_t i=0;i<Z.size();i++){auto&w=Z[i];auto in=[&](const I&q,D a){return a>=q.l-1e-6&&a<=q.h+1e-6;};D X=(D)((z.x*lam-w.r0)/uu),NU=(D)(((z.x*z.x+z.h*z.h-y.x*y.x-y.h*y.h)*lam-w.nu0)/uu);if(in(w.X1,X)&&in(w.nu1,NU))o.push_back(i);}bool my=fabsq(z.x-y.x)<1e-9Q;/* mirror of y in l: same state */if(o.empty()&&!my){miss++;if(miss<6)printf("MISS y %.8f t %.3g c %.6g z %.8f dN %.8f\n",(D)y.x,(D)t,(D)c,(D)z.x,(D)(z.x*z.x+z.h*z.h-y.x*y.x-y.h*y.h));}own.push_back(o);}
+  {const I U_=UU,G_=Gg,L_=Lg;for(auto&z:zs){if(fabsq(z.h)<250||fabsq(z.x-y.x)<1e-9Q)continue;LL dN=z.x*z.x+z.h*z.h-y.x*y.x-y.h*y.h;bool ed=fabsq(dN)>1e-9Q;for(int kind=0;kind<3;kind++){
+    // y is the state r0=1 or 1/2 (kind 2), z the state with the same limits relative to y
+    LL q0=rintq(2*z.x/y.x)/2,m0=rintq(dN/y.x);if(fabsq(q0)>1)continue;D ry=kind==2?.5:1;LL xr=(y.x+4*(rnd()-.5Q))/ry;if(xr<max(fabsq(y.x),fabsq(z.x)))xr=max(fabsq(y.x),fabsq(z.x));LL lr=1/xr,un=max(lr,c),L1=lr/un,G1=c/un;
+    D ny=(D)((rand()%5)-2),w=1e-3*(D)rnd();auto iv=[&](LL q,D r){return I((D)q-r*(D)rnd()-1e-13*(1+fabs((D)q)),(D)q+r*(D)rnd()+1e-13*(1+fabs((D)q)));};UU=iv(un,1e-7);if(UU.l<0)UU.cut(0,UU.h);Lg=ch?iv(L1,w):I(1);Gg=ch?I(1):iv(G1,w);if(ch?G1<1:L1<1)continue;LAM=UU*Lg;C=UU*Gg;LAM.cut(0,LAM.h);C.cut(0,C.h);setc(C);
+    S s[2];for(int i=0;i<2;i++){P p=i?z:y;S&u=s[i];u.e=u.f=-1;u.k=0;u.r0=(D)(i?ry*q0:(LL)ry);u.nu0=(D)(i?ny+m0*ry:(LL)ny);u.X1=iv((p.x*lr-u.r0)/un,1e-4);u.nu1=iv(((i?dN:0)*lr-(u.nu0-ny))/un,1e-4);fin(u);}
+    nc++;ne+=ed;if(!comp(s[0],s[1])||!comp(s[1],s[0])){cb++;if(cb<6&&!dm)printf("COUPLE y %.8f %.6g z %.8f %.6g c %.6g kind %d\n",(D)y.x,(D)y.h,(D)z.x,(D)z.h,(D)c,kind);}}}UU=U_;Gg=G_;Lg=L_;LAM=UU*Lg;C=UU*Gg;LAM.cut(0,LAM.h);C.cut(0,C.h);setc(C);}
+  int k=zs.size();for(int i=0;i<k;i++)for(int j=0;j<i;j++)if(rel(zs[i],zs[j])){if(own[i].empty()||own[j].empty()||(fabsq(fabsq(zs[i].x)-fabsq(zs[j].x))<1e-9Q))continue;pr++;bool ok=false;for(int a:own[i])for(int b:own[j])ok|=a==b||(comp(Z[a],Z[b])&&comp(Z[b],Z[a]));if(!ok){bad++;if(bad<6)printf("BAD y %.8f c %.6g z %.8f ; %.8f\n",(D)y.x,(D)c,(D)zs[i].x,(D)zs[j].x);}}}
+ printf("VM2 y %ld partners %ld missed %ld ; couples of states %ld wrongly separated %ld ; true couples as states of a third point %ld (by edges only %ld) separated %ld\n",ny,nz,miss,pr,bad,nc,ne,cb);}

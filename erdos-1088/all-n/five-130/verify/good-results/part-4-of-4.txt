@@ -1,0 +1,1446 @@
+M0.0- 0.001953125 0.00244140625 closed class V boxes 1 fixv 1 tasks 1229 time 691.88 ge0ccca9ebdef
+M0.0- 0.0009765625 0.001220703125 closed class V boxes 1 fixv 1 tasks 1647 time 849.38 ge0ccca9ebdef
+M0.0- 0.0006103515625 0.000732421875 closed class V boxes 1 fixv 1 tasks 1847 time 1075.26 ge0ccca9ebdef
+I16.0- 0.001220703125 0.00146484375 closed class V boxes 1 fixv 1 tasks 1843 time 1129.06 ge0ccca9ebdef
+M0.0- 0.0029296875 0.00390625 closed class V boxes 1 fixv 1 tasks 1187 time 571.21 ge0ccca9ebdef
+I16.0- 0.078125 0.09375 closed class V boxes 1 fixv 1 tasks 1011 time 426.38 ge0ccca9ebdef
+M0.0- 0.005859375 0.0078125 closed class V boxes 1 fixv 1 tasks 1117 time 318.13 ge0ccca9ebdef
+M0.0- 0.078125 0.09375 closed class V boxes 1 fixv 1 tasks 1001 time 267.01 ge0ccca9ebdef
+I16.0- 0.01171875 0.0126953125 closed class V boxes 1 fixv 1 tasks 1239 time 285.58 ge0ccca9ebdef
+M0.0- 0.09375 0.109375 closed class V boxes 1 fixv 1 tasks 924 time 290.82 ge0ccca9ebdef
+I16.0- 0.0146484375 0.015625 closed class V boxes 1 fixv 1 tasks 1175 time 188.69 ge0ccca9ebdef
+I16.0- 0.00048828125 0.0006103515625 closed class V boxes 1 fixv 1 tasks 1182 time 210.89 ge0ccca9ebdef
+I16.0- 0.015625 0.0166015625 closed class V boxes 1 fixv 1 tasks 948 time 148.36 ge0ccca9ebdef
+I16.0- 0.017578125 0.0185546875 closed class V boxes 1 fixv 1 tasks 949 time 140.97 ge0ccca9ebdef
+I16.0- 0.0185546875 0.01953125 closed class V boxes 1 fixv 1 tasks 898 time 144.18 ge0ccca9ebdef
+M0.0- 0.0087890625 0.00927734375 closed class V boxes 1 fixv 1 tasks 1058 time 214.60 ge0ccca9ebdef
+I16.0- 0.021484375 0.0234375 closed class V boxes 1 fixv 1 tasks 975 time 146.45 ge0ccca9ebdef
+I16.0- 0.04296875 0.046875 closed class V boxes 1 fixv 1 tasks 865 time 121.31 ge0ccca9ebdef
+I16.0- 0.025390625 0.02734375 closed class V boxes 1 fixv 1 tasks 874 time 112.30 ge0ccca9ebdef
+M6.0- chart closed goal 129 tests 159 time 1.34 max 129 caps 46 fours 3 ge0ccca9ebdef
+I11.0- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 153.67 ge0ccca9ebdef
+M30.0- chart closed goal 129 tests 183 time 1.59 max 129 caps 46 fours 3 ge0ccca9ebdef
+M6.1+ chart closed goal 129 tests 485 time 4.64 max 128 caps 46 fours 3 ge0ccca9ebdef
+M30.1+ chart closed goal 129 tests 495 time 3.77 max 129 caps 46 fours 3 ge0ccca9ebdef
+M6.1- chart closed goal 129 tests 337 time 2.99 max 129 caps 46 fours 3 ge0ccca9ebdef
+M30.1- chart closed goal 129 tests 333 time 2.68 max 129 caps 46 fours 3 ge0ccca9ebdef
+M6.2+ chart closed goal 129 tests 235 time 2.35 max 129 caps 46 fours 3 ge0ccca9ebdef
+M30.2+ chart closed goal 129 tests 313 time 3.19 max 129 caps 46 fours 3 ge0ccca9ebdef
+M6.2- chart closed goal 129 tests 345 time 4.28 max 129 caps 46 fours 3 ge0ccca9ebdef
+M30.2- chart closed goal 129 tests 479 time 4.27 max 129 caps 46 fours 3 ge0ccca9ebdef
+M31.0+ chart closed goal 129 tests 487 time 5.56 max 129 caps 46 fours 3 ge0ccca9ebdef
+M7.0+ chart open goal 129 tests 1013 time 9.56 max 129 caps 46 fours 3 [0.617919921875 0.6180419921875 0 0.0001220703125 n=300 w=0] ge0ccca9ebdef
+M7.0- chart closed goal 129 tests 521 time 4.61 max 129 caps 46 fours 3 ge0ccca9ebdef
+M31.0- chart closed goal 129 tests 683 time 7.91 max 129 caps 46 fours 3 ge0ccca9ebdef
+M31.1+ chart closed goal 129 tests 165 time 1.74 max 128 caps 46 fours 3 ge0ccca9ebdef
+M31.1- chart closed goal 129 tests 199 time 1.84 max 129 caps 46 fours 3 ge0ccca9ebdef
+M31.2+ chart closed goal 129 tests 599 time 7.36 max 129 caps 46 fours 3 ge0ccca9ebdef
+M7.1+ chart open goal 129 tests 667 time 12.99 max 129 caps 46 fours 3 [0 0.0001220703125 0 0.0001220703125 n=324 w=0] [0 0.0001220703125 0.9998779296875 1 n=311 w=0] ge0ccca9ebdef
+M7.1+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 5 time 0.25 max 123 ge0ccca9ebdef
+M7.1+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 13 time 2.05 max 127 ge0ccca9ebdef
+M7.1+ corner 0 1 0.000244140625 0+1+0 closed goal 129 tests 1 time 0.05 max 113 ge0ccca9ebdef
+M7.1+ corner 0 1 0.000244140625 0+1-1 closed goal 129 tests 1 time 0.07 max 121 ge0ccca9ebdef
+M7.1+ corner 0 1 0.000244140625 1+1-1 closed goal 129 tests 1 time 0.08 max 129 ge0ccca9ebdef
+M31.2- chart closed goal 129 tests 339 time 4.08 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.0+ chart closed goal 129 tests 587 time 7.22 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.0- chart closed goal 129 tests 523 time 5.37 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.1+ chart closed goal 129 tests 269 time 3.31 max 129 caps 46 fours 3 ge0ccca9ebdef
+I16.0- 0.03515625 0.037109375 closed class V boxes 1 fixv 1 tasks 815 time 73.45 ge0ccca9ebdef
+M7.1- chart open goal 129 tests 1083 time 18.61 max 129 caps 46 fours 3 [0 0.0001220703125 0.9998779296875 1 n=311 w=0] ge0ccca9ebdef
+M7.1- corner 0 1 0.000244140625 0+1+0 closed goal 129 tests 1 time 0.05 max 113 ge0ccca9ebdef
+M7.1- corner 0 1 0.000244140625 0+1-1 closed goal 129 tests 1 time 0.05 max 119 ge0ccca9ebdef
+M7.1- corner 0 1 0.000244140625 1+1-1 closed goal 129 tests 1 time 0.07 max 127 ge0ccca9ebdef
+M53.2- chart closed goal 129 tests 163 time 1.19 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.1- chart closed goal 129 tests 417 time 4.77 max 129 caps 46 fours 3 ge0ccca9ebdef
+I16.0- 0.046875 0.05078125 closed class V boxes 1 fixv 1 tasks 836 time 83.73 ge0ccca9ebdef
+M7.2+ chart closed goal 129 tests 223 time 2.56 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.2+ chart closed goal 129 tests 149 time 1.12 max 129 caps 46 fours 3 ge0ccca9ebdef
+M32.2- chart closed goal 129 tests 145 time 1.23 max 129 caps 46 fours 3 ge0ccca9ebdef
+M7.2- chart closed goal 129 tests 261 time 2.76 max 129 caps 46 fours 3 ge0ccca9ebdef
+M78.1- chart closed goal 129 tests 395 time 3.38 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.0+ chart closed goal 129 tests 715 time 5.50 max 129 caps 46 fours 3 ge0ccca9ebdef
+M78.2+ chart closed goal 129 tests 557 time 4.11 max 129 caps 46 fours 3 ge0ccca9ebdef
+M33.0+ chart closed goal 129 tests 555 time 5.13 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.0- chart closed goal 129 tests 613 time 4.29 max 129 caps 46 fours 3 ge0ccca9ebdef
+M8.0+ chart closed goal 129 tests 753 time 5.39 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.1+ chart closed goal 129 tests 217 time 1.39 max 128 caps 46 fours 3 ge0ccca9ebdef
+M78.2- chart closed goal 129 tests 301 time 2.97 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.1- chart closed goal 129 tests 301 time 2.38 max 127 caps 46 fours 3 ge0ccca9ebdef
+M33.0- chart closed goal 129 tests 571 time 5.57 max 129 caps 46 fours 3 ge0ccca9ebdef
+M79.0+ chart closed goal 129 tests 257 time 2.59 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.2+ chart closed goal 129 tests 203 time 1.72 max 129 caps 46 fours 3 ge0ccca9ebdef
+M8.0- chart closed goal 129 tests 741 time 6.51 max 129 caps 46 fours 3 ge0ccca9ebdef
+M33.1+ chart closed goal 129 tests 225 time 2.18 max 129 caps 46 fours 3 ge0ccca9ebdef
+M54.2- chart closed goal 129 tests 153 time 1.68 max 128 caps 46 fours 3 ge0ccca9ebdef
+M79.0- chart closed goal 129 tests 339 time 3.38 max 129 caps 46 fours 3 ge0ccca9ebdef
+M33.1- chart closed goal 129 tests 287 time 1.84 max 129 caps 46 fours 3 ge0ccca9ebdef
+M8.1+ chart closed goal 129 tests 217 time 2.34 max 128 caps 46 fours 3 ge0ccca9ebdef
+M79.1+ chart closed goal 129 tests 187 time 1.87 max 129 caps 46 fours 3 ge0ccca9ebdef
+M79.1- chart closed goal 129 tests 143 time 1.91 max 128 caps 46 fours 3 ge0ccca9ebdef
+M33.2+ chart closed goal 129 tests 279 time 3.61 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.0+ chart closed goal 129 tests 547 time 5.48 max 129 caps 46 fours 3 ge0ccca9ebdef
+M8.1- chart closed goal 129 tests 295 time 3.88 max 129 caps 46 fours 3 ge0ccca9ebdef
+M8.2+ chart closed goal 129 tests 175 time 2.32 max 128 caps 46 fours 3 ge0ccca9ebdef
+M33.2- chart closed goal 129 tests 251 time 3.17 max 128 caps 46 fours 3 ge0ccca9ebdef
+M8.2- chart closed goal 129 tests 141 time 1.88 max 129 caps 46 fours 3 ge0ccca9ebdef
+M79.2+ chart closed goal 129 tests 577 time 5.40 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.0+ chart closed goal 129 tests 231 time 2.55 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.0- chart closed goal 129 tests 713 time 7.72 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.1+ chart closed goal 129 tests 123 time 1.04 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.0- chart closed goal 129 tests 309 time 3.59 max 129 caps 46 fours 3 ge0ccca9ebdef
+M79.2- chart closed goal 129 tests 497 time 4.75 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.1- chart closed goal 129 tests 169 time 1.56 max 129 caps 46 fours 3 ge0ccca9ebdef
+M9.0+ chart closed goal 129 tests 589 time 5.85 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.1+ chart closed goal 129 tests 201 time 2.27 max 129 caps 46 fours 3 ge0ccca9ebdef
+M80.0+ chart closed goal 129 tests 285 time 3.67 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.1- chart closed goal 129 tests 189 time 1.77 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.2+ chart closed goal 129 tests 387 time 3.61 max 129 caps 46 fours 3 ge0ccca9ebdef
+M55.2- chart closed goal 129 tests 205 time 1.71 max 127 caps 46 fours 3 ge0ccca9ebdef
+M9.0- chart closed goal 129 tests 589 time 5.56 max 129 caps 46 fours 3 ge0ccca9ebdef
+M80.0- chart closed goal 129 tests 217 time 2.50 max 129 caps 46 fours 3 ge0ccca9ebdef
+M9.1+ chart closed goal 129 tests 121 time 1.12 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.2+ chart closed goal 129 tests 297 time 3.72 max 129 caps 46 fours 3 ge0ccca9ebdef
+M9.1- chart closed goal 129 tests 227 time 2.26 max 129 caps 46 fours 3 ge0ccca9ebdef
+M80.1+ chart closed goal 129 tests 453 time 4.88 max 129 caps 46 fours 3 ge0ccca9ebdef
+M9.2+ chart closed goal 129 tests 145 time 1.74 max 129 caps 46 fours 3 ge0ccca9ebdef
+M34.2- chart closed goal 129 tests 277 time 4.01 max 129 caps 46 fours 3 ge0ccca9ebdef
+M9.2- chart closed goal 129 tests 69 time 0.70 max 127 caps 46 fours 3 ge0ccca9ebdef
+M56.0+ chart closed goal 129 tests 655 time 8.72 max 129 caps 46 fours 3 ge0ccca9ebdef
+M35.0+ chart closed goal 129 tests 341 time 3.61 max 129 caps 46 fours 3 ge0ccca9ebdef
+M80.1- chart closed goal 129 tests 551 time 5.53 max 129 caps 46 fours 3 ge0ccca9ebdef
+M35.0- chart closed goal 129 tests 279 time 2.48 max 128 caps 46 fours 3 ge0ccca9ebdef
+M80.2+ chart closed goal 129 tests 173 time 1.75 max 129 caps 46 fours 3 ge0ccca9ebdef
+M80.2- chart closed goal 129 tests 193 time 2.18 max 122 caps 46 fours 3 ge0ccca9ebdef
+M56.0- chart open goal 129 tests 533 time 5.92 max 129 caps 46 fours 3 [0 0.0001220703125 0 0.0001220703125 n=284 w=0] ge0ccca9ebdef
+M56.0- corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 1 time 0.04 max 121 ge0ccca9ebdef
+M56.0- corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 1 time 0.06 max 115 ge0ccca9ebdef
+M35.1+ chart closed goal 129 tests 525 time 5.21 max 129 caps 46 fours 3 ge0ccca9ebdef
+M10.0+ chart open goal 129 tests 793 time 8.96 max 129 caps 46 fours 3 [0 0.0001220703125 0 0.0001220703125 n=242 w=0] ge0ccca9ebdef
+M10.0+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 59 time 1.16 max 128 ge0ccca9ebdef
+M10.0+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 29 time 0.68 max 129 ge0ccca9ebdef
+M56.1+ chart closed goal 129 tests 437 time 4.48 max 129 caps 46 fours 3 ge0ccca9ebdef
+M10.0- chart closed goal 129 tests 235 time 2.37 max 127 caps 46 fours 3 ge0ccca9ebdef
+M10.1+ chart closed goal 129 tests 235 time 2.39 max 129 caps 46 fours 3 ge0ccca9ebdef
+M35.1- chart closed goal 129 tests 585 time 6.02 max 129 caps 46 fours 3 ge0ccca9ebdef
+M35.2+ chart closed goal 129 tests 187 time 1.93 max 129 caps 46 fours 3 ge0ccca9ebdef
+I0.0+ chart open goal 129 tests 915 time 10.52 max 129 caps 46 fours 4 [0.3089599609375 0.30908203125 0 0.0001220703125 n=228 w=0] [0.3089599609375 0.30908203125 0.0001220703125 0.000244140625 n=227 w=0] ge0ccca9ebdef
+M35.2- chart closed goal 129 tests 209 time 2.33 max 128 caps 46 fours 3 ge0ccca9ebdef
+M36.0+ chart closed goal 129 tests 153 time 1.78 max 129 caps 46 fours 3 ge0ccca9ebdef
+M10.1- chart closed goal 129 tests 709 time 7.39 max 129 caps 46 fours 3 ge0ccca9ebdef
+I0.0- chart closed goal 129 tests 577 time 5.00 max 129 caps 46 fours 4 ge0ccca9ebdef
+M56.1- chart open goal 129 tests 719 time 10.67 max 129 caps 46 fours 3 [0.617919921875 0.6180419921875 0 0.0001220703125 n=285 w=0] ge0ccca9ebdef
+M56.1- box 0.617919921875 0.6180419921875 0 0.0001220703125 closed goal 129 tests 1 time 0.13 ge0ccca9ebdef
+M10.2+ chart closed goal 129 tests 61 time 0.74 max 128 caps 46 fours 3 ge0ccca9ebdef
+M36.0- chart closed goal 129 tests 115 time 1.37 max 129 caps 46 fours 3 ge0ccca9ebdef
+M10.2- chart closed goal 129 tests 49 time 0.52 max 118 caps 46 fours 3 ge0ccca9ebdef
+M56.2+ chart closed goal 129 tests 153 time 1.38 max 129 caps 46 fours 3 ge0ccca9ebdef
+M56.2- chart closed goal 129 tests 143 time 1.45 max 128 caps 46 fours 3 ge0ccca9ebdef
+M11.0+ chart closed goal 129 tests 187 time 2.22 max 129 caps 46 fours 3 ge0ccca9ebdef
+I21.3- chart closed goal 129 tests 391 time 3.10 max 129 caps 46 fours 4 ge0ccca9ebdef
+I0.1+ chart open goal 129 tests 233 time 2.53 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=220 w=0] ge0ccca9ebdef
+I0.1+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 7 time 0.26 max 127 ge0ccca9ebdef
+I0.1+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 25 time 1.67 max 129 ge0ccca9ebdef
+M11.0- chart closed goal 129 tests 225 time 2.39 max 129 caps 46 fours 3 ge0ccca9ebdef
+M11.1+ chart closed goal 129 tests 251 time 2.76 max 129 caps 46 fours 3 ge0ccca9ebdef
+I22.0+ chart open goal 129 tests 409 time 4.17 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=222 w=0] ge0ccca9ebdef
+I22.0+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 23 time 1.02 max 127 ge0ccca9ebdef
+I22.0+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 7 time 0.36 max 129 ge0ccca9ebdef
+M57.0+ chart open goal 129 tests 683 time 6.41 max 129 caps 46 fours 3 [0.9998779296875 1 0 0.0001220703125 n=306 w=0] ge0ccca9ebdef
+M57.0+ corner 1 0 0.000244140625 0-1+1 closed goal 129 tests 1 time 0.01 max 107 ge0ccca9ebdef
+M57.0+ corner 1 0 0.000244140625 1+0+1 closed goal 129 tests 1 time 0.01 max 95 ge0ccca9ebdef
+M57.0+ corner 1 0 0.000244140625 1-1+1 closed goal 129 tests 1 time 0.01 max 105 ge0ccca9ebdef
+I0.1- chart closed goal 129 tests 521 time 5.12 max 129 caps 46 fours 4 ge0ccca9ebdef
+M11.1- chart closed goal 129 tests 223 time 2.21 max 128 caps 46 fours 3 ge0ccca9ebdef
+I0.2+ chart closed goal 129 tests 103 time 0.74 max 129 caps 46 fours 4 ge0ccca9ebdef
+I0.2- chart closed goal 129 tests 87 time 0.79 max 127 caps 46 fours 4 ge0ccca9ebdef
+M11.2+ chart closed goal 129 tests 275 time 3.89 max 129 caps 46 fours 3 ge0ccca9ebdef
+M57.0- chart closed goal 129 tests 717 time 6.59 max 129 caps 46 fours 3 ge0ccca9ebdef
+I22.0- chart open goal 129 tests 261 time 2.68 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=207 w=0] ge0ccca9ebdef
+I22.0- corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 29 time 1.92 max 127 ge0ccca9ebdef
+I22.0- corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 31 time 2.21 max 127 ge0ccca9ebdef
+M11.2- chart closed goal 129 tests 305 time 4.07 max 129 caps 46 fours 3 ge0ccca9ebdef
+M57.1+ chart closed goal 129 tests 257 time 2.75 max 128 caps 46 fours 3 ge0ccca9ebdef
+I22.1+ chart closed goal 129 tests 301 time 2.06 max 129 caps 46 fours 4 ge0ccca9ebdef
+M12.0+ chart closed goal 129 tests 239 time 2.45 max 129 caps 46 fours 3 ge0ccca9ebdef
+I1.0+ chart open goal 129 tests 489 time 5.94 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=203 w=0] ge0ccca9ebdef
+I1.0+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 31 time 1.56 max 121 ge0ccca9ebdef
+I1.0+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 29 time 2.11 max 127 ge0ccca9ebdef
+I22.1- chart closed goal 129 tests 395 time 2.92 max 129 caps 46 fours 4 ge0ccca9ebdef
+M57.1- chart open goal 129 tests 313 time 3.21 max 128 caps 46 fours 3 [0.9998779296875 1 0 0.0001220703125 n=310 w=0] ge0ccca9ebdef
+M57.1- corner 1 0 0.000244140625 0-1+1 closed goal 129 tests 1 time 0.01 max 97 ge0ccca9ebdef
+M57.1- corner 1 0 0.000244140625 1+0+1 closed goal 129 tests 1 time 0.01 max 95 ge0ccca9ebdef
+M57.1- corner 1 0 0.000244140625 1-1+1 closed goal 129 tests 1 time 0.01 max 105 ge0ccca9ebdef
+I22.2+ chart closed goal 129 tests 145 time 1.18 max 128 caps 46 fours 4 ge0ccca9ebdef
+M12.0- chart closed goal 129 tests 271 time 2.93 max 129 caps 46 fours 3 ge0ccca9ebdef
+I22.2- chart closed goal 129 tests 149 time 1.08 max 128 caps 46 fours 4 ge0ccca9ebdef
+I1.0- chart open goal 129 tests 393 time 4.04 max 128 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=215 w=0] ge0ccca9ebdef
+I1.0- corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 9 time 0.37 max 129 ge0ccca9ebdef
+I1.0- corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 23 time 1.37 max 127 ge0ccca9ebdef
+I23.0+ chart closed goal 129 tests 457 time 3.97 max 129 caps 46 fours 4 ge0ccca9ebdef
+I1.1+ chart closed goal 129 tests 341 time 1.77 max 128 caps 46 fours 4 ge0ccca9ebdef
+I23.0- chart closed goal 129 tests 501 time 2.78 max 129 caps 46 fours 4 ge0ccca9ebdef
+M57.2+ chart open goal 129 tests 639 time 9.60 max 128 caps 46 fours 3 [0.617919921875 0.6180419921875 0 0.0001220703125 n=286 w=0] ge0ccca9ebdef
+M57.2+ box 0.617919921875 0.6180419921875 0 0.0001220703125 closed goal 129 tests 1 time 0.13 ge0ccca9ebdef
+I1.1- chart closed goal 129 tests 485 time 2.87 max 129 caps 46 fours 4 ge0ccca9ebdef
+I23.1+ chart closed goal 129 tests 269 time 2.57 max 129 caps 46 fours 4 ge0ccca9ebdef
+I1.2+ chart closed goal 129 tests 191 time 1.29 max 129 caps 46 fours 4 ge0ccca9ebdef
+I1.2- chart closed goal 129 tests 157 time 0.93 max 129 caps 46 fours 4 ge0ccca9ebdef
+I23.1- chart closed goal 129 tests 335 time 3.27 max 129 caps 46 fours 4 ge0ccca9ebdef
+M57.2- chart closed goal 129 tests 427 time 5.17 max 129 caps 46 fours 3 ge0ccca9ebdef
+I2.0+ chart closed goal 129 tests 385 time 2.30 max 129 caps 46 fours 4 ge0ccca9ebdef
+I23.2+ chart closed goal 129 tests 403 time 2.27 max 129 caps 46 fours 4 ge0ccca9ebdef
+I23.2- chart closed goal 129 tests 277 time 1.83 max 129 caps 46 fours 4 ge0ccca9ebdef
+M58.0+ chart closed goal 129 tests 587 time 6.69 max 129 caps 46 fours 3 ge0ccca9ebdef
+I2.0- chart open goal 129 tests 341 time 3.43 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=189 w=0] ge0ccca9ebdef
+I2.0- corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 29 time 1.56 max 117 ge0ccca9ebdef
+I2.0- corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 31 time 1.48 max 129 ge0ccca9ebdef
+I24.0+ chart closed goal 129 tests 415 time 3.25 max 129 caps 46 fours 4 ge0ccca9ebdef
+I2.1+ chart closed goal 129 tests 239 time 0.92 max 128 caps 46 fours 4 ge0ccca9ebdef
+I2.1- chart closed goal 129 tests 289 time 1.23 max 129 caps 46 fours 4 ge0ccca9ebdef
+I24.0- chart closed goal 129 tests 279 time 2.26 max 129 caps 46 fours 4 ge0ccca9ebdef
+I2.2+ chart closed goal 129 tests 257 time 1.14 max 129 caps 46 fours 4 ge0ccca9ebdef
+I2.2- chart closed goal 129 tests 219 time 0.90 max 129 caps 46 fours 4 ge0ccca9ebdef
+I3.0+ chart open goal 129 tests 337 time 1.65 max 129 caps 46 fours 4 [0.40087890625 0.4010009765625 0.554931640625 0.5550537109375 n=212 w=0] ge0ccca9ebdef
+I3.0+ box 0.40087890625 0.4010009765625 0.554931640625 0.5550537109375 closed goal 129 tests 1 time 0.10 ge0ccca9ebdef
+M58.0- chart open goal 129 tests 613 time 7.70 max 129 caps 46 fours 3 [0.9998779296875 1 0 0.0001220703125 n=302 w=0] ge0ccca9ebdef
+M58.0- corner 1 0 0.000244140625 0-1+1 closed goal 129 tests 1 time 0.01 max 97 ge0ccca9ebdef
+M58.0- corner 1 0 0.000244140625 1+0+1 closed goal 129 tests 1 time 0.01 max 97 ge0ccca9ebdef
+M58.0- corner 1 0 0.000244140625 1-1+1 closed goal 129 tests 1 time 0.01 max 101 ge0ccca9ebdef
+I3.0- chart closed goal 129 tests 443 time 2.42 max 129 caps 46 fours 4 ge0ccca9ebdef
+M58.1+ chart closed goal 129 tests 239 time 1.76 max 129 caps 46 fours 3 ge0ccca9ebdef
+I24.1+ chart open goal 129 tests 1063 time 7.25 max 129 caps 46 fours 4 [0.8089599609375 0.80908203125 0 0.0001220703125 n=217 w=0] ge0ccca9ebdef
+I3.1+ chart closed goal 129 tests 209 time 1.14 max 129 caps 46 fours 4 ge0ccca9ebdef
+I3.1- chart closed goal 129 tests 201 time 1.15 max 128 caps 46 fours 4 ge0ccca9ebdef
+M58.1- chart closed goal 129 tests 367 time 3.32 max 128 caps 46 fours 3 ge0ccca9ebdef
+M58.2+ chart open goal 129 tests 337 time 3.41 max 129 caps 46 fours 3 [0.9998779296875 1 0 0.0001220703125 n=306 w=0] ge0ccca9ebdef
+M58.2+ corner 1 0 0.000244140625 0-1+1 closed goal 129 tests 1 time 0.01 max 108 ge0ccca9ebdef
+M58.2+ corner 1 0 0.000244140625 1+0+1 closed goal 129 tests 1 time 0.01 max 97 ge0ccca9ebdef
+M58.2+ corner 1 0 0.000244140625 1-1+1 closed goal 129 tests 1 time 0.01 max 101 ge0ccca9ebdef
+I24.1- chart open goal 129 tests 1015 time 8.48 max 129 caps 46 fours 4 [0.8089599609375 0.80908203125 0 0.0001220703125 n=249 w=0] ge0ccca9ebdef
+I24.1- box 0.8089599609375 0.80908203125 0 0.0001220703125 closed goal 129 tests 1 time 0.10 ge0ccca9ebdef
+M58.2- chart closed goal 129 tests 239 time 1.70 max 129 caps 46 fours 3 ge0ccca9ebdef
+I24.2+ chart closed goal 129 tests 253 time 1.91 max 129 caps 46 fours 4 ge0ccca9ebdef
+M59.0+ chart closed goal 129 tests 237 time 2.14 max 129 caps 46 fours 3 ge0ccca9ebdef
+M59.0- chart closed goal 129 tests 205 time 1.52 max 129 caps 46 fours 3 ge0ccca9ebdef
+I24.2- chart closed goal 129 tests 421 time 3.17 max 129 caps 46 fours 4 ge0ccca9ebdef
+M59.1+ chart closed goal 129 tests 341 time 3.19 max 129 caps 46 fours 3 ge0ccca9ebdef
+I25.0+ chart closed goal 129 tests 339 time 2.17 max 129 caps 46 fours 4 ge0ccca9ebdef
+I25.0- chart closed goal 129 tests 289 time 1.91 max 129 caps 46 fours 4 ge0ccca9ebdef
+M59.1- chart closed goal 129 tests 333 time 3.38 max 128 caps 46 fours 3 ge0ccca9ebdef
+M59.2+ chart closed goal 129 tests 213 time 1.68 max 129 caps 46 fours 3 ge0ccca9ebdef
+M59.2- chart closed goal 129 tests 271 time 2.21 max 129 caps 46 fours 3 ge0ccca9ebdef
+M2.0- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 3.28 ge0ccca9ebdef
+M2.0- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.47 ge0ccca9ebdef
+I25.1+ chart closed goal 129 tests 1303 time 12.61 max 129 caps 46 fours 4 ge0ccca9ebdef
+I25.1- chart open goal 129 tests 789 time 7.12 max 129 caps 46 fours 4 [0.8089599609375 0.80908203125 0 0.0001220703125 n=266 w=0] ge0ccca9ebdef
+I25.1- box 0.8089599609375 0.80908203125 0 0.0001220703125 closed goal 129 tests 1 time 0.08 ge0ccca9ebdef
+I25.2+ chart open goal 129 tests 911 time 6.69 max 129 caps 46 fours 4 [0.8089599609375 0.80908203125 0 0.0001220703125 n=264 w=0] ge0ccca9ebdef
+I25.2+ box 0.8089599609375 0.80908203125 0 0.0001220703125 closed goal 129 tests 1 time 0.10 ge0ccca9ebdef
+I16.0- 0.6875 0.75 closed class V boxes 1 fixv 1 tasks 739 time 48.54 ge0ccca9ebdef
+M0.0- 0.125 0.140625 closed class V boxes 1 fixv 1 tasks 809 time 84.86 ge0ccca9ebdef
+I25.2- chart closed goal 129 tests 1249 time 9.18 max 129 caps 46 fours 4 ge0ccca9ebdef
+M2.0- 0.0001220703125 0.0009765625 closed class N boxes 5 fixv 0 tasks 0 time 25.71 ge0ccca9ebdef
+M9.0- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 8.00 ge0ccca9ebdef
+I26.0+ chart closed goal 129 tests 537 time 5.15 max 129 caps 46 fours 4 ge0ccca9ebdef
+I26.0- chart closed goal 129 tests 227 time 1.63 max 129 caps 46 fours 4 ge0ccca9ebdef
+I26.1+ chart closed goal 129 tests 431 time 2.98 max 129 caps 46 fours 4 ge0ccca9ebdef
+M9.0- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 6.32 ge0ccca9ebdef
+M9.0- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 4.97 ge0ccca9ebdef
+M2.0- 0.0009765625 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 15.79 ge0ccca9ebdef
+M9.0- 0.0009765625 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 3.57 ge0ccca9ebdef
+M9.0- 0.001953125 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 3.47 ge0ccca9ebdef
+M9.0- 0.00390625 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 3.33 ge0ccca9ebdef
+I26.1- chart open goal 129 tests 805 time 12.78 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=207 w=0] [0.8089599609375 0.80908203125 0 0.0001220703125 n=234 w=0] ge0ccca9ebdef
+I26.1- corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 29 time 2.01 max 123 ge0ccca9ebdef
+I26.1- corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 31 time 2.09 max 124 ge0ccca9ebdef
+I26.2+ chart closed goal 129 tests 67 time 0.40 max 129 caps 46 fours 4 ge0ccca9ebdef
+I26.2- chart closed goal 129 tests 107 time 0.81 max 129 caps 46 fours 4 ge0ccca9ebdef
+M9.0- 0.005859375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 3.55 ge0ccca9ebdef
+I16.0- 0.75 0.8125 closed class V boxes 1 fixv 1 tasks 680 time 38.39 ge0ccca9ebdef
+M9.0- 0.0078125 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 3.39 ge0ccca9ebdef
+M2.0- 0.001953125 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 18.52 ge0ccca9ebdef
+M9.0- 0.01171875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 3.92 ge0ccca9ebdef
+I19.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 4.91 ge0ccca9ebdef
+I27.0+ chart open goal 129 tests 715 time 8.39 max 129 caps 46 fours 4 [0 0.0001220703125 0 0.0001220703125 n=209 w=0] ge0ccca9ebdef
+I27.0+ corner 0 0 0.000244140625 0+1+1 closed goal 129 tests 7 time 0.30 max 121 ge0ccca9ebdef
+I27.0+ corner 0 0 0.000244140625 1+1+1 closed goal 129 tests 1 time 0.03 max 117 ge0ccca9ebdef
+M9.0- 0.015625 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 3.26 ge0ccca9ebdef
+M2.0- 0.00390625 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 6.34 ge0ccca9ebdef
+I27.0- chart closed goal 129 tests 315 time 2.99 max 127 caps 46 fours 4 ge0ccca9ebdef
+I19.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 4.86 ge0ccca9ebdef
+M9.0- 0.01953125 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 3.20 ge0ccca9ebdef
+I27.1+ chart closed goal 129 tests 403 time 1.72 max 129 caps 46 fours 4 ge0ccca9ebdef
+M9.0- 0.0234375 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 3.09 ge0ccca9ebdef
+I19.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 4.20 ge0ccca9ebdef
+I27.1- chart closed goal 129 tests 495 time 3.35 max 129 caps 46 fours 4 ge0ccca9ebdef
+I27.2+ chart closed goal 129 tests 39 time 0.38 max 126 caps 46 fours 4 ge0ccca9ebdef
+I27.2- chart closed goal 129 tests 23 time 0.17 max 125 caps 46 fours 4 ge0ccca9ebdef
+M9.0- 0.02734375 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 3.04 ge0ccca9ebdef
+M2.0- 0.005859375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 8.87 ge0ccca9ebdef
+I19.1+ 0.0009765625 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 3.65 ge0ccca9ebdef
+M9.0- 0.03125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 3.65 ge0ccca9ebdef
+I19.1+ 0.001953125 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 3.16 ge0ccca9ebdef
+M30.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 6.03 ge0ccca9ebdef
+I19.1+ 0.00390625 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 2.77 ge0ccca9ebdef
+M9.0- 0.03515625 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 3.38 ge0ccca9ebdef
+M30.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.78 ge0ccca9ebdef
+I19.1+ 0.005859375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 2.66 ge0ccca9ebdef
+M2.0- 0.0078125 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 9.58 ge0ccca9ebdef
+M9.0- 0.0390625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 3.00 ge0ccca9ebdef
+M30.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 3.15 ge0ccca9ebdef
+I19.1+ 0.0078125 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 3.03 ge0ccca9ebdef
+M9.0- 0.04296875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 2.94 ge0ccca9ebdef
+M30.1+ 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 2.18 ge0ccca9ebdef
+I19.1+ 0.01171875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 3.08 ge0ccca9ebdef
+M30.1+ 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 2.22 ge0ccca9ebdef
+M9.0- 0.046875 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 3.94 ge0ccca9ebdef
+I19.1+ 0.015625 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.73 ge0ccca9ebdef
+M30.1+ 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.08 ge0ccca9ebdef
+M30.1+ 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 1.90 ge0ccca9ebdef
+M9.0- 0.0546875 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 4.00 ge0ccca9ebdef
+I19.1+ 0.01953125 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 3.23 ge0ccca9ebdef
+M30.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 1.79 ge0ccca9ebdef
+M9.0- 0.0625 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 1.53 ge0ccca9ebdef
+M30.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 1.74 ge0ccca9ebdef
+I19.1+ 0.0234375 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.41 ge0ccca9ebdef
+M9.0- 0.078125 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 1.53 ge0ccca9ebdef
+M9.0- 0.09375 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 1.20 ge0ccca9ebdef
+M30.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 1.82 ge0ccca9ebdef
+I19.1+ 0.02734375 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.21 ge0ccca9ebdef
+M9.0- 0.109375 0.125 closed class N boxes 1 fixv 0 tasks 0 time 1.24 ge0ccca9ebdef
+M9.0- 0.125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.93 ge0ccca9ebdef
+M30.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 1.74 ge0ccca9ebdef
+M9.0- 0.140625 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.90 ge0ccca9ebdef
+M9.0- 0.15625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+M30.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.88 ge0ccca9ebdef
+I19.1+ 0.03125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 3.24 ge0ccca9ebdef
+M9.0- 0.171875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M9.0- 0.1875 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M30.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 1.78 ge0ccca9ebdef
+M9.0- 0.203125 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M9.0- 0.21875 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+I19.1+ 0.03515625 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 2.92 ge0ccca9ebdef
+M30.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 1.90 ge0ccca9ebdef
+M9.0- 0.234375 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M9.0- 0.25 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+M9.0- 0.265625 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+I19.1+ 0.0390625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 2.92 ge0ccca9ebdef
+M9.0- 0.28125 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+M30.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.55 ge0ccca9ebdef
+M20.1+ 0 0.00390625 closed class N boxes 3 fixv 0 tasks 0 time 26.15 ge0ccca9ebdef
+M9.0- 0.296875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M9.0- 0.3125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M9.0- 0.328125 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.83 ge0ccca9ebdef
+M30.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 2.62 ge0ccca9ebdef
+I19.1+ 0.04296875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 3.25 ge0ccca9ebdef
+M20.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 2.43 ge0ccca9ebdef
+M9.0- 0.34375 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.83 ge0ccca9ebdef
+M9.0- 0.359375 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.79 ge0ccca9ebdef
+M9.0- 0.375 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+M30.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.63 ge0ccca9ebdef
+M20.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 2.39 ge0ccca9ebdef
+M9.0- 0.40625 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.86 ge0ccca9ebdef
+M9.0- 0.4375 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.88 ge0ccca9ebdef
+I19.1+ 0.046875 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 3.98 ge0ccca9ebdef
+M9.0- 0.46875 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.86 ge0ccca9ebdef
+M20.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 2.36 ge0ccca9ebdef
+M30.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 2.60 ge0ccca9ebdef
+M20.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 2.32 ge0ccca9ebdef
+M30.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 2.79 ge0ccca9ebdef
+I19.1+ 0.0546875 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 4.28 ge0ccca9ebdef
+M20.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 2.42 ge0ccca9ebdef
+I19.1+ 0.0625 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 1.89 ge0ccca9ebdef
+M30.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 2.57 ge0ccca9ebdef
+M20.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 2.36 ge0ccca9ebdef
+I19.1+ 0.078125 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 1.93 ge0ccca9ebdef
+M30.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.62 ge0ccca9ebdef
+I19.1+ 0.09375 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 1.96 ge0ccca9ebdef
+M20.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 2.33 ge0ccca9ebdef
+M30.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.50 ge0ccca9ebdef
+M20.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.27 ge0ccca9ebdef
+I19.1+ 0.109375 0.125 closed class N boxes 1 fixv 0 tasks 0 time 2.78 ge0ccca9ebdef
+M30.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.52 ge0ccca9ebdef
+I19.1+ 0.125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 1.82 ge0ccca9ebdef
+M20.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 2.24 ge0ccca9ebdef
+M30.1+ 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 2.51 ge0ccca9ebdef
+M20.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.30 ge0ccca9ebdef
+I19.1+ 0.140625 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 2.89 ge0ccca9ebdef
+M30.1+ 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 2.50 ge0ccca9ebdef
+M20.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 2.29 ge0ccca9ebdef
+I19.1+ 0.15625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 1.91 ge0ccca9ebdef
+I19.1+ 0.171875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 1.72 ge0ccca9ebdef
+M30.1+ 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 2.53 ge0ccca9ebdef
+M20.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 2.28 ge0ccca9ebdef
+I19.1+ 0.1875 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 1.71 ge0ccca9ebdef
+M20.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 2.26 ge0ccca9ebdef
+M30.1+ 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 2.50 ge0ccca9ebdef
+M20.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.24 ge0ccca9ebdef
+M30.1+ 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 2.42 ge0ccca9ebdef
+M20.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.22 ge0ccca9ebdef
+M30.1+ 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 2.40 ge0ccca9ebdef
+M20.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.21 ge0ccca9ebdef
+M30.1+ 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 2.42 ge0ccca9ebdef
+M30.1+ 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 3.11 ge0ccca9ebdef
+I19.1+ 0.203125 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 11.53 ge0ccca9ebdef
+I19.1+ 0.21875 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 1.73 ge0ccca9ebdef
+I19.1+ 0.234375 0.25 closed class N boxes 1 fixv 0 tasks 0 time 1.71 ge0ccca9ebdef
+I19.1+ 0.25 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 1.74 ge0ccca9ebdef
+I19.1+ 0.265625 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 1.73 ge0ccca9ebdef
+M20.1+ 0.03125 0.125 closed class N boxes 1 fixv 0 tasks 0 time 11.85 ge0ccca9ebdef
+M20.1+ 0.125 0.25 closed class N boxes 1 fixv 0 tasks 0 time 8.94 ge0ccca9ebdef
+M0.0- 0.3125 0.328125 closed class V boxes 1 fixv 1 tasks 480 time 20.86 ge0ccca9ebdef
+M20.1+ 0.25 0.5 closed class N boxes 3 fixv 0 tasks 0 time 11.63 ge0ccca9ebdef
+M73.1+ 0 0.03125 closed class G boxes 3 fixv 0 tasks 0 time 29.81 ge0ccca9ebdef
+M70.1- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 4.85 ge0ccca9ebdef
+M73.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 4.53 ge0ccca9ebdef
+M70.1- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.87 ge0ccca9ebdef
+M70.1- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 2.43 ge0ccca9ebdef
+M70.1- 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 1.83 ge0ccca9ebdef
+M70.1- 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 1.78 ge0ccca9ebdef
+M70.1- 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M0.0- 0.328125 0.34375 closed class V boxes 1 fixv 1 tasks 463 time 18.77 ge0ccca9ebdef
+M70.1- 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 1.65 ge0ccca9ebdef
+M70.1- 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 1.53 ge0ccca9ebdef
+M70.1- 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 1.34 ge0ccca9ebdef
+M73.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 15.36 ge0ccca9ebdef
+M70.1- 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 1.45 ge0ccca9ebdef
+M70.1- 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 1.54 ge0ccca9ebdef
+M70.1- 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.60 ge0ccca9ebdef
+M70.1- 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 1.56 ge0ccca9ebdef
+M70.1- 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 1.53 ge0ccca9ebdef
+M70.1- 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 1.50 ge0ccca9ebdef
+M70.1- 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 1.51 ge0ccca9ebdef
+M70.1- 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 1.46 ge0ccca9ebdef
+M70.1- 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 1.37 ge0ccca9ebdef
+M73.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 14.68 ge0ccca9ebdef
+M0.0- 0.34375 0.359375 closed class V boxes 1 fixv 1 tasks 458 time 17.78 ge0ccca9ebdef
+M70.1- 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M70.1- 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 1.35 ge0ccca9ebdef
+M70.1- 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M70.1- 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M70.1- 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 1.40 ge0ccca9ebdef
+M70.1- 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 1.43 ge0ccca9ebdef
+M70.1- 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 1.39 ge0ccca9ebdef
+M70.1- 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 1.23 ge0ccca9ebdef
+M70.1- 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 1.32 ge0ccca9ebdef
+M70.1- 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 1.30 ge0ccca9ebdef
+M73.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 12.93 ge0ccca9ebdef
+I17.2- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 111.20 ge0ccca9ebdef
+M70.1- 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 1.20 ge0ccca9ebdef
+M70.1- 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+M57.2- 0 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 2.47 ge0ccca9ebdef
+M70.1- 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 1.26 ge0ccca9ebdef
+M70.1- 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 1.23 ge0ccca9ebdef
+M70.1- 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 1.21 ge0ccca9ebdef
+M70.1- 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+M70.1- 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 1.32 ge0ccca9ebdef
+M70.1- 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M70.1- 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M70.1- 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+M70.1- 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+M70.1- 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M70.1- 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M70.1- 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M70.1- 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M70.1- 0.125 0.1328125 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M70.1- 0.1328125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M70.1- 0.140625 0.1484375 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M70.1- 0.1484375 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M70.1- 0.15625 0.1640625 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M70.1- 0.1640625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M70.1- 0.171875 0.1796875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.1796875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.1875 0.1953125 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.1953125 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.203125 0.2109375 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.2109375 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.21875 0.2265625 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.2265625 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.234375 0.2421875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.2421875 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M0.0- 0.359375 0.375 closed class V boxes 1 fixv 1 tasks 600 time 30.99 ge0ccca9ebdef
+M70.1- 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M70.1- 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M73.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 18.97 ge0ccca9ebdef
+M70.1- 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M70.1- 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M70.1- 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M70.1- 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M73.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 2.15 ge0ccca9ebdef
+M70.1- 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M57.2- 0.00390625 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 18.61 ge0ccca9ebdef
+M70.1- 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M70.1- 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M70.1- 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M70.1- 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 1.27 ge0ccca9ebdef
+M70.1- 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M70.1- 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M70.1- 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 1.22 ge0ccca9ebdef
+M73.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 2.84 ge0ccca9ebdef
+M70.1- 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M70.1- 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M70.1- 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.2- 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 1.13 ge0ccca9ebdef
+M70.1- 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M70.1- 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M70.1- 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 1.13 ge0ccca9ebdef
+M70.1- 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M70.1- 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 0.85 ge0ccca9ebdef
+M70.1- 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.5 0.515625 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M70.1- 0.515625 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 0.93 ge0ccca9ebdef
+M70.1- 0.53125 0.546875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M70.1- 0.546875 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M70.1- 0.5625 0.578125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.2- 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 1.12 ge0ccca9ebdef
+M70.1- 0.578125 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M70.1- 0.59375 0.609375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M70.1- 0.609375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M57.2- 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 1.17 ge0ccca9ebdef
+M70.1- 0.625 0.65625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M70.1- 0.65625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M70.1- 0.6875 0.71875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M70.1- 0.71875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M70.1- 0.75 0.78125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 1.24 ge0ccca9ebdef
+M70.1- 0.78125 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M70.1- 0.8125 0.84375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M70.1- 0.84375 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M70.1- 0.875 0.90625 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M70.1- 0.90625 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 1.25 ge0ccca9ebdef
+M70.1- 0.9375 0.96875 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+M70.1- 0.96875 1 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M57.2- 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 1.23 ge0ccca9ebdef
+M57.2- 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 0.96 ge0ccca9ebdef
+M57.2- 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M57.2- 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M57.2- 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I11.2+ 0.03125 0.125 closed class N boxes 1 fixv 0 tasks 0 time 28.31 ge0ccca9ebdef
+M57.2- 0.125 0.25 closed class N boxes 1 fixv 0 tasks 0 time 14.33 ge0ccca9ebdef
+M0.0- 0.4375 0.46875 closed class V boxes 1 fixv 1 tasks 613 time 26.22 ge0ccca9ebdef
+I11.2+ 0.125 0.25 closed class N boxes 1 fixv 0 tasks 0 time 14.29 ge0ccca9ebdef
+I11.2+ 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 1.55 ge0ccca9ebdef
+I11.2+ 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 1.57 ge0ccca9ebdef
+I11.2+ 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 1.47 ge0ccca9ebdef
+I11.2+ 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+I11.2+ 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 1.40 ge0ccca9ebdef
+I11.2+ 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+I11.2+ 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 1.46 ge0ccca9ebdef
+I11.2+ 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 1.40 ge0ccca9ebdef
+I11.2+ 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 1.51 ge0ccca9ebdef
+I11.2+ 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 1.54 ge0ccca9ebdef
+I11.2+ 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 1.51 ge0ccca9ebdef
+I11.2+ 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 1.44 ge0ccca9ebdef
+I11.2+ 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 1.42 ge0ccca9ebdef
+I11.2+ 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M0.0- 0.017578125 0.0185546875 closed class V boxes 1 fixv 1 tasks 710 time 58.44 ge0ccca9ebdef
+I11.2+ 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 1.43 ge0ccca9ebdef
+I11.2+ 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 1.28 ge0ccca9ebdef
+M57.2- 0.25 0.5 closed class N boxes 3 fixv 0 tasks 0 time 34.02 ge0ccca9ebdef
+I11.2+ 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 1.52 ge0ccca9ebdef
+M57.2- 0.5 0.515625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.515625 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.2- 0.53125 0.546875 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.546875 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I11.2+ 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 1.42 ge0ccca9ebdef
+M57.2- 0.5625 0.578125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.2- 0.578125 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.2- 0.59375 0.609375 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I11.2+ 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M57.2- 0.609375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M57.2- 0.625 0.65625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.2- 0.65625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M57.2- 0.6875 0.71875 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+I11.2+ 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+M57.2- 0.71875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I11.2+ 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 1.09 ge0ccca9ebdef
+I11.2+ 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 1.45 ge0ccca9ebdef
+M0.0- 0.46875 0.5 closed class V boxes 1 fixv 1 tasks 705 time 33.09 ge0ccca9ebdef
+I11.2+ 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 1.28 ge0ccca9ebdef
+M3.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 4.48 ge0ccca9ebdef
+I11.2+ 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 1.45 ge0ccca9ebdef
+M3.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.48 ge0ccca9ebdef
+M3.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 3.86 ge0ccca9ebdef
+M3.1+ 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 2.30 ge0ccca9ebdef
+M3.1+ 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 2.03 ge0ccca9ebdef
+M3.1+ 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.26 ge0ccca9ebdef
+I11.2+ 0.5 0.75 closed class N boxes 1 fixv 0 tasks 0 time 14.43 ge0ccca9ebdef
+M3.1+ 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 2.32 ge0ccca9ebdef
+M3.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 2.84 ge0ccca9ebdef
+M3.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 2.82 ge0ccca9ebdef
+M3.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 2.77 ge0ccca9ebdef
+M3.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 2.74 ge0ccca9ebdef
+M3.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 2.84 ge0ccca9ebdef
+M3.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 2.77 ge0ccca9ebdef
+M3.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 2.72 ge0ccca9ebdef
+M0.0- 0.203125 0.21875 closed class V boxes 1 fixv 1 tasks 676 time 39.52 ge0ccca9ebdef
+M3.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.71 ge0ccca9ebdef
+M3.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 2.91 ge0ccca9ebdef
+M0.0- 0.01953125 0.0205078125 closed class V boxes 1 fixv 1 tasks 678 time 54.87 ge0ccca9ebdef
+M3.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.75 ge0ccca9ebdef
+I5.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 2.16 ge0ccca9ebdef
+I5.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 1.87 ge0ccca9ebdef
+M3.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 2.78 ge0ccca9ebdef
+I5.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.41 ge0ccca9ebdef
+I5.1+ 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 1.16 ge0ccca9ebdef
+M3.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 2.75 ge0ccca9ebdef
+I5.1+ 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 1.16 ge0ccca9ebdef
+I5.1+ 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 1.17 ge0ccca9ebdef
+M3.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 2.77 ge0ccca9ebdef
+I5.1+ 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 1.10 ge0ccca9ebdef
+I5.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 1.14 ge0ccca9ebdef
+M3.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.30 ge0ccca9ebdef
+I5.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 1.06 ge0ccca9ebdef
+I5.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 1.07 ge0ccca9ebdef
+I5.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+M3.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.67 ge0ccca9ebdef
+I5.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.13 ge0ccca9ebdef
+I5.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 1.08 ge0ccca9ebdef
+M3.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.31 ge0ccca9ebdef
+I5.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+I5.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 0.91 ge0ccca9ebdef
+I5.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 1.01 ge0ccca9ebdef
+I5.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+I5.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 1.02 ge0ccca9ebdef
+I5.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.01 ge0ccca9ebdef
+I5.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 1.01 ge0ccca9ebdef
+I5.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 1.00 ge0ccca9ebdef
+I5.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 1.00 ge0ccca9ebdef
+I5.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+I5.1+ 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+M10.0- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 10.81 ge0ccca9ebdef
+I5.1+ 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+I5.1+ 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+M0.0- 0.21875 0.234375 closed class V boxes 1 fixv 1 tasks 609 time 34.98 ge0ccca9ebdef
+I5.1+ 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+I5.1+ 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 1.08 ge0ccca9ebdef
+I5.1+ 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 1.00 ge0ccca9ebdef
+I5.1+ 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+I5.1+ 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 1.06 ge0ccca9ebdef
+I5.1+ 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 1.11 ge0ccca9ebdef
+I5.1+ 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 1.09 ge0ccca9ebdef
+M10.0- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 9.24 ge0ccca9ebdef
+I5.1+ 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+I5.1+ 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+I5.1+ 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.125 0.1328125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1328125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.140625 0.1484375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1484375 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.15625 0.1640625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.1640625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M10.0- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 6.77 ge0ccca9ebdef
+I5.1+ 0.171875 0.1796875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1796875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.1875 0.1953125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M0.0- 0.025390625 0.02734375 closed class V boxes 1 fixv 1 tasks 646 time 72.74 ge0ccca9ebdef
+I5.1+ 0.1953125 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.203125 0.2109375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.2109375 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.21875 0.2265625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I19.1+ 0.28125 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 1.51 ge0ccca9ebdef
+I5.1+ 0.2265625 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.234375 0.2421875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.2421875 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I19.1+ 0.296875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 1.54 ge0ccca9ebdef
+I5.1+ 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M10.0- 0.0009765625 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 5.39 ge0ccca9ebdef
+I19.1+ 0.3125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 1.58 ge0ccca9ebdef
+I5.1+ 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I19.1+ 0.328125 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 1.54 ge0ccca9ebdef
+I5.1+ 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I19.1+ 0.34375 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 1.90 ge0ccca9ebdef
+I5.1+ 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I5.1+ 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M10.0- 0.001953125 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 5.12 ge0ccca9ebdef
+I19.1+ 0.359375 0.375 closed class N boxes 1 fixv 0 tasks 0 time 1.53 ge0ccca9ebdef
+I5.1+ 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I5.1+ 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I19.1+ 0.375 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 1.74 ge0ccca9ebdef
+I5.1+ 0.5 0.515625 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.515625 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I5.1+ 0.53125 0.546875 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.546875 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.5625 0.578125 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I19.1+ 0.40625 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 1.83 ge0ccca9ebdef
+I5.1+ 0.578125 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M10.0- 0.00390625 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 4.19 ge0ccca9ebdef
+I5.1+ 0.59375 0.609375 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.609375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+I5.1+ 0.625 0.65625 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I19.1+ 0.4375 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 1.74 ge0ccca9ebdef
+I5.1+ 0.65625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I5.1+ 0.6875 0.71875 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I5.1+ 0.71875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I5.1+ 0.75 0.78125 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+I5.1+ 0.78125 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I5.1+ 0.8125 0.84375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M10.0- 0.005859375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 3.28 ge0ccca9ebdef
+I5.1+ 0.84375 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I5.1+ 0.875 0.90625 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I5.1+ 0.90625 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I5.1+ 0.9375 0.96875 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+I5.1+ 0.96875 1 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M10.0- 0.0078125 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 3.86 ge0ccca9ebdef
+M10.0- 0.01171875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.56 ge0ccca9ebdef
+M10.0- 0.015625 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 1.57 ge0ccca9ebdef
+I19.1+ 0.46875 0.5 closed class N boxes 1 fixv 0 tasks 0 time 10.88 ge0ccca9ebdef
+M10.0- 0.01953125 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.16 ge0ccca9ebdef
+M10.0- 0.0234375 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+M10.0- 0.02734375 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 1.39 ge0ccca9ebdef
+M10.0- 0.03125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 1.09 ge0ccca9ebdef
+M10.0- 0.03515625 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 0.94 ge0ccca9ebdef
+M10.0- 0.0390625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 0.95 ge0ccca9ebdef
+M10.0- 0.04296875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 0.87 ge0ccca9ebdef
+I19.1+ 0.5 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 7.98 ge0ccca9ebdef
+M10.0- 0.046875 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 1.45 ge0ccca9ebdef
+I19.1+ 0.53125 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 1.18 ge0ccca9ebdef
+M10.0- 0.0546875 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 1.31 ge0ccca9ebdef
+M10.0- 0.0625 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M10.0- 0.078125 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+I19.1+ 0.5625 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 1.11 ge0ccca9ebdef
+M10.0- 0.09375 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M10.0- 0.109375 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M10.0- 0.125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M10.0- 0.140625 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M10.0- 0.15625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.19 ge0ccca9ebdef
+M10.0- 0.171875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.18 ge0ccca9ebdef
+M10.0- 0.1875 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.18 ge0ccca9ebdef
+I19.1+ 0.59375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 1.46 ge0ccca9ebdef
+M10.0- 0.203125 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.18 ge0ccca9ebdef
+M10.0- 0.21875 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.18 ge0ccca9ebdef
+M10.0- 0.234375 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.18 ge0ccca9ebdef
+M10.0- 0.25 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.19 ge0ccca9ebdef
+M10.0- 0.265625 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.17 ge0ccca9ebdef
+M10.0- 0.28125 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.17 ge0ccca9ebdef
+M10.0- 0.296875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M10.0- 0.3125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+M10.0- 0.328125 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.19 ge0ccca9ebdef
+M10.0- 0.34375 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.19 ge0ccca9ebdef
+M10.0- 0.359375 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.19 ge0ccca9ebdef
+M10.0- 0.375 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.21 ge0ccca9ebdef
+M10.0- 0.40625 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.21 ge0ccca9ebdef
+M10.0- 0.4375 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M10.0- 0.46875 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M10.0- 0.5 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M10.0- 0.53125 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M10.0- 0.5625 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M10.0- 0.59375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+M10.0- 0.625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M10.0- 0.6875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M10.0- 0.75 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+I19.1+ 0.625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 5.45 ge0ccca9ebdef
+M10.0- 0.8125 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M10.0- 0.875 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M10.0- 0.9375 1 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I19.1+ 0.6875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 1.34 ge0ccca9ebdef
+I17.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 3.47 ge0ccca9ebdef
+I17.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.80 ge0ccca9ebdef
+I19.1+ 0.75 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 7.48 ge0ccca9ebdef
+I19.1+ 0.8125 0.875 closed class N boxes 1 fixv 0 tasks 0 time 1.23 ge0ccca9ebdef
+I19.1+ 0.875 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 1.27 ge0ccca9ebdef
+I17.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 3.89 ge0ccca9ebdef
+I19.1+ 0.9375 1 closed class N boxes 1 fixv 0 tasks 0 time 1.25 ge0ccca9ebdef
+M28.1+ 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 1.33 ge0ccca9ebdef
+I17.1+ 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 2.69 ge0ccca9ebdef
+M0.0- 0.0390625 0.041015625 closed class V boxes 1 fixv 1 tasks 489 time 39.01 ge0ccca9ebdef
+M28.1+ 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 1.18 ge0ccca9ebdef
+M28.1+ 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.11 ge0ccca9ebdef
+M28.1+ 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+I17.1+ 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 2.55 ge0ccca9ebdef
+M0.0- 0.140625 0.15625 closed class V boxes 1 fixv 1 tasks 785 time 75.38 ge0ccca9ebdef
+M28.1+ 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+M28.1+ 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+I17.1+ 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 1.99 ge0ccca9ebdef
+M28.1+ 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+M28.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 0.79 ge0ccca9ebdef
+I17.1+ 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 1.79 ge0ccca9ebdef
+M28.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 0.78 ge0ccca9ebdef
+M5.2- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 4.18 ge0ccca9ebdef
+M28.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 0.78 ge0ccca9ebdef
+I17.1+ 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 1.64 ge0ccca9ebdef
+M28.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 0.77 ge0ccca9ebdef
+M28.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M28.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 0.78 ge0ccca9ebdef
+I17.1+ 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M28.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 0.77 ge0ccca9ebdef
+M5.2- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 3.65 ge0ccca9ebdef
+M28.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 0.77 ge0ccca9ebdef
+I17.1+ 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 1.59 ge0ccca9ebdef
+M28.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 0.76 ge0ccca9ebdef
+M28.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 0.74 ge0ccca9ebdef
+I17.1+ 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 1.65 ge0ccca9ebdef
+M28.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 0.74 ge0ccca9ebdef
+M28.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 0.75 ge0ccca9ebdef
+M5.2- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 3.63 ge0ccca9ebdef
+I17.1+ 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M28.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 0.74 ge0ccca9ebdef
+M28.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 0.73 ge0ccca9ebdef
+M28.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 0.73 ge0ccca9ebdef
+I17.1+ 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 1.61 ge0ccca9ebdef
+M28.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 0.72 ge0ccca9ebdef
+M5.2- 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 2.92 ge0ccca9ebdef
+M28.1+ 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 0.72 ge0ccca9ebdef
+I17.1+ 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 1.61 ge0ccca9ebdef
+M28.1+ 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 0.73 ge0ccca9ebdef
+M28.1+ 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 0.72 ge0ccca9ebdef
+I17.1+ 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 1.75 ge0ccca9ebdef
+M28.1+ 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 0.71 ge0ccca9ebdef
+M5.2- 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 2.90 ge0ccca9ebdef
+M28.1+ 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 0.71 ge0ccca9ebdef
+I17.1+ 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 1.51 ge0ccca9ebdef
+M28.1+ 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 0.70 ge0ccca9ebdef
+M28.1+ 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 0.70 ge0ccca9ebdef
+M28.1+ 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 0.69 ge0ccca9ebdef
+M5.2- 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.91 ge0ccca9ebdef
+I17.1+ 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M28.1+ 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 0.73 ge0ccca9ebdef
+M28.1+ 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 0.72 ge0ccca9ebdef
+I17.1+ 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 1.75 ge0ccca9ebdef
+M28.1+ 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 0.70 ge0ccca9ebdef
+M28.1+ 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 0.71 ge0ccca9ebdef
+M5.2- 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 2.88 ge0ccca9ebdef
+M28.1+ 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+I17.1+ 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.80 ge0ccca9ebdef
+M28.1+ 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.125 0.1328125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1328125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.140625 0.1484375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1484375 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+I17.1+ 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 1.88 ge0ccca9ebdef
+M5.2- 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 2.75 ge0ccca9ebdef
+M28.1+ 0.15625 0.1640625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1640625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.171875 0.1796875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1796875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1875 0.1953125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.1953125 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.203125 0.2109375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+I17.1+ 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 1.69 ge0ccca9ebdef
+M28.1+ 0.2109375 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.21875 0.2265625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.2265625 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.234375 0.2421875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.2421875 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M5.2- 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 2.70 ge0ccca9ebdef
+M28.1+ 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+I17.1+ 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.01 ge0ccca9ebdef
+M28.1+ 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+M28.1+ 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M5.2- 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 2.66 ge0ccca9ebdef
+M28.1+ 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+I17.1+ 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 1.93 ge0ccca9ebdef
+M28.1+ 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M28.1+ 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M28.1+ 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M0.0- 0.041015625 0.04296875 closed class V boxes 1 fixv 1 tasks 476 time 36.24 ge0ccca9ebdef
+M5.2- 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 2.63 ge0ccca9ebdef
+M28.1+ 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.5 0.515625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.515625 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.53125 0.546875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.546875 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.5625 0.578125 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.578125 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.59375 0.609375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.609375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+I12.0- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 2.33 ge0ccca9ebdef
+M28.1+ 0.625 0.65625 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.65625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.6875 0.71875 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M5.2- 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 2.93 ge0ccca9ebdef
+M28.1+ 0.71875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.75 0.78125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.78125 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.8125 0.84375 closed class N boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M28.1+ 0.84375 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.875 0.90625 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.90625 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M28.1+ 0.9375 0.96875 closed class N boxes 1 fixv 0 tasks 0 time 0.23 ge0ccca9ebdef
+M5.2- 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 3.02 ge0ccca9ebdef
+M28.1+ 0.96875 1 closed class N boxes 1 fixv 0 tasks 0 time 3.13 ge0ccca9ebdef
+M5.2- 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 2.99 ge0ccca9ebdef
+M5.2- 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.95 ge0ccca9ebdef
+I12.0- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 12.14 ge0ccca9ebdef
+M5.2- 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 2.83 ge0ccca9ebdef
+M5.2- 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.92 ge0ccca9ebdef
+M5.2- 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 2.78 ge0ccca9ebdef
+M5.2- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 13.92 ge0ccca9ebdef
+M5.2- 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 2.91 ge0ccca9ebdef
+M5.2- 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 2.89 ge0ccca9ebdef
+M5.2- 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.89 ge0ccca9ebdef
+M5.2- 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.89 ge0ccca9ebdef
+M5.2- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 12.62 ge0ccca9ebdef
+M5.2- 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.80 ge0ccca9ebdef
+I10.0- 0.03125 0.125 closed class G boxes 3 fixv 0 tasks 0 time 47.56 ge0ccca9ebdef
+M5.2- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 11.58 ge0ccca9ebdef
+M5.2- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 2.41 ge0ccca9ebdef
+M30.2- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 3.49 ge0ccca9ebdef
+M5.2- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 1.67 ge0ccca9ebdef
+M30.2- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 2.77 ge0ccca9ebdef
+M5.2- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 1.88 ge0ccca9ebdef
+I12.0- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 38.74 ge0ccca9ebdef
+I10.0- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 18.89 ge0ccca9ebdef
+M5.2- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 2.04 ge0ccca9ebdef
+M30.2- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 4.17 ge0ccca9ebdef
+M5.2- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 2.05 ge0ccca9ebdef
+I21.1- 0 3.814697265625e-06 closed class N boxes 1 fixv 0 tasks 0 time 1.24 ge0ccca9ebdef
+I21.1- 3.814697265625e-06 0.0001220703125 closed class N boxes 1 fixv 0 tasks 0 time 1.38 ge0ccca9ebdef
+M30.2- 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 3.27 ge0ccca9ebdef
+I21.1- 0.0001220703125 0.0009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+I21.1- 0.0009765625 0.00146484375 closed class N boxes 1 fixv 0 tasks 0 time 1.10 ge0ccca9ebdef
+M30.2- 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 2.82 ge0ccca9ebdef
+I21.1- 0.00146484375 0.001953125 closed class N boxes 1 fixv 0 tasks 0 time 1.07 ge0ccca9ebdef
+I21.1- 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 0.86 ge0ccca9ebdef
+I21.1- 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+I12.0- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 11.04 ge0ccca9ebdef
+M30.2- 0.001953125 0.0029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.69 ge0ccca9ebdef
+I21.1- 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+I21.1- 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+M30.2- 0.0029296875 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 2.57 ge0ccca9ebdef
+I21.1- 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 1.18 ge0ccca9ebdef
+I21.1- 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 1.06 ge0ccca9ebdef
+I21.1- 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 1.10 ge0ccca9ebdef
+M30.2- 0.00390625 0.0048828125 closed class N boxes 1 fixv 0 tasks 0 time 2.63 ge0ccca9ebdef
+I21.1- 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 1.07 ge0ccca9ebdef
+I12.0- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 6.71 ge0ccca9ebdef
+I21.1- 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+M30.2- 0.0048828125 0.005859375 closed class N boxes 1 fixv 0 tasks 0 time 2.56 ge0ccca9ebdef
+I21.1- 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+I10.0- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 19.69 ge0ccca9ebdef
+I12.0- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 2.87 ge0ccca9ebdef
+I21.1- 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+M30.2- 0.005859375 0.0068359375 closed class N boxes 1 fixv 0 tasks 0 time 2.57 ge0ccca9ebdef
+I21.1- 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 1.02 ge0ccca9ebdef
+I12.0- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 1.44 ge0ccca9ebdef
+I21.1- 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 1.00 ge0ccca9ebdef
+I12.0- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 1.48 ge0ccca9ebdef
+I21.1- 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.00 ge0ccca9ebdef
+M30.2- 0.0068359375 0.0078125 closed class N boxes 1 fixv 0 tasks 0 time 2.40 ge0ccca9ebdef
+I21.1- 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 0.98 ge0ccca9ebdef
+I12.0- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 1.36 ge0ccca9ebdef
+I21.1- 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 0.97 ge0ccca9ebdef
+I21.1- 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 0.97 ge0ccca9ebdef
+M30.2- 0.0078125 0.009765625 closed class N boxes 1 fixv 0 tasks 0 time 2.61 ge0ccca9ebdef
+I21.1- 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 0.96 ge0ccca9ebdef
+I21.1- 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 0.95 ge0ccca9ebdef
+M30.2- 0.009765625 0.01171875 closed class N boxes 1 fixv 0 tasks 0 time 2.49 ge0ccca9ebdef
+I21.1- 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 0.94 ge0ccca9ebdef
+I21.1- 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+I21.1- 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+M30.2- 0.01171875 0.013671875 closed class N boxes 1 fixv 0 tasks 0 time 2.37 ge0ccca9ebdef
+I21.1- 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 0.91 ge0ccca9ebdef
+I21.1- 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 0.91 ge0ccca9ebdef
+I21.1- 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+M30.2- 0.013671875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.68 ge0ccca9ebdef
+I21.1- 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+I21.1- 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 0.77 ge0ccca9ebdef
+M30.2- 0.015625 0.017578125 closed class N boxes 1 fixv 0 tasks 0 time 2.07 ge0ccca9ebdef
+I21.1- 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 0.63 ge0ccca9ebdef
+I21.1- 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+I10.0- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 17.76 ge0ccca9ebdef
+I21.1- 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+I21.1- 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+M30.2- 0.017578125 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.47 ge0ccca9ebdef
+I21.1- 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+I21.1- 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.125 0.1328125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M30.2- 0.01953125 0.021484375 closed class N boxes 1 fixv 0 tasks 0 time 2.44 ge0ccca9ebdef
+I21.1- 0.1328125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.140625 0.1484375 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.1484375 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.15625 0.1640625 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.1640625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.171875 0.1796875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.1796875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.1875 0.1953125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M30.2- 0.021484375 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 2.44 ge0ccca9ebdef
+I21.1- 0.1953125 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.203125 0.2109375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.2109375 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.21875 0.2265625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.2265625 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.234375 0.2421875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.2421875 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M30.2- 0.0234375 0.025390625 closed class N boxes 1 fixv 0 tasks 0 time 2.33 ge0ccca9ebdef
+I21.1- 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M30.2- 0.025390625 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 2.61 ge0ccca9ebdef
+I21.1- 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+M30.2- 0.02734375 0.029296875 closed class N boxes 1 fixv 0 tasks 0 time 2.73 ge0ccca9ebdef
+I21.1- 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I21.1- 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.5 0.515625 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.515625 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+I21.1- 0.53125 0.546875 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+M30.2- 0.029296875 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.75 ge0ccca9ebdef
+I21.1- 0.546875 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+I21.1- 0.5625 0.578125 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.578125 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I10.0- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 16.99 ge0ccca9ebdef
+I21.1- 0.59375 0.609375 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.609375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+I21.1- 0.625 0.65625 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.65625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I21.1- 0.6875 0.71875 closed class N boxes 1 fixv 0 tasks 0 time 0.35 ge0ccca9ebdef
+I21.1- 0.71875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.75 0.78125 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.78125 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I10.0- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 2.93 ge0ccca9ebdef
+I21.1- 0.8125 0.84375 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.84375 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.875 0.90625 closed class N boxes 1 fixv 0 tasks 0 time 0.34 ge0ccca9ebdef
+I21.1- 0.90625 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I21.1- 0.9375 0.96875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I21.1- 0.96875 1 closed class N boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+M6.1- 0 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 1.72 ge0ccca9ebdef
+M6.1- 0.00390625 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.65 ge0ccca9ebdef
+M51.1+ 0.0390625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 3.24 ge0ccca9ebdef
+M6.1- 0.03125 0.125 closed class N boxes 1 fixv 0 tasks 0 time 3.88 ge0ccca9ebdef
+M51.1+ 0.04296875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 3.58 ge0ccca9ebdef
+M51.1+ 0.046875 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 4.28 ge0ccca9ebdef
+M51.1+ 0.0546875 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 4.35 ge0ccca9ebdef
+M6.1- 0.125 0.25 closed class N boxes 1 fixv 0 tasks 0 time 10.70 ge0ccca9ebdef
+M6.1- 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M6.1- 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+M6.1- 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M6.1- 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M51.1+ 0.0625 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 9.67 ge0ccca9ebdef
+I16.0- 0.25 0.265625 closed class V boxes 1 fixv 1 tasks 700 time 62.25 ge0ccca9ebdef
+M51.1+ 0.09375 0.125 closed class N boxes 1 fixv 0 tasks 0 time 6.39 ge0ccca9ebdef
+M51.1+ 0.125 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 11.37 ge0ccca9ebdef
+I17.2- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 15.48 ge0ccca9ebdef
+M6.1- 0.5 0.75 closed class N boxes 1 fixv 0 tasks 0 time 21.68 ge0ccca9ebdef
+M6.1- 0.75 1 closed class N boxes 1 fixv 0 tasks 0 time 2.11 ge0ccca9ebdef
+M51.1+ 0.1875 0.25 closed class N boxes 1 fixv 0 tasks 0 time 9.46 ge0ccca9ebdef
+M17.2- 0 0.00390625 closed class N boxes 1 fixv 0 tasks 0 time 2.10 ge0ccca9ebdef
+M0.0- 0.05078125 0.0546875 closed class V boxes 1 fixv 1 tasks 567 time 60.83 ge0ccca9ebdef
+M17.2- 0.00390625 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 2.45 ge0ccca9ebdef
+I17.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 8.82 ge0ccca9ebdef
+M17.2- 0.03125 0.033203125 closed class N boxes 1 fixv 0 tasks 0 time 0.82 ge0ccca9ebdef
+M2.0- 0.01171875 0.015625 closed class N boxes 1 fixv 0 tasks 0 time 2.67 ge0ccca9ebdef
+I17.2- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 15.44 ge0ccca9ebdef
+M17.2- 0.033203125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M17.2- 0.03515625 0.037109375 closed class N boxes 1 fixv 0 tasks 0 time 0.73 ge0ccca9ebdef
+M17.2- 0.037109375 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 0.79 ge0ccca9ebdef
+M2.0- 0.015625 0.01953125 closed class N boxes 1 fixv 0 tasks 0 time 2.27 ge0ccca9ebdef
+M17.2- 0.0390625 0.041015625 closed class N boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M17.2- 0.041015625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M2.0- 0.01953125 0.0234375 closed class N boxes 1 fixv 0 tasks 0 time 1.90 ge0ccca9ebdef
+M17.2- 0.04296875 0.044921875 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M17.2- 0.044921875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M2.0- 0.0234375 0.02734375 closed class N boxes 1 fixv 0 tasks 0 time 1.34 ge0ccca9ebdef
+M17.2- 0.046875 0.05078125 closed class N boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+M2.0- 0.02734375 0.03125 closed class N boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+M17.2- 0.05078125 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 0.83 ge0ccca9ebdef
+M17.2- 0.0546875 0.05859375 closed class N boxes 1 fixv 0 tasks 0 time 0.50 ge0ccca9ebdef
+M17.2- 0.05859375 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+M2.0- 0.03125 0.03515625 closed class N boxes 1 fixv 0 tasks 0 time 1.56 ge0ccca9ebdef
+M17.2- 0.0625 0.0703125 closed class N boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M17.2- 0.0703125 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M17.2- 0.078125 0.0859375 closed class N boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M17.2- 0.0859375 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.09375 0.1015625 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M2.0- 0.03515625 0.0390625 closed class N boxes 1 fixv 0 tasks 0 time 1.56 ge0ccca9ebdef
+M17.2- 0.1015625 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.109375 0.1171875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.1171875 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M2.0- 0.0390625 0.04296875 closed class N boxes 1 fixv 0 tasks 0 time 1.55 ge0ccca9ebdef
+I17.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 13.23 ge0ccca9ebdef
+M2.0- 0.04296875 0.046875 closed class N boxes 1 fixv 0 tasks 0 time 1.58 ge0ccca9ebdef
+M17.2- 0.125 0.25 closed class N boxes 1 fixv 0 tasks 0 time 2.84 ge0ccca9ebdef
+I17.2- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 13.06 ge0ccca9ebdef
+M17.2- 0.25 0.2578125 closed class N boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M17.2- 0.2578125 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.265625 0.2734375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.2734375 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M2.0- 0.046875 0.0546875 closed class N boxes 1 fixv 0 tasks 0 time 1.64 ge0ccca9ebdef
+M17.2- 0.28125 0.2890625 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.2890625 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I17.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 2.53 ge0ccca9ebdef
+M17.2- 0.296875 0.3046875 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M17.2- 0.3046875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M17.2- 0.3125 0.3203125 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M17.2- 0.3203125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M17.2- 0.328125 0.3359375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M2.0- 0.0546875 0.0625 closed class N boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M17.2- 0.3359375 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.34375 0.3515625 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.3515625 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.359375 0.3671875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I17.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 2.32 ge0ccca9ebdef
+M17.2- 0.3671875 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M2.0- 0.0625 0.078125 closed class N boxes 1 fixv 0 tasks 0 time 1.18 ge0ccca9ebdef
+M17.2- 0.375 0.390625 closed class N boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M17.2- 0.390625 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M17.2- 0.40625 0.421875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M2.0- 0.078125 0.09375 closed class N boxes 1 fixv 0 tasks 0 time 0.78 ge0ccca9ebdef
+M17.2- 0.421875 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.4375 0.453125 closed class N boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M2.0- 0.09375 0.109375 closed class N boxes 1 fixv 0 tasks 0 time 0.60 ge0ccca9ebdef
+M17.2- 0.453125 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M2.0- 0.109375 0.125 closed class N boxes 1 fixv 0 tasks 0 time 0.48 ge0ccca9ebdef
+M17.2- 0.46875 0.484375 closed class N boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M17.2- 0.484375 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M2.0- 0.125 0.140625 closed class N boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+I17.2- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 6.62 ge0ccca9ebdef
+M2.0- 0.140625 0.15625 closed class N boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+I17.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 2.94 ge0ccca9ebdef
+M2.0- 0.15625 0.171875 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M2.0- 0.171875 0.1875 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M2.0- 0.1875 0.203125 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M2.0- 0.203125 0.21875 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M2.0- 0.21875 0.234375 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+I17.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 2.45 ge0ccca9ebdef
+M2.0- 0.234375 0.25 closed class N boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+I17.2- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 2.75 ge0ccca9ebdef
+M2.0- 0.25 0.265625 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M2.0- 0.265625 0.28125 closed class N boxes 1 fixv 0 tasks 0 time 0.40 ge0ccca9ebdef
+M2.0- 0.28125 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M2.0- 0.296875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M2.0- 0.3125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+I17.2- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 2.28 ge0ccca9ebdef
+M2.0- 0.328125 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M2.0- 0.34375 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M2.0- 0.359375 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M2.0- 0.375 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 0.45 ge0ccca9ebdef
+M2.0- 0.40625 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 0.45 ge0ccca9ebdef
+M2.0- 0.4375 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 0.45 ge0ccca9ebdef
+M2.0- 0.46875 0.5 closed class N boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M2.0- 0.5 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 0.48 ge0ccca9ebdef
+M2.0- 0.53125 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M2.0- 0.5625 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M2.0- 0.59375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M2.0- 0.625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 0.51 ge0ccca9ebdef
+M2.0- 0.6875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 0.50 ge0ccca9ebdef
+M2.0- 0.75 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 0.50 ge0ccca9ebdef
+M2.0- 0.8125 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M2.0- 0.875 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M17.2- 0.5 0.75 closed class N boxes 1 fixv 0 tasks 0 time 13.21 ge0ccca9ebdef
+M2.0- 0.9375 1 closed class N boxes 1 fixv 0 tasks 0 time 1.45 ge0ccca9ebdef
+M17.2- 0.75 1 closed class N boxes 1 fixv 0 tasks 0 time 1.75 ge0ccca9ebdef
+M7.0- 0.28125 0.296875 closed class N boxes 1 fixv 0 tasks 0 time 0.93 ge0ccca9ebdef
+M7.0- 0.296875 0.3125 closed class N boxes 1 fixv 0 tasks 0 time 0.88 ge0ccca9ebdef
+M7.0- 0.3125 0.328125 closed class N boxes 1 fixv 0 tasks 0 time 0.94 ge0ccca9ebdef
+M7.0- 0.328125 0.34375 closed class N boxes 1 fixv 0 tasks 0 time 0.94 ge0ccca9ebdef
+M73.2- 0.625 0.75 closed class N boxes 1 fixv 0 tasks 0 time 13.05 ge0ccca9ebdef
+M7.0- 0.34375 0.359375 closed class N boxes 1 fixv 0 tasks 0 time 0.92 ge0ccca9ebdef
+I17.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 15.93 ge0ccca9ebdef
+M7.0- 0.359375 0.375 closed class N boxes 1 fixv 0 tasks 0 time 0.88 ge0ccca9ebdef
+M73.2- 0.75 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 2.30 ge0ccca9ebdef
+M7.0- 0.375 0.40625 closed class N boxes 1 fixv 0 tasks 0 time 1.33 ge0ccca9ebdef
+I17.1+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 2.22 ge0ccca9ebdef
+M7.0- 0.40625 0.4375 closed class N boxes 1 fixv 0 tasks 0 time 1.19 ge0ccca9ebdef
+M73.2- 0.8125 0.875 closed class N boxes 1 fixv 0 tasks 0 time 1.73 ge0ccca9ebdef
+M7.2+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 1.37 ge0ccca9ebdef
+M7.0- 0.4375 0.46875 closed class N boxes 1 fixv 0 tasks 0 time 1.13 ge0ccca9ebdef
+M73.2- 0.875 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 1.75 ge0ccca9ebdef
+M7.2+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 2.06 ge0ccca9ebdef
+M7.0- 0.46875 0.5 closed class N boxes 1 fixv 0 tasks 0 time 1.61 ge0ccca9ebdef
+M7.0- 0.5 0.53125 closed class N boxes 1 fixv 0 tasks 0 time 1.81 ge0ccca9ebdef
+M7.2+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 2.38 ge0ccca9ebdef
+M7.0- 0.53125 0.5625 closed class N boxes 1 fixv 0 tasks 0 time 1.08 ge0ccca9ebdef
+M7.0- 0.5625 0.59375 closed class N boxes 1 fixv 0 tasks 0 time 0.94 ge0ccca9ebdef
+M7.2+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 2.22 ge0ccca9ebdef
+M7.0- 0.59375 0.625 closed class N boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+M7.0- 0.625 0.6875 closed class N boxes 1 fixv 0 tasks 0 time 1.68 ge0ccca9ebdef
+M7.2+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 2.79 ge0ccca9ebdef
+M7.0- 0.6875 0.75 closed class N boxes 1 fixv 0 tasks 0 time 1.35 ge0ccca9ebdef
+M7.2+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 2.21 ge0ccca9ebdef
+M7.0- 0.75 0.8125 closed class N boxes 1 fixv 0 tasks 0 time 1.88 ge0ccca9ebdef
+M73.2- 0.9375 1 closed class N boxes 1 fixv 0 tasks 0 time 11.09 ge0ccca9ebdef
+M7.0- 0.8125 0.875 closed class N boxes 1 fixv 0 tasks 0 time 0.98 ge0ccca9ebdef
+M20.1+ 0.5 0.75 closed class N boxes 1 fixv 0 tasks 0 time 20.72 ge0ccca9ebdef
+I3.0+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M7.0- 0.875 0.9375 closed class N boxes 1 fixv 0 tasks 0 time 0.78 ge0ccca9ebdef
+M7.2+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 2.19 ge0ccca9ebdef
+I3.0+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+M7.2+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 1.94 ge0ccca9ebdef
+M7.0- 0.9375 1 closed class N boxes 1 fixv 0 tasks 0 time 4.34 ge0ccca9ebdef
+I3.0+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 10.30 ge0ccca9ebdef
+M20.1+ 0.75 1 closed class N boxes 1 fixv 0 tasks 0 time 11.93 ge0ccca9ebdef
+M55.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.85 ge0ccca9ebdef
+I3.0+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.47 ge0ccca9ebdef
+M7.2+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 11.00 ge0ccca9ebdef
+I3.0+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.05 ge0ccca9ebdef
+M55.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+M61.0- 0.5 0.75 closed class N boxes 1 fixv 0 tasks 0 time 9.27 ge0ccca9ebdef
+I3.0+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.93 ge0ccca9ebdef
+I3.0+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+M55.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.67 ge0ccca9ebdef
+I3.0+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.50 ge0ccca9ebdef
+I3.0+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.48 ge0ccca9ebdef
+M61.0- 0.75 1 closed class N boxes 1 fixv 0 tasks 0 time 2.72 ge0ccca9ebdef
+M55.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.57 ge0ccca9ebdef
+M31.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.59 ge0ccca9ebdef
+I8.2- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 1.69 ge0ccca9ebdef
+M31.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.98 ge0ccca9ebdef
+M55.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.37 ge0ccca9ebdef
+M31.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.04 ge0ccca9ebdef
+I8.2- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 1.72 ge0ccca9ebdef
+M55.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 1.48 ge0ccca9ebdef
+M31.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.06 ge0ccca9ebdef
+M55.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 1.42 ge0ccca9ebdef
+I8.2- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.64 ge0ccca9ebdef
+M31.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 2.23 ge0ccca9ebdef
+M55.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 1.40 ge0ccca9ebdef
+I8.2- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.56 ge0ccca9ebdef
+M31.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.76 ge0ccca9ebdef
+M31.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.87 ge0ccca9ebdef
+I8.2- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.82 ge0ccca9ebdef
+M31.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.69 ge0ccca9ebdef
+I11.2+ 0.75 1 closed class N boxes 1 fixv 0 tasks 0 time 12.10 ge0ccca9ebdef
+I22.1+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.47 ge0ccca9ebdef
+M31.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 1.08 ge0ccca9ebdef
+M57.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+I8.2- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 1.76 ge0ccca9ebdef
+M57.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M57.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M57.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+I22.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 1.38 ge0ccca9ebdef
+M57.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M57.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+I8.2- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 1.61 ge0ccca9ebdef
+M57.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M55.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 5.66 ge0ccca9ebdef
+M57.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+I22.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.23 ge0ccca9ebdef
+M4.1+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.50 ge0ccca9ebdef
+I8.2- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 2.22 ge0ccca9ebdef
+M4.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 1.75 ge0ccca9ebdef
+I8.2- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 1.52 ge0ccca9ebdef
+M4.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.63 ge0ccca9ebdef
+I2.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M57.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 3.96 ge0ccca9ebdef
+I22.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 3.75 ge0ccca9ebdef
+M23.1+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I22.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.83 ge0ccca9ebdef
+I2.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.99 ge0ccca9ebdef
+M23.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.80 ge0ccca9ebdef
+I22.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.67 ge0ccca9ebdef
+M4.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.78 ge0ccca9ebdef
+I22.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+M23.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.90 ge0ccca9ebdef
+I2.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.24 ge0ccca9ebdef
+I22.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I22.1+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M23.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.72 ge0ccca9ebdef
+M24.0+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+M4.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.29 ge0ccca9ebdef
+I2.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 1.11 ge0ccca9ebdef
+M24.0+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M4.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.58 ge0ccca9ebdef
+M23.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M23.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.53 ge0ccca9ebdef
+M4.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.64 ge0ccca9ebdef
+M24.0+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.03 ge0ccca9ebdef
+M23.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M4.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.52 ge0ccca9ebdef
+M23.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I2.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.71 ge0ccca9ebdef
+M23.1+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M4.1+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M24.0+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.90 ge0ccca9ebdef
+M57.1+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M42.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M57.1+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M42.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.51 ge0ccca9ebdef
+M24.0+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 1.28 ge0ccca9ebdef
+M42.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.53 ge0ccca9ebdef
+I2.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 1.91 ge0ccca9ebdef
+M57.1+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.08 ge0ccca9ebdef
+M24.0+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.51 ge0ccca9ebdef
+I2.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M42.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.88 ge0ccca9ebdef
+M24.0+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M57.1+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.58 ge0ccca9ebdef
+I2.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.45 ge0ccca9ebdef
+M42.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.45 ge0ccca9ebdef
+M24.0+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+I2.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.48 ge0ccca9ebdef
+M24.0+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.39 ge0ccca9ebdef
+M57.1+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.81 ge0ccca9ebdef
+M24.2- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+I3.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.49 ge0ccca9ebdef
+M42.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.97 ge0ccca9ebdef
+M24.2- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M57.1+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.74 ge0ccca9ebdef
+I3.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.51 ge0ccca9ebdef
+M42.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.44 ge0ccca9ebdef
+M57.1+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M42.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+I3.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M57.1+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+I3.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.32 ge0ccca9ebdef
+M42.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.47 ge0ccca9ebdef
+M24.2- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 1.17 ge0ccca9ebdef
+I3.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M23.2+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M57.1+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.84 ge0ccca9ebdef
+M24.2- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M23.2+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M26.2+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M24.2- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I3.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.59 ge0ccca9ebdef
+M24.2- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M26.2+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I3.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M24.2- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M26.2+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M23.2+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.79 ge0ccca9ebdef
+I3.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M24.2- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M26.2+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I3.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+M24.2- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M23.2+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.46 ge0ccca9ebdef
+M26.2+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.33 ge0ccca9ebdef
+M65.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+I26.2- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M65.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M23.2+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.51 ge0ccca9ebdef
+M26.2+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.42 ge0ccca9ebdef
+M65.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+I26.2- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M23.2+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+M65.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.27 ge0ccca9ebdef
+M26.2+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M23.2+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.29 ge0ccca9ebdef
+I26.2- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M65.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M23.2+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M26.2+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.41 ge0ccca9ebdef
+M65.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I26.2- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M23.2+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M65.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M26.2+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+M29.1- 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+I26.2- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M65.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M10.2+ 0 0.03125 closed class G boxes 1 fixv 0 tasks 0 time 0.28 ge0ccca9ebdef
+I26.2- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M65.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.24 ge0ccca9ebdef
+M29.1- 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.38 ge0ccca9ebdef
+M10.2+ 0.03125 0.125 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M29.1- 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+I26.2- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M10.2+ 0.125 0.25 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+M29.1- 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+I26.2- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.36 ge0ccca9ebdef
+M10.2+ 0.25 0.375 closed class G boxes 1 fixv 0 tasks 0 time 0.30 ge0ccca9ebdef
+I26.2- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.37 ge0ccca9ebdef
+M29.1- 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.43 ge0ccca9ebdef
+S0_1_2_4_8 0 1 closed class G boxes 1 fixv 0 tasks 0 time 1.09 ge0ccca9ebdef
+M10.2+ 0.375 0.5 closed class G boxes 1 fixv 0 tasks 0 time 0.31 ge0ccca9ebdef
+M10.2+ 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.20 ge0ccca9ebdef
+M29.1- 0.5 0.625 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M10.2+ 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M29.1- 0.625 0.75 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+M10.2+ 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.20 ge0ccca9ebdef
+M29.1- 0.75 0.875 closed class G boxes 1 fixv 0 tasks 0 time 0.26 ge0ccca9ebdef
+M10.2+ 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.22 ge0ccca9ebdef
+M29.1- 0.875 1 closed class G boxes 1 fixv 0 tasks 0 time 0.25 ge0ccca9ebdef
+S0_2_3_4_8 0 1 closed class G boxes 1 fixv 0 tasks 0 time 1.21 ge0ccca9ebdef

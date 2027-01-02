@@ -1,0 +1,7 @@
+// k0sw ch p0 p1 q0 q1 e1 lam1 GOAL w0 mw : chart A (0): boxes in units c off the discs .33 about 0,1 ; chart B (1): p=theta q=rho ; chart V (2): p=x/c, q=rho
+#include "k0.h"
+int main(int c,char**v){setup(0);int ch=atoi(v[1]);D P0_=atof(v[2]),P1=atof(v[3]),Q0=atof(v[4]),Q1=atof(v[5]),e1=atof(v[6]);LAM1=atof(v[7]);GOAL=atoi(v[8]);D w0=atof(v[9]),mw=atof(v[10]);long n=0,left=0;D t0=clock();map<int,int>H;
+ function<void(D,D,D,D)>rec=[&](D a,D b,D p,D q){D sc=1;if(ch==0){auto in=[&](D m){D X=max(fabs(a-m),fabs(b-m));return X*X+q*q<=.33*.33*(1-1e-12);};if(in(0)||in(1))return;D dx=max(0.,max(a-1,1-b));sc=max(.2,min(hypot(a,p),hypot(dx,p)));}
+   D wa=(b-a)/sc,wb=(q-p)/sc;if(ch)wb*=.25;if(ch==2)wa/=max(1.,max(fabs(a),fabs(b)));if(max(wa,wb)<=w0){n++;boxK(ch,a,b,p,q,e1);int z=boundW();H[z>GOAL?GOAL+1:z]++;if(z<=GOAL)return;if(max(wa,wb)<mw){left++;if(getenv("SHOW")&&left==1)for(auto&z:LW)printf(" R%d e%d%d,%d f%d x0 %.3g ex[%.4f,%.4f] h[%.4f,%.4f]\n",z.R,z.e1/5,z.e1%5,z.e2,z.fine,(D)z.sx[0],z.ex.l,z.ex.h,z.h.l,z.h.h);if(left<40)printf("left %.6g %.6g %.6g %.6g b %d n %d\n",a,b,p,q,z,lastN);return;}}if(wa>=wb){D m=(a+b)/2;rec(a,m,p,q);rec(m,b,p,q);}else{D m=(p+q)/2;rec(a,b,p,m);rec(a,b,m,q);}};
+ rec(P0_,P1,Q0,Q1);for(auto&a:H)printf("b%d:%d ",a.first,a.second);puts("");
+ printf("K0 chart %d p %g,%g q %g,%g e1 %g lam %g goal %d: boxes %ld left %ld time %.1f %s\n",ch,P0_,P1,Q0,Q1,e1,LAM1,GOAL,n,left,(clock()-t0)/CLOCKS_PER_SEC,left?"OPEN":"closed");}
